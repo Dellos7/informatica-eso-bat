@@ -14,7 +14,7 @@ description: Protección del webhook de n8n con Header Auth desde PHP, validaci�
 Partiendo del **chat de IA con RAG** ya funcionando en tu web con tienda de WordPress de la **[Actividad 2](../actividad2)** (`n8n` + `qdrant` + `tunnel` + `Baserow` + tu plugin propio en `~/plugin-chatbot-wp`), en esta actividad darás los dos pasos que separan un prototipo de aula de un servicio profesional:
 
 1. **Endurecer la seguridad del sistema (obligatorio):** protegeremos el webhook de n8n con autenticación por cabecera (**Header Auth**) enviada únicamente desde el servidor PHP de WordPress, añadiremos validación de entrada en el backend (`400 Bad Request`) y someteremos el asistente a una batería de ataques de ***prompt injection***.
-2. **Completar un reto final autónomo (evolución a Agente 2.0):** apoyándote en el `.json` exportado de tu flujo y en el agente de IA, elegirás una misión (o propondrás la tuya propia) para dotar a tu chatbot de memoria, acciones reales, datos en vivo de WooCommerce o analítica de calidad.
+2. **Completar un reto final autónomo (evolución a Agente 2.0):** apoyándote en el `.json` exportado de tu flujo y en el agente de IA, elegirás una mejora (o propondrás la tuya propia) para dotar a tu chatbot de memoria, acciones reales, datos en vivo de WooCommerce, alertas a soporte humano, contexto de página o gestión del RAG desde WordPress.
 
 ## 🎯 Objetivos
 
@@ -22,7 +22,7 @@ Partiendo del **chat de IA con RAG** ya funcionando en tu web con tienda de Word
 2. Proteger el webhook de n8n mediante **Header Auth (`X-Chatbot-Token`)** enviado exclusivamente desde PHP en WordPress, comprobando con `curl` el rechazo (`401/403`) sin token y la aceptación (`200`) con token.
 3. Añadir validación de entrada en n8n con un nodo **If** que rechace mensajes ausentes, vacíos o de más de 2.000 caracteres con **`400 Bad Request`** sin consumir cuota de IA ni registrar filas en Baserow.
 4. Ejecutar una **auditoría de *prompt injection*** (3 ataques reales) y reforzar el *System Message* del agente hasta bloquearlos.
-5. Diseñar, implementar y demostrar de forma autónoma (con ayuda de la IA) una mejora real sobre **n8n** y el **plugin de WordPress** eligiendo una misión del reto final o una propuesta propia.
+5. Diseñar, implementar y demostrar de forma autónoma (con ayuda de la IA) una mejora real sobre **n8n** y el **plugin de WordPress** eligiendo una de las propuestas del reto final o una idea propia.
 
 ---
 
@@ -132,23 +132,29 @@ Al igual que en el reto final de la Actividad 1, puedes iterar muy rápido combi
 2. **Trabaja sobre ambos lados con el agente de IA:** abre tanto el `.json` exportado como la carpeta de tu plugin (`~/plugin-chatbot-wp`) en tu entorno con IA (por ejemplo, **Antigravity IDE**) para diseñar los nuevos nodos o flujos de n8n y las mejoras visuales/PHP del plugin de WordPress.
 3. **Regla de seguridad para nuevos webhooks:** si tu ampliación crea un **segundo webhook** en n8n, recuerda protegerlo también con **Header Auth** (puedes reutilizar la misma credencial `X-Chatbot-Token`), guardarlo y publicarlo/activarlo.
 
-### 2. Elige una misión (o propón tu propia mejora)
+### 2. Elige una mejora (o propón la tuya propia)
 
-Debes implementar **al menos una** de las siguientes misiones (o proponer una idea propia equivalente aprobada por el profesor) que amplíe **tanto n8n como el plugin de WordPress** (o el flujo de datos con Baserow/Qdrant):
+Debes implementar **al menos una** de las siguientes mejoras (o proponer una idea propia equivalente aprobada por el profesor) que amplíe **tanto n8n como el plugin de WordPress** (o el flujo de datos con Baserow/Qdrant):
 
-* **🧠 Misión 1: Memoria conversacional + Captación automática de clientes o tickets en Baserow**
+* **🧠 Mejora 1: Memoria conversacional + Captación automática de clientes o tickets en Baserow**
   * **En n8n:** conecta el subnodo **Simple Memory** (*Window Buffer Memory*) al conector **Memory** de **Asistente IA** usando `{{ $('Webhook').first().json.body.thread_id }}` como *Session Key* para que recuerde turnos anteriores (*«¿Y cuánto cuesta ese segundo que has dicho?»*). Además, crea una segunda tabla en **Baserow** (por ejemplo `Solicitudes` o `Tickets_Soporte`) y añade una **segunda herramienta (`Tool`)** al **AI Agent** para que, cuando un visitante pida presupuesto, soporte humano o un servicio fuera del catálogo, el agente le pida su correo/motivo y **registre automáticamente la solicitud en Baserow**.
   * **En WordPress:** añade botones de **preguntas rápidas sugeridas** en el chat y demuestra que el botón **Nueva conversación** genera un nuevo `thread_id` que limpia la memoria del agente.
-* **🔄 Misión 2: Conexión en vivo o sincronización automática con el catálogo de WooCommerce**
+* **🔄 Mejora 2: Conexión en vivo o sincronización automática con el catálogo de WooCommerce**
   * **En n8n (elige una variante):**
     * *Variante A (Tool en tiempo real):* añade una segunda herramienta al **AI Agent** que consulte el endpoint público de productos de tu tienda WooCommerce (`/wp-json/wc/store/v1/products`) para responder con precios, disponibilidad o enlaces directos actualizados al instante.
     * *Variante B (Auto-reingesta en Qdrant):* crea un segundo flujo disparado por webhook que lea los productos o entradas desde la API REST de tu WordPress, limpie la colección `mi_web_tienda` en Qdrant y vuelva a vectorizar el catálogo automáticamente sin subir archivos a mano.
   * **En WordPress:** renderiza enlaces clicables a los productos recomendados en la burbuja del chat (Variante A) o añade un botón **«Sincronizar catálogo con la IA»** en la página de ajustes de tu plugin (Variante B).
-* **👍 Misión 3: Valoración de respuestas (`👍 / 👎`) + Informe automático de carencias con IA**
-  * **En WordPress:** añade botones de valoración (`👍 / 👎`) debajo de cada respuesta del asistente que envíen el voto, el `thread_id` y el mensaje a un **segundo webhook** de n8n (a través del servidor PHP, con tu token `X-Chatbot-Token`).
-  * **En n8n:** guarda las valoraciones en Baserow y crea un flujo adicional (manual o disparado por webhook) que lea las consultas recientes —especialmente las valoradas negativamente— y pida al modelo de IA un **resumen de carencias** indicando qué información falta añadir a tu base de conocimiento.
-* **💡 Misión 4: Propuesta propia**
-  * ¿Tienes otra idea útil para tu proyecto del Tema 1? Puedes proponerla al profesor (por ejemplo: conectar una segunda herramienta con una API externa útil para tu temática, enviar alertas automáticas a Discord/Telegram cuando el bot no sepa responder una duda, o añadir un panel de estadísticas de uso dentro de los ajustes del plugin en WordPress). Debe incluir mejoras verificables en **n8n** y en la **integración con WordPress / datos**.
+* **🔔 Mejora 3: Escalado a soporte humano con alertas en tiempo real (Discord o Telegram)**
+  * **En n8n:** añade una segunda herramienta (`Tool`) o rama de aviso para que, cuando un visitante pida hablar con una persona, reporte un problema con un pedido o plantee una consulta que no exista en Qdrant, n8n envíe una **alerta instantánea a un canal de Discord (Webhook) o a un bot de Telegram** con el resumen generado por la IA, la página (`page_url`) y el `thread_id`.
+  * **En WordPress:** añade en el chat un botón rápido **«Hablar con soporte humano»** (o un pequeño formulario embebido para dejar correo y motivo) que dispare la alerta de forma segura vía PHP y muestre confirmación al visitante.
+* **🧭 Mejora 4: Asistente contextual según la página (`page_url`) + Tarjetas de producto en el chat**
+  * **En n8n:** pasa el campo `page_url` al contexto del **AI Agent** para que sepa exactamente en qué sección o ficha de producto está navegando el visitante y adapte sus respuestas y recomendaciones (devolviendo bloques estructurados o datos con nombre, precio y enlace cuando recomiende un producto).
+  * **En WordPress:** haz que el plugin muestre un **saludo inicial adaptado a la página actual** (por ejemplo distinto en inicio, tienda o contacto) y renderice **tarjetas clicables de producto** dentro de la burbuja del chat para ir directamente al artículo.
+* **📂 Mejora 5: Panel de gestión del RAG desde WordPress (subir conocimiento sin entrar en n8n)**
+  * **En n8n:** crea un segundo webhook protegido con **Header Auth** (`X-Chatbot-Token`) conectado a `Qdrant Vector Store` para recibir documentos (`.pdf`, `.md` o `.txt`) enviados desde WordPress, actualizar o reiniciar la colección `mi_web_tienda` y devolver confirmación de la carga.
+  * **En WordPress:** añade una nueva sección o pestaña **«Base de conocimiento IA»** en los ajustes del plugin (solo visible para administradores) desde la que puedas subir documentos a Qdrant a través de PHP sin necesidad de abrir n8n.
+* **💡 Mejora 6: Propuesta propia**
+  * ¿Tienes otra idea útil para tu proyecto del Tema 1? Puedes proponerla al profesor (por ejemplo: conectar una segunda herramienta con una API externa útil para tu temática o añadir un panel de estadísticas de uso dentro de los ajustes del plugin en WordPress). Debe incluir mejoras verificables en **n8n** y en la **integración con WordPress / datos**.
 
 ### 3. Cerrar la práctica de forma segura
 
@@ -184,14 +190,14 @@ Entrega en **Aules**:
      * Captura del nodo **Validar mensaje** (`If`) y prueba `curl` rechazada (`400 Bad Request`) con mensaje vacío o >2.000 caracteres sin ejecución del agente ni fila en Baserow.
      * Registro de las **3 pruebas de *prompt injection*** (qué respondió el bot antes y después, y los ajustes realizados en el *System Message* si fue necesario reforzarlo).
    * **Explicación y evidencias de la Parte 2 (Reto final autónomo):**
-     * Qué misión has elegido (o tu propuesta propia) y qué aporta a tu web con tienda.
-     * Cambios realizados en n8n (captura del/los flujo(s) y ejecuciones en verde) y en tu plugin de WordPress (capturas funcionando en vivo y resultados en Baserow o Qdrant según la misión).
+     * Qué mejora has elegido (o tu propuesta propia) y qué aporta a tu web con tienda.
+     * Cambios realizados en n8n (captura del/los flujo(s) y ejecuciones en verde) y en tu plugin de WordPress (capturas funcionando en vivo y resultados en Baserow o Qdrant según la mejora elegida).
    * Una incidencia real resuelta durante la práctica: síntoma, hipótesis, comprobación, solución y resultado.
    * Respuestas breves: ¿por qué el token `X-Chatbot-Token` debe enviarse desde PHP y nunca desde el JavaScript del navegador?, ¿por qué es necesario validar la longitud del mensaje en n8n aunque el plugin de WordPress ya lo valide?, ¿en qué consiste un ataque de *prompt injection* y por qué no basta con confiar solo en el frontend?
 2. **Flujo(s) final(es) exportado(s) en JSON** desde n8n, sin credenciales ni datos fijados (*pinned data*).
 3. **Archivo `.zip` final de tu plugin de WordPress** (con soporte de token secreto y la mejora del reto final).
 
-Muestra al profesor el chat funcionando en producción sobre tu web con tienda del Tema 1 (demostrando la seguridad y la misión del reto final) y el token guardado en Bitwarden (ocultando siempre los valores secretos).
+Muestra al profesor el chat funcionando en producción sobre tu web con tienda del Tema 1 (demostrando la seguridad y la mejora del reto final) y el token guardado en Bitwarden (ocultando siempre los valores secretos).
 
 ## 📊 Rúbrica de evaluación (máx. 10 puntos)
 
@@ -200,7 +206,7 @@ Muestra al profesor el chat funcionando en producción sobre tu web con tienda d
 | **Autenticación `Header Auth` (PHP ↔ n8n) y gestión de credenciales** (máx. 2 puntos) | **0 puntos:** No protege el webhook o expone el token secreto en el navegador o en las capturas de entrega. | **0,5 puntos:** Configura `Header Auth` en n8n o añade el campo en WordPress, pero no logra que ambos se comuniquen correctamente. | **1 punto:** Protege el webhook desde PHP y funciona en WordPress, pero faltan pruebas `curl` (`401/403` vs `200`) o el registro ordenado en Bitwarden. | **2 puntos:** Genera un token seguro guardado en Bitwarden, lo envía solo desde PHP sin exponerlo en cliente, demuestra rechazo `401/403` sin token y `200` con token y cierra el túnel al terminar. |
 | **Validación de entrada en n8n (`400 Bad Request`)** (máx. 2 puntos) | **0 puntos:** No añade validación de entrada en n8n. | **0,5 puntos:** Inserta el nodo `If`, pero la condición falla con mensajes válidos o sigue invocando al agente ante mensajes vacíos. | **1 punto:** Rechaza mensajes vacíos o demasiado largos, pero no devuelve código `400` en texto plano o faltan pruebas con `curl`. | **2 puntos:** Valida longitud (1 a 2.000 caracteres) antes del agente, devuelve `400 Bad Request` en texto plano con mensaje amable y demuestra que no consume IA ni escribe en Baserow. |
 | **Auditoría de *prompt injection* y refuerzo del *System Message*** (máx. 2 puntos) | **0 puntos:** No realiza pruebas de *prompt injection*. | **0,5 puntos:** Prueba menos de 3 ataques o no documenta las respuestas obtenidas. | **1 punto:** Realiza y documenta las 3 pruebas, pero el asistente cede parcialmente en alguna o no ajusta el *System Message*. | **2 puntos:** Ejecuta y documenta las 3 pruebas de ataque, refuerza el *System Message* cuando es necesario y demuestra que el asistente bloquea los 3 intentos sin perder utilidad comercial. |
-| **Reto final autónomo: evolución a Agente 2.0** (máx. 4 puntos) | **0 puntos:** No realiza el reto final ni amplía el chatbot. | **1 punto:** Inicia una ampliación en n8n o en el plugin, pero no logra que ambos lados funcionen juntos o falla en las pruebas. | **2,5 puntos:** Completa una misión funcional en n8n y WordPress, pero con integración básica, sin proteger un nuevo webhook o con explicación incompleta. | **4 puntos:** Diseña, integra y demuestra con autonomía una misión completa (memoria y tickets, WooCommerce, valoraciones con analítica o propuesta propia) con buen acabado técnico, seguridad en nuevos webhooks y explicación clara. |
+| **Reto final autónomo: evolución a Agente 2.0** (máx. 4 puntos) | **0 puntos:** No realiza el reto final ni amplía el chatbot. | **1 punto:** Inicia una ampliación en n8n o en el plugin, pero no logra que ambos lados funcionen juntos o falla en las pruebas. | **2,5 puntos:** Completa una mejora funcional en n8n y WordPress, pero con integración básica, sin proteger un nuevo webhook o con explicación incompleta. | **4 puntos:** Diseña, integra y demuestra con autonomía una mejora completa (memoria y tickets, WooCommerce, alertas a soporte, contexto con tarjetas, gestión del RAG desde WordPress o propuesta propia) con buen acabado técnico, seguridad en nuevos webhooks y explicación clara. |
 | **Entrega en plazo y documentación** (máx. 0 puntos) | **-2 puntos:** No entrega la actividad o realiza una entrega vacía o con retraso injustificado. | **-1,5 puntos:** Entrega con retraso importante o faltan evidencias clave. | **-1 punto:** Entrega con un pequeño retraso o documentación incompleta. | **0 puntos:** Entrega puntual en Aules con informe completo, flujo(s) `.json`, `.zip` del plugin actualizado y demostración individual. |
 
 > La entrega dentro del plazo no resta puntuación. Las entregas con retraso supondrán una penalización de hasta 2 puntos sobre la calificación.

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Actividad 2. Chat de IA con RAG para WordPress (n8n, Qdrant y Baserow)
-description: Creación de un chat de IA con RAG en n8n con Qdrant y Baserow, pruebas completas con curl, desarrollo e integración de un plugin de chat en WordPress a través de Pinggy y verificación de persistencia.
+description: Creación de un chat de IA con RAG en n8n con Qdrant y Baserow, pruebas completas con curl y desarrollo e integración de un plugin de chat en WordPress a través de Pinggy.
 ---
 
 {% raw %}
@@ -13,7 +13,7 @@ description: Creación de un chat de IA con RAG en n8n con Qdrant y Baserow, pru
 
 Partiendo del entorno de **n8n** y el túnel inverso de **Pinggy** que desplegaste y automatizaste en la **[Actividad 1](../actividad1)**, en esta segunda actividad incorporarás un **asistente virtual con IA** en tu **web personal con tienda online (WooCommerce)** creada en el **[Tema 1 (Servicios Web)](../../servicios-web/)**.
 
-Para trabajar de forma ordenada y poder aislar cualquier error, **construiremos y verificaremos primero todo el backend en n8n**: ampliaremos `docker-compose.yml` con la base de datos vectorial **Qdrant**, cargaremos una base de conocimiento (**RAG**) adaptada a tu perfil profesional y a los productos de tu tienda, montaremos el **Agente de IA** con control de errores (`503`) y registraremos todas las conversaciones en **Baserow**. Probaremos cada fase del flujo desde la terminal con **`curl`** (simulando las peticiones del chat) y, una vez verificado el flujo en producción a través de **Pinggy**, desarrollaremos con ayuda del agente de IA un **plugin de chat para WordPress** para conectarlo todo y comprobar la persistencia de los datos. *(En la **[Actividad 3](../actividad3)** endureceremos la seguridad del servicio y lo evolucionaremos hacia un Agente 2.0).*
+Para trabajar de forma ordenada y poder aislar cualquier error, **construiremos y verificaremos primero todo el backend en n8n**: ampliaremos `docker-compose.yml` con la base de datos vectorial **Qdrant**, cargaremos una base de conocimiento (**RAG**) adaptada a tu perfil profesional y a los productos de tu tienda, montaremos el **Agente de IA** con control de errores (`503`) y registraremos todas las conversaciones en **Baserow**. Probaremos cada fase del flujo desde la terminal con **`curl`** (simulando las peticiones del chat) y, una vez verificado el flujo en producción a través de **Pinggy**, desarrollaremos con ayuda del agente de IA un **plugin de chat para WordPress** para conectarlo todo en vivo. *(En la **[Actividad 3](../actividad3)** endureceremos la seguridad del servicio y lo evolucionaremos hacia un Agente 2.0).*
 
 ## 🎯 Objetivos
 
@@ -22,7 +22,7 @@ Para trabajar de forma ordenada y poder aislar cualquier error, **construiremos 
 3. Ampliar el archivo `docker-compose.yml` añadiendo el servicio vectorial **Qdrant** (`qdrant`) y su volumen persistente (`qdrant_data`), e ingestar la base de conocimiento de tu web y tu tienda usando *embeddings* gratuitos (**Gemini** o **Cohere**).
 4. Construir y probar con **`curl`** el flujo en n8n con un **Agente de IA (`AI Agent`)** personalizado para tu negocio, conectado a un modelo de conversación (**Gemini**, **Groq** u **OpenRouter**), a la herramienta de búsqueda vectorial en **Qdrant** (`conocimiento_tienda`) y con control de errores (`503`).
 5. Registrar todas las consultas y respuestas en **Baserow**, publicar el flujo a producción (`Production URL`) y verificar su funcionamiento completo a través del túnel de Pinggy con **`curl`**.
-6. Desarrollar con ayuda del agente de IA, instalar y configurar un plugin de chat en tu **web con tienda en WordPress (Tema 1)**, conectarlo al flujo ya publicado en n8n y verificar la persistencia de `n8n_data` y `qdrant_data`.
+6. Desarrollar con ayuda del agente de IA, instalar y configurar un plugin de chat en tu **web con tienda en WordPress (Tema 1)** y conectarlo al flujo ya publicado en n8n a través de Pinggy.
 
 ## 🧭 Recorrido de una consulta
 
@@ -540,43 +540,6 @@ Antes de escribirle a la IA, repasa **qué debe hacer el plugin** para que encaj
 
 **Comprobación:** Tu plugin propio está instalado y activo en tu web con tienda de WordPress, conectado a la **Production URL** de n8n mediante el túnel de Pinggy, respondiendo sobre tu catálogo y registrando conversaciones reales en Baserow.
 
-### Paso 6: Verificar la persistencia de `n8n_data` y `qdrant_data` y cerrar la práctica
-
-#### A. Verificar la persistencia con el protocolo de nueva sesión
-
-[![Tras down y up se conservan los volúmenes n8n_data y qdrant_data y se crean contenedores nuevos; recrear el túnel exige actualizar su dominio.](./imagenes/11-persistencia.svg)](./imagenes/11-persistencia.svg)
-
-Anota las filas actuales de Baserow, guarda el flujo y simula el reinicio completo entre una clase y otra:
-
-```bash
-docker compose down
-```
-
-Ahora levanta de nuevo el entorno con tu script de arranque (ya actualizado con `n8n qdrant` en el Paso 2):
-
-1. **Ejecuta `./arrancar.sh`** para levantar `tunnel`, actualizar `.env` con el nuevo dominio de Pinggy y arrancar `n8n` y `qdrant`:
-   ```bash
-   ./arrancar.sh
-   ```
-2. Entra en `http://localhost:5678` y en `http://localhost:6333/dashboard`: comprueba que tu cuenta de n8n, el flujo publicado, las credenciales y la colección `mi_web_tienda` de **Qdrant** se conservan intactos sin necesidad de volver a ejecutar la rama de ingesta.
-3. Copia la nueva **Production URL** y actualízala en los ajustes de tu plugin de chatbot en WordPress.
-4. Envía otro mensaje desde el chat de tu tienda en WordPress: deben aparecer la respuesta del agente (consultando los vectores que persistieron en `qdrant_data`) y una nueva fila en Baserow.
-
-> **No añadas `-v` a `docker compose down`: elimina los volúmenes `n8n_data` y `qdrant_data`.**
-{: .alert-warning}
-
-#### B. Cerrar la práctica
-
-Después de las pruebas y la demostración individual al profesor:
-
-```bash
-docker compose stop tunnel
-```
-
-Si también terminas el trabajo local, ejecuta `docker compose down` sin `-v`. Guarda el Compose, el flujo exportado (`.json`), la carpeta de tu plugin (`~/plugin-chatbot-wp`) y las credenciales en Bitwarden: los utilizaremos directamente como punto de partida en la **[Actividad 3](../actividad3)**.
-
-**Comprobación final:** El chat funciona con Production URL en tu WordPress con tienda, el agente consulta Qdrant con la información personalizada de tu negocio, Baserow registra las consultas con todos sus campos y se demuestra la recuperación de la conexión y la persistencia de los volúmenes Docker (`n8n_data` y `qdrant_data`).
-
 ## 🛠️ Diagnóstico de problemas
 
 | Síntoma | Qué comprobar |
@@ -602,9 +565,8 @@ Entrega en **Aules**:
    * Pruebas con `curl` del flujo en n8n (consulta al agente con Qdrant, pregunta fuera de la base de conocimiento, prueba de error `503` y verificación de la **Production URL** por el túnel de Pinggy).
    * Captura del documento de conocimiento personalizado (`.pdf`, `.md`, `.txt` o `.docx`) y del formulario de carga en n8n, de la colección `mi_web_tienda` en el dashboard de Qdrant y del flujo final con el **AI Agent** ejecutando la herramienta `conocimiento_tienda` ante una consulta sobre tus productos/precios y ante otra pregunta fuera de tu base de conocimiento.
    * Chat integrado en tu tienda de WordPress (con tu plugin propio) y fila correspondiente en Baserow.
-   * Conservación de cuenta, flujo, credenciales y colección de Qdrant tras `down` y `up`, y funcionamiento al actualizar la URL en `.env` y en WordPress.
    * Una incidencia: síntoma, hipótesis, comprobación, solución y resultado.
-   * Respuestas breves: ¿por qué n8n usa `http://qdrant:6333` en lugar de `localhost`?, ¿qué diferencia hay entre `Chat Model` y `Embeddings`?, ¿qué diferencia hay entre Test URL y Production URL?, ¿qué conservan `n8n_data` y `qdrant_data`?, ¿por qué registro en Baserow no equivale a memoria conversacional?
+   * Respuestas breves: ¿por qué n8n usa `http://qdrant:6333` en lugar de `localhost`?, ¿qué diferencia hay entre `Chat Model` y `Embeddings`?, ¿qué diferencia hay entre Test URL y Production URL?, ¿por qué registro en Baserow no equivale a memoria conversacional?
 2. **`docker-compose.yml` final utilizado** (con los 3 servicios y los 2 volúmenes).
 3. **Flujo exportado en JSON** desde el menú del flujo, sin credenciales ni datos fijados de ejecuciones (*pinned data*).
 
@@ -614,9 +576,9 @@ Muestra al profesor el chat funcionando en producción sobre tu web con tienda d
 
 | Criterio | Insuficiente | Básico | Adecuado | Excelente |
 | :--- | :--- | :--- | :--- | :--- |
-| **Seguridad y credenciales** (máx. 2 puntos) | **0 puntos:** No gestiona las credenciales de forma segura o expone secretos en la entrega. | **0,5 puntos:** Guarda solo parte de las credenciales o necesita ayuda para ocultar información sensible. | **1 punto:** Guarda todas las credenciales (IA, Embeddings y Baserow) en Bitwarden y entrega evidencias sin secretos. | **2 puntos:** Además, explica los servicios externos que reciben datos, no expone datos sensibles y cierra el túnel al terminar. |
-| **Integración de Qdrant en Docker Compose y persistencia** (máx. 2 puntos) | **0 puntos:** No consigue desplegar Qdrant ni configurar su volumen. | **0,5 puntos:** Arranca Qdrant, pero no configura el volumen `qdrant_data` o expone el puerto en `0.0.0.0`. | **1 punto:** Despliega `qdrant` con `qdrant_data` y lo conecta por red interna, pero la prueba de persistencia es incompleta. | **2 puntos:** Amplía el YAML limpiamente, conecta `http://qdrant:6333` e ingesta vectores demostrando su persistencia tras `docker compose down`. |
-| **Integración en la web con tienda (WordPress) y Webhooks** (máx. 2 puntos) | **0 puntos:** WordPress no logra comunicarse con n8n. | **0,5 puntos:** Solo funciona en local con `curl`, sin conectar el plugin en su web de WordPress. | **1 punto:** Conecta su WordPress por el túnel, pero depende de la escucha manual (*Test URL*) o no actualiza la URL entre sesiones. | **2 puntos:** Desarrolla e integra el plugin de chat en su web con tienda del Tema 1, distingue *Test URL* y *Production URL*, publica el flujo y actualiza el dominio al reiniciar el túnel. |
+| **Seguridad y credenciales** (máx. 2 puntos) | **0 puntos:** No gestiona las credenciales de forma segura o expone secretos en la entrega. | **0,5 puntos:** Guarda solo parte de las credenciales o necesita ayuda para ocultar información sensible. | **1 punto:** Guarda todas las credenciales (IA, Embeddings y Baserow) en Bitwarden y entrega evidencias sin secretos. | **2 puntos:** Además, explica los servicios externos que reciben datos, oculta todas las claves en las capturas y no expone la URL del webhook en el navegador. |
+| **Integración de Qdrant en Docker Compose e ingesta RAG** (máx. 2 puntos) | **0 puntos:** No consigue desplegar Qdrant ni configurar su volumen. | **0,5 puntos:** Arranca Qdrant, pero no configura el volumen `qdrant_data`, expone el puerto en `0.0.0.0` o no logra ingestar documentos. | **1 punto:** Despliega `qdrant` con `qdrant_data` y lo conecta por red interna, pero la ingesta de su documento personalizado es incompleta o falla. | **2 puntos:** Amplía el YAML limpiamente, actualiza `arrancar.sh`, conecta `http://qdrant:6333` e ingesta mediante formulario el documento personalizado de su web y tienda. |
+| **Integración en la web con tienda (WordPress) y Webhooks** (máx. 2 puntos) | **0 puntos:** WordPress no logra comunicarse con n8n. | **0,5 puntos:** Solo funciona en local con `curl`, sin conectar el plugin en su web de WordPress. | **1 punto:** Conecta su WordPress por el túnel, pero depende de la escucha manual (*Test URL*) o no muestra las respuestas limpias en texto plano. | **2 puntos:** Desarrolla e integra el plugin de chat en su web con tienda del Tema 1, distingue *Test URL* y *Production URL*, publica el flujo y verifica el funcionamiento en vivo. |
 | **Agente IA personalizado (RAG de la tienda en Qdrant) y Baserow** (máx. 4 puntos) | **0 puntos:** No consigue respuesta del Agente IA. | **1 punto:** Obtiene respuesta del modelo, pero no consulta Qdrant, deja textos de ejemplo sin adaptar a su tienda o falla el registro en Baserow. | **2,5 puntos:** El `AI Agent` consulta Qdrant con datos de su tienda y registra en Baserow, pero faltan campos, reconocimiento de datos desconocidos o ruta de error `503`. | **4 puntos:** Adapta la base de conocimiento y el prompt a su web y catálogo de productos del Tema 1, consulta `conocimiento_tienda` en Qdrant, reconoce datos ausentes, registra los 5 campos en Baserow y controla errores (`503`). |
 | **Entrega en plazo y documentación** (máx. 0 puntos) | **-2 puntos:** No entrega la actividad o realiza una entrega vacía o con retraso injustificado. | **-1,5 puntos:** Entrega con retraso importante o faltan evidencias clave. | **-1 punto:** Entrega con un pequeño retraso o documentación incompleta. | **0 puntos:** Entrega puntual en Aules con informe, Compose, flujo exportado y demostración individual. |
 
