@@ -179,7 +179,7 @@ Si quieres ofrecer **una única app guiada para toda la clase** (más fácil de 
 
 ## 6. Decisiones pendientes antes de construir los materiales
 
-- [ ] **Tema 2:** Elegir orden y app compañera de *Persígueme* (*Adivina el número 2.0*, *Guía/Traductor de Viaje* o *Pizarra Mágica*).
+- [x] **Tema 2:** Elegir orden y app compañera de *Persígueme* → elegida **Opción 2 (*Guía / Traductor de Viaje*)** como Actividad 2 y ***¡Persígueme!*** como Actividad 3 (ambas desarrolladas en `programacion/`).
 - [ ] **Pruebas App Inventor:** Confirmar si habrá móviles Android / tablets en clase o si se prevé emulador (`aiStarter`).
 - [ ] **Tema 3:** Confirmar el paso de 8 a 6 actividades y los ajustes en las páginas de teoría.
 - [ ] **Proyecto Final (Tema 3):** Elegir entre visión artificial (`PersonalImageClassifier` / `Facemesh`), lenguaje (`ChatBot` / ML4K) o 2 itinerarios.
