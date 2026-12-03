@@ -27,14 +27,17 @@ Comenzaremos creando la tabla de costes de componentes informáticos y aplicando
 ![Pestañas de hoja en LibreOffice Calc](./imagenes/guia_pestanas_hoja.png)
 {: .img}
 
+2. **Cuadro de Parámetros (`A2:B3`):**
+{:start="2"}
+
 ![Botones de formato, alineación, moneda, porcentaje y bordes en LibreOffice Calc](./imagenes/guia_formato_celdas.png)
 {: .img}
+**Botones que puedes utilizar a lo largo de las siguientes instrucciones**
+{: .centrado}
 
-2. **Cuadro de Parámetros (`A2:B3`):**
    * Escribe en `A2`: `Tipo de IVA aplicable:` y en `B2`: `21%`.
    * Escribe en `A3`: `Descuento Proveedor (VIP):` y en `B3`: `5%`.
    * *Formato:* Aplica fondo gris claro (*Color de fons*) y negrita (*Negreta*) a `A2:A3`. Selecciona `B2:B3` y aplica el formato **Porcentaje (`%`)** (*Formata com a percentatge*) ![Icono Porcentaje](./imagenes/icono_porcentaje.png){: .no-border style="height: 1.25em; vertical-align: middle;"} con el botón de la barra superior (o *Formato -> Celdas... -> pestaña Números* / *Format -> Cel·les... -> pestaña Nombres*).
-{:start="2"}
 
 3. **Cabecera de la Tabla (`A5:G5`):**
    * Escribe las cabeceras: `ID Producto`, `Componente / Servicio`, `Categoría`, `Cantidad`, `Precio Unitario (€)`, `Subtotal (€)` y `Precio con IVA (€)`.
