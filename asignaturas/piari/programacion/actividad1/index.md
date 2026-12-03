@@ -200,6 +200,10 @@ Antes de pasar a programar en la Parte 2, comprueba que dentro de tu carpeta **`
                 └── 🖼️ VICTORIA.png              (Exportado PNG - Fondo de victoria)
 ```
 
+> 📦 **¡¡SUBE YA TU CARPETA `Actividad 1` EN `.zip` A AULES!!**
+> Antes de continuar con la Parte 2, haz clic derecho sobre tu carpeta **`Actividad 1`** → **Comprimir** en formato **`.zip`** (nómbralo **`actividad1_apellido_nombre.zip`**) y **súbelo ya a la tarea correspondiente en Aules**. Así te aseguras de tener una copia guardada y evitas perder tus archivos de GIMP o que se te olvide subirlos más adelante *(cuando añadas nuevos personajes en la Parte 3, podrás volver a comprimir la carpeta y actualizar el `.zip` en Aules)*.
+{: .alert .alert-warning}
+
 ---
 
 ## 🛠️ Parte 2: Construcción guiada del juego base "El Laberinto de Mario"
