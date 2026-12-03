@@ -101,14 +101,16 @@ Para realizar cálculos automáticos que se actualicen si cambian las condicione
    * Copia la fórmula desde `G6` hasta `G15`. Comprueba que todas las filas calculan el IVA correctamente sobre la celda `B2`.
 
 3. **Cálculo del Precio con Descuento (Referencia Absoluta `$B$3`):**
-   * Añade una nueva columna a la tabla en la celda `H5` con la cabecera **«Precio con Descuento (€)»**. Puedes aplicar fácilmente el estilo y formato del resto de columnas seleccionando una celda ya formateada y haciendo clic en **Clonar formato** (*Clona la formatació*) ![Icono Clonar formato](./imagenes/icono_clonar_formato.png){: .no-border style="height: 1.25em; vertical-align: middle;"} (icono de la brocha de la barra de herramientas).
+   * Añade una nueva columna a la tabla en la celda `H5` con la cabecera **«Precio con Descuento (€)»**. 
+   * Puedes aplicar fácilmente el estilo y formato del resto de columnas seleccionando una celda ya formateada y haciendo clic en **Clonar formato** (*Clona la formatació*) ![Icono Clonar formato](./imagenes/icono_clonar_formato.png){: .no-border style="height: 1.25em; vertical-align: middle;"} (icono de la brocha de la barra de herramientas), y volviendo a hacer clic en la celda donde quieres aplicarlo.
+   * **Ajusta el tamaño de la columna** para que se vea bien el nombre de la columna y las celdas.
    * En la celda `H6`, **calcula el importe final aplicando el descuento del proveedor.**
 {:start="3"}
 
 ![Botón Clona la formatació en LibreOffice Calc](./imagenes/guia_clonar_formato.png)
 {: .img}
 
- > **Nota:** Para calcular el precio con descuento de un producto, debes escribir una fórmula que reste al precio con IVA (en la columna G) el resultado de multiplicar el precio con IVA por el porcentaje de descuento (en la celda `B3`).
+ > **Nota:** Para calcular el precio con descuento de un producto, debes escribir una fórmula que **reste al precio con IVA (en la columna G) el resultado de multiplicar el precio con IVA por el porcentaje de descuento** (en la celda `B3`).
  {: .alert-info}
 
 > 💡 **Recordatorio:** Al igual que con el IVA, usamos la referencia absoluta `$B$3` para fijar la celda del descuento al arrastrar la fórmula hacia abajo.
@@ -120,7 +122,7 @@ Para realizar cálculos automáticos que se actualicen si cambian las condicione
 {: .centrado}
 
 ![Ejemplo Ejercicio 2](./imagenes/captura_ejercicio2_calc_real.png)
-{: .no-border .img .img-450}
+{: .no-border .img}
 
 > **Importante**: Sube a Aules el documento con el **ejercicio 2 finalizado** y con el nombre: `actividad2_calc_tuapellido_tunombre_ej2.ods`
 {: .alert-success}
