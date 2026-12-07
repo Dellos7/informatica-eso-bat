@@ -14,8 +14,8 @@ $file = "$env:TEMP\prueba-webhook.json"
     [System.Text.UTF8Encoding]::new($false)
 )
 
-
 curl.exe -i --max-time 50 `
-  -X POST "https://rcbhp-213-0-87-21.run.pinggy-free.link/webhook/chat-asistente" `
-  -H "Content-Type: application/json" `
-  --data-binary "@$file"
+-X POST "https://rcbhp-213-0-87-21.run.pinggy-free.link/webhook/chat-asistente" `
+-H "Content-Type: application/json" `
+-H "X-Chatbot-Token: prueba123" `
+--data-binary "@$file"
