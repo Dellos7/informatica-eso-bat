@@ -11,12 +11,12 @@ description: Equipos informáticos, sostenibilidad y creación de documentos
 
 ### 📖 Apuntes y Ruta de Aprendizaje
 
-1. [Introducción: Hardware, clasificación de periféricos y tu nube OneDrive (Visio Online)](./introduccion) → *Al finalizar, realiza la [Actividad 1](./actividad1/)*
+1. [Introducción: Hardware, clasificación de periféricos y tu nube OneDrive (Visio Online)](./introduccion)
 2. [El interior del PC: Componentes y Placa Base *(con ejercicios interactivos)*](./componentes_y_placa_base)
-3. [Puertos, periféricos y conexión a Internet *(con ejercicios interactivos)*](./puertos_perifericos_y_redes) → *Al finalizar los apartados 2 y 3, realiza la [Actividad 2](./actividad2/)*
-4. [Sostenibilidad, obsolescencia, licencias Creative Commons y Word Online](./sostenibilidad_y_obsolescencia) → *Al finalizar, realiza la [Actividad 3](./actividad3/)*
+3. [Puertos, periféricos y conexión a Internet *(con ejercicios interactivos)*](./puertos_perifericos_y_redes)
+4. [Sostenibilidad, obsolescencia, licencias Creative Commons y Word Online](./sostenibilidad_y_obsolescencia)
 5. [Guía práctica paso a paso: Visio Online, LibreOffice Writer y Word Online](./guia_practica_writer)
-6. [Ejercicios interactivos de repaso final](./ejercicios_de_repaso) → *Preparación para la [Actividad 4](./actividad4/)*
+6. [Ejercicios interactivos de repaso final](./ejercicios_de_repaso)
 
 ### 🛠️ Actividades Evaluables
 

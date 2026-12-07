@@ -52,36 +52,52 @@ En esta primera actividad vas a estrenar tu espacio en **OneDrive** diseñando d
 
 ### Paso 3. Estructura obligatoria del Mapa Mental (3 niveles jerárquicos)
 
-Construye tu mapa mental desde el centro hacia fuera utilizando **formas geométricas distintas según el nivel** y **4 colores temáticos diferenciados**:
+Construye tu mapa mental **desde el centro hacia fuera** usando **3 niveles** (elipse central ➔ 4 ramas de color ➔ cajas de detalle). Aquí tienes cada bloque listo para llevar a Visio:
 
-* **🟢 Nivel 0 (Nodo Central):**
-  * Arrastra una **Elipse o Círculo grande** al centro del lienzo con el título destacado: **`EL ORDENADOR (Hardware y Software)`**.
-* **🔵 Nivel 1 (4 Ramas Principales con Rectángulos Redondeados):**
-  Conecta desde el nodo central **4 ramas principales**, cada una con su color propio:
-  1. **Rama 1 (Azul) · `1. PROCESAMIENTO Y MEMORIA`**
-  2. **Rama 2 (Verde) · `2. PERIFÉRICOS DE ENTRADA (E)`**
-  3. **Rama 3 (Naranja) · `3. PERIFÉRICOS DE SALIDA (S) Y MIXTOS (E/S)`**
-  4. **Rama 4 (Morado) · `4. SOFTWARE Y NUBE`**
-* **🟡 Nivel 2 (Subnodos con los elementos explicados en el Apartado 1):**
-  De cada rama principal deben salir **al menos 3 o 4 cajas conectadas** resumiendo los conceptos clave y ejemplos:
-  * **En la Rama 1 (Procesamiento y Memoria):**
-    * **Placa Base:** conecta todas las piezas internas.
-    * **CPU (Procesador):** el cerebro que calcula.
-    * **Memoria RAM:** memoria temporal y **volátil** (mesa de trabajo).
-    * **Almacenamiento permanente:** unidad **SSD** (rápida), **HDD** (mecánico) y **Nube**.
-    * **GPU (Gráfica) y Fuente (PSU).**
-  * **En la Rama 2 (Periféricos de Entrada — *Exterior ➔ PC*):**
-    * **Teclado y Ratón / Touchpad** (texto y puntero).
-    * **Micrófono y Webcam** (voz y vídeo).
-    * **Escáner, lector de códigos y tableta digitalizadora.**
-  * **En la Rama 3 (Periféricos de Salida y Entrada/Salida):**
-    * **Salida (*PC ➔ Exterior*):** Monitor tradicional (no táctil), proyector, altavoces, auriculares simples e impresora básica.
-    * **Mixtos E/S (*Exterior ⇄ PC*):** Pantalla táctil (móvil/tablet/pizarra), impresora multifunción y auriculares con micrófono (*headset*).
-    * **Mixtos E/S de datos/red:** Casco VR, pendrive USB / disco externo y router.
-  * **En la Rama 4 (Software y Nube):**
-    * **Sistemas Operativos:** LliureX, Windows, macOS, Android, iOS.
-    * **Aplicaciones:** Microsoft Visio Online, LibreOffice Writer, Word Online, Navegador.
-    * **Nube educativa:** **OneDrive (`@edu.gva.es`)** y **Aules**.
+<div style="margin: 1.25rem 0; font-family: inherit;">
+  <div style="max-width: 460px; margin: 0 auto; background: #0f172a; border: 3px solid #38bdf8; border-radius: 999px; padding: 14px 24px; text-align: center; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);">
+    <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: #38bdf8; text-transform: uppercase; margin-bottom: 4px;">Nivel 0 · Elipse o círculo central</div>
+    <div style="font-size: 1.1rem; font-weight: 700; color: #ffffff;">🖥️ EL ORDENADOR (Hardware y Software)</div>
+  </div>
+  <div style="text-align: center; font-size: 0.85rem; font-weight: 600; color: #475569; margin: 10px 0 14px;">⬇️ Conecta 4 ramas principales (Nivel 1 · Rectángulos redondeados) y sus cajas (Nivel 2) ⬇️</div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;">
+    <div style="background: #eff6ff; border: 2px solid #2563eb; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="background: #2563eb; color: #ffffff; padding: 10px 14px; font-weight: 700; font-size: 0.95rem;">🔵 1. PROCESAMIENTO Y MEMORIA</div>
+      <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Placa Base:</strong> conecta todas las piezas internas.</div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>CPU (Procesador):</strong> el cerebro que calcula.</div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Memoria RAM:</strong> temporal y <strong>volátil</strong> <em>(mesa de trabajo)</em>.</div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Almacenamiento permanente:</strong> unidad <strong>SSD</strong> (rápida), <strong>HDD</strong> (mecánico) y <strong>Nube</strong>.</div>
+        <div style="background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>GPU (Gráfica) y Fuente (PSU).</strong></div>
+      </div>
+    </div>
+    <div style="background: #ecfdf5; border: 2px solid #059669; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="background: #059669; color: #ffffff; padding: 10px 14px; font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;"><span>🟢 2. PERIFÉRICOS DE ENTRADA (E)</span><span style="font-size: 0.78rem; font-weight: 600; opacity: 0.92;">Exterior ➔ PC</span></div>
+      <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Teclado y Ratón / Touchpad</strong> <em>(texto y puntero)</em>.</div>
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Micrófono y Webcam</strong> <em>(voz y vídeo)</em>.</div>
+        <div style="background: #ffffff; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Escáner, lector de códigos y tableta digitalizadora.</strong></div>
+      </div>
+    </div>
+    <div style="background: #fffbeb; border: 2px solid #d97706; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="background: #d97706; color: #ffffff; padding: 10px 14px; font-weight: 700; font-size: 0.95rem;">🟠 3. PERIFÉRICOS DE SALIDA (S) Y MIXTOS (E/S)</div>
+      <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: #ffffff; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Salida <em>(PC ➔ Exterior)</em>:</strong> Monitor tradicional (no táctil), proyector, altavoces, auriculares simples e impresora básica.</div>
+        <div style="background: #ffffff; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Mixtos E/S <em>(Exterior ⇄ PC)</em>:</strong> Pantalla táctil (móvil/tablet/pizarra), impresora multifunción y auriculares con micrófono (<em>headset</em>).</div>
+        <div style="background: #ffffff; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Mixtos E/S de datos/red:</strong> Casco VR, pendrive USB / disco externo y router.</div>
+      </div>
+    </div>
+    <div style="background: #faf5ff; border: 2px solid #9333ea; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="background: #9333ea; color: #ffffff; padding: 10px 14px; font-weight: 700; font-size: 0.95rem;">🟣 4. SOFTWARE Y NUBE</div>
+      <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: #ffffff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Sistemas Operativos:</strong> LliureX, Windows, macOS, Android, iOS.</div>
+        <div style="background: #ffffff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Aplicaciones:</strong> Microsoft Visio Online, LibreOffice Writer, Word Online, Navegador.</div>
+        <div style="background: #ffffff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; color: #0f172a;"><strong>Nube educativa:</strong> <strong>OneDrive (<code>@edu.gva.es</code>)</strong> y <strong>Aules</strong>.</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; color: #334155; text-align: center;"><strong>Recuerda las 3 formas en Visio:</strong> ⭕ <strong>Nivel 0:</strong> Elipse central · 🟦 <strong>Nivel 1:</strong> 4 rectángulos redondeados de color · ⬜ <strong>Nivel 2:</strong> 3 a 5 cajas blancas con borde del color de su rama.</div>
+</div>
 
 ---
 
