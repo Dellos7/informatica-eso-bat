@@ -502,20 +502,14 @@ Ahora que el backend de n8n está completamente probado y publicado, vamos a cre
 
 #### A. Pensar cómo pedir el plugin al agente de IA e instalarlo en WordPress
 
-Vas a pedirle al **agente de IA que utilizamos en clase** que cree un plugin de WordPress a medida para tu web con tienda. **Tú mismo deberás construir el *prompt*** explicándole con tus palabras para qué lo quieres y cómo debe comportarse, sin necesidad de entrar en detalles de programación.
+Vas a pedirle al **agente de IA que utilizamos en clase** que cree un plugin de WordPress a medida para tu web con tienda. **Tú mismo deberás redactar el *prompt*** con tus propias palabras, decidiendo cómo quieres que funcione y qué aspecto tendrá.
 
-Antes de escribirle a la IA, repasa **qué debe hacer el plugin** para que encaje exactamente con el flujo de n8n que acabas de probar con `curl`:
+Antes de escribirle, piensa en estos cuatro puntos mínimos para que encaje con lo que has montado:
 
-* **Para qué sirve:** añadir un **asistente de chat flotante** a tu web y tienda de WordPress que conecte con tu flujo de **n8n** siguiendo la arquitectura servidor a servidor y el contrato de datos del **Paso 1** (`message`, `thread_id` y `page_url` enviados como JSON por `POST` desde PHP; respuesta de n8n en texto plano con código `200`, empaquetada como `reply` para el navegador, sin exponer nunca la URL del webhook en el cliente).
-* **Qué debe poder hacer el visitante:**
-  * Abrir y cerrar el chat desde un botón flotante adaptado tanto a ordenador como a móvil.
-  * Ver un mensaje de bienvenida, escribir sus dudas, ver un indicador mientras el asistente está respondiendo y recibir un mensaje amable si ocurre algún fallo (por ejemplo, si n8n devuelve `503` o se agota el tiempo de espera).
-  * Mantener su conversación identificada mediante `thread_id` durante la visita y poder pulsar un botón para empezar una **nueva conversación** cuando quiera.
-* **Qué debes poder configurar tú desde WordPress:**
-  * Un apartado de ajustes donde pegar y cambiar fácilmente la **URL del webhook de n8n** (recuerda que la dirección temporal de Pinggy cambia en cada sesión).
-  * Opciones básicas para adaptar el chat al estilo de tu web (nombre del asistente, mensaje de bienvenida, colores, posición en pantalla) y elegir si aparece en toda la web o solo en las páginas donde insertes un *shortcode*.
-* **Protección y tiempos de espera:**
-  * Evitar envíos vacíos o demasiado largos (por ejemplo, máximo **2.000 caracteres**), aplicar un límite básico de consultas por IP (p. ej., **20 cada cinco minutos**) y dar margen suficiente de espera (unos **55 segundos**) para que la IA elabore su respuesta.
+* **Conexión con n8n:** debe respetar la arquitectura servidor a servidor y el contrato de datos del **Paso 1**, sin exponer la URL del webhook en el navegador.
+* **Experiencia de uso:** ¿cómo abrirá y usará el chat el visitante, cómo sabrá que el asistente está pensando y qué verá si ocurre un error?
+* **Ajustes en WordPress:** necesitarás poder cambiar la **URL del webhook** fácilmente (Pinggy cambia en cada sesión) y personalizar el chat para tu web.
+* **Control básico:** conviene contemplar validaciones sencillas, algún límite de uso y un tiempo de espera suficiente para que la IA responda.
 
 **Pasos a seguir:**
 
