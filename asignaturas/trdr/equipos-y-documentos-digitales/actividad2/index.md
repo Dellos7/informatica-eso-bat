@@ -36,30 +36,33 @@ Asegúrate de tener ya guardados en tu carpeta `Documentos/1ESO/TRDR/Tema_3/`:
 
 ## 🛠️ Guía detallada paso a paso en LibreOffice Writer
 
-### Paso 1. Crear el archivo y maquetar la Portada con Estilo *Primera página* (Hoja 1)
+> ℹ️ **Idioma de los menús:** En los ordenadores del aula LibreOffice Writer suele aparecer en catalán. A lo largo de esta actividad verás cada opción en **castellano** seguida de su nombre en **catalán** entre paréntesis, por ejemplo: *Formato -> Estilo de página...* (*Format -> Estil de pàgina...*).
+{: .alert-info}
+
+### Paso 1. Crear el archivo y maquetar la Portada con Estilo *Primera página* (*Primera pàgina*) (Hoja 1)
 
 1. Abre **LibreOffice Writer** y guarda ya el documento en `Documentos/1ESO/TRDR/Tema_3/` con el nombre exacto:
    **`actividad2_radiografia_pc_tuapellido_tunombre.odt`**
-2. **Aplica el estilo de página `Primera página`:**
-   * En el panel lateral derecho, haz clic en el icono **Estilos** (una `A` con un pincel, o pulsa `F11`).
-   * Arriba, haz clic en el **4º icono: Estilos de página**.
-   * Haz **doble clic sobre `Primera página`**. *(Comprueba en la barra inferior de Writer que ahora pone "Primera página").*
+2. **Aplica el estilo de página `Primera página` (*Primera pàgina*):**
+   * En el panel lateral derecho, haz clic en el icono **Estilos** (*Estils*, una `A` con un pincel, o pulsa `F11`).
+   * Arriba, haz clic en el **4º icono: Estilos de página** (*Estils de pàgina*).
+   * Haz **doble clic sobre `Primera página`** (*Primera pàgina*). *(Comprueba en la barra inferior de Writer que ahora pone "Primera página" / «Primera pàgina»).*
 3. **Configura los márgenes, el borde y el color de fondo de la portada:**
-   * Ve al menú superior: **`Formato` -> `Estilo de página...`**
-   * Pestaña **`Página`**: pon los cuatro márgenes (izquierdo, derecho, superior e inferior) en **`2,00 cm`**.
-   * Pestaña **`Bordes`**: haz clic en el icono de **4 bordes exteriores**, elige grosor **`1,50 pt`**, color **Azul oscuro** y en *Separación* escribe **`1,00 cm`** en los 4 lados.
-   * Pestaña **`Área` -> `Color`**: elige un tono **azul o gris pastel muy claro** para que destaque la portada. Pulsa *Aceptar*.
+   * Ve al menú superior: **`Formato` -> `Estilo de página...`** (*Format -> Estil de pàgina...*)
+   * Pestaña **`Página`** (*Pàgina*): pon los cuatro márgenes (izquierdo, derecho, superior e inferior) en **`2,00 cm`**.
+   * Pestaña **`Bordes`** (*Vores*): haz clic en el icono de **4 bordes exteriores**, elige grosor **`1,50 pt`**, color **Azul oscuro** y en *Separación* (*Separació*) escribe **`1,00 cm`** en los 4 lados.
+   * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un tono **azul o gris pastel muy claro** para que destaque la portada. Pulsa *Aceptar* (*D'acord*).
 4. **Escribe el texto de tu portada:**
    * Pulsa `Enter` 4 veces para bajar un poco el título.
-   * Escribe centrado, en fuente **Liberation Sans**, tamaño **`26 pt`**, **Negrita**, color **Azul oscuro**:
+   * Escribe centrado (*Centrat*), en fuente **Liberation Sans**, tamaño **`26 pt`**, **Negrita** (*Negreta*), color **Azul oscuro**:
      **`RADIOGRAFÍA COMPLETA DEL PC`**
    * Justo debajo, escribe el subtítulo:
      **`Manual Técnico de Placa Base, Puertos Traseros y Conectividad (2026)`**
-     * Selecciónalo -> ve a **`Formato` -> `Carácter...` -> pestaña `Efectos tipográficos`** -> en *Efectos* elige **`Versalitas`**, tamaño **`14 pt`**, centrado, color gris oscuro.
-   * Baja hasta la zona inferior de la página y escribe **alineado a la derecha** (`12 pt`): tu **Nombre y Apellidos**, **`1º ESO`**, **`TRDR`** y **`Curso 2026-2027`**.
+     * Selecciónalo -> ve a **`Formato` -> `Carácter...` -> pestaña `Efectos tipográficos`** (*Format -> Caràcter... -> pestaña Efectes de font*) -> en *Efectos* (*Efectes* / *Majúscules/minúscules*) elige **`Versalitas`** (*Versaletes*), tamaño **`14 pt`**, centrado (*Centrat*), color gris oscuro.
+   * Baja hasta la zona inferior de la página y escribe **alineado a la derecha** (*Alinea a la dreta*, `12 pt`): tu **Nombre y Apellidos**, **`1º ESO`**, **`TRDR`** y **`Curso 2026-2027`**.
 5. **Inserta un Salto de Página Manual hacia la Hoja 2:**
-   * Ve a **`Insertar` -> `Más saltos` -> `Salto manual...`**
-   * Selecciona **Salto de página** y en el desplegable **Estilo** elige **`Estilo de página predeterminado`**. Pulsa *Aceptar*.
+   * Ve a **`Insertar` -> `Más saltos` -> `Salto manual...`** (*Insereix -> Més salts -> Salt manual...*)
+   * Selecciona **Salto de página** (*Salt de pàgina*) y en el desplegable **Estilo** (*Estil de pàgina*) elige **`Estilo de página predeterminado`** (*Estil de pàgina per defecte*). Pulsa *Aceptar* (*D'acord*).
 
 > ✅ **Punto de control 1:** Tu Hoja 1 tiene marco azul y fondo suave, y tu cursor ya está en la Hoja 2 blanca. Pulsa <kbd>Ctrl</kbd> + <kbd>S</kbd> para guardar.
 {: .alert-success}
@@ -67,32 +70,38 @@ Asegúrate de tener ya guardados en tu carpeta `Documentos/1ESO/TRDR/Tema_3/`:
 **Ejemplo de resultado esperado (Paso 1 · Portada con estilo Primera página):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 1](./resultado_paso1_portada.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 1](./resultado_paso1_portada.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso1_portada.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso1_portada.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
 ### Paso 2. Configurar Encabezado y Pie de página con Campos Dinámicos (Hoja 2 en adelante)
 
-Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
+Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado* / *Estil de pàgina per defecte*):
 
 1. **Añadir Encabezado con Fecha automática:**
-   * Haz clic en el margen superior de la Hoja 2 y pulsa el botón azul **`Cabecera (Estilo de página predeterminado) +`**.
+   * Haz clic en el margen superior de la Hoja 2 y pulsa el botón azul **`Cabecera (Estilo de página predeterminado) +`** (*Capçalera (Estil de pàgina per defecte) +*).
    * Escribe a la izquierda (tamaño `10 pt`): **`Tema 3 · Radiografía Completa del PC`**
-   * Pulsa la tecla <kbd>Tab</kbd> dos veces para ir al extremo derecho y ve a **`Insertar` -> `Campo` -> `Fecha`**.
-   * Con el cursor en el encabezado, ve a **`Formato` -> `Párrafo...` -> pestaña `Bordes`** y añade únicamente un **borde inferior** de **`0,50 pt`** color azul.
+   * Pulsa la tecla <kbd>Tab</kbd> dos veces para ir al extremo derecho y ve a **`Insertar` -> `Campo` -> `Fecha`** (*Insereix -> Camp -> Data*).
+   * Con el cursor en el encabezado, ve a **`Formato` -> `Párrafo...` -> pestaña `Bordes`** (*Format -> Paràgraf... -> pestaña Vores*) y añade únicamente un **borde inferior** de **`0,50 pt`** color azul.
 2. **Añadir Pie de página con numeración dinámica `Página X de Y`:**
-   * Haz clic en el margen inferior de la Hoja 2 y pulsa **`Pie de página (Estilo de página predeterminado) +`**.
+   * Haz clic en el margen inferior de la Hoja 2 y pulsa **`Pie de página (Estilo de página predeterminado) +`** (*Peu de pàgina (Estil de pàgina per defecte) +*).
    * Escribe a la izquierda (tamaño `10 pt`) tu **Nombre y Apellidos**.
    * Pulsa <kbd>Tab</kbd> dos veces para ir a la derecha y construye los campos dinámicos:
-     * Escribe `Página ` -> **`Insertar` -> `Campo` -> `Número de página`** -> escribe ` de ` -> **`Insertar` -> `Campo` -> `Total de páginas`**.
+     * Escribe `Página ` -> **`Insertar` -> `Campo` -> `Número de página`** (*Insereix -> Camp -> Número de pàgina*) -> escribe ` de ` -> **`Insertar` -> `Campo` -> `Total de páginas`** (*Insereix -> Camp -> Recompte de pàgines*).
 3. **Verificación obligatoria:** Sube la vista a la **Hoja 1 (Portada)** y comprueba que **NO tiene ni encabezado ni pie de página**, mientras que la Hoja 2 muestra correctamente `Página 2 de 2`.
 
 **Ejemplo de resultado esperado (Paso 2 · Encabezado con Fecha y Pie dinámico):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 2](./resultado_paso2_encabezado_pie.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 2](./resultado_paso2_encabezado_pie.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso2_encabezado_pie.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso2_encabezado_pie.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
@@ -100,34 +109,37 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
 
 1. Haz clic en el cuerpo de la **Hoja 2** y escribe el título del primer apartado:
    **`1. El corazón del ordenador: Placa Base, CPU, RAM y SSD`**
-   * Ponle fuente **Liberation Sans**, tamaño **`14 pt`**, **Negrita**, color **Azul oscuro**.
-   * Ve a **`Formato` -> `Párrafo...`**:
-     * Pestaña **`Bordes`**: activa el **borde inferior** (`1,50 pt`, color azul oscuro).
-     * Pestaña **`Área` -> `Color`**: elige un **azul pastel muy claro**.
-     * Pestaña **`Sangrías y espaciado`**: `0,35 cm` encima del párrafo y `0,25 cm` debajo del párrafo.
+   * Ponle fuente **Liberation Sans**, tamaño **`14 pt`**, **Negrita** (*Negreta*), color **Azul oscuro**.
+   * Ve a **`Formato` -> `Párrafo...`** (*Format -> Paràgraf...*):
+     * Pestaña **`Bordes`** (*Vores*): activa el **borde inferior** (`1,50 pt`, color azul oscuro).
+     * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un **azul pastel muy claro**.
+     * Pestaña **`Sangrías y espaciado`** (*Sagnats i espaiat*): `0,35 cm` encima del párrafo (*Sobre el paràgraf*) y `0,25 cm` debajo del párrafo (*Sota el paràgraf*).
 2. Debajo del título, **redacta con tus propias palabras dos párrafos** (4-5 líneas cada uno):
    * **Párrafo 1:** Explica qué función cumple la **Placa Base** y por qué el procesador (**CPU**) necesita pasta térmica y un disipador con ventilador encima.
    * **Párrafo 2:** Explica la diferencia entre la **Memoria RAM** (memoria temporal y volátil) y una unidad **SSD NVMe M.2** (almacenamiento permanente ultrarrápido frente a los antiguos discos mecánicos **HDD**).
 3. Selecciona ambos párrafos y aplica exactamente este formato:
-   * **`Formato` -> `Párrafo...`**: Alineación **`Justificado`**, Sangría de **`Primera línea: 1,00 cm`**, **`Interlineado: 1,5 líneas`** y espaciado **`Bajo el párrafo: 0,25 cm`**.
-   * **Formato de carácter:** Pon en **negrita y color azul** al menos 4 palabras clave y aplica **resaltado amarillo suave** a las siglas **`CPU`**, **`RAM`**, **`SSD NVMe`** y **`HDD`**.
+   * **`Formato` -> `Párrafo...`** (*Format -> Paràgraf...*): Alineación **`Justificado`** (*Alineació -> Justificat*), Sangría de **`Primera línea: 1,00 cm`** (*Primera línia*), **`Interlineado: 1,5 líneas`** (*Interlineat: 1,5 línies*) y espaciado **`Bajo el párrafo: 0,25 cm`** (*Sota el paràgraf*).
+   * **Formato de carácter:** Pon en **negrita** (*Negreta*) y **color azul** (*Color de la lletra*) al menos 4 palabras clave y aplica **resaltado amarillo suave** (*Color de realçament dels caràcters*) a las siglas **`CPU`**, **`RAM`**, **`SSD NVMe`** y **`HDD`**.
 
 **Ejemplo de resultado esperado (Paso 3 · Título sombreado y formato de párrafo/carácter):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 3](./resultado_paso3_formato_parrafo.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 3](./resultado_paso3_formato_parrafo.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso3_formato_parrafo.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso3_formato_parrafo.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
 ### Paso 4. Apartado 2 · Lámina Muda de la Placa Base, Leyenda Automática y Lista Numerada (1 al 8)
 
-1. Escribe el título **`2. Radiografía interna: Los 8 puntos clave de la Placa Base`** con el **mismo formato de borde inferior y sombreado azul pastel** del Paso 3 *(puedes usar la herramienta **Clonar formato** —icono de la brocha— de la barra superior para copiar el formato en un segundo)*.
+1. Escribe el título **`2. Radiografía interna: Los 8 puntos clave de la Placa Base`** con el **mismo formato de borde inferior y sombreado azul pastel** del Paso 3 *(puedes usar la herramienta **Clonar formato** / *Clona el format* —icono de la brocha— de la barra superior para copiar el formato en un segundo)*.
 2. **Inserta la Lámina Muda 1** (`placa_base_lamina_muda.png`):
-   * **`Insertar` -> `Imagen...`** -> elige `placa_base_lamina_muda.png`.
+   * **`Insertar` -> `Imagen...`** (*Insereix -> Imatge...*) -> elige `placa_base_lamina_muda.png`.
    * Redimensiónala desde una esquina a unos **`13,5 cm`** de ancho y céntrala horizontalmente.
-   * **Añade Leyenda Automática:** Haz clic derecho sobre la imagen -> **`Insertar leyenda...`** -> Categoría **`Ilustración`**, Texto: **`Interior de una placa base moderna numerada del 1 al 8`** -> *Aceptar*.
-3. Debajo de la lámina, activa una **Lista Numerada (`1` al `8`)** (`F12`) e identifica los 8 componentes numerados con el nombre en negrita y una breve explicación clara de su función:
+   * **Añade Leyenda Automática:** Haz clic derecho sobre la imagen -> **`Insertar leyenda...`** (*Insereix una llegenda...*) -> Categoría **`Ilustración`** (*Il·lustració*), Texto: **`Interior de una placa base moderna numerada del 1 al 8`** -> *Aceptar* (*D'acord*).
+3. Debajo de la lámina, activa una **Lista Numerada (`1` al `8`)** (*Llista numerada*, `F12`) e identifica los 8 componentes numerados con el nombre en negrita y una breve explicación clara de su función:
    1. **Zócalo de la CPU (*Socket*):** ...
    2. **Ranuras de Memoria RAM (DDR4 / DDR5):** ...
    3. **Ranura M.2 para SSD NVMe:** ...
@@ -140,8 +152,11 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
 **Ejemplo de resultado esperado (Paso 4 · Lámina Muda 1 con Leyenda Automática y Lista 1..8):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 4](./resultado_paso4_placa_base_lista.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 4](./resultado_paso4_placa_base_lista.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso4_placa_base_lista.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso4_placa_base_lista.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
@@ -149,26 +164,29 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
 
 1. Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para pasar limpiamente a una hoja nueva y escribe el título (clonando el formato azul):
    **`3. El panel trasero en 2026: Puertos y periféricos de Entrada, Salida y Mixtos`**
-2. Inserta la **Lámina Muda 2** (`panel_trasero_lamina_muda.png`), redimensiónala a **`15 cm`** centrada y añádele su **Leyenda Automática** (`Ilustración 2: Panel trasero de puertos numerado del 1 al 8`).
-3. Crea una **Lista Numerada del `1` al `8`** identificando cada bloque de puertos y, **dentro de cada número**, pulsa `Enter` + <kbd>Tab</kbd> para abrir una **sublista con viñetas personalizadas** (*Formato -> Numeración y viñetas -> Viñetas*, eligiendo un símbolo como `➤` o `✔`) que detalle:
+2. Inserta la **Lámina Muda 2** (`panel_trasero_lamina_muda.png`), redimensiónala a **`15 cm`** centrada y añádele su **Leyenda Automática** (*Insereix una llegenda...*, categoría *Il·lustració*, `Ilustración 2: Panel trasero de puertos numerado del 1 al 8`).
+3. Crea una **Lista Numerada del `1` al `8`** (*Llista numerada*) identificando cada bloque de puertos y, **dentro de cada número**, pulsa `Enter` + <kbd>Tab</kbd> para abrir una **sublista con viñetas personalizadas** (*Formato -> Numeración y viñetas -> Viñetas* / *Format -> Pics i numeració... -> Pics*, eligiendo un símbolo como `➤` o `✔`) que detalle:
    * Qué transmite ese puerto (comentando en los puertos `1` y `3` cómo sustituyeron a los históricos **PS/2** y **VGA**).
    * Qué periféricos se conectan en él, indicando entre corchetes si son **`[ENTRADA]`**, **`[SALIDA]`** o **`[ENTRADA/SALIDA]`**.
 
 **Ejemplo de resultado esperado (Paso 5 · Lámina Muda 2 con Leyenda y Lista Multinivel):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 5](./resultado_paso5_panel_trasero_multinivel.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 5](./resultado_paso5_panel_trasero_multinivel.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso5_panel_trasero_multinivel.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso5_panel_trasero_multinivel.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
 ### Paso 6. Apartado 4 · Tabla Resumen Avanzada de Hardware y Conectividad
 
 1. Escribe el título (clonando el estilo azul): **`4. Tabla resumen técnico de componentes y conectividad`**
-2. Ve a **`Tabla` -> `Insertar tabla...`** (`Ctrl + F12`) y crea una tabla de **`4 columnas` y `7 filas`**.
+2. Ve a **`Tabla` -> `Insertar tabla...`** (*Taula -> Insereix una taula...*, `Ctrl + F12`) y crea una tabla de **`4 columnas` y `7 filas`**.
 3. **Combina las celdas de la Fila 1 (Supertítulo):**
-   * Selecciona las 4 celdas de la primera fila -> clic derecho -> **`Combinar celdas`**.
-   * Escribe centrado, en negrita y letra blanca: **`CUADRO RESUMEN DE HARDWARE Y RED DEL PC (2026)`** y pon un **Color de fondo de celda azul oscuro**.
+   * Selecciona las 4 celdas de la primera fila -> clic derecho -> **`Combinar celdas`** (*Fusiona les cel·les*).
+   * Escribe centrado (*Centrat*), en negrita (*Negreta*) y letra blanca: **`CUADRO RESUMEN DE HARDWARE Y RED DEL PC (2026)`** y pon un **Color de fondo de celda** (*Color de fons de la cel·la*) azul oscuro.
 4. En la **Fila 2 (Encabezados)**, pon fondo azul claro, texto en negrita centrado y escribe:
    `Elemento / Tecnología` | `Categoría` | `Función principal` | `Ejemplo o dato clave en 2026`
 5. En las **Filas 3 a 7**, completa los datos técnicos de estos **5 elementos**:
@@ -177,15 +195,18 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
    * **Fila 5:** `Unidad SSD NVMe M.2`
    * **Fila 6:** `Puerto USB-C`
    * **Fila 7:** `Fibra óptica + Ethernet (RJ-45)`
-6. **Formato obligatorio de la tabla:** Selecciona toda la tabla -> clic derecho -> **`Propiedades de la tabla...`**:
-   * Pestaña **`Flujo del texto`**: marca **`Alineación vertical: Centrado`**.
-   * Pestaña **`Bordes`**: borde exterior de **`1,50 pt`** (azul oscuro) e interiores de **`0,50 pt`** (gris claro).
+6. **Formato obligatorio de la tabla:** Selecciona toda la tabla -> clic derecho -> **`Propiedades de la tabla...`** (*Propietats de la taula...*):
+   * Pestaña **`Flujo del texto`** (*Flux del text*): marca **`Alineación vertical: Centrado`** (*Alineació vertical: Centrat*).
+   * Pestaña **`Bordes`** (*Vores*): borde exterior de **`1,50 pt`** (azul oscuro) e interiores de **`0,50 pt`** (gris claro).
 
 **Ejemplo de resultado esperado (Paso 6 · Tabla Avanzada con Fila 1 combinada):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 6](./resultado_paso6_tabla_avanzada.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 6](./resultado_paso6_tabla_avanzada.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso6_tabla_avanzada.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso6_tabla_avanzada.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
@@ -194,9 +215,9 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
 1. Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para abrir la última página y escribe el título (clonando el estilo azul):
    **`5. Evidencias de práctica en clase: Ejercicios interactivos resueltos`**
 2. **Inserta una Sección a 2 Columnas:**
-   * Ve a **`Insertar` -> `Sección...`**
-   * Pestaña **`Columnas`**: selecciona **`2 columnas`**, pon **Espaciado: `0,60 cm`** y activa la **Línea de separación** (`Sólido`, `0,50 pt`).
-   * Pestaña **`Área` -> `Color`**: elige un color gris o verde muy suave. Pulsa *Insertar*.
+   * Ve a **`Insertar` -> `Sección...`** (*Insereix -> Secció...*)
+   * Pestaña **`Columnas`** (*Columnes*): selecciona **`2 columnas`**, pon **Espaciado** (*Espaiat*): **`0,60 cm`** y activa la **Línea de separación** (*Línia de separació*, **`Sólido`** / *Sòlid*, `0,50 pt`).
+   * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un color gris o verde muy suave. Pulsa *Insertar* (*Insereix*).
 3. Dentro de esta sección a **2 columnas**, inserta tus **4 capturas de pantalla** de los ejercicios interactivos resueltos al 100 % en verde:
    * **Columna izquierda:** `ej2_1_placa_base.png` y `ej2_2_memorias.png` (con un pequeño título encima de cada captura).
    * **Columna derecha:** `ej3_1_puertos.png` y `ej3_2_redes.png` (con su pequeño título encima).
@@ -204,15 +225,18 @@ Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado*):
 **Ejemplo de resultado esperado (Paso 7 · Sección a 2 Columnas con las 4 capturas):**
 {: .centrado}
 
-![Ejemplo de resultado esperado Paso 7](./resultado_paso7_seccion_2_columnas.png)
-{: .no-border .img .img-500}
+[![Ejemplo de resultado esperado Paso 7](./resultado_paso7_seccion_2_columnas.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso7_seccion_2_columnas.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .no-border .img}
+
+🔍 [Ampliar imagen en nueva pestaña](./resultado_paso7_seccion_2_columnas.png){:target="_blank" rel="noopener"}
+{: .centrado}
 
 ---
 
 ## 📤 Guardado en OneDrive y Entregas en Aules
 
 1. Revisa con la vista previa que todas las páginas están ordenadas y sin huecos vacíos raros.
-2. Guarda tu documento editable (**`actividad2_radiografia_pc_tuapellido_tunombre.odt`**) y expórtalo a PDF (**`Archivo` -> `Exportar a` -> `Exportar directamente a PDF`** -> **`actividad2_radiografia_pc_tuapellido_tunombre.pdf`**).
+2. Guarda tu documento editable (**`actividad2_radiografia_pc_tuapellido_tunombre.odt`**) y expórtalo a PDF (**`Archivo` -> `Exportar a` -> `Exportar directamente a PDF`** / *Fitxer -> Exporta com a -> Exporta directament a PDF* -> **`actividad2_radiografia_pc_tuapellido_tunombre.pdf`**).
 3. Sube ambos archivos a tu carpeta **`1ESO/TRDR/Tema_3`** de **OneDrive (`@edu.gva.es`)** como copia de seguridad.
 
 > Deberás entregar en la tarea de **Aules** los siguientes **dos archivos**:
