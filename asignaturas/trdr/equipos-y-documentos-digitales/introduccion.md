@@ -1,18 +1,12 @@
 ---
 layout: default
-title: 1. Introducción · Hardware, periféricos y tu nube OneDrive
+title: 1. Introducción · Hardware y periféricos
 description: Tema 3 - Equipos informáticos, sostenibilidad y creación de documentos
 ---
 
-# 1. Introducción: El hardware, los periféricos y tu nube OneDrive
+# 1. Introducción: El hardware y los periféricos
 
-En los temas anteriores aprendiste qué es un **Sistema Operativo** (Tema 1) y cómo organizar tus **archivos y carpetas** en el explorador Dolphin (Tema 2). En este **Tema 3** vamos a descubrir **cómo funciona un ordenador por dentro y por fuera**, qué componentes se encargan de cada tarea, cómo conectamos periféricos y cómo aprovechar la nube corporativa de **Microsoft OneDrive (`@edu.gva.es`)** para crear diagramas en **Visio Online** y colaborar en grupo con **Word Online**.
-
-![](images/esquema_hardware_software_onedrive.png)
-{: .img .img-650}
-
-**Los tres pilares del Tema 3: Hardware físico, Software de creación y tu espacio en la nube OneDrive**
-{: .centrado}
+En los temas anteriores aprendiste qué es un **Sistema Operativo** (Tema 1) y cómo organizar tus **archivos y carpetas** en el explorador Dolphin (Tema 2). En este **Tema 3** vamos a descubrir **cómo funciona un ordenador por dentro y por fuera**, qué componentes se encargan de cada tarea y cómo conectamos periféricos al ordenador.
 
 ---
 
@@ -29,7 +23,7 @@ Todo equipo informático (un PC de sobremesa, un portátil, una tablet o un smar
 | Concepto | ¿Qué es? | Ejemplos claros |
 | :--- | :--- | :--- |
 | **Hardware** *(Parte física)* | Es todo componente físico y tangible que podemos ver y tocar: la carcasa, las piezas electrónicas internas, los cables, los conectores y los periféricos externos. | Placa base, procesador (CPU), memoria RAM, unidad SSD, monitor, teclado, ratón, cable HDMI, auriculares. |
-| **Software** *(Parte lógica)* | Son los programas, sistemas operativos e instrucciones intangibles que indican al hardware qué debe hacer y cómo procesar la información. | Sistemas operativos (LliureX 23, Windows 11, Android, iOS) y aplicaciones (Microsoft Visio Online, LibreOffice Writer, Word Online, Firefox). |
+| **Software** *(Parte lógica)* | Son los programas, sistemas operativos e instrucciones intangibles que indican al hardware qué debe hacer y cómo procesar la información. | Sistemas operativos (LliureX 23, Windows 11, Android, iOS) y aplicaciones (LibreOffice Writer, Word Online, Firefox). |
 
 > 💡 **La regla fácil para no confundirlos:**  
 > El **Hardware** es el cuerpo físico del ordenador (lo que puedes tocar con las manos), mientras que el **Software** son los programas e instrucciones que le dicen cómo pensar y trabajar.
@@ -44,7 +38,7 @@ Para entender un ordenador de un solo vistazo, dividimos todo su **Hardware** en
 ```mermaid
 flowchart LR
     E["1. ENTRADA<br/>(Periféricos de Entrada)<br/>Introducen datos al PC"] --> P["2. PROCESAMIENTO<br/>(Placa Base + CPU + RAM)<br/>Calcula y ejecuta órdenes"]
-    P <--> A["3. ALMACENAMIENTO<br/>(SSD / HDD / USB / Nube)<br/>Guarda archivos de forma fija"]
+    P <--> A["3. ALMACENAMIENTO<br/>(SSD / HDD / USB)<br/>Guarda archivos de forma fija"]
     P --> S["4. SALIDA<br/>(Periféricos de Salida)<br/>Muestran resultados al usuario"]
 ```
 
@@ -56,7 +50,7 @@ flowchart LR
 
 ### B. Bloque de Almacenamiento Permanente (Donde no se borran tus archivos)
 * **Unidades internas (SSD NVMe M.2 y HDD):** Guardan de forma permanente (no volátil) el sistema operativo, tus aplicaciones y tus trabajos. Los modernos **SSD** (basados en chips de memoria flash) son mucho más rápidos y silenciosos que los antiguos discos mecánicos **HDD**.
-* **Almacenamiento portátil y en la nube:** Memorias USB (*pendrives*), discos SSD externos y servidores en Internet como **OneDrive** o **Aules**.
+* **Almacenamiento portátil:** Memorias USB (*pendrives*) y discos SSD o HDD externos.
 
 ![](images/collage_bloque_interno_pc.jpg)
 {: .img .img-650}
@@ -137,17 +131,8 @@ Son dispositivos muy completos que **realizan ambas funciones a la vez**: permit
 
 ---
 
-## 4. Tu nube corporativa OneDrive y Microsoft Visio Online (`@edu.gva.es`)
-
-Como estudiante de la Generalitat Valenciana dispones de una cuenta oficial de **Microsoft 365 (`@edu.gva.es`)**. Dentro de ella tienes dos herramientas en la nube que vamos a utilizar en este tema:
-
-1. **Microsoft OneDrive:** Es tu **disco duro personal en la nube**. Te permite organizar tus carpetas del curso (`1ESO/TRDR/Tema_3`), guardar copias automáticas sin miedo a perder trabajos si falla un ordenador del aula, y compartir documentos para trabajar en grupo.
-2. **Microsoft Visio para la Web (Visio Online):** Es una potente aplicación profesional de **creación de diagramas, organigramas y mapas mentales** que funciona directamente en tu navegador web y guarda los archivos (extensión **`.vsdx`**) de forma automática dentro de tu carpeta de **OneDrive**.
-
----
-
 > 🛠️ **¡HORA DE PASAR A LA PRÁCTICA! — ACTIVIDAD 1**  
-> Con lo que acabas de estudiar en este Apartado 1 (Hardware, Software, Procesamiento, Almacenamiento, Periféricos de Entrada, Salida y Entrada/Salida, y tu nube OneDrive) **ya tienes todo lo necesario para realizar la Actividad 1** *(en ella encontrarás la guía visual paso a paso para crear tu diagrama en Visio Online desde OneDrive)*.  
+> Con lo que acabas de estudiar en este Apartado 1 (Hardware, Software, Procesamiento, Almacenamiento y Periféricos de Entrada, Salida y Entrada/Salida) **ya tienes todo lo necesario para realizar la Actividad 1** *(en ella encontrarás la guía visual paso a paso para crear tu diagrama en Visio Online desde OneDrive)*.  
 > 👉 **[Ir ahora a la Actividad 1: El cerebro de la máquina en un vistazo (Mapa mental en Visio Online)](./actividad1/)**
 {: .alert-success}
 
