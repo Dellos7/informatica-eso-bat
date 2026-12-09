@@ -1,12 +1,12 @@
 ---
 layout: default
-title: 5. Guía práctica de Visio Online, LibreOffice Writer y Word Online
-description: Chuleta visual y guía paso a paso para las Actividades 1, 2 y 3 (Tema 3)
+title: 5. Guía práctica de Visio Online, LibreOffice Writer, Word Online y PowerPoint Online
+description: Chuleta visual y guía paso a paso para las Actividades 1, 2, 3 y 4 (Tema 3)
 ---
 
-# 5. Guía Práctica: Visio Online, LibreOffice Writer y Word Online
+# 5. Guía Práctica: Visio Online, LibreOffice Writer, Word Online y PowerPoint Online
 
-Esta guía es tu **manual técnico de consulta rápida** durante todo el Tema 3. Cada una de las tres actividades prácticas utiliza una herramienta diferente para que aprendas un repertorio completo tanto en local (LliureX) como en la nube corporativa de **Microsoft 365 / OneDrive (`@edu.gva.es`)**:
+Esta guía es tu **manual técnico de consulta rápida** durante todo el Tema 3. Cada una de las cuatro actividades prácticas utiliza una herramienta diferente para que aprendas un repertorio completo tanto en local (LliureX) como en la nube corporativa de **Microsoft 365 / OneDrive (`@edu.gva.es`)**:
 
 ![](images/comparativa_writer_act2_vs_act3.png)
 {: .img .img-650}
@@ -18,13 +18,14 @@ Esta guía es tu **manual técnico de consulta rápida** durante todo el Tema 3.
 
 ## 📋 Atajos de Teclado Imprescindibles
 
-| Atajo de teclado | Acción que realiza en LibreOffice Writer / Word Online |
+| Atajo de teclado | Acción que realiza en LibreOffice Writer / Word Online / PowerPoint Online |
 | :--- | :--- |
-| <kbd>Ctrl</kbd> + <kbd>S</kbd> *(o <kbd>Ctrl</kbd> + <kbd>G</kbd>)* | **Guardar** cambios en LibreOffice Writer *(en Visio y Word Online se guarda solo)*. |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> *(o <kbd>Ctrl</kbd> + <kbd>G</kbd>)* | **Guardar** cambios en LibreOffice Writer *(en Visio, Word Online y PowerPoint Online se guarda solo)*. |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd> | **Deshacer** el último cambio si te equivocas / **Rehacer**. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | **Pegar texto sin formato** (imprescindible para evitar copiar estilos raros de Internet). |
 | <kbd>Ctrl</kbd> + <kbd>K</kbd> | Insertar un **Hiperenlace (enlace web clicable)**. |
-| <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Insertar un **Salto de página** limpio. |
+| <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Insertar un **Salto de página** limpio (en Writer y Word Online). |
+| <kbd>Ctrl</kbd> + <kbd>M</kbd> / <kbd>F5</kbd> | Insertar **nueva diapositiva** / iniciar presentación en **PowerPoint Online**. |
 
 ---
 
@@ -116,6 +117,31 @@ En la **Actividad 3** trabajarás en **grupo de 2 o 3 personas** coeditando el m
 * **Descargar para entregar en Aules:**
   * En PDF: **`Archivo` -> `Exportar` -> `Descargar como PDF`**.
   * En Word editable: **`Archivo` -> `Guardar como` -> `Descargar una copia`** (`.docx`).
+
+---
+
+## 📊 BLOQUE D · Microsoft PowerPoint Online Colaborativo en OneDrive (Actividad 4)
+
+En la **Actividad 4** trabajarás con tu mismo **equipo de 2 o 3 personas** coeditando la misma presentación **`.pptx`** en tiempo real desde **OneDrive (`@edu.gva.es`)** para defender vuestro informe en clase.
+
+### 1. Crear y Compartir la presentación con tu equipo
+1. **Solo una persona del grupo** entra en OneDrive -> `1ESO/TRDR/Tema_3` -> **`+ Agregar nuevo` -> `Presentación de PowerPoint`** y la renombra como `actividad4_presentacion_equipo_apellidos`.
+2. Pulsa el botón **`Compartir`** (arriba a la derecha), escribe los correos **`@edu.gva.es`** de tus compañeros/as de grupo, comprueba que tienen permiso **`Puede editar`** y pulsa **`Enviar`**.
+3. Los demás integrantes entran en **OneDrive -> `Compartido` (en el menú izquierdo)** y abren la presentación para editarla todos a la vez.
+
+### 2. Diseño limpio, Tema visual e imágenes Creative Commons
+* **Elegir un Tema:** Ve a la pestaña **`Diseño` -> `Temas`** para dar un estilo uniforme a todas las diapositivas, o apóyate en las sugerencias del botón **`Diseñador`** (en la pestaña `Inicio` o `Diseño`).
+* **Regla anti-muro de texto:** Máximo **4-5 puntos breves** por diapositiva y tamaño de letra mínimo de **`18-20 pt`** con buen contraste. Usa **`Insertar` -> `Cuadro de texto`** o las formas e iconos para organizar la información de forma visual.
+* **Imágenes Creative Commons e Hiperenlaces:** Sube tus imágenes desde **`Insertar` -> `Imágenes` -> `Este dispositivo`**, añade debajo un cuadro de texto pequeño con la atribución y selecciona la fuente para pulsar **`Insertar` -> `Vínculo`** (`Ctrl + K`).
+
+### 3. Transiciones, Animaciones y Comentarios de revisión
+* **Transiciones entre diapositivas:** Pestaña **`Transiciones`** -> elige una transición discreta (como *Desvanecer* o *Empuje*) -> pulsa **`Aplicar a todo`**.
+* **Animaciones discretas con sentido:** Selecciona un elemento de la diapositiva -> pestaña **`Animaciones`** -> elige un efecto sencillo (como *Aparecer* o *Desvanecer*) para ir revelando los puntos al hablar.
+* **Comentarios cruzados (OBLIGATORIO):** Selecciona un título o cuadro de otro compañero/a -> pestaña **`Revisar` -> `Nuevo comentario`** (o el botón **`Comentarios`** arriba a la derecha) -> escribe una sugerencia constructiva y pulsa enviar.
+
+### 4. Descargar para entregar en Aules y proyectar en clase
+* **En PowerPoint editable (`.pptx`):** **`Archivo` -> `Crear una copia` -> `Descargar una copia`**.
+* **En PDF (`.pdf`):** **`Archivo` -> `Crear una copia` (o `Exportar`) -> `Descargar como PDF`**.
 
 ---
 

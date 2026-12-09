@@ -6,7 +6,7 @@ description: Equipos informáticos, sostenibilidad y creación de documentos
 
 # Tema 3. Equipos informáticos, sostenibilidad y documentos digitales
 
-> [⚡ Guía Práctica de Herramientas: Visio Online, LibreOffice Writer y Word Online](./guia_practica_writer)
+> [⚡ Guía Práctica de Herramientas: Visio Online, LibreOffice Writer, Word Online y PowerPoint Online](./guia_practica_writer)
 {: .alert-info}
 
 ### 📖 Apuntes y Ruta de Aprendizaje
@@ -22,3 +22,4 @@ description: Equipos informáticos, sostenibilidad y creación de documentos
 - [Actividad 1: El cerebro de la máquina en un vistazo · Mapa mental del ordenador (Microsoft Visio Online en OneDrive)](./actividad1/)
 - [Actividad 2: Radiografía completa del PC · Manual técnico guiado paso a paso (LibreOffice Writer individual)](./actividad2/)
 - [Actividad 3: Asesores tecnológicos sostenibles · Informe colaborativo en grupo de 2 o 3 (Microsoft Word Online en OneDrive)](./actividad3/)
+- [Actividad 4: Defensa de nuestra consultoría · Presentación colaborativa en grupo de 2 o 3 (Microsoft PowerPoint Online en OneDrive)](./actividad4/)

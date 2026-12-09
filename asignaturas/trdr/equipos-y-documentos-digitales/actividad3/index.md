@@ -135,4 +135,4 @@ Cuando el informe esté revisado por todo el equipo:
 
 ---
 
-[👈 Volver al Apartado 4 (Sostenibilidad y Word Online)](../sostenibilidad_y_obsolescencia) | [🏠 Índice del Tema 3](../index) | [👉 Ir al Repaso Final y Actividad 4](../ejercicios_de_repaso)
+[👈 Volver al Apartado 4 (Sostenibilidad y Word Online)](../sostenibilidad_y_obsolescencia) | [🏠 Índice del Tema 3](../index) | [👉 Siguiente: Actividad 4 (PowerPoint Online)](../actividad4/)

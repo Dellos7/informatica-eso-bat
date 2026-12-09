@@ -209,4 +209,4 @@ function gradeQuizRepaso() {
 
 ---
 
-[👈 Anterior: 5. Guía práctica de Writer y Draw](./guia_practica_writer) | [🏠 Volver al inicio del Tema 3](./index) | [🛠️ Ir a la Actividad 1](./actividad1/)
+[👈 Anterior: 5. Guía práctica de herramientas](./guia_practica_writer) | [🏠 Volver al inicio del Tema 3](./index) | [🛠️ Ir a la Actividad 1](./actividad1/)
