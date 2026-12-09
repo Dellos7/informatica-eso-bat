@@ -109,12 +109,23 @@ Esta guía contiene las instrucciones detalladas paso a paso y todo el **pseudoc
 ### Paso 2.1: Movimiento de Mario en las 4 direcciones y animación al caminar
 Clip mostrado al alumnado: [`clip_1_movimiento_mario.mp4`](./imagenes_juego/clip_1_movimiento_mario.mp4)
 
-**Bloques visuales y pseudocódigo en el objeto `mario1` (eventos de teclado):**
+**Bloques visuales y pseudocódigo en el objeto `mario1` (inicialización, animación y eventos de teclado):**
 
-![Bloques de movimiento de Mario con las 4 flechas](./imagenes_juego/bloques/paso2_1_teclado_mario.png)
+![Bloques de inicio con estilo de rotación, animación y movimiento de Mario con las 4 flechas](./imagenes_juego/bloques/paso2_1_teclado_mario.png)
 {: .img}
 
 ```plaintext
+al presionar ⚑
+mostrar
+fijar estilo de rotación a [izquierda-derecha v]
+cambiar fondo a [laberinto_1 v]
+ir a x: (-205) y: (-145)
+apuntar en dirección (90)
+por siempre
+    esperar (0.08) segundos
+    siguiente disfraz
+fin
+
 al presionar tecla [flecha derecha v]
 apuntar en dirección (90)
 mover (10) pasos
