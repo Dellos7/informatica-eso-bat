@@ -40,7 +40,14 @@ En esta primera actividad vas a estrenar tu espacio en **OneDrive** diseñando d
 2. **Cambia el nombre al archivo** haciendo clic en el título superior (`Dibujo.vsdx`) y ponle:
    **`actividad1_mapa_ordenador_tuapellido_tunombre`** *(todo lo que dibujes se guardará automáticamente como `.vsdx` en tu nube de OneDrive)*.
 3. Pon el lienzo en **Horizontal**: ve a la pestaña **`Diseño` -> `Orientación` -> `Horizontal`**.
-4. Fíjate en el siguiente **ejemplo hecho con el Tema 1 (Sistemas Operativos)** que ya conoces para ver cómo debe estructurarse un mapa mental de 3 niveles con formas, conectores y colores en Visio *(¡recuerda que el tuyo NO es de sistemas operativos, sino sobre **El Ordenador: Hardware y Software** del Paso 3!)*:
+
+![](../images/interfaz_visio_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft Visio Online: localización de formas, conectores automáticos, colores, diseño y exportación**
+{: .centrado}
+
+Fíjate en el siguiente **ejemplo hecho con el Tema 1 (Sistemas Operativos)** que ya conoces para ver cómo debe estructurarse un mapa mental de 3 niveles con formas, conectores y colores en Visio *(¡recuerda que el tuyo NO es de sistemas operativos, sino sobre **El Ordenador: Hardware y Software** del Paso 3!)*:
 
 ![](../images/ejemplo_mapa_mental_visio.png)
 {: .img .img-650}

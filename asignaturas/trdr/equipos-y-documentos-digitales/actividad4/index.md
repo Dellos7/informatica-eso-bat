@@ -27,6 +27,12 @@ En la Actividad 3 elaborasteis en equipo un completo informe técnico en **Word 
 
 ### Paso 1. Crear la presentación compartida en OneDrive, elegir Tema y hacer la Portada
 
+![](../images/interfaz_powerpoint_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft PowerPoint Online: renombrar, diseñar con temas, animar, comentar y compartir en grupo**
+{: .centrado}
+
 1. **Solo UNA persona del grupo (el/la coordinador/a)** entra en su cuenta de **[OneDrive (`@edu.gva.es`)](https://portal.office.com){:target="_blank"}** -> carpeta **`1ESO/TRDR/Tema_3`** -> pulsa **`+ Agregar nuevo` -> `Presentación de PowerPoint`**.
 2. Cambia el nombre del archivo (arriba a la izquierda) por:
    **`actividad4_presentacion_equipo_apellidos`** *(por ejemplo, `actividad4_presentacion_lopez_garcia`)*.
@@ -85,6 +91,12 @@ Cread al menos las siguientes diapositivas resumiendo los apartados de vuestro i
 ---
 
 ### Paso 5. Transiciones, Animaciones, Revisión con Comentarios y Cierre
+
+![](../images/zoom_colaboracion_powerpoint_online.png)
+{: .img .img-650}
+
+**Detalle de las pestañas de Diseño, Transiciones, Animaciones, Comentarios y Compartir en PowerPoint Online**
+{: .centrado}
 
 1. **Transiciones suaves:** En la pestaña **`Transiciones`**, elegid una transición limpia y discreta (por ejemplo, *Desvanecer* o *Empuje*) y pulsad **`Aplicar a todo`** para que toda la presentación mantenga el mismo estilo.
 2. **Animaciones con sentido:** En la pestaña **`Animaciones`**, añadid **1 o 2 animaciones discretas** (como *Aparecer* o *Desvanecer*) que ayuden a explicar mejor algún punto —por ejemplo, mostrar uno a uno los **3 casos de clientes** en la Diapositiva 3 al ir comentándolos— sin abusar de giros ni rebotes que distraigan.

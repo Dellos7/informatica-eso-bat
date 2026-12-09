@@ -31,6 +31,12 @@ En la Actividad 2 demostraste tu dominio individual de **LibreOffice Writer** en
 
 ### Paso 1. Crear el documento compartido en OneDrive y configurar la Portada y Roles
 
+![](../images/interfaz_word_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft Word Online: cómo renombrar el archivo, compartirlo, insertar elementos y revisar con comentarios**
+{: .centrado}
+
 1. **Solo UNA persona del grupo (el/la coordinador/a)** entra en su cuenta de **[OneDrive (`@edu.gva.es`)](https://portal.office.com){:target="_blank"}** -> carpeta **`1ESO/TRDR/Tema_3`** -> pulsa **`+ Agregar nuevo` -> `Documento de Word`**.
 2. Cambia el nombre del archivo (arriba a la izquierda) por:
    **`actividad3_consultoria_equipo_apellidos`** *(por ejemplo, `actividad3_consultoria_lopez_garcia`)*.
@@ -99,6 +105,12 @@ Insertad un salto de página (`Ctrl + Enter`) y cread el título **`2. Tecnolog�
 ### Paso 5. Revisión Colaborativa con Comentarios y Captura de Evidencia en Word Online
 
 Antes de dar por terminado el informe, demostrad que habéis trabajado como un verdadero equipo en la nube:
+
+![](../images/zoom_colaboracion_word_online.png)
+{: .img .img-650}
+
+**Detalle de la barra superior de colaboración y comentarios en Microsoft Word Online**
+{: .centrado}
 
 1. **Comentarios cruzados (`Revisar -> Nuevo comentario`):** Cada integrante del grupo debe revisar la parte redactada por otro compañero/a y dejar **al menos 2 comentarios constructivos** en Word Online (por ejemplo: corregir una falta, proponer mejorar un color de tabla o confirmar que el enlace Creative Commons funciona).
 2. **Captura de prueba de colaboración:** Al final del documento (en un último apartado **`Evidencia de trabajo colaborativo en OneDrive`**), pegad **una captura de pantalla** donde se vea vuestra ventana de **Word Online** con el panel lateral de **Comentarios** abierto (mostrando los nombres de todos los integrantes) o la ventana de **Compartir / Historial de versiones**.

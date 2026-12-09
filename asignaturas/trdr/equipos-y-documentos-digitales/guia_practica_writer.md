@@ -33,6 +33,12 @@ Esta guía es tu **manual técnico de consulta rápida** durante todo el Tema 3.
 
 **Microsoft Visio para la Web** funciona directamente en el navegador y guarda tus diagramas (`.vsdx`) de forma automática en tu nube **OneDrive (`@edu.gva.es`)**.
 
+![](images/interfaz_visio_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft Visio Online: localización de formas, conectores automáticos, colores, diseño y exportación**
+{: .centrado}
+
 ### 1. Crear el diagrama y poner la página en Horizontal
 1. Entra en [portal.office.com](https://portal.office.com){:target="_blank"} con tu cuenta `@edu.gva.es`, abre **OneDrive** y entra en tu carpeta `1ESO/TRDR/Tema_3`.
 2. Pulsa **`+ Agregar nuevo` -> `Dibujo de Visio`** *(o abre Visio desde el menú de los 9 puntos -> `Nuevo dibujo en blanco` y guárdalo en `Tema_3`)*.
@@ -104,6 +110,12 @@ En la **Actividad 2** vas a dominar **LibreOffice Writer** (extensión `.odt`) d
 
 En la **Actividad 3** trabajarás en **grupo de 2 o 3 personas** coeditando el mismo archivo **`.docx`** en tiempo real desde **OneDrive (`@edu.gva.es`)**.
 
+![](images/interfaz_word_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft Word Online: cómo renombrar el archivo, compartirlo, insertar elementos y revisar con comentarios**
+{: .centrado}
+
 ### 1. Crear y Compartir el documento con tu equipo
 1. **Solo una persona del grupo** entra en OneDrive -> `1ESO/TRDR/Tema_3` -> **`+ Agregar nuevo` -> `Documento de Word`** y lo renombra como `actividad3_consultoria_grupo_apellidos`.
 2. Pulsa el botón **`Compartir`** (arriba a la derecha), escribe los correos **`@edu.gva.es`** de sus compañeros/as de grupo, comprueba que tienen permiso **`Puede editar`** y pulsa **`Enviar`**.
@@ -123,6 +135,12 @@ En la **Actividad 3** trabajarás en **grupo de 2 o 3 personas** coeditando el m
 ## 📊 BLOQUE D · Microsoft PowerPoint Online Colaborativo en OneDrive (Actividad 4)
 
 En la **Actividad 4** trabajarás con tu mismo **equipo de 2 o 3 personas** coeditando la misma presentación **`.pptx`** en tiempo real desde **OneDrive (`@edu.gva.es`)** para defender vuestro informe en clase.
+
+![](images/interfaz_powerpoint_online_anotada.png)
+{: .img .img-650}
+
+**Interfaz real de Microsoft PowerPoint Online: renombrar, diseñar con temas, animar, comentar y compartir en grupo**
+{: .centrado}
 
 ### 1. Crear y Compartir la presentación con tu equipo
 1. **Solo una persona del grupo** entra en OneDrive -> `1ESO/TRDR/Tema_3` -> **`+ Agregar nuevo` -> `Presentación de PowerPoint`** y la renombra como `actividad4_presentacion_equipo_apellidos`.
