@@ -6,3 +6,6 @@ archivos/*.mbz
 archivos/backups/
 __pycache__/
 *.pyc
+entregas/
+resultado_validacion.md
+resultado_validacion.csv
