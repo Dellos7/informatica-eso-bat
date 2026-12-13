@@ -1,225 +1,323 @@
-# Programación de Aula de Programación, Redes y Sistemas Informáticos II, 2º Bachillerato, 2026-27
+# Programación de aula · Programación, Redes y Sistemas Informáticos II (PSIR II) · 2.º Bachillerato · 2026-2027
+
+> Documento sincronizado con [2bat_psirii_propuesta-pedagogica-y-programacion-aula.docx](2bat_psirii_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **13/12/2026**: SA 1 impartida; SA 2 en curso (finalizando la Actividad 2 de Docker; queda la Actividad 3); SA 3 a 5 previstas.
+{: .alert-info}
+
+**Materia:** Programación, Redes y Sistemas Informáticos II · **Nivel:** 2.º Bachillerato · **Grupo:** Grupo de 2.º Bachillerato con la optativa · **Propuesta pedagógica:** [2bat_psirii_propuesta-pedagogica-departamento.md](2bat_psirii_propuesta-pedagogica-departamento.md)
 
 ## Distribución temporal
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :---: | :---: |
-| 1. Despliegue de servicios web: De la máquina virtual a la nube | 30 | 1º |
-| 2. Docker: nube privada y correo de laboratorio | 30 | 1º / 2º |
-| 3. Redes básicas: conexión y diagnóstico | 10 | 2º |
-| 4. Programación con Python y desarrollo web | 30 | 2º / 3º |
-| 5. Ciberseguridad y ética: Los desafíos de la sociedad digital | 12 | 3º |
-| **TOTAL** | **112** | |
+| SA | Título | Sesiones | Periodo | Estado |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Servicios web: de la máquina virtual a la nube | 28 | Septiembre - octubre 2026 | Impartida (1.er trimestre) |
+| 2 | Contenerización con Docker: automatización e IA en servicios en red | 34 | Noviembre 2026 - enero 2027 | En curso: finalizando la Actividad 2; falta la Actividad 3 |
+| 3 | Redes y servicios para un pequeño grupo de trabajo | 22 | Enero - marzo 2027 | Prevista |
+| 4 | Programación de aplicaciones con Python y bases de datos | 26 | Marzo - mayo 2027 | Prevista |
+| 5 | Ciberseguridad y ética en la sociedad digital | 10 | Mayo 2027 | Prevista |
+| | **Total** | **120** | | |
 
----
+Optativa de 4 h semanales (≈ 120 sesiones de 55 min entre el 9/9/2026 y el final de las clases de 2.º de Bachillerato en mayo de 2027). Fechas de final de 2.º, evaluación ordinaria y extraordinaria según el calendario del centro y la PAU.
 
-Previsión aproximada de cuatro sesiones semanales: del 9 de septiembre de 2026 al 14 de mayo de 2027, descontando vacaciones y festivos autonómicos del calendario publicado, resultan 154 días potenciales de clase, equivalentes a unas 123 sesiones. El 14 de mayo es una hipótesis de planificación para terminar los contenidos de 2.º de Bachillerato, no una fecha oficial de fin de curso o evaluación. Se programan 112 sesiones y se deja un margen aproximado de 11 para festivos locales, evaluaciones, ajustes e incidencias. Distribución orientativa: 46 sesiones en el primer tramo (SdA 1 y 16 de SdA 2), 44 en el segundo (14 de SdA 2, SdA 3 y 20 de SdA 4) y 22 en el tercero (10 de SdA 4 y SdA 5). Se ajustará al horario y calendario del centro.
+## Situación de aprendizaje 1: Servicios web: de la máquina virtual a la nube
 
-## SITUACIÓN DE APRENDIZAJE 1: Despliegue de servicios web: De la máquina virtual a la nube
-
-**Contexto:**
-
-| Personal | Educativo | Social | Profesional |
-| :--- | :--- | :--- | :--- |
-| Capacidad para autogestionar un entorno de publicación digital. | Integración de sistemas operativos, bases de datos y servidores web. | Comprensión de los mecanismos de publicación y presencia en la red. | Simulación de roles de administrador de sistemas y gestor de contenidos (CMS). |
-
-**Descripción / Justificación:**
-En esta unidad el alumnado aprenderá a montar un entorno de servidor completo partiendo de la virtualización. En una primera fase local, se instalará Linux Mint sobre una máquina virtual en VirtualBox, configurando el stack XAMPP para dar soporte a un CMS WordPress maquetado con Blocksy (Gutenberg o Elementor) para la creación de una web personal estilo CV, realizando copias de seguridad mediante All-in-One WP Migration y gestionando credenciales con Bitwarden. En una segunda fase en la nube, se realizará el despliegue en un hosting remoto gratuito (InfinityFree) mediante el gestor de archivos y los asistentes de instalación de las aplicaciones, publicando dos aplicaciones web independientes (WordPress básico y una segunda aplicación a elección del alumnado como Moodle, PrestaShop, DokuWiki, etc.) con su correspondiente configuración mínima funcional.
-
-**Relación con los retos del s.XXI y los ODS:**
-ODS 4 (Educación de calidad) y ODS 9 (Industria, innovación e infraestructura). Se fomenta la competencia digital y la autonomía técnica.
-
-**Competencias Específicas y Criterios de Evaluación vinculados:**
-
-- **Competencia Específica 2:** Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de grupos de trabajo reducidos utilizándolos de manera segura y sostenible.
-  - Criterios de evaluación: 5.2.1, 5.2.2, 5.2.3
-- **Competencia Específica 4:** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para grupos de trabajo reducidos.
-  - Criterios de evaluación: 4.2, 4.3, 4.4
-- **Competencia Específica 5:** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
-  - Criterios de evaluación: 5.1, 5.2
-
-**Saberes Básicos:**
-
-- **Bloque 2:** Arquitectura y diseño de un ordenador. Instalación, configuración y administración de sistemas operativos (Linux). Sistemas operativos sobre máquinas virtuales. Instalación, configuración y administración de aplicaciones.
-- **Bloque 4:** Uso adecuado de un servidor web. Instalación y configuración básica de un servidor web. Personalización servidor web. Configuración e instalación de complementos de gestores de contenidos (CMS, LMS, e-Commerce, Wikis). Servidores web y sistemas gestores de contenidos.
-
-**Organización:**
-
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas para la inclusión |
-| :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Servidor local: Mint en VirtualBox, XAMPP, base de datos y usuario específico, WordPress y plugins, web personal y copia .wpress. Hitos: VM y servicios (4 sesiones), CMS y permisos (4), personalización y plugins (5), copia y documentación (2). Justificar los recursos asignados a la VM. | Aula de informática. | 15 sesiones de 55 minutos | VirtualBox, ISO de Linux Mint, XAMPP for Linux, WordPress, Blocksy, Gutenberg / Elementor, All-in-One WP Migration, Bitwarden. | **DUA (representación):** Esquema de VM, servidor y base de datos. **TDAH / funciones ejecutivas:** Instalación por hitos con lista de comprobación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a servidor local. **DUA (acción, expresión e implicación):** Comandos comentados y capturas de referencia, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Hosting remoto: InfinityFree, WordPress y una segunda aplicación compatible. Hitos: hosting y accesos (3 sesiones), instalación de las dos aplicaciones (5), escenario funcional de la segunda app (4), enlaces, documentación y comprobación (3). | Aula de informática. | 15 sesiones de 55 minutos | Navegador web, InfinityFree, Gestor de archivos del hosting y paquetes de instalación de WordPress y una segunda aplicación compatible, Bitwarden. | **DUA (representación):** Mapa de carpetas y pasos de instalación. **TDAH / funciones ejecutivas:** Una aplicación por fase. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a hosting. **DUA (acción, expresión e implicación):** Guion de configuración y tabla de verificación de enlaces, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
-
-## SITUACIÓN DE APRENDIZAJE 2: Docker: nube privada y correo de laboratorio
+**Estado:** Impartida (1.er trimestre) · **Periodo:** Septiembre - octubre 2026 · **Sesiones:** 28
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Autonomía en la creación de entornos aislados. | Evolución del concepto de virtualización tradicional a contenedores. | Conciencia sobre la eficiencia de recursos informáticos. | Adquisición de competencias en tecnologías Cloud-Native y DevOps. |
+| Crea y administra su propia web y comprende qué hay detrás de los servicios que usa. | Integra virtualización, servidores, bases de datos y gestores de contenidos en un proyecto real. | Publica contenidos respetuosos, accesibles y respetando la autoría. | Trabaja como un administrador web: entornos de desarrollo, staging y producción, copias de seguridad. |
 
 **Descripción / Justificación:**
-La actividad 1 desarrolla Nextcloud y MariaDB con Docker Compose sobre LliureX: verificación del entorno, archivo YAML, volúmenes, variables, despliegue y prueba de persistencia. Se completa con usuarios y permisos de colaboración y consulta guiada de la base de datos. Se añade una actividad 2 de correo electrónico de laboratorio: despliegue con Docker, dos cuentas y comprobación de envío SMTP y lectura IMAP. Se compara el consumo y la administración de máquinas virtuales y contenedores, justificando su uso.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 9 (Innovación) y ODS 12 (Producción y consumo responsables) al optimizar el hardware mediante software.
+Tras la actividad inicial, el alumnado instala Linux Mint en VirtualBox, despliega XAMPP (Apache, MariaDB, PHP), crea la base de datos y el usuario específico de WordPress, lo personaliza con temas y complementos y genera copias de seguridad. Después pasa a la nube (WordPress.com), trabaja con entornos de staging y desarrollo apoyado en IA de forma documentada; como alternativa local, despliega un segundo servicio en XAMPP (Moodle, PrestaShop o MediaWiki).
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: servidor web local funcional con WordPress, sitio en la nube con entorno de staging y memoria técnica.
 
-- **Competencia Específica 2:** Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de grupos de trabajo reducidos utilizándolos de manera segura y sostenible.
-  - Criterios de evaluación: 5.2.1, 5.2.3, 5.2.4
-- **Competencia Específica 4:** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para grupos de trabajo reducidos.
-  - Criterios de evaluación: 4.1, 4.4, 4.5
-- **Competencia Específica 5:** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
-  - Criterios de evaluación: 5.2
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 4 y ODS 9: infraestructuras digitales y conocimiento abierto.
 
-- **Bloque 2:** Sistemas operativos para servidores. Instalación, configuración y administración de sistemas operativos sobre máquinas virtuales y contenedores. Herramientas de monitorización.
-- **Bloque 4:** Espacio compartido de disco en una red. Instalación y configuración de un gestor de bases de datos en red. Uso y mantenimiento de bases de datos. Servidores web y sistemas gestores de contenidos. Servidor de correo, cuentas, SMTP e IMAP de laboratorio.
+ODS 12: virtualización como uso eficiente del hardware.
+
+Reto del s. XXI: publicación responsable y uso transparente de la IA en el desarrollo.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de pequeños grupos de trabajo utilizándolos de manera segura y sostenible.
+- **CE4.** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para pequeños grupos de trabajo.
+- **CE5.** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+  - **2.2** Instalar, configurar y administrar sistemas operativos en pequeños grupos de trabajo. (of. 5.2.2)
+  - **2.3** Instalar, configurar y administrar aplicaciones en pequeños grupos de trabajo. (of. 5.2.3)
+  - **4.2** Instalar y configurar un servidor web local de manera segura.
+  - **4.3** Instalar, configurar y añadir complementos a un gestor de contenidos.
+  - **5.1** Integrar recursos digitales de manera autónoma y gestionar el entorno personal de aprendizaje para favorecer el aprendizaje permanente.
+  - **5.2** Crear documentación técnica asociada al desarrollo del software o al uso seguro y sostenible de los sistemas informáticos, redes y servicios y difundirla eficientemente.
+
+**Saberes básicos:**
+
+- **Bloque 2. Sistemas informáticos:** Instalación, configuración y administración de sistemas operativos; Sistemas operativos sobre máquinas virtuales; Instalación, configuración y administración de aplicaciones.
+- **Bloque 4. Servicios en red:** Instalación y configuración básica de un servidor web; Personalización del servidor web; Configuración e instalación de complementos de un gestor de contenidos; Servidores web y sistemas gestores de contenidos como herramientas de publicación y colaboración en línea respetuosas; Uso y mantenimiento de bases de datos.
+- **Bloque 1. Programación:** Implicaciones éticas del Big Data y la inteligencia artificial.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Nextcloud + MariaDB: verificar Docker y preparar el proyecto (4 sesiones), comprender y desplegar el YAML (6), configurar cuentas, compartición y consultar la base de datos (5), comprobar persistencia y resolver incidencias (5), documentar y demostrar (4). Se mantiene una entrega de la actividad. | Aula de informática | 24 sesiones de 55 minutos | LliureX, Docker Compose, Nextcloud, MariaDB y Bitwarden | **DUA (representación):** Esquema de servicios, puertos y volúmenes. **TDAH / funciones ejecutivas:** Separar despliegue, usuarios y persistencia. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a docker. **DUA (acción, expresión e implicación):** YAML comentado con indentación visible y ejemplos de diagnóstico, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Correo de laboratorio: desplegar el servidor y definir dos cuentas (2 sesiones), configurar cliente y comprobar envío y recepción en ambos sentidos (2), diagnosticar un fallo y documentar la demostración individual (2). | Aula de informática | 6 sesiones de 55 minutos | Docker Compose, GreenMail y Thunderbird | **DUA (representación):** Diagrama de envío SMTP y lectura IMAP. **TDAH / funciones ejecutivas:** Configurar y comprobar una cuenta cada vez. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a correo. **DUA (acción, expresión e implicación):** Tabla de puertos y credenciales ficticias con guía de diagnóstico, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad inicial y Actividad 1. Instalación de Linux Mint, XAMPP y WordPress.** Máquina virtual y servicios (Apache, MariaDB, PHP), base de datos y usuario específico, instalación y personalización de WordPress con complementos y copia de seguridad. | Aula de informática (puesto individual) | 1 + 14 sesiones | VirtualBox, Linux Mint, XAMPP, WordPress, apuntes de virtualización y conceptos web. | **TDAH:** hitos: VM, servicios, CMS, personalización, copia.<br>**Apoyo:** guía con capturas y lista de comprobación.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Despliegue cloud en WordPress.com, staging y desarrollo con IA (alternativa: segundo servicio en XAMPP).** Sitio en la nube, entorno de staging y sincronización; mejoras desarrolladas con apoyo de IA declarado; o despliegue local de Moodle, PrestaShop o MediaWiki con escenario funcional. | Aula de informática (puesto individual) | 13 sesiones | WordPress.com, herramientas de IA autorizadas, XAMPP. | **Brecha digital:** itinerario alternativo 100 % local.<br>**Altas capacidades:** personalización avanzada del tema.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 3: Redes básicas: conexión y diagnóstico
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Comprobación de los servicios en funcionamiento y de la copia de seguridad.
+- Memoria técnica de despliegue.
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
+
+## Situación de aprendizaje 2: Contenerización con Docker: automatización e IA en servicios en red
+
+**Estado:** En curso: finalizando la Actividad 2; falta la Actividad 3 · **Periodo:** Noviembre 2026 - enero 2027 · **Sesiones:** 34
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Comprender la red doméstica. | Modelar una red pequeña y comprobar su funcionamiento. | Utilizar conexiones con seguridad. | Resolver incidencias básicas de conectividad. |
+| Despliega sus propios servicios (automatización, bases de datos, chat con IA) de forma segura. | Comprende contenedores, volúmenes, redes y variables de entorno con Docker Compose. | Reflexiona sobre la privacidad de los datos y el uso responsable de la IA generativa. | Usa herramientas reales de DevOps, automatización (n8n) y RAG del sector profesional. |
 
 **Descripción / Justificación:**
-Es la SdA más corta. Se diseña y configura una red pequeña en Packet Tracer, con pocos equipos, un switch y un router. Se trabajan direcciones IP, máscara, puerta de enlace y el papel de DHCP y DNS. Se comprueba la conectividad y se diagnostican errores sencillos de cableado o configuración. No se incluyen VLAN, enrutamiento dinámico ni ACL. El alumnado razona decisiones básicas de acceso y seguridad y contrasta el diagnóstico por parejas.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 9 (Infraestructura resiliente) y ODS 10 (Reducción de desigualdades) mediante el acceso al conocimiento tecnológico avanzado.
+El alumnado despliega con Docker Compose servicios multicontenedor: n8n con túnel público (Pinggy); un chat de IA con RAG para WordPress (n8n, base vectorial Qdrant y base de datos Baserow) que responde con los contenidos de su web; y, finalmente, endurece la seguridad del despliegue (variables de entorno y secretos, credenciales, exposición de puertos, autenticación) y evoluciona el chat a un agente con herramientas.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: archivos docker-compose.yml y .env documentados, flujos de n8n exportados, chat RAG integrado en WordPress y agente endurecido con memoria técnica.
 
-- **Competencia Específica 3:** Diseñar, configurar y administrar redes informáticas seguras para grupos de trabajo reducidos.
-  - Criterios de evaluación: 3.1, 3.2, 3.3
-- **Competencia Específica 5:** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
-  - Criterios de evaluación: 5.3
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 9 (innovación) e ODS 16 (protección de datos y uso responsable de la IA).
 
-- **Bloque 3:** Modelos y protocolos de comunicación. Direccionamiento físico y lógico. Diseño, instalación y configuración de redes (Simuladores). Seguridad en redes cableadas e inalámbricas. Configuración y administración de enrutadores. Detección y solución de problemas en redes. Documentación técnica del diseño de una red.
+ODS 12: eficiencia de los contenedores frente a máquinas completas.
+
+Reto del s. XXI: IA generativa fiable, transparente y segura.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Analizar problemas de diferentes contextos y tipos y afrontar su resolución mediante el desarrollo de software, aplicando el pensamiento computacional.
+- **CE2.** Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de pequeños grupos de trabajo utilizándolos de manera segura y sostenible.
+- **CE4.** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para pequeños grupos de trabajo.
+- **CE5.** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+  - **1.2** Programar de manera autónoma aplicaciones de creciente nivel de dificultad. (of. 5.1.2)
+  - **2.3** Instalar, configurar y administrar aplicaciones en pequeños grupos de trabajo. (of. 5.2.3)
+  - **2.4** Identificar incidencias en sistemas informáticos en el entorno personal y de pequeños grupos de trabajo y proponer soluciones razonadas de manera crítica. (of. 5.2.4)
+  - **4.4** Instalar, configurar y utilizar un servidor de bases de datos en red y herramientas de gestión en red.
+  - **5.3** Gestionar situaciones de incertidumbre en el diseño y explotación de sistemas, redes y servicios y en el desarrollo del software, creando estructuras de trabajo colaborativo y asumiendo proactivamente responsabilidades.
+  - **5.4** Diseñar, utilizar y mantener estrategias de seguridad en dispositivos digitales, redes informáticas y servicios en red, salvaguardando los equipos y la información que contienen, valorando el bienestar personal y colectivo.
+
+**Saberes básicos:**
+
+- **Bloque 1. Programación:** Operaciones básicas con bases de datos: consultas, inserciones y modificación; Implicaciones éticas del Big Data y la inteligencia artificial.
+- **Bloque 2. Sistemas informáticos:** Sistemas operativos para servidores; Instalación, configuración y administración de aplicaciones; Herramientas de monitorización; Estrategias para la prevención, detección y solución de problemas en equipos informáticos.
+- **Bloque 4. Servicios en red:** Instalación y configuración de un gestor de bases de datos en red; Uso y mantenimiento de bases de datos; La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Diseñar una red pequeña, elegir dispositivos y completar una tabla de direcciones. | Aula de informática | 3 sesiones de 55 minutos | Packet Tracer y esquema de ejemplo | **DUA (representación):** Dispositivos e IP mediante diagramas etiquetados. **TDAH / funciones ejecutivas:** Construcción por conexiones y comprobaciones. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a diseño de red. **DUA (acción, expresión e implicación):** Tabla de direccionamiento parcialmente cumplimentada, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Configurar conexiones, IP y puerta de enlace; comprobar el papel de DHCP y DNS y aplicar ajustes básicos de seguridad. | Aula de informática | 4 sesiones de 55 minutos | Packet Tracer | **DUA (representación):** Capturas de ajustes y rutas del tráfico. **TDAH / funciones ejecutivas:** Comprobar una configuración por paso. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a configuración de red. **DUA (acción, expresión e implicación):** Modelo de IP, máscara y puerta de enlace con glosario, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** Diagnosticar y corregir un fallo de cable, IP o puerta de enlace; contrastar por parejas y entregar simulación e informe breve. | Aula de informática | 3 sesiones de 55 minutos | Packet Tracer y ficha de diagnóstico | **DUA (representación):** Mapa de posibles causas y síntomas. **TDAH / funciones ejecutivas:** Una hipótesis por intento. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a diagnóstico de red. **DUA (acción, expresión e implicación):** Lista de comprobación y contraste por parejas, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Despliegue de n8n y túnel público con Pinggy en Docker Compose (impartida).** Conceptos de imagen, contenedor, volumen y red; despliegue de n8n con persistencia, túnel público y primer flujo de automatización. | Aula de informática (puesto individual) | 10 sesiones | Docker, Docker Compose, n8n, Pinggy, apuntes de Docker. | **Representación:** diagramas de contenedores, puertos y volúmenes.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Chat de IA con RAG para WordPress: n8n, Qdrant y Baserow (finalizando).** Embeddings y base vectorial, ingesta de contenidos de WordPress, flujo de chat con recuperación aumentada, registro de conversaciones en Baserow e integración en la web. | Aula de informática (puesto individual) | 16 sesiones | n8n, Qdrant, Baserow, WordPress, guías y workflows de la web. | **Apoyo:** workflow base y guía de depuración.<br>**Altas capacidades:** mejoras del prompt de sistema y de la recuperación.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Endurecimiento de seguridad y evolución del chat a Agente 2.0.** Gestión de secretos y variables de entorno, reducción de la superficie expuesta, autenticación, copias de seguridad de volúmenes y agente con herramientas; documentación y demostración individual. | Aula de informática (puesto individual) | 8 sesiones | Docker Compose, n8n, lista de verificación de seguridad. | **TDAH:** lista de verificación de seguridad por hitos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 4: Programación con Python y desarrollo web
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Demostración individual del despliegue y explicación de los archivos de configuración.
+- Memoria técnica y flujos exportados.
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
+
+## Situación de aprendizaje 3: Redes y servicios para un pequeño grupo de trabajo
+
+**Estado:** Prevista · **Periodo:** Enero - marzo 2027 · **Sesiones:** 22
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Creatividad en la resolución de problemas de software. | Integración de algoritmos avanzados con interfaces de usuario y bases de datos. | Crítica sobre el papel de la IA en la creación de software. | Preparación para el desarrollo de aplicaciones web complejas y robustas. |
+| Entiende y diagnostica la red que usa a diario (direcciones, DNS, Wi-Fi). | Diseña, simula y administra la red de una pequeña oficina con sus servicios. | Valora la conectividad, el IoT y la seguridad de las redes compartidas. | Desempeña tareas de técnico de redes: direccionamiento, enrutadores, almacenamiento compartido y correo. |
 
 **Descripción / Justificación:**
-Repaso y ampliación de Python con funciones, listas y matrices, pruebas y persistencia de datos. Desarrollo de una aplicación web sencilla con Flask y conexión a MariaDB. Se conserva evidencia individual: explicar el código, modificar un requisito y corregir un error durante una comprobación en aula.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 8 (Crecimiento económico y trabajo decente) y ODS 9 (Industria, innovación e infraestructura).
+Encargo de una pequeña empresa ficticia: el alumnado razona el diseño del servidor y de los equipos (componentes, eficiencia y sostenibilidad), diseña y simula la red (direccionamiento, subredes, enrutadores, DHCP, DNS, Wi-Fi seguro e IoT), configura almacenamiento compartido con permisos y despliega un servidor de correo de laboratorio en Docker, documentando y resolviendo incidencias preparadas.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: diseño y simulación de la red, servicios compartidos y de correo funcionando y documentación técnica de explotación.
 
-- **Competencia Específica 1:** Analizar problemas de diferentes contextos y tipos y afrontar su resolución mediante el desarrollo de software, aplicando el pensamiento computacional.
-  - Criterios de evaluación: 5.1.1, 5.1.2, 5.1.3
-- **Competencia Específica 4:** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para grupos de trabajo reducidos.
-  - Criterios de evaluación: 4.4
-- **Competencia Específica 5:** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
-  - Criterios de evaluación: 5.1
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 9 (infraestructuras resilientes) y ODS 12 (eficiencia energética de equipos).
 
-- **Bloque 1:** Abstracción, secuenciación, algorítmica. Lenguajes compilados e interpretados. Estructuras de datos (matrices), funciones y procedimientos. Optimización y mantenimiento de software. Operaciones con bases de datos. Implicaciones éticas de la IA.
+Reto del s. XXI: seguridad de las redes y de las comunicaciones.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de pequeños grupos de trabajo utilizándolos de manera segura y sostenible.
+- **CE3.** Diseñar, configurar y administrar redes informáticas seguras para pequeños grupos de trabajo.
+- **CE4.** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para pequeños grupos de trabajo.
+- **CE5.** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+  - **2.1** Razonar el diseño de un sistema informático en el entorno personal y de pequeños grupos de trabajo y seleccionar los componentes, valorando su eficiencia, aplicando medidas de sostenibilidad. (of. 5.2.1)
+  - **3.1** Diseñar redes informáticas para pequeños grupos de trabajo evaluando las diferentes alternativas y seleccionando la más adecuada según su propósito.
+  - **3.2** Administrar redes informáticas para pequeños grupos de trabajo.
+  - **3.3** Identificar incidencias en redes informáticas para pequeños grupos de trabajo y proponer soluciones razonadas de manera crítica.
+  - **4.1** Configurar el servicio de uso compartido de almacenamiento y asignar privilegios de acceso al sistema de ficheros compartido, para pequeños grupos de trabajo.
+  - **4.5** Desplegar un servidor de correo electrónico para pequeños grupos de trabajo.
+  - **5.2** Crear documentación técnica asociada al desarrollo del software o al uso seguro y sostenible de los sistemas informáticos, redes y servicios y difundirla eficientemente.
+
+**Saberes básicos:**
+
+- **Bloque 2. Sistemas informáticos:** Arquitectura y diseño de un ordenador. Elementos, componentes físicos y sus características; Criterios de selección de los componentes de un ordenador. Montaje. Simuladores de hardware. Configuración de componentes; Interacción de los componentes del equipo en su funcionamiento. Prestaciones y rendimiento; Implicaciones del uso de los dispositivos digitales sobre el bienestar digital, la salud, la sostenibilidad y el medio ambiente.
+- **Bloque 3. Redes:** Modelos y protocolos de comunicación; Direccionamiento físico y lógico; Diseño, instalación y configuración de redes. Simuladores; Seguridad en redes cableadas e inalámbricas. Cifrado y encriptación; Configuración y administración de enrutadores; Interconexión de sistemas e Internet de las cosas; Herramientas de monitorización y gestión de redes; Detección y solución de problemas en redes; Estrategias para la prevención de problemas técnicos; Documentación técnica del diseño y explotación de una red.
+- **Bloque 4. Servicios en red:** Espacio compartido de disco en una red; Servidor de correo electrónico. Protocolos de intercambio de mensajes.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Repaso de Python, funciones y matrices; pequeñas soluciones con pruebas y operaciones SQL. Código y explicación de resultados. | Aula de informática. | 12 sesiones de 55 minutos | VS Code, Python, MySQL/MariaDB. | **DUA (representación):** Trazas de listas y matrices en tablas. **TDAH / funciones ejecutivas:** Problemas divididos en funciones pequeñas. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a python. **DUA (acción, expresión e implicación):** Ejemplos comentados y pruebas de entrada y salida, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Aplicación web sencilla con Flask y MariaDB: estructura inicial, consulta y modificación de datos, pruebas de funcionamiento y corrección de errores. | Aula de informática. | 12 sesiones de 55 minutos | Frameworks ligeros (Flask), HTML/CSS. | **DUA (representación):** Esquema navegador, aplicación y base de datos. **TDAH / funciones ejecutivas:** Hitos de consulta y modificación separados. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a flask. **DUA (acción, expresión e implicación):** Proyecto modular inicial y guía de pruebas, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** Mejora y validación de la aplicación. Comprobación individual: explicar código, modificar un requisito y corregir un error; documentar las ayudas empleadas. | Aula de informática. | 6 sesiones de 55 minutos | IA generativas, repositorios de código. | **DUA (representación):** Comparación visual del código y sus resultados. **TDAH / funciones ejecutivas:** Un requisito o error por comprobación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a depuración. **DUA (acción, expresión e implicación):** Tiempo de preparación y explicación oral con ejecución del código, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Diseño del sistema y de la red de la oficina.** Selección razonada del servidor y equipos (prestaciones, consumo, coste); diseño de la red, tabla de direccionamiento y subredes. | Aula de informática (puesto individual) | 5 sesiones | Configuradores de hardware, Packet Tracer, plantilla de documentación. | **Representación:** diagramas etiquetados de dispositivos e IP.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Configuración y administración de la red simulada.** Enrutadores, DHCP, DNS, Wi-Fi seguro, IoT y monitorización; pruebas de conectividad. | Aula de informática (puesto individual) | 6 sesiones | Packet Tracer. | **TDAH:** configurar y comprobar dispositivo a dispositivo.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Almacenamiento compartido y servidor de correo de laboratorio.** Recurso compartido con usuarios, grupos y permisos (Samba o Nextcloud) y servidor de correo en Docker con dos cuentas: envío y recepción en ambos sentidos con cliente configurado. | Aula de informática (puesto individual) | 7 sesiones | Docker, Samba/Nextcloud, servidor de correo de laboratorio, cliente de correo. | **Apoyo:** archivos de configuración base comentados.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Diagnóstico de incidencias de red y servicios.** Resolución de fallos preparados (cable, IP, puerta de enlace, DNS, permisos, correo) con informe razonado; contraste por parejas. | Aula de informática (parejas) | 4 sesiones | Packet Tracer, ficha de diagnóstico. | **Representación:** mapa de posibles causas.<br>**Convivencia:** roles de diagnosticador y verificador.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo. En programación, la comprobación individual incluye explicar, modificar y depurar el código.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 5: Ciberseguridad y ética: Los desafíos de la sociedad digital
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Archivos de simulación y comprobación de servicios en funcionamiento.
+- Informe de diagnóstico de incidencias.
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
+
+## Situación de aprendizaje 4: Programación de aplicaciones con Python y bases de datos
+
+**Estado:** Prevista · **Periodo:** Marzo - mayo 2027 · **Sesiones:** 26
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Protección de la identidad y privacidad digital. | Visión holística de la informática como motor social. | Responsabilidad ciudadana en un entorno digitalizado. | Ética profesional y cumplimiento de normativas de seguridad (RGPD). |
+| Desarrolla una aplicación útil para sí mismo o su entorno. | Consolida algoritmos, estructuras de datos, funciones y acceso a bases de datos. | Diseña software inclusivo y accesible y valora las implicaciones éticas de los datos. | Sigue un ciclo de desarrollo profesional: control de versiones, pruebas, documentación y mantenimiento. |
 
 **Descripción / Justificación:**
-Unidad transversal que consolida los conocimientos de sistemas, redes y programación desde la óptica de la seguridad y la ética. Se analizan estrategias de defensa, auditoría de huella digital, el impacto de las comunidades de software libre y la sostenibilidad de los sistemas informáticos actuales.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Repaso y ampliación de Python (estructuras de datos, funciones, módulos, ficheros y objetos), acceso a bases de datos en red con SQL y desarrollo de una aplicación web sencilla con Flask y MariaDB: consulta y modificación de datos, pruebas, depuración, optimización y documentación. Se usa control de versiones y se permite apoyo de IA solo en las fases autorizadas, documentando las ayudas.
 
-- **Competencia Específica 5:** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
-  - Criterios de evaluación: 5.1, 5.2, 5.3, 5.4
+Producto: aplicación web funcional en un repositorio con documentación técnica y pruebas, y defensa individual.
 
-**Saberes Básicos:**
+**Relación con los retos del s. XXI y los ODS:**
 
-- **Bloque 1:** Propiedad intelectual. Comunidades de software libre.
-- **Bloque 2:** Implicaciones del uso de dispositivos sobre el bienestar, salud y sostenibilidad.
-- **Bloque 4:** Gestión de identidad digital. Ciberconvivencia y etiqueta digital. Privacidad y protección de datos.
+ODS 4 y ODS 10: software accesible e inclusivo.
+
+Reto del s. XXI: ética del dato, sesgos algorítmicos y uso responsable de la IA en programación.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Analizar problemas de diferentes contextos y tipos y afrontar su resolución mediante el desarrollo de software, aplicando el pensamiento computacional.
+- **CE4.** Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para pequeños grupos de trabajo.
+- **CE5.** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+  - **1.1** Resolver problemas de creciente nivel de dificultad mediante los algoritmos y las estructuras de datos y paradigmas más adecuados, de manera autónoma. (of. 5.1.1)
+  - **1.2** Programar de manera autónoma aplicaciones de creciente nivel de dificultad. (of. 5.1.2)
+  - **1.3** Evaluar, optimizar y mantener las aplicaciones informáticas desarrolladas. (of. 5.1.3)
+  - **4.4** Instalar, configurar y utilizar un servidor de bases de datos en red y herramientas de gestión en red.
+  - **5.1** Integrar recursos digitales de manera autónoma y gestionar el entorno personal de aprendizaje para favorecer el aprendizaje permanente.
+  - **5.2** Crear documentación técnica asociada al desarrollo del software o al uso seguro y sostenible de los sistemas informáticos, redes y servicios y difundirla eficientemente.
+  - **5.3** Gestionar situaciones de incertidumbre en el diseño y explotación de sistemas, redes y servicios y en el desarrollo del software, creando estructuras de trabajo colaborativo y asumiendo proactivamente responsabilidades.
+
+**Saberes básicos:**
+
+- **Bloque 1. Programación:** Representación de problemas mediante el modelado de la realidad; Abstracción, secuenciación, algorítmica. Detección y generalización de patrones; Sostenibilidad e inclusión como requisitos del diseño del software; Lenguajes de programación. Paradigmas de programación. Objetos y eventos; Lenguajes compilados e interpretados; Elementos de un programa: constantes y variables, tipos y estructuras de datos, operaciones, operadores y conversiones, expresiones, estructuras de control, funciones y procedimientos; Operaciones básicas con bases de datos: consultas, inserciones y modificación; Instalación y uso de entornos de desarrollo. Funcionalidades; Herramientas de depuración y validación de software; Optimización y mantenimiento de software; Documentación técnica asociada al desarrollo del software; Propiedad intelectual: tipos de derechos, duración, límites a los derechos de autoría y licencias de distribución y explotación; Comunidades de desarrollo de software libre.
+- **Bloque 4. Servicios en red:** Instalación y configuración de un gestor de bases de datos en red; Uso y mantenimiento de bases de datos.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Auditoría de seguridad: Criptografía y protección de servicios. | Aula de informática. | 4 sesiones de 55 minutos | Herramientas de análisis de seguridad, OpenSSL. | **DUA (representación):** Infografías de amenazas y medidas. **TDAH / funciones ejecutivas:** Análisis separado de cada servicio. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a seguridad. **DUA (acción, expresión e implicación):** Casos guiados y lista de comprobación accesible, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Debate: Ética en la IA, Big Data y brecha digital. | Aula polivalente. | 4 sesiones de 55 minutos | Artículos científicos, textos legales (RGPD). | **DUA (representación):** Textos breves y fuentes con lectura apoyada. **TDAH / funciones ejecutivas:** Turnos anticipados y preparación de argumentos. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a debate ético. **DUA (acción, expresión e implicación):** Guion de intervención oral o aportación escrita equivalente, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** Proyecto de difusión: Estrategias de seguridad ciudadana digital. | Aula de informática / Taller. | 4 sesiones de 55 minutos | Herramientas de diseño multimedia. | **DUA (representación):** Ejemplos accesibles de carteles y presentaciones. **TDAH / funciones ejecutivas:** Hitos de guion, diseño y revisión. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a difusión. **DUA (acción, expresión e implicación):** Elección del formato y recursos accesibles con roles rotativos, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Python: estructuras de datos, funciones y ficheros.** Retos de dificultad creciente con listas, diccionarios, matrices, funciones y ficheros; pruebas y depuración. | Aula de informática (puesto individual) | 9 sesiones | VS Code, Python, repositorio Git. | **Representación:** trazas de estructuras de datos en tablas.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Datos en red: SQL desde Python.** Base de datos en MariaDB en red, consultas, inserciones y modificaciones desde Python con consultas parametrizadas. | Aula de informática (puesto individual) | 5 sesiones | MariaDB (Docker), conector de Python, herramienta de gestión. | **Apoyo:** esquema de base de datos de partida.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Aplicación web con Flask.** Rutas, plantillas, formularios y acceso a datos; pruebas de funcionamiento, optimización y documentación técnica; defensa individual (explicar, modificar un requisito y corregir un error). | Aula de informática (puesto individual) | 12 sesiones | Flask, HTML/CSS, MariaDB, Git, IA solo en fases autorizadas. | **Altas capacidades:** autenticación o API REST.<br>**TDAH:** hitos por funcionalidad.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## Matriz de Competencias y Criterios vs Situaciones de Aprendizaje
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Repositorio con historial de commits y pruebas.
+- Defensa individual del código.
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
 
-Se conserva la numeración impresa en el currículo de 2.º de Bachillerato: CE 1 usa 5.1.x; CE 2, 5.2.x; CE 3, 3.x; CE 4, 4.x; y CE 5, 5.x. El criterio 4.5 corresponde al despliegue de un servidor de correo electrónico.
+## Situación de aprendizaje 5: Ciberseguridad y ética en la sociedad digital
 
-| Criterio de evaluación | SdA 1 | SdA 2 | SdA 3 | SdA 4 | SdA 5 |
+**Estado:** Prevista · **Periodo:** Mayo 2027 · **Sesiones:** 10
+
+**Contexto:**
+
+| Personal | Educativo | Social | Profesional |
+| :--- | :--- | :--- | :--- |
+| Protege su identidad digital y sus datos con criptografía y buenas prácticas. | Integra la seguridad en todos los sistemas, redes y servicios trabajados. | Debate sobre la ética de la IA, el Big Data y la brecha digital. | Conoce certificados, firma digital y auditorías básicas de seguridad. |
+
+**Descripción / Justificación:**
+
+Cierre del curso: criptografía simétrica y asimétrica, certificados y firma digital, HTTPS y auditoría básica de los servicios desplegados durante el curso; privacidad, identidad y huella digital; debate argumentado sobre las implicaciones éticas del Big Data y la IA, los sesgos algorítmicos y el software libre; guía de seguridad para la ciudadanía.
+
+Producto: informe de auditoría con medidas aplicadas, participación en el debate y guía de difusión.
+
+**Relación con los retos del s. XXI y los ODS:**
+
+ODS 16 (instituciones sólidas y protección de derechos) y ODS 10 (brecha digital).
+
+Reto del s. XXI: ciberseguridad, privacidad y gobernanza ética de la IA.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE5.** Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+  - **5.2** Crear documentación técnica asociada al desarrollo del software o al uso seguro y sostenible de los sistemas informáticos, redes y servicios y difundirla eficientemente.
+  - **5.4** Diseñar, utilizar y mantener estrategias de seguridad en dispositivos digitales, redes informáticas y servicios en red, salvaguardando los equipos y la información que contienen, valorando el bienestar personal y colectivo.
+
+**Saberes básicos:**
+
+- **Bloque 1. Programación:** Importancia de la computación en el desarrollo igualitario de la sociedad. Sesgos en los algoritmos; Implicaciones éticas del Big Data y la inteligencia artificial.
+- **Bloque 3. Redes:** Seguridad en redes cableadas e inalámbricas. Cifrado y encriptación.
+- **Bloque 4. Servicios en red:** Certificado y firma digital; Gestión de la identidad digital. La huella digital; Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital; La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+
+**Organización:**
+
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| :--- | :--- | :--- | :--- | :--- |
+| **Actividad 1. Auditoría de seguridad: criptografía y protección de servicios.** Cifrado, claves, certificados (OpenSSL), HTTPS y revisión de seguridad de los despliegues propios. | Aula de informática (puesto individual) | 4 sesiones | OpenSSL, servicios del curso, lista de verificación. | **Representación:** infografías de cifrado simétrico/asimétrico.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Debate: ética de la IA, Big Data y brecha digital.** Preparación con fuentes fiables (RGPD, Reglamento europeo de IA) y debate con roles. | Aula con disposición para debate | 3 sesiones | Artículos y textos legales. | **Dislexia/DEA:** textos breves con lectura apoyada.<br>**Convivencia:** turnos anticipados.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Guía de seguridad para la ciudadanía.** Documento o vídeo divulgativo sobre buenas prácticas de seguridad dirigido a otro público (alumnado de ESO, familias). | Aula de informática (puesto individual) | 3 sesiones | Herramientas de edición multimedia. | **Implicación:** elección del público y formato.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
+
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Rúbrica de debate (argumentos, fuentes, respeto).
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
+
+## Matriz de criterios de evaluación y situaciones de aprendizaje
+
+| Criterio | SA 1 | SA 2 | SA 3 | SA 4 | SA 5 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
+| 1.1 |  |  |  | ✓ |  |
+| 1.2 |  | ✓ |  | ✓ |  |
+| 1.3 |  |  |  | ✓ |  |
+| 2.1 |  |  | ✓ |  |  |
+| 2.2 | ✓ |  |  |  |  |
+| 2.3 | ✓ | ✓ |  |  |  |
+| 2.4 |  | ✓ |  |  |  |
 | 3.1 |  |  | ✓ |  |  |
 | 3.2 |  |  | ✓ |  |  |
 | 3.3 |  |  | ✓ |  |  |
-| 4.1 |  | ✓ |  |  |  |
+| 4.1 |  |  | ✓ |  |  |
 | 4.2 | ✓ |  |  |  |  |
 | 4.3 | ✓ |  |  |  |  |
-| 4.4 | ✓ | ✓ |  | ✓ |  |
-| 4.5 |  | ✓ |  |  |  |
-| 5.1 | ✓ |  |  | ✓ | ✓ |
-| 5.1.1 |  |  |  | ✓ |  |
-| 5.1.2 |  |  |  | ✓ |  |
-| 5.1.3 |  |  |  | ✓ |  |
-| 5.2 | ✓ | ✓ |  |  | ✓ |
-| 5.2.1 | ✓ | ✓ |  |  |  |
-| 5.2.2 | ✓ |  |  |  |  |
-| 5.2.3 | ✓ | ✓ |  |  |  |
-| 5.2.4 |  | ✓ |  |  |  |
-| 5.3 |  |  | ✓ |  | ✓ |
-| 5.4 |  |  |  |  | ✓ |
+| 4.4 |  | ✓ |  | ✓ |  |
+| 4.5 |  |  | ✓ |  |  |
+| 5.1 | ✓ |  |  | ✓ |  |
+| 5.2 | ✓ |  | ✓ | ✓ | ✓ |
+| 5.3 |  | ✓ |  | ✓ |  |
+| 5.4 |  | ✓ |  |  | ✓ |

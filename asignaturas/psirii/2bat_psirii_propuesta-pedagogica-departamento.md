@@ -1,153 +1,284 @@
-# Propuesta pedagógica del Departamento de Informática
+# Propuesta pedagógica de departamento · Programación, Redes y Sistemas Informáticos II (PSIR II) · 2.º Bachillerato · 2026-2027
 
-## Programación, Sistemas Informáticos y Redes II · 2.º de Bachillerato · Curso 2026-2027
+> Documento sincronizado con [2bat_psirii_propuesta-pedagogica-y-programacion-aula.docx](2bat_psirii_propuesta-pedagogica-y-programacion-aula.docx) (plantilla oficial GVA traducida al castellano). Situación del curso a fecha **13/12/2026**.
+{: .alert-info}
 
-**Estado:** propuesta para revisión y adopción por el departamento. Se redacta para un centro público de la Comunidad Valenciana; deberá integrarse en la concreción curricular del centro y ajustarse a su línea pedagógica, al grupo y a los acuerdos departamentales. No presupone una aprobación ya realizada.
+**Curso académico:** 2026-2027 · **Departamento:** Informática · **Programación de aula:** [2bat_psirii_prog-aula.md](2bat_psirii_prog-aula.md)
 
-## 1. Marco y elementos de la propuesta
+## 1. Concreción curricular de la materia
 
-Las instrucciones de organización y funcionamiento de 2026-2027, apartado **4.2.2.1.b**, requieren concretar los elementos curriculares necesarios para cada materia e incluir instrumentos de recogida de información, criterios de calificación cualitativa y cuantitativa y medidas de inclusión. También establecen la coordinación departamental y la revisión durante el curso. La organización en los apartados de este documento desarrolla esos elementos; no reproduce una plantilla oficial de títulos obligatorios.
 
-Referencia principal: [Resolución de 15 de julio de 2026, DOGV de 17 de julio, páginas 41-42](https://dogv.gva.es/datos/2026/07/17/pdf/2026_24443_es.pdf), consultada mediante [copia del DOGV](https://www.mclibre.org/consultar/legislacion/files/dogv/DOGV-2026-07-15-R-inicio-curso-secundaria-2627-es.pdf).
+#### Marco normativo
 
-El marco curricular se apoya en los Decretos 107/2022 (ESO) y 108/2022 (Bachillerato), con las modificaciones aplicables recogidas en las instrucciones, y en el currículo de la materia. Para inclusión se atenderá al Decreto 104/2018 y a la Orden 20/2019, en coordinación con orientación. En 2.º de Bachillerato se mantiene el referente curricular del curso conforme a la transición prevista en las instrucciones 2026-2027, apartado 4.2.2.1.c.6.b; no se anticipa aquí el currículo cuya aplicación a segundo curso corresponde a 2027-2028.
 
-- [Currículo de la materia](2bat_psirii_curriculum.pdf).
-- [Programación de aula](2bat_psirii_prog-aula.md), con la concreción de actividades, criterios, tiempos e inclusión.
-- [Criterios de calificación ESO, documento aportado por el profesor](../../archivos/Criterios-de-calificación-ESO.pdf).
+Decreto 108/2022, de 5 de agosto (DOGV 9404, 12/08/2022), anexo III, que sigue vigente para 2.º de Bachillerato en 2026-2027. El Decreto 103/2026, de 26 de junio (DOGV 10396, 02/07/2026) modifica el 108/2022 y sustituye esta optativa por Informática I y II; sus currículos de 2.º se aplican desde 2027-2028, por lo que este será previsiblemente el último curso de PSIR II. La propuesta incluye los elementos de los arts. 22 y 23.4 (incluido el elemento g: instrumentos de evaluación, de recogida de información y modelos de registro). Optativa de 4 h semanales; evaluación según el decreto y la Orden 20/2019 en lo referido a inclusión (Decreto 104/2018).
 
-## 2. Contextualización y finalidad
 
-Diseñar, configurar y administrar pequeños sistemas y servicios, resolver incidencias, desarrollar aplicaciones y documentar decisiones técnicas con responsabilidad.
+#### Finalidad y contextualización
 
-Se revisarán los conocimientos de sistemas, archivos, redes y programación adquiridos previamente, especialmente Python. Se graduará la complejidad de los despliegues sin perder las comprobaciones individuales ni la documentación técnica.
 
-La docencia se organiza en el aula de informática, con una previsión de **4 sesiones semanales**. Las entregas y la retroalimentación se canalizan mediante Aules. Se facilitarán las tareas y los recursos necesarios durante las clases para que la disponibilidad de equipo o conexión en casa no condicione la participación.
+La materia aborda el pensamiento computacional, los sistemas informáticos, las redes y los servicios en red desde una perspectiva crítica, responsable y solidaria. En 2.º los retos se sitúan en el mundo profesional más próximo: diseñar, desplegar y administrar sistemas y servicios para pequeños grupos de trabajo y desarrollar software de complejidad creciente. Este curso se han priorizado los servicios web, la contenerización con Docker y la integración de IA (n8n, RAG) como contexto actual y motivador, para continuar con redes y servicios compartidos, programación con Python y bases de datos y ciberseguridad.
 
-## 3. Concreción curricular
 
-Las competencias específicas y sus criterios orientan la selección de actividades y la evaluación. Los códigos de la tabla remiten al texto del currículo enlazado; la matriz de la programación concreta su distribución entre situaciones. Una relación temática no basta para atribuir el logro de un criterio: se comprobará la actuación mediante los productos, las explicaciones y el desempeño.
+#### Contribución a las competencias clave
 
-| Competencia | Finalidad curricular | Criterios utilizados |
-| :--- | :--- | :--- |
-| CE 1 | Analizar problemas de diferentes contextos y tipos y afrontar su resolución mediante el desarrollo de software, aplicando el pensamiento computacional. | 5.1.1, 5.1.2, 5.1.3 |
-| CE 2 | Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de grupos de trabajo reducidos utilizándolos de manera segura y sostenible. | 5.2.1, 5.2.2, 5.2.3, 5.2.4 |
-| CE 3 | Diseñar, configurar y administrar redes informáticas seguras para grupos de trabajo reducidos. | 3.1, 3.2, 3.3 |
-| CE 4 | Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para grupos de trabajo reducidos. | 4.1, 4.2, 4.3, 4.4, 4.5 |
-| CE 5 | Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada. | 5.1, 5.2, 5.3, 5.4 |
 
-Se contribuye a la competencia digital mediante creación y uso crítico de tecnologías; a la competencia matemática, científica y tecnológica mediante modelización y resolución de problemas; a la comunicación lingüística mediante documentación y explicación; a la competencia personal y de aprender a aprender mediante planificación y revisión; y a la competencia ciudadana mediante decisiones éticas, cooperación e inclusión. El diseño y desarrollo de productos favorece también la iniciativa y la expresión creativa. Esta contribución se concreta en las tareas, sin introducir porcentajes de calificación distintos de los establecidos más adelante.
+Competencias clave destacadas: digital, STEM, personal, social y de aprender a aprender y emprendedora; la CE5 contribuye además a la CCL y a la ciudadana. El currículo no vincula las CE con descriptores operativos: los indicados son una concreción del departamento (anexo I del RD 243/2022).
 
-## 4. Organización de los saberes y secuenciación
 
-La secuencia avanza desde servicios web en máquina virtual y hosting hacia Docker y correo, redes básicas, Python y desarrollo web, cerrando con seguridad y ética. Las prácticas largas se organizan por hitos. Redes es la situación más breve y se limita a necesidades de un grupo reducido.
+#### Metodología y organización de la enseñanza
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :---: | :---: |
-| 1. Despliegue de servicios web: De la máquina virtual a la nube | 30 | 1º |
-| 2. Docker: nube privada y correo de laboratorio | 30 | 1º / 2º |
-| 3. Redes básicas: conexión y diagnóstico | 10 | 2º |
-| 4. Programación con Python y desarrollo web | 30 | 2º / 3º |
-| 5. Ciberseguridad y ética: Los desafíos de la sociedad digital | 12 | 3º |
-| **TOTAL** | **112** | |
 
-Los saberes se integran en las situaciones y se revisan cuando reaparecen en retos más complejos. La distribución es orientativa: los ajustes de tiempo responderán al progreso y al calendario real, preservando los aprendizajes y criterios previstos. Las sesiones no determinan automáticamente el peso de cada actividad en la nota.
+La materia se organiza en situaciones de aprendizaje (SA) con un reto o producto final cercano a la realidad del alumnado. Cada SA combina explicaciones breves con modelado, práctica guiada y trabajo autónomo; el profesor pasa progresivamente de guía a observador, y el alumnado comprueba, documenta y explica lo que hace (aprender haciendo, sin reducir el aprendizaje a la reproducción de pasos).
 
-## 5. Metodología y organización de la enseñanza
+Las prácticas extensas se dividen en hitos con retroalimentación formativa. El error se usa para formular hipótesis, depurar y justificar mejoras (metacognición). En el trabajo cooperativo se reparten y rotan roles y se conservan evidencias de la aportación individual.
 
-Se combina explicación breve y modelado con práctica guiada, trabajo autónomo y revisión de resultados. Cada actividad plantea una actuación que el alumnado debe realizar, comprobar y explicar. Se prioriza aprender haciendo, sin sustituir la comprensión por la reproducción de pasos.
+Los apuntes, guías paso a paso y enunciados están publicados en la web de la materia (https://dlopezcastellote.dev/informatica-eso-bat/); las entregas, cuestionarios y retroalimentación se gestionan en Aules. Todas las tareas se pueden completar en el aula, de modo que la disponibilidad de equipo o conexión en casa no condiciona el aprendizaje.
 
-Los proyectos y las prácticas extensas se dividen en hitos de seguimiento. Se emplearán preguntas, demostraciones y pequeñas modificaciones de la tarea para comprobar el aprendizaje individual. En el trabajo cooperativo se distribuirán y rotarán responsabilidades, conservando evidencias de la aportación de cada estudiante. El error se utilizará para formular hipótesis, probar alternativas y justificar mejoras.
+Se trabajan de forma transversal la comprensión lectora (instrucciones técnicas y fuentes), la expresión oral y escrita (documentación y defensa del trabajo), la igualdad de participación, el respeto a la autoría y las licencias, la protección de datos (se usan siempre datos y perfiles ficticios), el bienestar digital y la sostenibilidad.
 
-La lectura de instrucciones y fuentes, la expresión oral, la escritura técnica y la revisión entre iguales forman parte del trabajo habitual. Se cuidarán la igualdad de participación, el lenguaje respetuoso, la autoría de los recursos, el bienestar digital y la sostenibilidad.
+**Uso de la inteligencia artificial:** solo se permite cuando el profesor o el enunciado lo autorizan expresamente y para las partes indicadas; el alumnado declara las ayudas utilizadas (ficha de transparencia) y debe poder explicar su trabajo.
 
-## 6. Recursos, espacios y accesibilidad
+- **2.º de Bachillerato:** se refuerza la autonomía, la documentación técnica y la defensa oral del trabajo como preparación para estudios superiores y la vida profesional.
 
-LliureX, VirtualBox, Linux Mint, XAMPP, WordPress, hosting, Docker Compose, Nextcloud, MariaDB, GreenMail y Thunderbird, Packet Tracer, Python y Flask. Se emplearán cuentas y servicios de laboratorio donde corresponda.
 
-Se organizarán el guardado y las entregas con criterios claros de identificación y recuperación de archivos. Antes de una práctica se comprobarán disponibilidad, accesibilidad y funcionamiento de los recursos. Los cambios de herramienta conservarán la finalidad y las evidencias de aprendizaje. Se recurrirá a simulación, material preparado o turnos de uso cuando sea necesario.
+#### Otros elementos exigidos (Resolución de 15 de julio de 2026, instrucciones de inicio de curso)
 
-## 7. Medidas de respuesta educativa para la inclusión
 
-El Diseño Universal para el Aprendizaje orienta la anticipación de barreras:
+- **Ajuste personalizado y orientación:** las medidas individuales (Decreto 104/2018 y Orden 20/2019) se acuerdan con el equipo docente y con el asesoramiento del departamento de orientación.
+- **Lectura transversal:** lectura comprensiva diaria de instrucciones técnicas, apuntes y fuentes en la web de la materia, con preguntas de comprensión en las actividades.
+- **Buen uso de las TIC, igualdad y prevención de la violencia y la discriminación:** normas del aula de informática, netiqueta, protección de datos (datos y perfiles ficticios), lenguaje inclusivo y actuación ante cualquier forma de acoso; convivencia positiva conforme al Decreto 193/2025.
+- **Cierre de emergencia del centro:** la continuidad está garantizada porque todos los apuntes y actividades están en la web pública y las entregas en Aules; se priorizarían las actividades realizables con herramientas en línea gratuitas y se mantendría el contacto por Aules y el correo corporativo.
+- **Evaluación de la programación y de la práctica docente:** en cada sesión de evaluación se revisan tiempos, resultados, eficacia de las medidas de inclusión y opinión del alumnado, con los criterios de la COCOPE, y se documentan los ajustes en el departamento.
+- **Publicidad:** la programación y los criterios de calificación están a disposición de la comunidad educativa en la web de la materia (https://dlopezcastellote.dev/informatica-eso-bat/).
 
-- **Representación:** combinar texto breve, imágenes, diagramas, demostraciones y ejemplos. Facilitar lectura apoyada, tipografía legible y vocabulario técnico anticipado cuando exista dislexia, DEA o dificultad de acceso lingüístico.
-- **Acción y expresión:** permitir apoyos para planificar, ejecutar y revisar, y explicaciones escritas, orales o mediante demostración cuando acrediten el mismo aprendizaje. Mantener los requisitos técnicos esenciales de la tarea.
-- **Implicación:** graduar retos, explicitar metas y ofrecer retroalimentación por hitos. Para dificultades de atención y funciones ejecutivas, utilizar pasos breves, listas de comprobación, tiempos visibles y pausas ajustadas.
-- **Participación y autorregulación:** acordar turnos, roles rotativos y estrategias para pedir ayuda y afrontar errores. Evitar asignar de forma permanente tareas secundarias al alumnado que necesita apoyos.
-- **Respuesta individualizada:** concretar medidas con el equipo docente y orientación según las necesidades y, cuando proceda, el plan de actuación personalizado. La disponibilidad de un apoyo específico no se presupone por incluirlo en una programación.
 
-La columna de inclusión de cada actividad concreta estas medidas en su tarea. Se revisará su eficacia a partir de participación, autonomía y progreso, ajustando el apoyo sin reducir automáticamente los aprendizajes esperados.
+#### Secuenciación y temporalización (5 situaciones de aprendizaje)
 
-## 8. Evaluación del aprendizaje e instrumentos
 
-Se realizará evaluación inicial para ajustar el punto de partida, seguimiento formativo durante las prácticas y valoración de los productos y actuaciones conforme a los criterios curriculares.
+- **SA 1.** Servicios web: de la máquina virtual a la nube · sept.-oct. 2026 · 28 sesiones · impartida.
+- **SA 2.** Contenerización con Docker: automatización e IA · nov. 2026-ene. 2027 · 34 sesiones · en curso (queda la Actividad 3).
+- **SA 3.** Redes y servicios para un pequeño grupo de trabajo · ene.-mar. 2027 · 22 sesiones.
+- **SA 4.** Programación de aplicaciones con Python y bases de datos · mar.-may. 2027 · 26 sesiones.
+- **SA 5.** Ciberseguridad y ética en la sociedad digital · may. 2027 · 10 sesiones.
 
-Las **rúbricas** son el instrumento habitual. Se complementan con registros de observación, comprobaciones prácticas, análisis de documentos y código, explicaciones individuales y, cuando el profesor lo determine, pruebas en ordenador. La autoevaluación y la revisión entre iguales ayudan a mejorar el trabajo; la responsabilidad de calificar corresponde al profesor.
+Los 19 criterios de evaluación de 2.º quedan cubiertos (matriz en la programación de aula). La numeración oficial de los criterios de CE1 y CE2 (5.1.x y 5.2.x) se renumera como 1.x y 2.x para mayor claridad.
 
-Evidencias especialmente relevantes en esta materia:
 
-- Despliegue y comprobación de servicios web, permisos, aplicaciones y bases de datos.
-- Persistencia, compartición y diagnóstico de contenedores, y envío y recepción de correo de laboratorio.
-- Diseño, configuración y diagnóstico de una red pequeña.
-- Explicación, modificación y depuración individual de código Python y aplicaciones con base de datos.
+#### Recursos
 
-El registro docente relacionará actividad, criterios, instrumento, calificación, peso y observaciones de progreso. Se conservarán entregas y evidencias suficientes para explicar la valoración y orientar las medidas de apoyo o recuperación.
 
-## 9. Criterios de calificación
+Aula de informática con virtualización (VirtualBox), Linux, XAMPP, WordPress, Docker y Docker Compose, n8n, Qdrant, Baserow, Packet Tracer, Samba/Nextcloud, VS Code, Python, Flask, MariaDB, Git, OpenSSL; servicios en la nube gratuitos; web de la materia y Aules.
 
-### 9.1. Calificación cuantitativa
+## 1.1 Elementos curriculares del nivel: 2.º Bachillerato
 
-Se adopta como referencia el PDF indicado por el profesor:
+### 1.1.1 Competencias específicas, criterios de evaluación y saberes básicos
 
-1. El curso se organiza en tres trimestres.
-2. La nota de cada trimestre es la **media ponderada de las actividades realizadas en él**: `N = suma(nota de actividad × peso) / suma de pesos`.
-3. Las pruebas o exámenes se consideran una actividad más, con la ponderación específica que se comunique; el PDF prevé que normalmente sea superior a la de otras actividades.
-4. La nota final es la **media de los tres trimestres**. Si la cantidad de trabajo desarrollada justifica dar mayor peso a uno de ellos, se aplicará y comunicará la ponderación correspondiente.
-5. Los pesos concretos de actividades y, si procede, trimestres se fijarán y comunicarán por el profesor. El PDF no establece una tabla universal de pesos; no se convierte su ejemplo en una distribución obligatoria para la materia.
+#### Competencia específica n.º 1
 
-Ejemplo del PDF: notas 6, 7 y 4 con pesos 1,5, 1 y 1 dan `(6 × 1,5 + 7 × 1 + 4 × 1) / 3,5 = 5,714…`, aproximadamente 5,7.
+Analizar problemas de diferentes contextos y tipos y afrontar su resolución mediante el desarrollo de software, aplicando el pensamiento computacional.
 
-Se podrán agrupar actividades por temas para informar y organizar la recuperación. Esa agrupación no introduce una segunda ponderación adicional que altere el cálculo trimestral establecido en el PDF.
+*Descriptores operativos del perfil de salida: STEM, CD, CPSAA, CP. Propuesta del departamento: STEM1, STEM3, CD2, CD5, CPSAA5, CP2.*
 
-### 9.2. Expresión cualitativa y redondeo
+**Criterios de evaluación**
 
-Se toma el PDF indicado por el profesor como base del procedimiento, adaptando la expresión oficial de la calificación a Bachillerato: de 0 a 10, sin decimales, con resultado negativo por debajo de 5, conforme al artículo 30.2 del Real Decreto 243/2022. La escala cualitativa de ESO puede orientar la retroalimentación, pero no sustituye la calificación oficial de Bachillerato.
+- **1.1** Resolver problemas de creciente nivel de dificultad mediante los algoritmos y las estructuras de datos y paradigmas más adecuados, de manera autónoma. (of. 5.1.1)
+- **1.2** Programar de manera autónoma aplicaciones de creciente nivel de dificultad. (of. 5.1.2)
+- **1.3** Evaluar, optimizar y mantener las aplicaciones informáticas desarrolladas. (of. 5.1.3)
 
-Las rúbricas describirán los niveles de logro mediante corrección, comprensión, autonomía, comprobación y calidad de la explicación, según la tarea. La información cualitativa permitirá identificar qué debe mejorar el alumnado.
+**Saberes básicos**
 
-El PDF atribuye al profesor el redondeo considerando actitud y trabajo. Su aplicación se apoyará en evidencias registradas y se explicará al alumnado, sin crear un porcentaje independiente de actitud ni una bonificación automática no prevista. Los pesos y la concreción del redondeo deberán quedar comunicados antes de aplicarse.
 
-### 9.3. Autoría, copia y uso de IA
+#### Bloque 1. Programación
 
-Conforme al PDF, la copia o el plagio acreditados en una actividad o prueba se califican con **0**, tanto para quien copia como para quien permite la copia. Se comprobará la participación de cada persona y se diferenciará de la colaboración autorizada.
 
-El uso de inteligencia artificial está prohibido salvo autorización expresa del profesor o del enunciado de la actividad, y se limita a las partes expresamente indicadas. El uso total o parcial fuera de esa autorización se calificará con **0 en la actividad**, conforme al criterio del PDF adaptado a la excepción indicada por el profesor. Las actividades que incluyen IA como herramienta o contenido mantienen sus usos expresamente autorizados. El alumnado deberá explicar el trabajo y declarar las ayudas cuando se solicite.
+- Representación de problemas mediante el modelado de la realidad.
+- Abstracción, secuenciación, algorítmica. Detección y generalización de patrones.
+- Sostenibilidad e inclusión como requisitos del diseño del software.
+- Lenguajes de programación. Paradigmas de programación. Objetos y eventos.
+- Lenguajes compilados e interpretados.
+- Elementos de un programa: constantes y variables, tipos y estructuras de datos, operaciones, operadores y conversiones, expresiones, estructuras de control, funciones y procedimientos.
+- Operaciones básicas con bases de datos: consultas, inserciones y modificación.
+- Instalación y uso de entornos de desarrollo. Funcionalidades.
+- Herramientas de depuración y validación de software.
+- Optimización y mantenimiento de software.
+- Documentación técnica asociada al desarrollo del software.
+- Propiedad intelectual: tipos de derechos, duración, límites a los derechos de autoría y licencias de distribución y explotación.
+- Importancia de la computación en el desarrollo igualitario de la sociedad. Sesgos en los algoritmos.
+- Implicaciones éticas del Big Data y la inteligencia artificial.
+- Comunidades de desarrollo de software libre.
 
-La excepción anterior actualiza la prohibición absoluta que figura en el PDF de referencia. No se presume copia o uso de IA únicamente por el estilo de un texto o por la salida de un detector: la comprobación se apoyará en el proceso, las evidencias y la explicación del alumno o alumna.
+#### Competencia específica n.º 2
 
-## 10. Refuerzo y recuperación
+Diseñar, instalar, configurar y administrar sistemas informáticos en el entorno personal y de pequeños grupos de trabajo utilizándolos de manera segura y sostenible.
 
-El seguimiento de las prácticas permitirá detectar dificultades y proponer apoyos, revisión de errores y nuevas comprobaciones.
+*Descriptores operativos del perfil de salida: CPSAA, CD, STEM, CP. Propuesta del departamento: STEM2, STEM5, CD3, CD4, CPSAA1.1, CP1.*
 
-**El profesor establecerá el mecanismo de recuperación de los temas no superados: entrega de las actividades no superadas o realización de una prueba práctica en ordenador.** La modalidad se elegirá en función del tema y se comunicará al alumnado, con las actividades o aprendizajes incluidos y el periodo o fecha y, cuando corresponda, la hora de realización. No se limita la recuperación a actividades sin entregar: comprende también las entregadas que no estén superadas.
+**Criterios de evaluación**
 
-La valoración utilizará los criterios de aprendizaje correspondientes y se registrarán los resultados. No se establece una obligación de realizar ambas modalidades ni un límite de nota no indicado por el profesor.
+- **2.1** Razonar el diseño de un sistema informático en el entorno personal y de pequeños grupos de trabajo y seleccionar los componentes, valorando su eficiencia, aplicando medidas de sostenibilidad. (of. 5.2.1)
+- **2.2** Instalar, configurar y administrar sistemas operativos en pequeños grupos de trabajo. (of. 5.2.2)
+- **2.3** Instalar, configurar y administrar aplicaciones en pequeños grupos de trabajo. (of. 5.2.3)
+- **2.4** Identificar incidencias en sistemas informáticos en el entorno personal y de pequeños grupos de trabajo y proponer soluciones razonadas de manera crítica. (of. 5.2.4)
 
-**Concreción pendiente para su adopción:** el PDF no determina cómo sustituye o se integra la calificación de recuperación en las notas anteriores. El departamento deberá dejar por escrito ese procedimiento y comunicarlo al alumnado antes de la recuperación, junto con los pesos aplicables. No se fija aquí una regla de sustitución, promedio o tope no proporcionada.
+**Saberes básicos**
 
-## 11. Información, coordinación y seguimiento
 
-Al comienzo del curso y antes de cada actividad se facilitarán los requisitos de realización, el instrumento de valoración y la ponderación. Se comunicarán el progreso, los apoyos y las condiciones de recuperación por los canales del centro. Las aclaraciones o revisiones de calificación seguirán los procedimientos establecidos por el centro.
+#### Bloque 2. Sistemas informáticos
 
-La jefatura de departamento coordinará la coherencia de criterios y materiales, la relación con las programaciones y las revisiones necesarias. Las medidas individualizadas se acordarán con el equipo docente y orientación. Las adaptaciones al PEC y a la concreción curricular se realizarán antes de la adopción del documento.
 
-## 12. Evaluación de la propuesta y práctica docente
+- Arquitectura y diseño de un ordenador. Elementos, componentes físicos y sus características.
+- Criterios de selección de los componentes de un ordenador. Montaje. Simuladores de hardware. Configuración de componentes.
+- Interacción de los componentes del equipo en su funcionamiento. Prestaciones y rendimiento.
+- Sistemas operativos para servidores.
+- Instalación, configuración y administración de sistemas operativos.
+- Sistemas operativos sobre máquinas virtuales.
+- Instalación, configuración y administración de aplicaciones.
+- Herramientas de monitorización.
+- Estrategias para la prevención, detección y solución de problemas en equipos informáticos.
+- Implicaciones del uso de los dispositivos digitales sobre el bienestar digital, la salud, la sostenibilidad y el medio ambiente.
 
-En cada evaluación se revisarán la viabilidad de los tiempos, el grado de realización de las prácticas, el aprendizaje evidenciado, la eficacia de los apoyos y las dificultades recurrentes. Se recogerá información del alumnado sobre claridad de instrucciones, recursos y retroalimentación.
+#### Competencia específica n.º 3
 
-Las decisiones de mejora podrán afectar a secuencia, ejemplos, materiales, tiempos y apoyos; se documentarán y se comprobará que mantienen los referentes curriculares. La revisión final del departamento sintetizará resultados y ajustes para el curso siguiente.
+Diseñar, configurar y administrar redes informáticas seguras para pequeños grupos de trabajo.
 
-**Antes de su adopción:** concretar la adecuación al centro y grupo, los pesos que se comunicarán, el criterio operativo de redondeo y la incorporación de las calificaciones de recuperación. El presente documento es una propuesta de materia integrada en la propuesta del departamento.
+*Descriptores operativos del perfil de salida: STEM, CD, CE, CPSAA. Propuesta del departamento: STEM1, STEM3, CD3, CD4, CPSAA5, CE3.*
 
-Referencia sobre la expresión de calificaciones en Bachillerato: [Real Decreto 243/2022, artículo 30.2](https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521#a3-2).
+**Criterios de evaluación**
+
+- **3.1** Diseñar redes informáticas para pequeños grupos de trabajo evaluando las diferentes alternativas y seleccionando la más adecuada según su propósito.
+- **3.2** Administrar redes informáticas para pequeños grupos de trabajo.
+- **3.3** Identificar incidencias en redes informáticas para pequeños grupos de trabajo y proponer soluciones razonadas de manera crítica.
+
+**Saberes básicos**
+
+
+#### Bloque 3. Redes
+
+
+- Modelos y protocolos de comunicación.
+- Direccionamiento físico y lógico.
+- Diseño, instalación y configuración de redes. Simuladores.
+- Seguridad en redes cableadas e inalámbricas. Cifrado y encriptación.
+- Configuración y administración de enrutadores.
+- Interconexión de sistemas e Internet de las cosas.
+- Herramientas de monitorización y gestión de redes.
+- Detección y solución de problemas en redes.
+- Estrategias para la prevención de problemas técnicos.
+- Documentación técnica del diseño y explotación de una red.
+
+#### Competencia específica n.º 4
+
+Aprovechar y utilizar de manera eficiente sistemas de información conectados en red para pequeños grupos de trabajo.
+
+*Descriptores operativos del perfil de salida: CD, STEM, CPSAA, CE. Propuesta del departamento: CD3, CD4, CD5, STEM3, CPSAA3.2, CE1.*
+
+**Criterios de evaluación**
+
+- **4.1** Configurar el servicio de uso compartido de almacenamiento y asignar privilegios de acceso al sistema de ficheros compartido, para pequeños grupos de trabajo.
+- **4.2** Instalar y configurar un servidor web local de manera segura.
+- **4.3** Instalar, configurar y añadir complementos a un gestor de contenidos.
+- **4.4** Instalar, configurar y utilizar un servidor de bases de datos en red y herramientas de gestión en red.
+- **4.5** Desplegar un servidor de correo electrónico para pequeños grupos de trabajo.
+
+**Saberes básicos**
+
+
+#### Bloque 4. Servicios en red
+
+
+- Espacio compartido de disco en una red.
+- Instalación y configuración básica de un servidor web.
+- Personalización del servidor web.
+- Configuración e instalación de complementos de un gestor de contenidos.
+- Servidores web y sistemas gestores de contenidos como herramientas de publicación y colaboración en línea respetuosas.
+- Instalación y configuración de un gestor de bases de datos en red.
+- Uso y mantenimiento de bases de datos.
+- Servidor de correo electrónico. Protocolos de intercambio de mensajes.
+- Certificado y firma digital.
+- Gestión de la identidad digital. La huella digital.
+- Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital.
+- La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+
+#### Competencia específica n.º 5
+
+Ejercer una ciudadanía digital crítica, responsable y solidaria frente a los principales retos de una sociedad digitalizada.
+
+*Descriptores operativos del perfil de salida: CD, CCL, CPSAA, CC, CE. Propuesta del departamento: CCL3, CD1, CD3, CD4, CPSAA3.2, CPSAA4, CC1, CC3, CE2.*
+
+**Criterios de evaluación**
+
+- **5.1** Integrar recursos digitales de manera autónoma y gestionar el entorno personal de aprendizaje para favorecer el aprendizaje permanente.
+- **5.2** Crear documentación técnica asociada al desarrollo del software o al uso seguro y sostenible de los sistemas informáticos, redes y servicios y difundirla eficientemente.
+- **5.3** Gestionar situaciones de incertidumbre en el diseño y explotación de sistemas, redes y servicios y en el desarrollo del software, creando estructuras de trabajo colaborativo y asumiendo proactivamente responsabilidades.
+- **5.4** Diseñar, utilizar y mantener estrategias de seguridad en dispositivos digitales, redes informáticas y servicios en red, salvaguardando los equipos y la información que contienen, valorando el bienestar personal y colectivo.
+
+**Saberes básicos**
+
+- Competencia integradora: moviliza los saberes de los cuatro bloques.
+
+### 1.1.2 Valoración general del progreso del alumnado
+
+#### Instrumentos de recogida de información
+
+- Evaluación inicial (Actividad inicial en la web del curso) para ajustar el punto de partida, sin solicitar datos personales ni contraseñas.
+- Rúbricas analíticas publicadas en cada actividad, vinculadas a los criterios de evaluación (instrumento principal).
+- Registro de observación sistemática del desempeño en las prácticas (cuaderno digital del profesor).
+- Análisis de productos entregados en Aules: documentos, archivos de proyecto, código, capturas y memorias técnicas.
+- Cuestionarios en Aules y pruebas prácticas en ordenador cuando el profesor lo determine.
+- Comprobación individual oral o práctica (explicar, modificar o depurar el propio trabajo) y autoevaluación/coevaluación con guía.
+
+
+#### Evidencias relevantes
+
+
+- Servicios desplegados y funcionando (servidor web, CMS, contenedores, bases de datos, correo, almacenamiento compartido) con su configuración explicada.
+- Diseños y simulaciones de red con direccionamiento correcto y resolución razonada de incidencias.
+- Aplicaciones con código propio, pruebas, control de versiones y documentación técnica.
+- Memorias técnicas, defensas individuales y uso declarado y crítico de la IA.
+- Modelo de registro: cuaderno digital del profesor (hoja de cálculo por criterio de evaluación y actividad) y calificaciones en Aules.
+
+#### Criterios de calificación cualitativa y cuantitativa
+
+
+#### Calificación cuantitativa
+
+
+- El curso se organiza en tres trimestres. La nota de cada trimestre es la media ponderada de las actividades evaluables realizadas en él: N = Σ(nota de actividad × peso) / Σ pesos. Cada actividad se califica de 0 a 10 mediante su rúbrica, referida a los criterios de evaluación vinculados.
+- Las pruebas o exámenes cuentan como una actividad más con la ponderación que se comunique (normalmente superior a la de otras actividades). Los pesos se publican en cada actividad antes de su realización.
+- La nota final es la media de los tres trimestres; si el volumen de trabajo de un trimestre lo justifica, se aplicará y comunicará una ponderación distinta.
+- La entrega fuera de plazo sin justificación se recoge en la rúbrica de cada actividad según lo publicado en ella.
+
+
+#### Calificación cualitativa
+
+
+- Calificación numérica de 0 a 10 sin decimales; se considera superada con 5 o más.
+- Las rúbricas describen niveles de logro (corrección, comprensión, autonomía, comprobación y calidad de la explicación), de modo que el alumnado sepa qué debe mejorar. El redondeo lo decide el profesor a partir de las evidencias de trabajo registradas.
+
+
+#### Autoría, copia y uso de IA
+
+
+- La copia o el plagio acreditados se califican con 0 en la actividad, tanto para quien copia como para quien lo permite. El uso de IA no autorizado expresamente se califica con 0 en la actividad. No se presume copia solo por el estilo o por un detector: se contrasta con el proceso, las evidencias y la explicación del alumnado.
+
+
+#### Recuperación
+
+
+- Los temas no superados se recuperan, a criterio del profesor, mediante la entrega de las actividades no superadas (corregidas o rehechas) o una prueba práctica en ordenador, con fecha y contenidos comunicados por Aules.
+- En 2.º de Bachillerato la evaluación final ordinaria se ajusta al calendario de final de curso de 2.º; habrá una prueba extraordinaria práctica de los aprendizajes no superados.
+
+## Medidas de respuesta educativa para la inclusión
+
+Medidas de nivel I y II (Decreto 104/2018 y Orden 20/2019), planificadas con el Diseño Universal para el Aprendizaje (DUA) y coordinadas con el equipo docente y el departamento de orientación:
+
+- **Representación:** apuntes visuales en la web con capturas, vídeos y diagramas; vocabulario técnico anticipado; tipografía legible y lectura apoyada (lector de pantalla, dictado por voz).
+- **Acción y expresión:** guías paso a paso, listas de comprobación por hitos, plantillas de partida y posibilidad de explicar el trabajo por escrito, oralmente o mediante demostración, manteniendo los requisitos técnicos esenciales.
+- **Implicación:** retos graduados con ampliaciones opcionales, metas explícitas, retroalimentación frecuente y temas cercanos a sus intereses.
+- **Atención y funciones ejecutivas (TDAH):** tareas fragmentadas, tiempos visibles, pausas activas, ubicación cerca del profesor y supervisión de agenda/entregas en Aules.
+- **Dislexia / DEA y acceso lingüístico:** más tiempo en cuestionarios, enunciados breves, glosarios y apoyo en castellano/valenciano; la ortografía no penaliza salvo que sea objeto de evaluación.
+- **Altas capacidades:** retos de ampliación y profundización (nuevas funcionalidades, niveles extra, mentoría entre iguales).
+- **Participación y convivencia:** roles rotativos, normas de aula, refuerzo positivo y estrategias para pedir ayuda; no se asignan de forma permanente tareas secundarias a nadie.
+- **Brecha digital:** todo el trabajo puede completarse con los equipos del aula y en horario lectivo; se priorizan herramientas libres y gratuitas.
+- **Respuesta individualizada:** las adaptaciones de acceso o los planes de actuación personalizados (PAP) se concretan con orientación y se revisan en cada sesión de evaluación.

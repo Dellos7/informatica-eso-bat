@@ -1,342 +1,394 @@
-# Programación de Aula de Digitalización, 4ºESO, 2026-27
+# Programación de aula · Digitalización · 4.º ESO · 2026-2027
+
+> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **13/12/2026**: SA 1 impartida; SA 2 en curso (Actividad 1 de Writer terminada, comenzando la Actividad 2 de Calc); SA 3 a 6 previstas.
+{: .alert-info}
+
+**Materia:** Digitalización · **Nivel:** 4.º ESO · **Grupo:** Grupos de 4.º ESO con la materia de opción · **Propuesta pedagógica:** [4eso_digitalizacion_propuesta-pedagogica-departamento.md](4eso_digitalizacion_propuesta-pedagogica-departamento.md)
 
 ## Distribución temporal
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :---: | :---: |
-| SdA 1: Sistemas operativos y virtualización | 12 | 1º |
-| SdA 2: Documentos digitales: creación, cálculo y automatización | 15 | 1º |
-| SdA 3: Equipos y redes domésticas: diseño y administración simulada | 12 | 1º |
-| SdA 4: El código oculto: Representación digital de la información | 12 | 2º |
-| SdA 5: Escudo Digital: Seguridad, privacidad y bienestar en la red | 12 | 2º |
-| SdA 6: Inteligencia Artificial: De consumidores a creadores éticos | 15 | 2º |
-| SdA 7: Game Dev Lab: Programación de videojuegos con GDevelop | 15 | 3º |
-| SdA 8: Ciberciudadanía: Trámites, derechos y activismo digital | 12 | 3º |
-| **TOTAL** | **105** | |
+| SA | Título | Sesiones | Periodo | Estado |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Sistemas operativos: de LliureX y la virtualización a la terminal y los scripts | 30 | Septiembre - noviembre 2026 | Impartida (1.er trimestre) |
+| 2 | Documentos digitales: creación, cálculo y automatización | 18 | Noviembre 2026 - enero 2027 | En curso: comenzando la Actividad 2 (diciembre 2026) |
+| 3 | Equipos y redes domésticas: diseño, montaje y administración | 15 | Enero - febrero 2027 | Prevista (materiales iniciados) |
+| 4 | Escudo digital: seguridad, privacidad y bienestar | 12 | Marzo 2027 | Prevista |
+| 5 | Creamos y publicamos en la web: HTML, CSS y programación | 14 | Abril - mayo 2027 | Prevista (material HTML disponible) |
+| 6 | Ciudadanía digital crítica: administración, comercio, IA y activismo | 12 | Mayo - junio 2027 | Prevista |
+| | **Total** | **101** | | |
 
-## SITUACIÓN DE APRENDIZAJE 1: Sistemas operativos y virtualización
+Materia de opción de 3 h semanales (≈ 100-102 sesiones de 55 min, del 9/9/2026 al 18/6/2027). La SA 1 incluye la actividad inicial; la previsión del resto deja un pequeño margen para festivos y evaluaciones.
 
-**Contexto:**
+## Situación de aprendizaje 1: Sistemas operativos: de LliureX y la virtualización a la terminal y los scripts
 
-| Personal | Educativo | Social | Profesional |
-| :--- | :--- | :--- | :--- |
-| El alumnado personaliza sus entornos para mejorar su flujo de trabajo. | Uso de herramientas de virtualización para probar diferentes entornos sin riesgo. | Entender el impacto de los diferentes sistemas operativos en el mercado global. | Conocimiento técnico sobre administración de sistemas y entornos virtuales. |
-
-**Descripción / Justificación:**
-El alumnado organiza su espacio de trabajo en LliureX, documenta características del equipo y crea un mapa conceptual. Instala y compara Windows XP, Linux Lite y Windows 11 en máquinas virtuales, instala aplicaciones de uso habitual y resuelve incidencias de instalación mediante procedimientos adecuados al entorno del aula. Consolida después la gestión de archivos utilizando la terminal. Las tres instalaciones se mantienen; la distribución de sesiones incluye las comprobaciones y la documentación del proceso.
-
-**Relación con los retos del s.XXI y los ODS:**
-Contribuye a la capacitación técnica y la adaptabilidad en entornos cambiantes. Se vincula con el ODS 4 (Educación de calidad) y el ODS 9 (Industria, innovación e infraestructura).
-
-**Competencias Específicas y Criterios de Evaluación vinculados:**
-
-- **Competencia Específica 1:** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
-  - Criterios de evaluación: 1.4
-- **Competencia Específica 2:** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
-  - Criterios de evaluación: 2.1, 2.2
-- **Competencia Específica 5:** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
-  - Criterios de evaluación: 5.1, 5.4
-
-**Saberes Básicos:**
-
-- **Bloque Dispositivos digitales, sistemas operativos y de comunicación:** Sistemas operativos comunes para ordenadores personales y dispositivos móviles. Instalación, configuración, actualización y desinstalación de aplicaciones. Estrategias para la prevención de problemas técnicos.
-- **Bloque Digitalización del entorno personal de aprendizaje:** Organización de la información en el almacenamiento secundario y en red. Operaciones básicas con archivos y carpetas. Creación de contenidos digitales con herramientas ofimáticas, multimedia y de desarrollo web (mapas conceptuales). Tipos de software: el software libre y el software de propiedad. Licencias de software. Inteligencia artificial en aplicaciones informáticas.
-
-**Organización:**
-
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
-| :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Exploración de LliureX, características del equipo, organización de archivos y clasificación de extensiones. Documento de Writer y mapa conceptual de sistemas operativos en Freeplane (.mm e imagen), mediante organización y revisión de conceptos. Entrega del conjunto comprimido. | Aula de informática | 3 sesiones de 55 minutos | LliureX, LibreOffice Writer, Freeplane, ChatGPT. | **Dislexia:** Fichas visuales para extensión de archivos. **Apoyo individualizado:** Plantilla XML para importar mapa mental. **Idioma:** Glosario visual de tipos de archivo. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** Instalación de Windows XP, Linux Lite y Windows 11 en VirtualBox, con aplicaciones ofimáticas y de uso educativo (SuperTuxKart en Linux Lite y LibreOffice en Windows 11). Resolver y documentar incidencias de instalación mediante procedimientos adecuados al entorno del aula. Capturas de las tres instalaciones y comparación personal de recursos y resultados en Writer. | Aula de informática | 6 sesiones de 55 minutos | VirtualBox, imágenes ISO (Win XP, Linux Lite, Win 11), ChatGPT. | **Dislexia:** Guía visual paso a paso de configuración de máquinas. **Apoyo individualizado:** Reducción de las especificaciones a comparar. **Idioma:** Glosario de términos de instalación en inglés/español. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Gestión de archivos exclusivamente desde la terminal: creación de árboles de directorios, organización del material de recetas, compresión y comprobación. Entrega de las capturas y del archivo recetas.zip. | Aula de informática | 3 sesiones de 55 minutos | Terminal bash de LliureX/Linux Lite, archivos de comida comprimidos. | **Dislexia:** Lista gráfica de equivalencias de comandos bash principales. **Apoyo individualizado:** Checklists ordenados del proceso en consola. **Idioma:** Diagrama visual de la estructura final deseada. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
-
-## SITUACIÓN DE APRENDIZAJE 2: Documentos digitales: creación, cálculo y automatización
+**Estado:** Impartida (1.er trimestre) · **Periodo:** Septiembre - noviembre 2026 · **Sesiones:** 30
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Organización de proyectos personales y académicos mediante herramientas digitales. | Uso de hojas de cálculo para el análisis de datos de interés del alumnado. | Creación de documentos comprensibles y respetuosos con los derechos de autor. | Competencia en ofimática avanzada necesaria en cualquier sector laboral. |
+| Organiza y personaliza su entorno y prueba sistemas sin riesgo mediante máquinas virtuales. | Domina el sistema de archivos y la línea de comandos para trabajar de forma eficiente. | Conoce la diversidad de sistemas operativos y el valor del software libre (LliureX, Linux). | Se inicia en tareas de administración de sistemas: virtualización, acceso remoto seguro y automatización. |
 
 **Descripción / Justificación:**
-El alumnado elabora un documento sobre la evolución del almacenamiento, un presupuesto de componentes informáticos y un lote de entradas personalizadas para un festival ficticio. Son prácticas individuales de creación y organización de información; la entrega en Aules no se considera por sí sola evidencia de trabajo colaborativo o publicación interactiva.
 
-**Relación con los retos del s.XXI y los ODS:**
-Mejora de la alfabetización informacional. ODS 4 (Educación de calidad).
+Tras la actividad inicial, el alumnado explora LliureX y su sistema de archivos (características del equipo, extensiones, mapa mental de sistemas operativos), instala y configura sistemas en VirtualBox, gestiona archivos desde la terminal bash, se conecta a otro equipo con SSH y transfiere archivos con SCP, y automatiza tareas con scripts bash (variables, condicionales, bucles y lectura de ficheros).
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: documentación de cada práctica con capturas, máquinas virtuales operativas, archivos comprimidos generados desde terminal y scripts comentados.
 
-- **Competencia Específica 2:** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
-  - Criterios de evaluación: 2.1, 2.2, 2.3
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 4 y ODS 9: capacitación técnica y adaptabilidad.
 
-- **Bloque Digitalización del entorno personal de aprendizaje:**
-  - **Organización del entorno de trabajo digital:** Organización de la información en el almacenamiento secundario y en red. Operaciones básicas con archivos y carpetas.
-  - **Creación de contenidos digitales:** Creación de contenidos digitales con herramientas ofimáticas (procesadores de texto y hojas de cálculo), multimedia y de desarrollo web. Estética y formato en documentos y hojas de cálculo.
-  - **Autoría y revisión:** Selección de recursos, respeto de sus condiciones de uso y comprobación de la información incorporada.
+ODS 12: reutilización de equipos con sistemas ligeros y software libre.
+
+Reto del s. XXI: soberanía tecnológica y uso consciente del software.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
+- **CE2.** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
+- **CE3.** Mostrar hábitos que fomenten el bienestar en entornos digitales aplicando medidas preventivas y correctivas para proteger dispositivos, datos personales y la propia salud.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
+  - **1.4** Instalar, utilizar y mantener sistemas operativos y aplicaciones, configurando sus características en función de las necesidades personales.
+  - **2.2** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales de manera autónoma.
+  - **2.4** Programar aplicaciones sencillas multiplataforma de manera creativa, de forma individual o colectiva, respetando los derechos de autoría y las licencias de uso.
+  - **3.1** Diseñar, utilizar y mantener estrategias básicas de seguridad en dispositivos digitales y redes de comunicación, salvaguardando los equipos y la información que contienen.
+  - **5.1** Gestionar situaciones de incertidumbre en entornos digitales con una actitud positiva, y afrontarlas utilizando el conocimiento adquirido y sintiéndose competente.
+  - **5.4** Resolver problemas técnicos sencillos analizando componentes y funciones de los dispositivos digitales, evaluando las soluciones de manera crítica y reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 1. Sistemas operativos:** Sistemas operativos comunes para ordenadores personales y dispositivos móviles; Instalación, configuración, actualización y desinstalación de aplicaciones.
+- **Bloque 1. Resolución de problemas:** Estrategias para la prevención de problemas técnicos; Detección y solución de problemas en equipos informáticos y redes.
+- **Bloque 2. Organización del entorno de trabajo digital:** Organización de la información en el almacenamiento secundario y en red; Operaciones básicas con archivos y carpetas; Personalización del entorno de trabajo.
+- **Bloque 2. Programación de aplicaciones:** Algoritmos y entornos de desarrollo de software.
+- **Bloque 3. Seguridad en el uso de dispositivos y datos:** Uso seguro de dispositivos y datos. Herramientas de seguridad.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Writer: documento sobre la evolución de los dispositivos de almacenamiento con portada, estilos, secciones, columnas, tablas, imágenes, encabezados y pies. Se conservan los archivos parciales solicitados y la entrega final en ODT y PDF. | Aula de informática | 6 sesiones de 55 minutos | LliureX, LibreOffice Writer, guías de estilo de documentos. | **Dislexia:** Guía visual de atajos de teclado y tipografía accesible (OpenDyslexic). <br>**Apoyo individualizado:** Plantillas semiestructuradas con los elementos clave ya dispuestos. <br>**Idioma:** Glosario de términos de edición de texto y formato. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** Calc: presupuesto de diez componentes, categorías, IVA y descuento; referencias relativas y absolutas, funciones, formato condicional, tablas dinámicas y gráficos. Entrega del libro ODS y la exportación PDF previstos. | Aula de informática | 5 sesiones de 55 minutos | LliureX, LibreOffice Calc, conjuntos de datos de prueba. | **Dislexia:** Hojas de cálculo con códigos de color para delimitar áreas de entrada de datos y fórmulas. <br>**Apoyo individualizado:** Fórmulas guiadas paso a paso y conjuntos de datos reducidos. <br>**Idioma:** Vídeo-tutoriales de las funciones matemáticas con traducción/subtítulos. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Combinación de correspondencia: hoja de diez participantes ficticios y plantilla de entrada de festival en Writer, con campos y condiciones según categoría y edad. Comprobación del lote de diez entradas; entrega de ODS, plantilla ODT y PDF combinado. | Aula de informática | 4 sesiones de 55 minutos | LliureX, LibreOffice Writer y Calc, base de datos simulada. | **Dislexia:** Checklist visual interactivo con los pasos secuenciales de la combinación. <br>**Apoyo individualizado:** Base de datos simplificada con campos mínimos para pruebas rápidas. <br>**Idioma:** Plantillas pre-etiquetadas con iconos en los campos de combinación. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
+| **Actividad inicial y Actividad 1. Conociendo LliureX y el sistema de archivos.** Características del equipo, organización de archivos y extensiones; documento en Writer y mapa conceptual de sistemas operativos. | Aula de informática (puesto individual) | 1 + 4 sesiones | LliureX, Writer, Freeplane, Aules. | **Representación:** mapa mental de SO como modelo.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Máquinas virtuales en VirtualBox.** Creación y configuración de máquinas virtuales, instalación de sistemas y aplicaciones y resolución documentada de incidencias. | Aula de informática (puesto individual) | 7 sesiones | VirtualBox, imágenes ISO. | **TDAH:** lista de comprobación por fases de instalación.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Uso básico de la terminal en Linux (bash).** Árboles de directorios, copiar, mover, permisos básicos y compresión exclusivamente desde terminal (descarga con wget de fotos_animales.zip). | Aula de informática (puesto individual) | 5 sesiones | Terminal bash, apuntes de comandos Linux. | **Dislexia/DEA:** chuleta de comandos con ejemplos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Uso de SSH y SCP en Linux.** Conexión remota segura a otro equipo del aula y transferencia de archivos; buenas prácticas de seguridad. | Aula de informática (parejas) | 4 sesiones | OpenSSH, red del aula. | **Apoyo:** trabajo por parejas con IP y usuario preparados.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 5. Creación de scripts en Bash.** Variables, lectura de datos, condicionales y bucles para automatizar tareas. | Aula de informática (puesto individual) | 5 sesiones | Terminal bash, editor de texto. | **Representación:** plantillas de script comentadas.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 6. Scripts que leen ficheros.** Procesar ficheros de texto línea a línea para generar informes o estructuras de carpetas. | Aula de informática (puesto individual) | 4 sesiones | Terminal bash, ficheros de ejemplo. | **Altas capacidades:** retos de ampliación con funciones.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 3: Equipos y redes domésticas: diseño y administración simulada
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Comprobación práctica en el equipo (máquinas virtuales, conexión SSH, ejecución de scripts).
+- Memoria técnica con capturas de cada práctica.
+
+## Situación de aprendizaje 2: Documentos digitales: creación, cálculo y automatización
+
+**Estado:** En curso: comenzando la Actividad 2 (diciembre 2026) · **Periodo:** Noviembre 2026 - enero 2027 · **Sesiones:** 18
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Capacidad para elegir y configurar su propio equipo informático. | Conocimiento de la base física de las tecnologías que utilizan. | Conciencia sobre la sostenibilidad y obsolescencia programada. | Fundamentos de arquitectura de computadores para soporte técnico. |
+| Controla gastos y presupuestos y presenta trabajos con acabado profesional. | Maqueta informes con estilos y analiza datos con hojas de cálculo. | Respeta la autoría y las licencias de los recursos que integra en sus documentos. | Automatiza tareas documentales (combinación de correspondencia), una competencia muy demandada. |
 
 **Descripción / Justificación:**
-Diseño de un ordenador ajustado a unas necesidades y una red doméstica sencilla mediante simulación. Se razonan compatibilidad, presupuesto y sostenibilidad; se conectan los componentes y se comprueba el funcionamiento. En parejas se diseña la red, se configura el acceso de un dispositivo móvil simulado y se resuelven incidencias básicas, distribuyendo y revisando las tareas.
 
-**Relación con los retos del s.XXI y los ODS:**
-Fomento del consumo responsable y la sostenibilidad tecnológica. ODS 12 (Producción y consumo responsables).
+Tres bloques prácticos con LibreOffice: maquetación de un informe estructurado con estilos, secciones, columnas, tablas, imágenes, encabezados y pies y exportación a PDF (Writer); presupuesto automatizado con referencias relativas y absolutas, funciones, formato condicional, tablas dinámicas y gráficos (Calc); y generación automática de pases personalizados para un festival conectando una hoja de datos ficticios con una plantilla (combinación de correspondencia).
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: informe ODT/PDF, libro de Calc con presupuesto y gráficos, y lote de pases generados automáticamente.
 
-- **Competencia Específica 1:** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
-  - Criterios de evaluación: 1.1, 1.2, 1.3, 1.5, 1.6
-- **Competencia Específica 5:** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
-  - Criterios de evaluación: 5.2, 5.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 8 (trabajo decente y crecimiento económico): competencias digitales para la empleabilidad.
 
-- **Dispositivos digitales, sistemas operativos y de comunicación:** Componentes, compatibilidad y selección de un ordenador; montaje simulado, sostenibilidad y consumo responsable. Diseño de redes domésticas cableadas e inalámbricas, router, dispositivos móviles, acceso seguro, administración y diagnóstico básico.
+ODS 12: consumo responsable en la elaboración de presupuestos.
+
+Reto del s. XXI: gestión eficiente de la información.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
+  - **2.1** Buscar y seleccionar información en función de sus necesidades a partir de diversas fuentes con sentido crítico, contrastando su veracidad, haciendo uso de las herramientas del entorno personal de aprendizaje y siguiendo las normas básicas de seguridad en la red.
+  - **2.2** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales de manera autónoma.
+  - **2.3** Crear, integrar y editar contenidos digitales con sentido estético de manera individual o colectiva, seleccionando las herramientas más apropiadas para generar nuevo conocimiento y contenidos digitales de manera creativa, y respetando los derechos de autoría.
+  - **5.2** Desarrollar proyectos de digitalización en el entorno cotidiano con iniciativa, analizando las situaciones desde diferentes puntos de vista y proponiendo soluciones creativas.
+
+**Saberes básicos:**
+
+- **Bloque 2. Búsqueda y selección de información:** Selección de información en medios digitales contrastando su veracidad; Propiedad intelectual. Tipos de derechos, duración, límites a los derechos de autoría y licencias de distribución y explotación.
+- **Bloque 2. Organización del entorno de trabajo digital:** Organización de la información en el almacenamiento secundario y en red.
+- **Bloque 2. Creación de contenidos digitales:** Estética y lenguaje audiovisual; Creación de contenidos digitales con herramientas ofimáticas, multimedia y de desarrollo web; Derechos de autoría en las aplicaciones. Software libre y software propietario. Licencias de software.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Presupuesto de un equipo: selección razonada de componentes compatibles para una necesidad, considerando consumo, reparación y reutilización. | Aula de informática | 3 sesiones de 55 minutos | Catálogos y simulador de hardware | **Dislexia:** Fichas visuales de componentes (foto vs nombre). **Apoyo individualizado:** Selección guiada de componentes compatibles. **Idioma:** Diccionario visual de hardware. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** Montaje simulado y diagnóstico de una incompatibilidad; comprobación del equipo elegido. | Aula de informática | 3 sesiones de 55 minutos | Simulador de hardware y ficha de comprobación | **Dislexia:** Vídeos guía sin audio o con subtítulos. **Apoyo individualizado:** Asistencia directa del profesor en el orden de montaje. **Idioma:** Subtítulos en el idioma materno si es posible. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Red doméstica en parejas: esquema, conexiones, configuración simulada de Wi-Fi seguro y acceso de un dispositivo móvil; comprobación y resolución de un fallo sencillo. Informe breve con las decisiones y reparto de tareas. | Aula de informática | 6 sesiones de 55 minutos | Simulador de redes, esquemas y configuraciones de ejemplo | **DUA (representación):** Esquema de dispositivos y conexiones con iconos. **TDAH / funciones ejecutivas:** Configuración dividida en conexión, acceso y comprobación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a red doméstica. **DUA (acción, expresión e implicación):** Tabla de direcciones parcialmente completada y glosario de red, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Creación de documentos con LibreOffice Writer (impartida).** Informe sobre la evolución de los dispositivos de almacenamiento con portada, estilos, secciones, columnas, tablas, imágenes, encabezados y pies; entrega ODT y PDF con validador de entregas. | Aula de informática (puesto individual) | 7 sesiones | LibreOffice Writer, validador de entregas de la web. | **Dislexia/DEA:** guía visual de estilos.<br>**TDAH:** archivos parciales por hitos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Gestión de datos y presupuestos con LibreOffice Calc (en curso).** Presupuesto de componentes con categorías, IVA y descuento; referencias relativas y absolutas, funciones, formato condicional, tablas dinámicas y gráficos; exportación a PDF. | Aula de informática (puesto individual) | 7 sesiones | LibreOffice Calc. | **Representación:** celdas a completar resaltadas y fórmulas modelo.<br>**Altas capacidades:** funciones condicionales anidadas.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Automatización de documentos: pases oficiales de festival.** Hoja de participantes ficticios y plantilla de pase en Writer con campos y condiciones según categoría y edad; comprobación del lote generado. | Aula de informática (puesto individual) | 4 sesiones | Writer y Calc (combinación de correspondencia). | **Apoyo:** plantilla parcialmente preparada.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 4: El código oculto: Representación digital de la información
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Validador de entregas y comprobación del uso real de estilos, fórmulas y campos (no solo del aspecto final).
+
+## Situación de aprendizaje 3: Equipos y redes domésticas: diseño, montaje y administración
+
+**Estado:** Prevista (materiales iniciados) · **Periodo:** Enero - febrero 2027 · **Sesiones:** 15
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Entender cómo se almacenan sus fotos y vídeos. | Base matemática para la informática y la lógica de programación. | Comprender la magnitud de los datos en la sociedad actual. | Conocimientos básicos de telecomunicaciones y almacenamiento de datos. |
+| Sabe elegir y presupuestar un equipo y configurar con seguridad la red de su casa. | Comprende cómo se representan los datos y cómo interactúan los componentes de un ordenador. | Valora la reparación, la reutilización y el consumo responsable frente a la obsolescencia. | Simula tareas de técnico de sistemas y redes: presupuestos, montaje y diagnóstico. |
 
 **Descripción / Justificación:**
-Se aborda el funcionamiento interno de la información. El alumnado aprenderá a convertir datos entre sistemas numéricos (binario, decimal, hexadecimal) y a comprender las unidades de medida (bits, bytes y sus múltiplos), aplicando este conocimiento a la calidad y tamaño de imágenes. Se distingue la representación de datos del cifrado con clave; los ejercicios numéricos apoyan la creación de contenidos, sin atribuirles por sí solos el diseño de ordenadores.
 
-**Relación con los retos del s.XXI y los ODS:**
-Alfabetización científica y técnica. ODS 9 (Industria, innovación e infraestructura).
+Partiendo del encargo de un cliente, el alumnado estudia la representación digital de la información y las unidades de medida, diseña y presupuesta un ordenador compatible y sostenible, lo monta en un simulador y diagnostica incidencias; después diseña en parejas una red doméstica con dispositivos IoT, la configura en un simulador (direccionamiento, Wi-Fi seguro, DHCP) y resuelve fallos sencillos.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: informe de configuración y presupuesto del equipo, montaje simulado y esquema y simulación de la red doméstica con informe de decisiones.
 
-- **Competencia Específica 2:** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
-  - Criterios de evaluación: 2.3
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 12 (producción y consumo responsables): reparación, reutilización y residuos electrónicos.
 
-- **Bloque Dispositivos digitales, sistemas operativos y de comunicación:** La representación digital de la información. Unidades de medida.
-- **Bloque Digitalización del entorno personal de aprendizaje:** Estética y lenguaje audiovisual.
+ODS 9: infraestructuras digitales y conectividad.
+
+Reto del s. XXI: brecha digital de acceso.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
+  - **1.1** Diseñar ordenadores personales tomando decisiones razonadas sobre la base de sus requisitos, así como la sostenibilidad y el consumo responsable.
+  - **1.2** Diseñar redes domésticas aplicando los conocimientos y procesos asociados a sistemas de comunicaciones cableados e inalámbricos.
+  - **1.3** Conectar componentes de sistemas informáticos y redes domésticas, utilizando dispositivos físicos o simuladores.
+  - **1.5** Administrar dispositivos móviles y redes domésticas de manera segura y sostenible, según el uso al que están destinados.
+  - **1.6** Participar en equipos de trabajo para diseñar, administrar y utilizar equipos y redes de comunicación, respetando los roles asignados y las aportaciones del resto de integrantes del grupo.
+  - **5.3** Asumir proactivamente responsabilidades en el marco de un grupo de trabajo para abordar desafíos concretos propios de una sociedad digitalizada y conseguir metas conjuntas.
+  - **5.4** Resolver problemas técnicos sencillos analizando componentes y funciones de los dispositivos digitales, evaluando las soluciones de manera crítica y reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 1. Arquitectura de ordenadores:** Representación digital de la información. Unidades de medida; Diseño de un ordenador personal. Elementos, componentes físicos y sus características; Criterios de selección de los componentes de un ordenador personal. Montaje de ordenadores personales. Simuladores de hardware. Configuración de componentes; Actitud crítica y razonada en la utilización de equipos informáticos. Consumo responsable. Sostenibilidad; Interacción de los componentes del equipo en su funcionamiento. Prestaciones y rendimiento; Dispositivos móviles. Características básicas.
+- **Bloque 1. Sistemas de comunicación e Internet:** Tipos de redes de ordenadores. Redes cableadas e inalámbricas; Dispositivos de red. Internet de las cosas; Instalación, configuración y mantenimiento de redes personales y domésticas. Simulación de redes.
+- **Bloque 1. Resolución de problemas:** Estrategias para la prevención de problemas técnicos; Herramientas de monitorización; Detección y solución de problemas en equipos informáticos y redes.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Binario por contacto: Juegos de codificación física y lógica. | Aula ordinaria / Informática | 4 sesiones (220 min) | Tarjetas binarias, conversores online. | **Dislexia:** Manipulativos físicos para contar bits. **Apoyo individualizado:** Uso de calculadoras de conversión como apoyo. **Idioma:** Instrucciones visuales altamente iconizadas. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** El peso de mis datos: creación y exportación de una imagen propia con distinta resolución y profundidad de color, cálculo de tamaños y comparación de calidad y espacio ocupado. | Aula de informática | 4 sesiones de 55 minutos | Archivos de diferente calidad (4K, HD, MP3). | **Dislexia:** Tablas de equivalencia bit/byte visuales. **Apoyo individualizado:** Ejercicios de comparación directa (grande/pequeño). **Idioma:** Glosario de términos de magnitud. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Representación, codificación y cifrado: comparar un texto representado en binario y hexadecimal con un cifrado sencillo con clave. Explicar qué cambia en cada caso y por qué hexadecimal no protege un secreto. Preparar un documento visual con ejemplos propios. | Aula de informática | 4 sesiones de 55 minutos | Tablas ASCII, editores hexadecimales. | **DUA (representación):** Tablas amplias de caracteres y ejemplo de mensaje con clave. **TDAH / funciones ejecutivas:** Comparación de un único mensaje antes de ampliar. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a codificación y cifrado. **DUA (acción, expresión e implicación):** Tarjetas de símbolos y explicación oral de la diferencia, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Monta un ordenador para un cliente.** Representación de la información y unidades; selección razonada de componentes compatibles según necesidades, consumo, reparabilidad y reutilización; presupuesto y montaje en simulador con diagnóstico de una incompatibilidad. | Aula de informática (puesto individual) | 7 sesiones | Tiendas en línea y comparadores, simulador de montaje de hardware, Calc. | **Representación:** fichas visuales de componentes y compatibilidades.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Diseña y configura la red de una casa.** En parejas: esquema de la red doméstica (router, punto de acceso, dispositivos IoT), configuración simulada de direcciones, DHCP y Wi-Fi seguro, comprobación de conectividad y monitorización. | Aula de informática (parejas) | 5 sesiones | Simulador de redes (Packet Tracer o similar), plantilla de esquema. | **Convivencia:** roles rotativos de diseñador y configurador.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Técnicos de guardia: diagnóstico de incidencias.** Resolución de fallos preparados en equipos y redes (cable, IP, puerta de enlace, componente) con hoja de diagnóstico y cuestionario de cierre. | Aula de informática (puesto individual) | 3 sesiones | Simuladores, Aules. | **Apoyo:** árbol de decisiones para el diagnóstico.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 5: Escudo Digital: Seguridad, privacidad y bienestar en la red
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Hoja de diagnóstico de incidencias y cuestionario de Aules.
+- Coevaluación del trabajo en parejas.
+
+## Situación de aprendizaje 4: Escudo digital: seguridad, privacidad y bienestar
+
+**Estado:** Prevista · **Periodo:** Marzo 2027 · **Sesiones:** 12
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Autoprotección frente a amenazas y gestión de la propia salud digital. | Uso responsable de las plataformas educativas. | Prevención del ciberacoso y conductas de riesgo en redes. | Cumplimiento de normativas de protección de datos (RGPD). |
+| Protege sus dispositivos, cuentas y datos y cuida su salud física y emocional en la red. | Aplica medidas de seguridad en los espacios virtuales de trabajo del centro. | Actúa ante el ciberacoso y otras situaciones de violencia en la red con empatía. | Conoce las prácticas básicas de ciberseguridad que exige cualquier entorno laboral. |
 
 **Descripción / Justificación:**
-De carácter eminentemente práctico e interactivo, esta unidad enseña al alumnado a configurar la seguridad de sus dispositivos, gestionar su identidad digital y reaccionar ante amenazas. Se enfatiza el bienestar emocional y físico (ergonomía) derivado del uso de la tecnología.
 
-**Relación con los retos del s.XXI y los ODS:**
-Salud y bienestar en entornos virtuales. ODS 3 (Salud y bienestar) y ODS 16 (Paz, justicia e instituciones sólidas).
+El alumnado analiza amenazas (malware, phishing, ingeniería social), aplica herramientas de seguridad (actualizaciones, copias, cifrado, gestores de contraseñas, 2FA), configura la privacidad de perfiles de prueba y gestiona su identidad y huella digital; trabaja la ergonomía, el uso equilibrado de los dispositivos y la reacción ante situaciones de riesgo.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: plan de seguridad personal, retos de escape room superados y campaña de bienestar digital.
 
-- **Competencia Específica 3:** Mostrar hábitos que fomenten el bienestar en entornos digitales, aplicando medidas preventivas y correctivas para proteger dispositivos, datos personales y la propia salud.
-  - Criterios de evaluación: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6
-- **Competencia Específica 4:** Ejercer una ciudadanía digital crítica mediante un uso activo, responsable y ético de los medios digitales, el comercio electrónico y la administración digital en la sociedad de la información.
-  - Criterios de evaluación: 4.1, 4.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 3 (salud y bienestar) y ODS 16 (protección frente a delitos en línea).
 
-- **Bloque Seguridad y bienestar digital:** Uso seguro de dispositivos y datos. Medidas preventivas y correctivas. Gestión de la identidad digital. La privacidad en la red. Bienestar en entornos digitales: ergonomía y salud física. Protección contra violencia y riesgo en la red.
-- **Bloque Ciudadanía digital crítica:** Estrategias para una ciberconvivencia igualitaria. Ética en el uso de datos.
+Reto del s. XXI: ciberseguridad y salud digital.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE3.** Mostrar hábitos que fomenten el bienestar en entornos digitales aplicando medidas preventivas y correctivas para proteger dispositivos, datos personales y la propia salud.
+  - **3.1** Diseñar, utilizar y mantener estrategias básicas de seguridad en dispositivos digitales y redes de comunicación, salvaguardando los equipos y la información que contienen.
+  - **3.2** Proteger los datos personales y la identidad digital, configurando adecuadamente las condiciones de privacidad de las redes sociales y espacios virtuales de trabajo.
+  - **3.3** Adoptar conductas proactivas que protejan a las personas y fomenten relaciones personales respetuosas y enriquecedoras.
+  - **3.4** Identificar y saber reaccionar ante situaciones que representan amenazas a través de dispositivos digitales, eligiendo la mejor solución entre diversas opciones y valorando el bienestar personal y colectivo.
+  - **3.5** Tomar medidas de prevención ante los riesgos derivados del uso continuado de dispositivos digitales.
+  - **3.6** Mostrar empatía hacia los miembros del grupo reconociendo sus aportaciones y estableciendo un diálogo igualitario para resolver conflictos y discrepancias.
+
+**Saberes básicos:**
+
+- **Bloque 3. Seguridad en el uso de dispositivos y datos:** Uso seguro de dispositivos y datos. Herramientas de seguridad; Medidas preventivas y correctivas frente a riesgos, amenazas y ataques a dispositivos; Gestión de la identidad digital. La huella digital; La privacidad en la red. Configuración en redes sociales. Protección de datos personales. Información y consentimiento.
+- **Bloque 3. Bienestar en entornos digitales:** Medidas para proteger la salud física. Ergonomía. Medidas para salvaguardar el bienestar personal; Implicaciones del uso de los dispositivos sobre la salud, la sostenibilidad y el medio ambiente; Protección contra situaciones de violencia y de riesgo en la red; Actitudes para preservar el bienestar digital.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Auditoría de privacidad: Configuración real de perfiles sociales. | Aula de informática | 4 sesiones (220 min) | Dispositivos personales o cuentas de prueba. | **Dislexia:** Checklists visuales de configuración. **Apoyo individualizado:** Guía individualizada de "ajustes seguros". **Idioma:** Traducción de términos técnicos de privacidad. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** Escape Room de Ciberseguridad: Detectando Phishing y ataques. | Aula de informática | 4 sesiones (220 min) | Plataforma de Escape Room digital. | **Dislexia:** Pistas con imágenes y audios. **Apoyo individualizado:** Grupos heterogéneos con roles definidos. **Idioma:** Pistas en lenguaje simplificado. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Taller de ergonomía y desconexión: Diseño de un plan de bienestar. | Aula / Gimnasio | 4 sesiones (220 min) | Apps de control de tiempo, material ergonómico. | **Dislexia:** Elaboración de un póster visual (en lugar de texto). **Apoyo individualizado:** Tareas físicas de postura guiadas. **Idioma:** Demostraciones prácticas (modelado). **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
+| **Actividad 1. Mi plan de seguridad digital.** Contraseñas y frases de paso ficticias, gestor de contraseñas, 2FA, copias de seguridad y configuración de privacidad en cuentas de prueba. | Aula de informática (puesto individual) | 4 sesiones | KeePassXC/Bitwarden, cuentas de prueba, recursos INCIBE. | **Privacidad:** nunca se usan contraseñas ni perfiles reales.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Escape room de ciberseguridad.** En equipos, retos de detección de phishing, malware e ingeniería social con justificación de cada decisión. | Aula de informática (grupos) | 4 sesiones | Escape room digital y simuladores de phishing. | **Convivencia:** grupos heterogéneos con roles.<br>**Dislexia/DEA:** pistas con imágenes.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Bienestar digital y ergonomía.** Análisis de datos ficticios de uso, pautas de ergonomía y desconexión y respuesta ante ciberacoso; campaña breve para el centro. | Aula de informática (puesto individual) | 4 sesiones | Canva o Impress, datos ficticios. | **Implicación:** elección de formato de la campaña.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 6: Inteligencia Artificial: De consumidores a creadores éticos
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Registro de decisiones justificadas en el escape room.
+- Observación del trabajo en equipo y del respeto en los debates.
+
+## Situación de aprendizaje 5: Creamos y publicamos en la web: HTML, CSS y programación
+
+**Estado:** Prevista (material HTML disponible) · **Periodo:** Abril - mayo 2027 · **Sesiones:** 14
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Uso de la IA para la asistencia en tareas diarias y creatividad personal. | Reflexión sobre el uso de la IA en el aprendizaje y el pensamiento crítico. | Debate sobre los sesgos algorítmicos y el impacto de la IA en el empleo. | Conocimiento de herramientas de IA generativa para la productividad profesional. |
+| Diseña su propio sitio web con contenidos de su interés. | Comprende la estructura de una página y programa interactividad sencilla. | Publica contenidos accesibles respetando la autoría y las licencias. | Se inicia en el desarrollo web, uno de los perfiles más demandados. |
 
 **Descripción / Justificación:**
-El alumnado explorará los conceptos básicos de la IA (Machine Learning, Redes Neuronales) mediante herramientas prácticas. Se centrará en el uso ético, la detección de sesgos y el uso de "prompts" eficaces para obtener resultados útiles y veraces.
 
-**Relación con los retos del s.XXI y los ODS:**
-Innovación tecnológica y ética. ODS 9 (Industria, innovación e infraestructura).
+A partir del material de HTML de la materia (estructura básica, listas, enlaces, imágenes), el alumnado crea un pequeño sitio web con HTML y CSS, añade interactividad con JavaScript (o con un entorno de programación por bloques multiplataforma), valida el código, revisa la accesibilidad y lo publica en un servidor o servicio de alojamiento educativo. Se trabaja en pequeños grupos con roles de diseño, producción y publicación.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: sitio web publicado, código validado y ficha de créditos y licencias.
 
-- **Competencia Específica 2:** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
-  - Criterios de evaluación: 2.1, 2.3
-- **Competencia Específica 4:** Ejercer una ciudadanía digital crítica mediante un uso activo, responsable y ético de los medios digitales, el comercio electrónico y la administración digital en la sociedad de la información.
-  - Criterios de evaluación: 4.4, 4.5
-- **Competencia Específica 5:** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
-  - Criterios de evaluación: 5.1, 5.2
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 4 y ODS 10: contenidos accesibles para todas las personas.
 
-- **Bloque Digitalización del entorno personal de aprendizaje:** Inteligencia artificial en aplicaciones informáticas.
-- **Bloque Ciudadanía digital crítica:** Ética en el uso de datos y herramientas digitales. Implicaciones éticas de los datos masivos y la inteligencia artificial. Sesgos algorítmicos e ideológicos.
+Reto del s. XXI: creación responsable de contenidos y propiedad intelectual.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
+  - **2.3** Crear, integrar y editar contenidos digitales con sentido estético de manera individual o colectiva, seleccionando las herramientas más apropiadas para generar nuevo conocimiento y contenidos digitales de manera creativa, y respetando los derechos de autoría.
+  - **2.4** Programar aplicaciones sencillas multiplataforma de manera creativa, de forma individual o colectiva, respetando los derechos de autoría y las licencias de uso.
+  - **2.5** Compartir y publicar información y datos interactuando en espacios virtuales de comunicación y plataformas de aprendizaje colaborativo, adaptándose a diferentes audiencias con una actitud participativa y respetuosa.
+  - **2.6** Participar en equipos de trabajo para favorecer el aprendizaje permanente mediante entornos digitales.
+  - **5.2** Desarrollar proyectos de digitalización en el entorno cotidiano con iniciativa, analizando las situaciones desde diferentes puntos de vista y proponiendo soluciones creativas.
+  - **5.3** Asumir proactivamente responsabilidades en el marco de un grupo de trabajo para abordar desafíos concretos propios de una sociedad digitalizada y conseguir metas conjuntas.
+
+**Saberes básicos:**
+
+- **Bloque 2. Búsqueda y selección de información:** Propiedad intelectual. Tipos de derechos, duración, límites a los derechos de autoría y licencias de distribución y explotación.
+- **Bloque 2. Creación de contenidos digitales:** Estética y lenguaje audiovisual; Creación de contenidos digitales con herramientas ofimáticas, multimedia y de desarrollo web; Derechos de autoría en las aplicaciones. Software libre y software propietario. Licencias de software; Gestión y organización del trabajo en pequeños grupos. Roles en el diseño, producción y publicación.
+- **Bloque 2. Programación de aplicaciones:** Algoritmos y entornos de desarrollo de software; Desarrollo de aplicaciones sencillas para ordenadores personales, dispositivos móviles y web.
+- **Bloque 2. Publicación y difusión responsable en redes:** Publicación multimedia. Publicación web en servidores web y sistemas gestores de contenidos.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Entrenando a mi primera IA: Machine Learning for Kids / Teachable Machine. | Aula de informática | 5 sesiones (275 min) | Cámaras web, Teachable Machine. | **Dislexia:** Uso de etiquetas visuales en el entrenamiento. **Apoyo individualizado:** Entrenamiento guiado con pocos datos. **Idioma:** Interfaz visual intuitiva sin necesidad de mucho texto. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** El arte del prompt: creación y edición de contenido multimedia con herramientas generativas, identificación de recursos y condiciones de uso, y verificación de afirmaciones con otras fuentes. El alumnado explica sus decisiones de edición. | Aula de informática | 5 sesiones (275 min) | ChatGPT, DALL-E, Canva Magic Media. | **Dislexia:** Plantillas de estructura de prompts. **Apoyo individualizado:** Ejemplos de prompts "copiar y ajustar". **Idioma:** Permitir prompts en lengua materna y traducir. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Caza de sesgos: Análisis crítico de resultados generados por IA. | Aula de informática | 5 sesiones (275 min) | Noticias generadas por IA, bases de datos sesgadas. | **Dislexia:** Análisis basado en comparativa de imágenes. **Apoyo individualizado:** Debate dirigido con preguntas cerradas. **Idioma:** Uso de ejemplos culturales diversos. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
+| **Actividad 1. Estructura y contenido con HTML.** Estructura básica, títulos, párrafos, listas, enlaces e imágenes; validación con el validador del W3C (actividades 0-4 del material HTML). | Aula de informática (puesto individual) | 5 sesiones | Editor de código, navegador, validador W3C. | **Representación:** plantilla con la estructura básica.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Diseño con CSS e interactividad.** Hoja de estilos, diseño adaptable y accesibilidad (contraste, texto alternativo); pequeño programa en JavaScript (cuestionario, calculadora o galería). | Aula de informática (puesto individual) | 5 sesiones | Editor de código, navegador. | **Altas capacidades:** funcionalidades JavaScript adicionales.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Publicación y revisión entre iguales.** Publicación del sitio, revisión cruzada con comentarios respetuosos y corrección; ficha de créditos y licencias. | Aula de informática (grupos de 3) | 4 sesiones | Servicio de alojamiento educativo / GitHub Pages, Aules. | **Convivencia:** roles de diseño, producción y publicación.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 7: Game Dev Lab: Programación de videojuegos con GDevelop
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Validación automática del código y comprobación del sitio publicado.
+- Coevaluación con rúbrica y explicación individual de una parte del código.
+
+## Situación de aprendizaje 6: Ciudadanía digital crítica: administración, comercio, IA y activismo
+
+**Estado:** Prevista · **Periodo:** Mayo - junio 2027 · **Sesiones:** 12
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Expresión creativa mediante el diseño de mundos virtuales. | Desarrollo del pensamiento computacional y lógico-matemático. | Trabajo colaborativo en la creación de un producto complejo. | Introducción a la industria del videojuego y desarrollo de software. |
+| Realiza trámites y compras en línea con seguridad y detecta fraudes y bulos. | Analiza con espíritu crítico mensajes, datos y resultados de sistemas de IA. | Participa en iniciativas ciudadanas y valora la brecha digital y la sostenibilidad. | Conoce la identificación digital, la firma electrónica y la administración electrónica. |
 
 **Descripción / Justificación:**
-Utilizando GDevelop (motor basado en eventos sin código complejo de sintaxis pero potente), el alumnado diseñará un videojuego funcional. Aprenderán lógica de programación (condicionales, variables, bucles) y gestión de assets multimedia.
 
-**Relación con los retos del s.XXI y los ODS:**
-Fomento de la creatividad y habilidades STEM. ODS 4 (Educación de calidad).
+Cierre del curso: servicios públicos en línea, certificado y firma digital (simulados), comercio electrónico, medios de pago y criptomonedas con detección de fraudes, educación mediática y verificación de noticias, implicaciones éticas de los datos masivos y la IA (sesgos), obsolescencia, soberanía tecnológica y activismo digital. Culmina con un proyecto de iniciativa ciudadana digital.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: guía de trámites seguros, análisis crítico de mensajes y resultados de IA y campaña de activismo digital.
 
-- **Competencia Específica 2:** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
-  - Criterios de evaluación: 2.3, 2.4, 2.5, 2.6
-- **Competencia Específica 5:** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
-  - Criterios de evaluación: 5.2, 5.3, 5.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 10 (reducción de las desigualdades): brecha digital.
 
-- **Bloque Digitalización del entorno personal de aprendizaje:** Algoritmos y entornos de desarrollo de software. Desarrollo de aplicaciones sencillas. Realidad virtual, aumentada y mixta. Estética y lenguaje audiovisual. Derechos de autor en las aplicaciones.
+ODS 16: instituciones accesibles e información veraz.
+
+ODS 12: obsolescencia y digitalización sostenible.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Buscar, seleccionar y organizar la información en el entorno personal de aprendizaje, y utilizarla para la creación, edición, publicación y difusión de contenidos digitales.
+- **CE4.** Ejercer una ciudadanía digital crítica mediante un uso activo, responsable y ético de los medios digitales, el comercio electrónico y la administración digital en la sociedad de la información.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
+  - **2.1** Buscar y seleccionar información en función de sus necesidades a partir de diversas fuentes con sentido crítico, contrastando su veracidad, haciendo uso de las herramientas del entorno personal de aprendizaje y siguiendo las normas básicas de seguridad en la red.
+  - **4.1** Hacer un uso ético de los datos y de las herramientas digitales, aplicando la etiqueta digital, colaborando y participando activamente en la red.
+  - **4.2** Reconocer las aportaciones de las plataformas digitales en las gestiones administrativas y el comercio electrónico, siendo consciente de la brecha de acceso, uso y aprovechamiento para diversos colectivos.
+  - **4.3** Valorar la importancia de la oportunidad, facilidad y libertad de expresión que suponen los medios digitales y las comunidades virtuales para poder ejercer un activismo ético y responsable.
+  - **4.4** Analizar de manera crítica el mensaje transmitido en medios digitales, teniendo en cuenta su objetividad, ideología, intencionalidad, sesgos y caducidad.
+  - **4.5** Analizar la necesidad y los beneficios globales de un uso y desarrollo ecosocialmente responsable de las tecnologías digitales, teniendo en cuenta criterios de accesibilidad, sostenibilidad e impacto.
+  - **5.2** Desarrollar proyectos de digitalización en el entorno cotidiano con iniciativa, analizando las situaciones desde diferentes puntos de vista y proponiendo soluciones creativas.
+
+**Saberes básicos:**
+
+- **Bloque 2. Programación de aplicaciones:** Inteligencia artificial en aplicaciones informáticas.
+- **Bloque 4. Interactividad en la red:** Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital; La privacidad en la red. Protección de datos personales. Información y consentimiento.
+- **Bloque 4. Educación mediática:** Alfabetización mediática y libertad de expresión; Hábitos, conductas y estrategias comunicativas para el debate crítico en la red; Herramientas para detectar noticias falsas y engaños.
+- **Bloque 4. Gestiones administrativas:** Ciudadanía digital. Servicios públicos en línea. Registros digitales; Sistemas de identificación en la red. Certificado y firma digital. Contraseñas seguras.
+- **Bloque 4. Comercio electrónico:** El comercio electrónico. Estándares de intercambio electrónico de datos; Formas de pago. Monedas digitales. Criptomonedas; Estrategias para la detección de fraudes.
+- **Bloque 4. Ética en el uso de datos y herramientas digitales:** Implicaciones éticas de los datos masivos y la inteligencia artificial; Sesgos algorítmicos e ideológicos; Obsolescencia programada; Soberanía tecnológica y digitalización sostenible.
+- **Bloque 4. Activismo en línea:** Plataformas de iniciativa ciudadana; Activismo digital. Cibervoluntariado; Comunidades de desarrollo de hardware y software libre; Responsabilidad ecosocial de las tecnologías digitales. Accesibilidad, sostenibilidad e impacto medioambiental.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Mi primer nivel: Mecánicas de movimiento y colisiones. | Aula de informática | 5 sesiones (275 min) | GDevelop, bancos de sprites gratuitos. | **Dislexia:** Uso de bloques de eventos con iconos lógicos. **Apoyo individualizado:** Uso de un "starter kit" con el código base. **Idioma:** Vídeo-tutoriales sin voz, solo acción. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** Lógica del juego: Puntuación, vidas y condiciones de victoria. | Aula de informática | 5 sesiones (275 min) | GDevelop, tutoriales de lógica. | **Dislexia:** Mapas conceptuales de la lógica del juego. **Apoyo individualizado:** Implementación de una sola mecánica de éxito. **Idioma:** Glosario de términos de programación. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Publicación y prueba en el entorno educativo: compartir el videojuego, intercambiar comentarios respetuosos en parejas y registrar correcciones. Revisar los derechos de los recursos utilizados y documentar el reparto de tareas de prueba. | Aula de informática | 5 sesiones (275 min) | Plataformas de publicación (itch.io). | **Dislexia:** Formularios de testeo con escalas de iconos. **Apoyo individualizado:** Testeo por parejas (ayudante de vuelo). **Idioma:** Instrucciones de juego multilingües. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
+| **Actividad 1. Trámites y compras seguras.** Simulación de trámites en sede electrónica, sistemas de identificación (Cl@ve, certificado, firma), comparativa de medios de pago y detección de fraudes en comercio electrónico. | Aula de informática (puesto individual) | 4 sesiones | Simuladores y webs oficiales en modo demostración, casos ficticios. | **Representación:** infografías de flujo de trámites.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Verificadores: medios digitales e IA.** Análisis de noticias, bulos e imágenes generadas por IA (objetividad, intencionalidad, sesgos y caducidad) y experimento sobre sesgos algorítmicos. | Aula de informática (puesto individual) | 4 sesiones | Herramientas de verificación, ejemplos preparados. | **Dislexia/DEA:** textos breves y lectura en voz alta.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Proyecto: campaña de activismo digital.** En grupos, iniciativa ciudadana digital sobre accesibilidad, sostenibilidad o convivencia, con plan de difusión ético. | Aula de informática (grupos) | 4 sesiones | Herramientas de diseño y publicación. | **Implicación:** elección de la causa.<br>**Convivencia:** roles y registro de aportaciones.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 8: Ciberciudadanía: Trámites, derechos y activismo digital
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Ficha de análisis crítico de mensajes.
+- Rúbrica de la campaña y de su presentación oral.
 
-**Contexto:**
+## Matriz de criterios de evaluación y situaciones de aprendizaje
 
-| Personal | Educativo | Social | Profesional |
-| :--- | :--- | :--- | :--- |
-| Capacidad para realizar gestiones administrativas de forma autónoma. | Conocer los derechos y deberes en el entorno escolar digital. | Participación activa en la mejora de la sociedad mediante la red. | Preparación para la vida adulta y el mercado laboral (e-Administración). |
-
-**Descripción / Justificación:**
-Esta unidad final prepara al alumnado para la vida adulta digital. Aprenderán a usar certificados digitales, realizar trámites simulados con la administración y el comercio electrónico, y a utilizar la red como plataforma de activismo y cambio social.
-
-**Relación con los retos del s.XXI y los ODS:**
-Reducción de la brecha digital y fomento de la democracia. ODS 10 (Reducción de las desigualdades) y ODS 16 (Paz, justicia e instituciones sólidas).
-
-**Competencias Específicas y Criterios de Evaluación vinculados:**
-
-- **Competencia Específica 4:** Ejercer una ciudadanía digital crítica mediante un uso activo, responsable y ético de los medios digitales, el comercio electrónico y la administración digital en la sociedad de la información.
-  - Criterios de evaluación: 4.1, 4.2, 4.3, 4.5
-- **Competencia Específica 5:** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
-  - Criterios de evaluación: 5.1, 5.3
-
-**Saberes Básicos:**
-
-- **Bloque Ciudadanía digital crítica:** Ciudadanía digital. Servicios públicos en línea. Registros digitales. Sistemas de identificación: certificado y firma digital. Comercio electrónico. Activismo en línea. Plataformas de iniciativa ciudadana. Responsabilidad ecosocial de las tecnologías.
-
-**Organización:**
-
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
-| :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Simulación administrativa: Firma digital y trámites públicos. | Aula de informática | 4 sesiones (220 min) | Simuladores de sede electrónica, certificados de prueba. | **Dislexia:** Infografías de flujo de trámites. **Apoyo individualizado:** Realización de un solo trámite paso a paso. **Idioma:** Comparativa de portales administrativos de otros países. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 2:** E-Commerce Seguro: Comparativa de pagos y derechos del consumidor. | Aula de informática | 4 sesiones (220 min) | Portales de comercio, pasarelas de pago simuladas. | **Dislexia:** Resúmenes visuales de condiciones de compra. **Apoyo individualizado:** Tarea de "compra guiada" con presupuesto fijo. **Idioma:** Diccionario de términos comerciales. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-| **Actividad 3:** Campaña de Activismo: Diseño de una iniciativa social digital. | Aula de informática | 4 sesiones (220 min) | Herramientas de diseño gráfico, redes sociales. | **Dislexia:** Uso de plantillas de diseño visual (Canva). **Apoyo individualizado:** Elección de temas de activismo cercanos al alumno. **Idioma:** Campañas con lemas bilingües. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión. |
-
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
-
-## Matriz de Competencias y Criterios vs Situaciones de Aprendizaje
-
-| Criterio de evaluación | SdA 1 | SdA 2 | SdA 3 | SdA 4 | SdA 5 | SdA 6 | SdA 7 | SdA 8 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.1 |  |  | ✓ |  |  |  |  |  |
-| 1.2 |  |  | ✓ |  |  |  |  |  |
-| 1.3 |  |  | ✓ |  |  |  |  |  |
-| 1.4 | ✓ |  |  |  |  |  |  |  |
-| 1.5 |  |  | ✓ |  |  |  |  |  |
-| 1.6 |  |  | ✓ |  |  |  |  |  |
-| 2.1 | ✓ | ✓ |  |  |  | ✓ |  |  |
-| 2.2 | ✓ | ✓ |  |  |  |  |  |  |
-| 2.3 |  | ✓ |  | ✓ |  | ✓ | ✓ |  |
-| 2.4 |  |  |  |  |  |  | ✓ |  |
-| 2.5 |  |  |  |  |  |  | ✓ |  |
-| 2.6 |  |  |  |  |  |  | ✓ |  |
-| 3.1 |  |  |  |  | ✓ |  |  |  |
-| 3.2 |  |  |  |  | ✓ |  |  |  |
-| 3.3 |  |  |  |  | ✓ |  |  |  |
-| 3.4 |  |  |  |  | ✓ |  |  |  |
-| 3.5 |  |  |  |  | ✓ |  |  |  |
-| 3.6 |  |  |  |  | ✓ |  |  |  |
-| 4.1 |  |  |  |  | ✓ |  |  | ✓ |
-| 4.2 |  |  |  |  |  |  |  | ✓ |
-| 4.3 |  |  |  |  |  |  |  | ✓ |
-| 4.4 |  |  |  |  | ✓ | ✓ |  |  |
-| 4.5 |  |  |  |  |  | ✓ |  | ✓ |
-| 5.1 | ✓ |  |  |  |  | ✓ |  | ✓ |
-| 5.2 |  |  | ✓ |  |  | ✓ | ✓ |  |
-| 5.3 |  |  |  |  |  |  | ✓ | ✓ |
-| 5.4 | ✓ |  | ✓ |  |  |  | ✓ |  |
+| Criterio | SA 1 | SA 2 | SA 3 | SA 4 | SA 5 | SA 6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1.1 |  |  | ✓ |  |  |  |
+| 1.2 |  |  | ✓ |  |  |  |
+| 1.3 |  |  | ✓ |  |  |  |
+| 1.4 | ✓ |  |  |  |  |  |
+| 1.5 |  |  | ✓ |  |  |  |
+| 1.6 |  |  | ✓ |  |  |  |
+| 2.1 |  | ✓ |  |  |  | ✓ |
+| 2.2 | ✓ | ✓ |  |  |  |  |
+| 2.3 |  | ✓ |  |  | ✓ |  |
+| 2.4 | ✓ |  |  |  | ✓ |  |
+| 2.5 |  |  |  |  | ✓ |  |
+| 2.6 |  |  |  |  | ✓ |  |
+| 3.1 | ✓ |  |  | ✓ |  |  |
+| 3.2 |  |  |  | ✓ |  |  |
+| 3.3 |  |  |  | ✓ |  |  |
+| 3.4 |  |  |  | ✓ |  |  |
+| 3.5 |  |  |  | ✓ |  |  |
+| 3.6 |  |  |  | ✓ |  |  |
+| 4.1 |  |  |  |  |  | ✓ |
+| 4.2 |  |  |  |  |  | ✓ |
+| 4.3 |  |  |  |  |  | ✓ |
+| 4.4 |  |  |  |  |  | ✓ |
+| 4.5 |  |  |  |  |  | ✓ |
+| 5.1 | ✓ |  |  |  |  |  |
+| 5.2 |  | ✓ |  |  | ✓ | ✓ |
+| 5.3 |  |  | ✓ |  | ✓ |  |
+| 5.4 | ✓ |  | ✓ |  |  |  |

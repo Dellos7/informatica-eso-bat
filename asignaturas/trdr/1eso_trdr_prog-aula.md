@@ -1,294 +1,327 @@
-# Programación de Aula de Taller de Relaciones Digitales Responsables, 1ºESO, 2026-27
+# Programación de aula · Taller de Relaciones Digitales Responsables (TRDR) · 1.º ESO · 2026-2027
+
+> Documento sincronizado con [1eso_trdr_propuesta-pedagogica-y-programacion-aula.docx](1eso_trdr_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **13/12/2026**: SA 1 impartida; SA 2 en su fase final (cierre antes de las vacaciones de Navidad); SA 3 a 5 previstas.
+{: .alert-info}
+
+**Materia:** Taller de Relaciones Digitales Responsables · **Nivel:** 1.º ESO · **Grupo:** Grupos de 1.º ESO con la optativa · **Propuesta pedagógica:** [1eso_trdr_propuesta-pedagogica-departamento.md](1eso_trdr_propuesta-pedagogica-departamento.md)
 
 ## Distribución temporal
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :--- | :--- |
-| SITUACIÓN DE APRENDIZAJE 1: Sistemas operativos y aplicaciones | 10 | 1º |
-| SITUACIÓN DE APRENDIZAJE 2: Organización de la información | 10 | 1º |
-| SITUACIÓN DE APRENDIZAJE 3: Exploradores de la red: Navegadores y el despertar de la IA | 12 | 2º |
-| SITUACIÓN DE APRENDIZAJE 4: Guardianes de la privacidad: Seguridad e Identidad Digital | 14 | 2º |
-| SITUACIÓN DE APRENDIZAJE 5: Conectando en positivo: Ciberconvivencia y empatía | 12 | 3º |
-| SITUACIÓN DE APRENDIZAJE 6: Creadores con impacto: Bienestar y creatividad digital | 12 | 3º |
-| **TOTAL** | **70** | |
+| SA | Título | Sesiones | Periodo | Estado |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Sistemas operativos y aplicaciones | 13 | Septiembre - octubre 2026 | Impartida (1.er trimestre) |
+| 2 | Organización de la información | 13 | Octubre - diciembre 2026 | En curso: finalizando (diciembre 2026) |
+| 3 | Equipos informáticos, sostenibilidad y documentos digitales | 14 | Enero - febrero 2027 | Prevista (materiales preparados en la web) |
+| 4 | Ciberseguridad, privacidad y comunicación digital segura | 14 | Marzo - abril 2027 | Prevista |
+| 5 | Identidad digital, redes sociales y bienestar digital | 12 | Abril - junio 2027 | Prevista |
+| | **Total** | **66** | | |
 
-## SITUACIÓN DE APRENDIZAJE 1: Sistemas operativos y aplicaciones
+Optativa de 2 h semanales (≈ 70 sesiones de 55 min). Las sesiones de las SA 1-2 incluyen la actividad inicial, repasos y recuperaciones; la previsión de las SA 3-5 deja margen para festivos, evaluaciones e imprevistos.
 
-**Contexto:**
+## Situación de aprendizaje 1: Sistemas operativos y aplicaciones
 
-| Personal | Educativo | Social | Profesional |
-| :--- | :--- | :--- | :--- |
-| El alumnado reflexiona sobre los dispositivos que usa diariamente en su hogar y comprende su funcionamiento interno básico. | El alumnado adquiere la base tecnológica necesaria para utilizar los equipos informáticos del centro de manera autónoma. | Se promueve la comprensión de la diversidad tecnológica existente en el mercado y la reducción de la brecha digital de uso. | Adquisición de vocabulario informático técnico que asienta las bases para futuras competencias profesionales transversales. |
-
-**Descripción / Justificación:**
-Esta primera situación de aprendizaje se centra en enseñar desde cero qué es un ordenador y, en especial, qué son los Sistemas Operativos (Windows, macOS, Linux, Android, iOS). El alumnado aprenderá a diferenciarlos, entenderá su función como intermediarios entre el hardware y el usuario, y comprenderá la diferencia exacta entre el sistema operativo y un programa o aplicación. Se trata del pilar fundamental para desmitificar la tecnología y convertir al alumnado en usuarios conscientes y no en meros consumidores pasivos.
-
-**Relación con los retos del s.XXI y los ODS:**
-ODS 4 (Educación de Calidad) y ODS 9 (Industria, Innovación e Infraestructura). Se fomenta la alfabetización tecnológica fundamental para desenvolverse en la sociedad del siglo XXI.
-
-**Competencias Específicas y Criterios de Evaluación vinculados:**
-
-- **Competencia Específica 1:** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
-  - Criterios de evaluación: 1.1
-- **Competencia Específica 3:** Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
-  - Criterios de evaluación: 3.1
-
-**Saberes Básicos:**
-
-- **Bloque 1: Dispositivos digitales e Internet:** 
-  - Ordenador personal, dispositivos móviles y otros dispositivos de uso doméstico y educativo.
-  - Funcionamiento básico y características más importantes de los dispositivos digitales.
-  - Sistemas operativos comunes y aplicaciones.
-  - Personalización del entorno de trabajo.
-  - La brecha digital.
-- **Bloque 3: Identidad digital:**
-  - La identidad personal en Internet. Alias y avatares.
-
-**Organización:**
-
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
-| :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** "El cerebro de la máquina: Sistemas Operativos y Aplicaciones". Resolución práctica de la relación de ejercicios del Tema 1 (`Ejercicios Tema 1.odt`). Análisis guiado sobre Windows (licencias, versiones históricas, antivirus), distribuciones Linux (LliureX), macOS, sistemas móviles (Android/iOS), aplicaciones multiplataforma y reto interactivo gamificado ByteChallenge (código SO101). | Aula de informática | 4 sesiones (220 min) | Ordenadores del aula, LibreOffice Writer, documento `Ejercicios Tema 1.odt`, plataforma interactiva ByteChallenge. | **TDAH:** Fragmentación del documento en metas cortas con lista de comprobación de ejercicios resueltos. **Apoyo individualizado:** Acompañamiento docente y, cuando esté previsto, apoyo especializado; glosario visual con iconografía de sistemas operativos. **Dislexia / DEA:** Respuestas orales o esquemáticas permitidas, textos con apoyo visual, software lector de pantalla. **Problemas de conducta:** Refuerzo positivo inmediato al completar cada bloque de ejercicios; trabajo estructurado individual. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 2:** "Mi alter ego digital: Creación y configuración de avatar para Aules". Taller práctico de identidad digital y privacidad para menores. Diseño de un avatar personalizado en la herramienta web `creartuavatar.com`, descarga del archivo de imagen en la carpeta personal y configuración en el perfil de la plataforma Aules, evitando el uso de fotos reales. | Aula de informática | 2 sesiones (110 min) | Ordenadores con conexión a internet, navegador web, generador de avatares online, acceso a Aules. | **TDAH:** Temporizador visible para evitar hiperfoco en detalles estéticos del avatar. **Apoyo individualizado:** Guía paso a paso con capturas para guardar la imagen y subirla al perfil. **Dislexia / DEA:** Instrucciones directas muy visuales con iconografía (icono de descarga, icono de perfil). **Problemas de conducta:** Normas firmes sobre adecuación del avatar al ámbito escolar institucional. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 3:** "Mi espacio de trabajo: Personalización del escritorio y barra de tareas". Configuración práctica del entorno visual y productivo del sistema operativo (LliureX / Windows): cambio del fondo de pantalla por una imagen adecuada y organización de la barra de tareas o dock anclando accesos directos a las aplicaciones más utilizadas en el curso (LibreOffice Writer, LibreOffice Draw, navegador web). | Aula de informática | 2 sesiones (110 min) | Ordenadores del aula, imágenes de fondo libres de derechos, aplicaciones ofimáticas (LibreOffice Writer y Draw). | **TDAH:** Tareas secuenciales directas (1º fondo, 2º accesos directos de la barra). **Apoyo individualizado:** Modelado visual guiado proyectado en la pizarra digital. **Dislexia / DEA:** Reconocimiento de aplicaciones por colores e iconos distintivos (Writer azul, Draw naranja). **Problemas de conducta:** Fomento de la autonomía y roles de ayuda entre compañeros. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 4:** "Cuestionario de afianzamiento en Aules". Realización de un test interactivo en la plataforma Aules para comprobar y afianzar los conceptos fundamentales del tema (hardware vs software, tipos de sistemas operativos, distribuciones libres vs propietarias y aplicaciones). Incluye repaso previo y retroalimentación formativa inmediata. | Aula de informática | 2 sesiones (110 min) | Ordenadores del aula, cuestionario digital configurado en la plataforma Aules. | **TDAH:** Posibilidad de descansos breves durante la sesión de evaluación. **Apoyo individualizado:** Enunciados directos y opciones de respuesta simplificadas. **Dislexia / DEA:** Tiempo ampliado para la lectura del test y lectura oral asistida por el docente si se requiere. **Problemas de conducta:** Ambiente de aula tranquilo, estructurado y con supervisión directa. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
-
-## SITUACIÓN DE APRENDIZAJE 2: Organización de la información
+**Estado:** Impartida (1.er trimestre) · **Periodo:** Septiembre - octubre 2026 · **Sesiones:** 13
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| El alumnado organiza su propio entorno digital personal (fotos, música, documentos), mejorando su autonomía. | Desarrollo de competencias de organización de materiales escolares que evitarán pérdidas de tareas y facilitarán el estudio. | Concienciación sobre el orden y la estructura en entornos compartidos y colaborativos. | Comprensión de los formatos estandarizados necesarios para enviar currículos o trabajos en el mundo laboral. |
+| Reflexiona sobre los dispositivos que usa a diario y su funcionamiento básico; crea un avatar sin usar su imagen real. | Adquiere la base para usar de forma autónoma los equipos del centro, LliureX y la plataforma Aules. | Comprende la diversidad de sistemas (libres y propietarios) y la brecha digital de uso. | Adquiere vocabulario técnico básico para futuras competencias digitales transversales. |
 
 **Descripción / Justificación:**
-La situación se desarrolla mediante una actividad integrada: Ejercicios Tema 2.odt, con el paquete LliurexBasico.zip. Se trabaja el explorador Dolphin, archivos y carpetas, rutas y árboles de directorios, creación y organización de estructuras, operaciones de copiar, mover, renombrar y eliminar, así como la papelera. La práctica completa se desarrolla por fases y se revisa durante las sesiones.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 9 (Industria, Innovación e Infraestructura) y Retos del siglo XXI referidos a la gestión eficiente de la información y alfabetización informacional.
+Primera SA del curso, tras la actividad inicial de diagnóstico. El alumnado aprende qué es un sistema operativo (Windows, LliureX/Linux, macOS, Android, iOS), su papel como intermediario entre hardware y usuario y la diferencia con las aplicaciones. Construye su identidad en Aules con un avatar en lugar de una foto real y personaliza su entorno de trabajo.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: documento de ejercicios resuelto, avatar configurado en Aules, escritorio personalizado y cuestionario de afianzamiento.
 
-- **Competencia Específica 2:** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
-  - Criterios de evaluación: 2.5
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 4 (educación de calidad) y ODS 9 (industria, innovación e infraestructura): alfabetización tecnológica básica.
 
-- **Bloque 1: Dispositivos digitales e Internet:** 
-  - Funcionamiento básico y características más importantes de los dispositivos digitales.
-- **Bloque 2: Búsqueda, selección, organización y creación de contenidos digitales:**
-  - Organización de la información. Operaciones básicas con archivos y carpetas.
-  - Personalización del entorno de trabajo.
+Reto del s. XXI: uso crítico y seguro de la tecnología; reducción de la brecha digital.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
+- **CE2.** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
+- **CE3.** Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
+  - **1.1** Identificar características básicas de los dispositivos digitales de uso personal en el entorno doméstico y educativo.
+  - **2.5** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales.
+  - **3.1** Identificar y valorar diferentes maneras de representar la identidad en Internet y la huella digital que dejan.
+
+**Saberes básicos:**
+
+- **Bloque 1. Dispositivos digitales e Internet:** Ordenador personal, dispositivos móviles y otros dispositivos de uso doméstico y educativo; Funcionamiento básico y características más importantes de los dispositivos digitales; Sistemas operativos comunes y aplicaciones; La brecha digital.
+- **Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales:** Personalización del entorno de trabajo.
+- **Bloque 3. Identidad digital:** La identidad personal en Internet. Alias y avatares.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Organización de la información: resolución del documento de ejercicios, representación de árboles en Draw y operaciones prácticas con LliurexBasico. Fases orientativas: explorador y rutas (3 sesiones), creación y modificación de estructuras (4), operaciones integradas, comprobación y entrega del documento (3). | Aula de informática | 10 sesiones de 55 minutos | Dolphin, LibreOffice Writer y Draw, Ejercicios Tema 2.odt y LliurexBasico.zip | **DUA (representación):** Árboles de directorios coloreados y capturas de Dolphin. **TDAH / funciones ejecutivas:** Metas separadas para crear, copiar, mover y recuperar. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a archivos y carpetas. **DUA (acción, expresión e implicación):** Estructura inicial de práctica y lista de comprobación individual, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad inicial y Actividad 1. El cerebro de la máquina: SO y aplicaciones.** Evaluación inicial en la web. Relación de ejercicios del Tema 1 (Ejercicios Tema 1.odt): licencias y versiones de Windows, distribuciones Linux (LliureX), macOS, sistemas móviles, aplicaciones multiplataforma y reto ByteChallenge. | Aula de informática (puesto individual) | 1 + 4 sesiones | Ordenadores con LliureX, LibreOffice Writer, documento de ejercicios, ByteChallenge, Aules. | **TDAH:** documento fragmentado en metas cortas con lista de comprobación.<br>**Dislexia/DEA:** respuestas esquemáticas y lector de pantalla.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Mi alter ego digital: avatar para Aules.** Diseño de un avatar en un generador web, descarga en la carpeta personal y configuración del perfil de Aules sin fotos reales (identidad digital y privacidad de menores). | Aula de informática (puesto individual) | 2 sesiones | Navegador, generador de avatares online, Aules. | **TDAH:** temporizador visible para evitar el hiperfoco estético.<br>**Apoyo individualizado:** guía con capturas para subir la imagen al perfil.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Mi espacio de trabajo: escritorio y barra de tareas.** Cambio de fondo con una imagen adecuada y anclaje de accesos directos a las aplicaciones del curso (Writer, Draw, navegador). | Aula de informática (puesto individual) | 2 sesiones | Ordenadores del aula, imágenes libres de derechos. | **Dislexia/DEA:** reconocimiento de aplicaciones por iconos y colores.<br>**Convivencia:** roles de ayuda entre compañeros.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Cuestionario de afianzamiento en Aules.** Repaso guiado y test con retroalimentación inmediata (hardware/software, tipos de SO, software libre/propietario, aplicaciones). | Aula de informática (puesto individual) | 2 sesiones (+2 de margen/recuperación) | Cuestionario de Aules. | **Dislexia/DEA:** tiempo ampliado y lectura oral asistida si se requiere.<br>**TDAH:** descansos breves durante la prueba.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 3: Exploradores de la red: Navegadores y el despertar de la IA
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Cuestionario de Aules (Actividad 4).
+- Comprobación en el aula del avatar y la personalización del escritorio.
+
+## Situación de aprendizaje 2: Organización de la información
+
+**Estado:** En curso: finalizando (diciembre 2026) · **Periodo:** Octubre - diciembre 2026 · **Sesiones:** 13
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Gestión del propio tiempo y eficacia a la hora de buscar respuestas a dudas cotidianas personales. | Mejora sustancial en la elaboración de trabajos de investigación escolar mediante búsquedas eficientes. | Desarrollo de espíritu crítico frente a bulos y noticias falsas que se viralizan en su entorno. | Aprendizaje de herramientas contemporáneas (Navegadores avanzados, IA) demandadas en cualquier futuro entorno laboral. |
+| Organiza su entorno digital (fotos, música, documentos) con autonomía. | Gestiona sus materiales escolares para no perder tareas y facilitar el estudio. | Valora el orden y la estructura en espacios compartidos y colaborativos. | Comprende rutas, formatos y estructuras de carpetas usados en cualquier entorno laboral. |
 
 **Descripción / Justificación:**
-El alumnado asume que Internet es un todo mágico, sin distinguir entre el navegador y el buscador. En esta situación se les enseñará qué es un navegador, configuraciones útiles (marcadores, historial, extensiones, bloqueadores de anuncios) y técnicas de búsqueda avanzada. Además, se introducirá de forma básica el uso de Inteligencia Artificial (IA) generativa como asistente para el aprendizaje, enseñando prompts básicos y analizando críticamente las respuestas de la IA y la veracidad de la información online.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 4 (Educación de Calidad) y ODS 16 (Paz, Justicia e Instituciones Sólidas - acceso a la información veraz). Aborda el reto del pensamiento crítico frente a la sobreinformación y los 'deepfakes' o 'fake news'.
+Actividad integrada con el documento Ejercicios Tema 2.odt y el paquete LliurexBasico.zip: explorador Dolphin, archivos y carpetas, extensiones, rutas absolutas y relativas, árboles de directorios (representados en Draw), creación y reorganización de estructuras, copiar, mover, renombrar, eliminar, papelera y compresión.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: estructura de carpetas organizada, árboles de directorios y documento de ejercicios entregado en Aules.
 
-- **Competencia Específica 1:** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
-  - Criterios de evaluación: 1.2, 1.3
-- **Competencia Específica 2:** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
-  - Criterios de evaluación: 2.1, 2.2, 2.5
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 9 y reto de la gestión eficiente de la información y la alfabetización informacional.
 
-- Elección de dispositivos y acceso a Internet según las necesidades; conexión segura guiada o simulada.
+**Competencias específicas y criterios de evaluación vinculados:**
 
-- **Bloque 1: Dispositivos digitales e Internet:** 
-  - Redes de dispositivos. Fundamentos y formas de acceso a Internet.
-- **Bloque 2: Búsqueda, selección, organización y creación de contenidos digitales:**
-  - Tipos de buscadores web y sus herramientas de filtrado.
-  - Selección de información en medios digitales a través de buscadores web contrastando su veracidad.
-  - Detección de noticias falsas, bulos y discursos de odio. Implicaciones sociales. (Uso básico de IA como fuente a contrastar).
+- **CE1.** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
+- **CE2.** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
+  - **1.1** Identificar características básicas de los dispositivos digitales de uso personal en el entorno doméstico y educativo.
+  - **2.5** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales.
+  - **2.6** Crear, integrar y editar contenidos digitales con sentido estético de manera creativa y respetando los derechos de autoría.
+
+**Saberes básicos:**
+
+- **Bloque 1. Dispositivos digitales e Internet:** Funcionamiento básico y características más importantes de los dispositivos digitales.
+- **Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales:** Organización de la información. Operaciones básicas con archivos y carpetas; Personalización del entorno de trabajo; Creación básica de contenidos con herramientas digitales.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Dispositivo, conexión y navegador: elegir razonadamente un equipo y una forma de acceso a Internet para varios casos cotidianos; conectar de forma guiada o simulada a una red adecuada y comprobar su seguridad. Configurar marcadores y privacidad básica del navegador. | Aula de informática | 4 sesiones de 55 minutos | Ordenadores, pizarra digital, distintos navegadores instalados (Chrome, Firefox, Edge). | **DUA (representación):** Tarjetas con dispositivos, casos de uso e iconos de conexión. **TDAH / funciones ejecutivas:** Pasos de elección, conexión y comprobación separados. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a conexión segura. **DUA (acción, expresión e implicación):** Caso resuelto y glosario de red para justificar la elección, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** "Detectives de Google y Prompts mágicos". Uso de operadores booleanos y comillas en buscadores. Introducción a una IA conversacional (educativa): cómo pedirle cosas (prompts) y detectar alucinaciones de la IA. | Aula de informática | 4 sesiones (220 min) | Ordenadores, proyector, acceso supervisado a un motor de IA básica. | **TDAH:** Retos de búsqueda rápida (con y sin operadores) para mantener interés. **Apoyo individualizado:** Búsquedas muy concretas y tangibles apoyadas por el especialista. **Dislexia / DEA:** Uso de dictado por voz (speech-to-text) para realizar búsquedas o prompts. **Problemas de conducta:** Preguntas delimitadas, turnos de consulta y revisión guiada de los resultados. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 3:** "Cazadores de Fake News". Análisis de noticias virales, imágenes generadas por IA y páginas web. Aplicación de la búsqueda inversa de imágenes y triangulación de fuentes. | Aula / Aula de informática | 4 sesiones (220 min) | Ordenadores, ejemplos impresos de bulos virales. | **TDAH:** Dinámica de debate ágil, roles rotativos (escéptico, investigador, juez). **Apoyo individualizado:** Trabajo en grupo heterogéneo con roles rotativos y participación activa en la resolución. **Dislexia / DEA:** Textos de las noticias adaptados y leídos en voz alta. **Problemas de conducta:** Normas de turno de palabra estrictas durante el debate. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
+| **Actividad 1. Organización de la información: operaciones básicas con archivos y carpetas.** Fases: explorador y rutas (3 sesiones); creación y modificación de estructuras y árboles en Draw (4); operaciones integradas con LliurexBasico, comprobación y entrega (3). Revisión de errores frecuentes y cierre del tema. | Aula de informática (puesto individual) | 10 sesiones + 3 de repaso/recuperación | Dolphin, LibreOffice Writer y Draw, Ejercicios Tema 2.odt, LliurexBasico.zip, Aules. | **Representación:** árboles de directorios coloreados y capturas de Dolphin.<br>**TDAH:** metas separadas para crear, copiar, mover y recuperar.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 4: Guardianes de la privacidad: Seguridad e Identidad Digital
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Comprobación práctica de la estructura de carpetas final en el equipo del alumno.
+
+## Situación de aprendizaje 3: Equipos informáticos, sostenibilidad y documentos digitales
+
+**Estado:** Prevista (materiales preparados en la web) · **Periodo:** Enero - febrero 2027 · **Sesiones:** 14
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Autoprotección de la intimidad, prevención del robo de cuentas y cuidado de la imagen personal. | Fomento de buenas prácticas al crear cuentas en plataformas educativas y gestión segura de contraseñas de las aulas virtuales. | Toma de conciencia sobre el rastro que dejamos (huella digital) en redes sociales y juegos. | Creación de una reputación digital (identidad) que no perjudique oportunidades futuras. |
+| Entiende qué hay dentro de su ordenador o móvil y cómo elegir equipos de forma responsable. | Aprende a maquetar documentos (Writer) y a trabajar en la nube del centro (OneDrive, Visio y Word Online). | Toma conciencia de la basura electrónica, la obsolescencia y el consumo responsable. | Elabora documentos técnicos y trabaja de forma colaborativa en la nube como en un entorno laboral. |
 
 **Descripción / Justificación:**
-Se abordarán los conceptos de seguridad informática y privacidad. El alumnado aprenderá a crear contraseñas robustas y usar gestores de contraseñas. Se analizará qué son las cookies, la navegación de incógnito y los permisos de las aplicaciones. Se relacionará todo esto con el concepto de Identidad Digital: la huella que dejamos en internet, qué publicamos, el derecho a la privacidad y el uso de avatares frente a fotos reales, especialmente por ser menores de edad.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 3 (Salud y Bienestar - prevención de problemas derivados del mal uso de datos) y ODS 16 (Paz, Justicia e Instituciones Sólidas - protección legal de datos).
+El alumnado descubre los bloques del ordenador, los componentes internos, puertos y periféricos (actualizados a 2026: USB-C, HDMI/DisplayPort, SSD NVMe, Wi-Fi 6/7, 5G) y las formas de acceso a Internet, y analiza la sostenibilidad (obsolescencia, e-waste, ergonomía 20-20-20). A la vez aprende herramientas de creación de documentos: mapa mental en Visio Online, manual técnico en LibreOffice Writer y un informe colaborativo en Word Online con licencias Creative Commons.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: mapa mental del ordenador, manual técnico 'Radiografía del PC' e informe colaborativo 'Asesores tecnológicos sostenibles'.
 
-- **Competencia Específica 1:** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
-  - Criterios de evaluación: 1.5
-- **Competencia Específica 3:** Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
-  - Criterios de evaluación: 3.1, 3.2, 3.3, 3.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 12 (producción y consumo responsables): obsolescencia y residuos electrónicos.
 
-- **Bloque 1: Dispositivos digitales e Internet:** 
-  - Hábitos básicos de seguridad para proteger los dispositivos.
-- **Bloque 3: Identidad digital:**
-  - La identidad personal en Internet. Alias y avatares.
-  - Autoconcepto y percepción externa de la identidad digital.
-  - Referencias socioculturales en la construcción de la identidad digital. Personas influyentes.
-  - Exposición personal en la red. La huella digital.
-  - Conductas y hábitos para cuidar la identidad digital.
-  - La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+ODS 4 y ODS 9: competencia digital y tecnológica.
+
+Reto del s. XXI: consumo responsable y trabajo colaborativo en red.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
+- **CE2.** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
+- **CE4.** Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
+  - **1.1** Identificar características básicas de los dispositivos digitales de uso personal en el entorno doméstico y educativo.
+  - **1.2** Determinar qué dispositivo y forma de acceso a Internet es el más adecuado a las necesidades.
+  - **1.4** Reconocer las implicaciones del uso y consumo de tecnología sobre la salud y el medio ambiente.
+  - **2.1** Buscar, seleccionar e interpretar información de acuerdo con las necesidades a partir de diversas fuentes con sentido crítico, contrastando su veracidad.
+  - **2.5** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales.
+  - **2.6** Crear, integrar y editar contenidos digitales con sentido estético de manera creativa y respetando los derechos de autoría.
+  - **4.3** Comprender y aprovechar las ventajas de las interacciones en entorno digital.
+
+**Saberes básicos:**
+
+- **Bloque 1. Dispositivos digitales e Internet:** Ordenador personal, dispositivos móviles y otros dispositivos de uso doméstico y educativo; Funcionamiento básico y características más importantes de los dispositivos digitales; Redes de dispositivos. Fundamentos y formas de acceso a Internet; Implicaciones del uso de los dispositivos digitales para la salud, la sostenibilidad y el medio ambiente; Obsolescencia.
+- **Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales:** Tipos de buscadores web y sus herramientas de filtrado; Propiedad intelectual y derechos de autoría; Personalización del entorno de trabajo; Creación básica de contenidos con herramientas digitales; Estética y lenguaje audiovisual.
+- **Bloque 4. Relaciones en entorno digital:** Ventajas y beneficios de las interacciones en entorno digital.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** "El candado impenetrable". Taller de creación y comparación de contraseñas exclusivamente ficticias mediante reglas mnemotécnicas y ejemplos preparados. No se introducen contraseñas reales en herramientas de comprobación. Simulación de la verificación en dos pasos. | Aula de informática | 4 sesiones (220 min) | Ordenadores, tarjetas y herramienta de comprobación para contraseñas inventadas. | **DUA (representación):** Tarjetas para construir frases de paso inventadas. **TDAH / funciones ejecutivas:** Comparación de dos ejemplos cada vez. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a contraseñas ficticias. **DUA (acción, expresión e implicación):** Plantilla para explicar longitud, previsibilidad y protección, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** "Rastreando la huella digital". Análisis de perfiles ficticios preparados por el docente para identificar qué revelan y qué riesgos presentan. No se buscan datos de compañeros, docentes ni otras personas del entorno. Configuración de privacidad simulada en redes sociales (uso de alias/avatares). | Aula de informática | 5 sesiones (275 min) | Navegadores web, emuladores de redes sociales o capturas de pantallas de configuraciones. | **DUA (representación):** Perfiles simulados y ajustes representados con iconos. **TDAH / funciones ejecutivas:** Análisis por bloques de datos y permisos. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a huella digital ficticia. **DUA (acción, expresión e implicación):** Preguntas graduadas, vocabulario de privacidad y alternativa oral, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** El teatro de la identidad: decálogo de buenas prácticas y revisión razonada del avatar creado en la SdA 1, explicando qué se conserva o modifica para cuidar la identidad. Análisis de la influencia de modelos digitales en el autoconcepto. | Aula / Aula informática | 5 sesiones (275 min) | Ordenadores, generadores de avatares online, herramientas de presentación. | **DUA (representación):** Comparación visual del avatar inicial y el revisado. **TDAH / funciones ejecutivas:** Lista breve de decisiones de privacidad. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a identidad y avatar. **DUA (acción, expresión e implicación):** Plantilla de decálogo y explicación oral apoyada en imágenes, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. El cerebro de la máquina en un vistazo: mapa mental (Visio Online).** Carpeta 1ESO/TRDR/Tema_3 en OneDrive y mapa mental jerárquico de 3 niveles: procesamiento y memoria, periféricos de entrada, de salida y mixtos, software y nube. Entrega .vsdx, .png y .pdf. | Aula de informática (puesto individual) | 3 sesiones | OneDrive y Visio Online (cuenta @edu.gva.es), apuntes 'Introducción' de la web. | **Representación:** plantilla de mapa con los niveles marcados.<br>**TDAH:** un nivel del mapa por hito.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Radiografía completa del PC: manual técnico (LibreOffice Writer).** Manual guiado en 7 pasos: portada, encabezado y pie dinámico, formato de carácter y párrafo, láminas mudas de placa base y panel trasero con leyendas, lista multinivel E/S/E-S, tabla resumen y sección a 2 columnas con capturas de los ejercicios interactivos. | Aula de informática (puesto individual) | 5 sesiones | LibreOffice Writer, láminas numeradas, ejercicios interactivos de arrastrar y soltar de la web. | **Dislexia/DEA:** videotutoriales cortos de Writer y chuleta visual.<br>**Apoyo individualizado:** documento base con estilos ya creados.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Asesores tecnológicos sostenibles: informe colaborativo (Word Online).** En grupos de 2-3, coedición en OneDrive con comentarios cruzados y tabla de roles: asesoramiento a 3 clientes (elección de dispositivo y acceso a Internet), reportaje y decálogo de sostenibilidad e imágenes Creative Commons con autoría. Grupos de 3: Plan Renove (actualizar vs. comprar). | Aula de informática (grupos de 2-3) | 4 sesiones | OneDrive, Word Online, bancos de imágenes CC. | **Convivencia:** roles rotativos y registro de aportaciones individuales.<br>**Altas capacidades:** apartado de presupuesto Plan Renove.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Cuestionario en Aules: equipos informáticos.** Repaso gamificado (Kahoot) y cuestionario de Aules sobre hardware, puertos, periféricos, conectividad, sostenibilidad y herramientas usadas. | Aula de informática (puesto individual) | 2 sesiones | Aules, Kahoot. | **Dislexia/DEA:** tiempo ampliado y enunciados breves.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 5: Conectando en positivo: Ciberconvivencia y empatía
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Historial de versiones y comentarios de OneDrive para valorar la aportación individual en el trabajo en grupo.
+- Cuestionario de Aules.
+
+## Situación de aprendizaje 4: Ciberseguridad, privacidad y comunicación digital segura
+
+**Estado:** Prevista · **Periodo:** Marzo - abril 2027 · **Sesiones:** 14
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Bienestar emocional y prevención del sufrimiento causado por conflictos online (ciberacoso). | Mejora del clima escolar y la convivencia del centro a través del uso ético de chats y foros educativos. | Promoción de una ciudadanía digital responsable, inclusiva e igualitaria. | Asimilación de la 'netiqueta', crucial para las comunicaciones formales (e-mails, reuniones online). |
+| Protege sus dispositivos, cuentas y datos con contraseñas robustas, 2FA y hábitos seguros. | Usa con corrección el correo corporativo (Outlook) y los servicios en la nube del centro. | Reconoce fraudes, phishing y malware y sabe pedir ayuda (línea 017 de INCIBE). | Practica la comunicación formal por correo y la netiqueta propias del mundo laboral. |
 
 **Descripción / Justificación:**
-Al ser preadolescentes, gran parte de su socialización transcurre en redes, chats y juegos online. Esta SdA aborda el impacto de la tecnología en las relaciones humanas. Analizarán el ciberacoso, la tecnoadicción y la ludopatía en línea (cajas de botín en videojuegos). Adquirirán hábitos de empatía, reacción ante abusos (reportar, bloquear) y uso de la "netiqueta" para mantener interacciones enriquecedoras.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 3 (Salud y Bienestar) y ODS 5 (Igualdad de género, previniendo comportamientos abusivos/sexistas online). Retos sobre convivencia democrática y resolución pacífica de conflictos.
+Actualiza y unifica los materiales de seguridad de cursos anteriores: correo corporativo y netiqueta, malware y antivirus (caso WannaCry), seguridad móvil (bloqueo, permisos, Play Protect, IMEI, redes Wi-Fi públicas), ingeniería social y phishing, contraseñas con frases de paso, 2FA, passkeys y gestores (KeeWeb/Bitwarden). Se trabaja siempre con contraseñas y datos ficticios.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: correo formal con adjunto, informe sobre malware, bóveda de contraseñas de prueba e infografía de ciberseguridad en Canva.
 
-- **Competencia Específica 4:** Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
-  - Criterios de evaluación: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 16 (paz, justicia e instituciones sólidas): protección frente al fraude y los delitos en línea.
 
-- **Bloque 4: Relaciones en entorno digital:**
-  - Amistad virtual y física.
-  - Entornos digitales de intercambio social y juegos en línea.
-  - Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital.
-  - Ventajas y beneficios de las interacciones en entorno digital.
-  - Riesgos y amenazas del uso de dispositivos y relaciones en red: ciberassetjament (ciberacoso) y fraudes.
-  - Adicciones: tecnoadicción, nomofobia y ludopatía en línea.
+ODS 3 (salud y bienestar): prevención de problemas derivados del mal uso de datos.
+
+Reto del s. XXI: ciudadanía digital segura.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
+- **CE2.** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
+- **CE3.** Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
+- **CE4.** Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
+  - **1.3** Conectar dispositivos digitales a Internet de manera segura.
+  - **1.5** Mostrar hábitos básicos de seguridad para proteger los dispositivos.
+  - **2.5** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales.
+  - **2.6** Crear, integrar y editar contenidos digitales con sentido estético de manera creativa y respetando los derechos de autoría.
+  - **3.4** Adoptar conductas básicas que protejan la identidad digital y los datos personales.
+  - **4.2** Adoptar conductas básicas que fomenten relaciones personales respetuosas y enriquecedoras.
+  - **4.3** Comprender y aprovechar las ventajas de las interacciones en entorno digital.
+  - **4.4** Identificar y saber reaccionar de manera básica ante situaciones que representan comportamientos abusivos o amenazas a través de dispositivos digitales valorando el bienestar personal y colectivo.
+
+**Saberes básicos:**
+
+- **Bloque 1. Dispositivos digitales e Internet:** Redes de dispositivos. Fundamentos y formas de acceso a Internet; Hábitos básicos de seguridad para proteger los dispositivos.
+- **Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales:** Propiedad intelectual y derechos de autoría; Creación básica de contenidos con herramientas digitales.
+- **Bloque 3. Identidad digital:** Conductas y hábitos para cuidar la identidad digital; La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+- **Bloque 4. Relaciones en entorno digital:** Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital; Riesgos y amenazas del uso de dispositivos y relaciones en red: ciberacoso y fraudes.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** "El escudo de la Netiqueta". Debate sobre las diferencias entre comunicarse cara a cara vs chat (falta de comunicación no verbal). Elaboración cooperativa de las normas de Netiqueta de la clase. | Aula ordinaria | 3 sesiones (165 min) | Pizarra, cartulinas, rotuladores. | **TDAH:** Participación activa en rol moderador, permitiendo levantarse para escribir en la pizarra. **Apoyo individualizado:** Comprensión emocional mediante emoticonos físicos. **Dislexia / DEA:** Uso de infografías visuales para resumir las normas. **Problemas de conducta:** Mediación constante, uso de la actividad para modelar la tolerancia a la frustración y la empatía activa. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 2:** "Roleplay: Pantallas y emociones". Simulaciones de situaciones de conflicto en juegos online y grupos de WhatsApp (presión de grupo, exclusión, ciberacoso). Técnicas para reportar, bloquear y pedir ayuda. | Aula ordinaria (espacio diáfano) | 5 sesiones (275 min) | Tarjetas con casos prácticos, guiones teatrales cortos. | **TDAH:** Dinámicas de movimiento (teatro) altamente motivadoras. **Apoyo individualizado:** Elección y rotación de roles con ensayo previo y apoyos, manteniendo una participación significativa. **Dislexia / DEA:** Aprendizaje del guion mediante ensayo oral, sin necesidad de lectura en voz alta improvisada. **Problemas de conducta:** Asignación de roles positivos (defensores/mediadores) para fomentar la empatía y reestructuración cognitiva. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 3:** "Desconectados". Análisis de registros ficticios de tiempo de pantalla, descanso y actividad, disponibles para todo el alumnado sin aportar datos personales ni disponer de móvil. Charlas sobre FOMO, nomofobia, y microtransacciones (cajas de botín) como inicio a la ludopatía. Plan personal de desconexión. | Aula / Aula de informática | 4 sesiones (220 min) | Registros ficticios preparados, hojas de cálculo y ejemplos visuales. | **DUA (representación):** Registros ficticios de pantallas, sueño y descansos en tablas claras. **TDAH / funciones ejecutivas:** Lectura de un día antes de interpretar la semana. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a bienestar digital. **DUA (acción, expresión e implicación):** Gráficos preparados y elección de propuestas de mejora sin revelar hábitos personales, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. Operación Outlook: correo formal e identidad corporativa.** Firma de correo, partes de un correo formal, Para/CC/CCO, adjunto desde OneDrive y netiqueta; diferencia entre comunicación formal e informal. | Aula de informática (puesto individual) | 3 sesiones | Outlook y OneDrive (@edu.gva.es). | **Representación:** imagen anotada con las partes del correo.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Expediente malware y caso WannaCry.** En parejas, informe visual en OneDrive/Writer con tabla comparativa de tipos de malware (cómo ataca, daño, prevención); exportación a PDF y envío por correo formal con CC. | Aula de informática (parejas) | 4 sesiones | Infografía 'fauna y flora de los virus', recursos INCIBE, Writer/Word Online. | **Convivencia:** roles de investigador y redactor rotativos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. El candado maestro: frases de paso, 2FA y bóveda en KeeWeb.** Creación de frases de paso ficticias, comprobación de contraseñas típicas filtradas, simulación de 2FA y bóveda .kdbx de prueba con entradas ficticias. | Aula de informática (puesto individual) | 3 sesiones | KeeWeb, recursos ficticios del curso (recursos-ficticios-identidad-y-bienestar.md). | **TDAH:** comparación de dos ejemplos cada vez.<br>**Privacidad:** nunca se introducen contraseñas reales.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Cazadores de phishing y campaña en Canva.** Simuladores de phishing (Google Phishing Quiz y simulador de Aragón) documentando indicios; infografía vertical en Canva con consejos para proteger dispositivos o detectar estafas, con recursos con licencia. | Aula de informática (puesto individual) | 4 sesiones | Simuladores de phishing, Canva Educación. | **Dislexia/DEA:** plantillas visuales y revisión ortográfica cruzada.<br>**Altas capacidades:** formato vídeo vertical.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 6: Creadores con impacto: Bienestar y creatividad digital
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Registro de indicios de phishing detectados en los simuladores.
+- Cuestionario breve de cierre en Aules.
+
+## Situación de aprendizaje 5: Identidad digital, redes sociales y bienestar digital
+
+**Estado:** Prevista · **Periodo:** Abril - junio 2027 · **Sesiones:** 12
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Potenciación de la creatividad y la autoexpresión mediante medios audiovisuales y digitales. | Fomento de la presentación estética y correcta de proyectos académicos respetando la autoría. | Comprensión de cómo el contenido creado afecta a la comunidad y a los colectivos vulnerables. | Primer contacto con habilidades de edición, diseño gráfico y derechos de autor en el entorno laboral. |
+| Cuida su identidad, su huella digital y su salud ante el uso continuado de pantallas. | Usa la hoja de cálculo (Calc) para analizar datos y apoyar conclusiones. | Reconoce bulos, discursos de odio y ciberacoso y responde con empatía y responsabilidad. | Interpreta datos y comunica mensajes con un diseño cuidado y respetuoso con la autoría. |
 
 **Descripción / Justificación:**
-En esta última fase, el alumnado pasará de consumidor o usuario a "creador de contenidos". Aprenderán a crear, editar y organizar contenidos digitales (presentaciones, infografías o vídeos cortos) respetando los derechos de autor (licencias Creative Commons). Se integrará el lenguaje audiovisual con una visión estética y se evaluarán los efectos de la tecnología en el medio ambiente (obsolescencia programada). Crearán un proyecto final que combine todo lo aprendido en el curso.
 
-**Relación con los retos del s.XXI y los ODS:**
-ODS 12 (Producción y Consumo Responsables - obsolescencia y sostenibilidad) y fomento de la expresión cultural y artística mediada por tecnología.
+Cierre del curso centrado en las relaciones digitales: identidad, avatares e influencers, huella digital y privacidad, funcionamiento de redes y videojuegos (algoritmos, scroll infinito, cajas de botín), desinformación y discursos de odio, ciberacoso, tecnoadicción, nomofobia y desconexión. Se integra LibreOffice Calc para analizar datos ficticios de tiempo de pantalla y gasto en microtransacciones, y Canva para una campaña final.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: libro de Calc con fórmulas y gráficos, ficha de auditoría de huella digital y campaña 'Conectando en positivo'.
 
-- **Competencia Específica 1:** Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
-  - Criterios de evaluación: 1.4
-- **Competencia Específica 2:** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
-  - Criterios de evaluación: 2.3, 2.4, 2.6
-- **Competencia Específica 4:** Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
-  - Criterios de evaluación: 4.4, 4.6
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 3 (salud y bienestar), ODS 5 (igualdad de género, prevención de conductas abusivas en línea) y ODS 16 (información veraz y convivencia).
 
-- Discursos de odio e implicaciones; estrategias de distribución y consumo de contenidos en línea, publicidad, titulares y recomendaciones.
+Reto del s. XXI: convivencia democrática y resolución pacífica de conflictos en entornos digitales.
 
-- **Bloque 1: Dispositivos digitales e Internet:** 
-  - Implicaciones del uso de los dispositivos digitales para la salud, la sostenibilidad y el medio ambiente. Obsolescencia. (Conectado con los contenidos a crear).
-- **Bloque 2: Búsqueda, selección, organización y creación de contenidos digitales:**
-  - Propiedad intelectual y derechos de autor.
-  - Creación básica de contenidos con herramientas digitales.
-  - Estética y lenguaje audiovisual.
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
+- **CE3.** Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
+- **CE4.** Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
+  - **2.2** Reconocer la importancia de las noticias falsas en la desinformación de la sociedad.
+  - **2.3** Detectar los discursos de odio y reconocer sus implicaciones en el desarrollo de la sociedad.
+  - **2.4** Identificar y describir las estrategias subyacentes a la difusión y al consumo de contenido en línea.
+  - **2.6** Crear, integrar y editar contenidos digitales con sentido estético de manera creativa y respetando los derechos de autoría.
+  - **3.1** Identificar y valorar diferentes maneras de representar la identidad en Internet y la huella digital que dejan.
+  - **3.2** Gestionar adecuadamente el autoconcepto y la percepción externa a través de la imagen personal en entornos digitales.
+  - **3.3** Reconocer las implicaciones de la publicación de datos personales en la red.
+  - **3.4** Adoptar conductas básicas que protejan la identidad digital y los datos personales.
+  - **4.1** Analizar el funcionamiento de plataformas de interacción social y juego en red.
+  - **4.2** Adoptar conductas básicas que fomenten relaciones personales respetuosas y enriquecedoras.
+  - **4.4** Identificar y saber reaccionar de manera básica ante situaciones que representan comportamientos abusivos o amenazas a través de dispositivos digitales valorando el bienestar personal y colectivo.
+  - **4.5** Tomar medidas básicas de prevención ante el uso continuado de dispositivos digitales.
+  - **4.6** Mostrar empatía hacia los miembros del grupo, reconociendo sus aportaciones y estableciendo un diálogo igualitario e inclusivo para resolver conflictos y discrepancias.
+
+**Saberes básicos:**
+
+- **Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales:** Selección de información en medios digitales a través de buscadores web contrastando su veracidad; Lectura e interpretación de información de medios digitales; Detección de noticias falsas, bulos y discursos de odio. Implicaciones sociales; Creación básica de contenidos con herramientas digitales.
+- **Bloque 3. Identidad digital:** La identidad personal en Internet. Alias y avatares; Autoconcepto y percepción externa de la identidad digital; Referencias socioculturales en la construcción de la identidad digital. Personas influyentes; Exposición personal en la red. La huella digital; Conductas y hábitos para cuidar la identidad digital; La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+- **Bloque 4. Relaciones en entorno digital:** Amistad virtual y física; Entornos digitales de intercambio social y juegos en línea; Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital; Riesgos y amenazas del uso de dispositivos y relaciones en red: ciberacoso y fraudes; Adicciones: tecnoadicción, nomofobia y ludopatía en línea.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** De quién es esta obra y cómo circula: autoría y licencias de imágenes y músicas. Análisis guiado de mensajes adaptados a la edad para reconocer discursos de odio y sus consecuencias; comparación de titulares, publicidad y recomendaciones que incentivan el consumo y la difusión de contenidos. | Aula de informática | 4 sesiones de 55 minutos | Ordenadores, plataformas de bancos de imágenes y audios libres (ej. Pixabay, Jamendo). | **DUA (representación):** Mensajes breves con iconos de licencias y ejemplos de publicidad. **TDAH / funciones ejecutivas:** Análisis de un mensaje cada vez y turnos previsibles. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a autoría y circulación. **DUA (acción, expresión e implicación):** Guion para distinguir mensaje, intención y efecto sobre otras personas, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** El coste real del clic: investigación guiada sobre residuos electrónicos y obsolescencia; síntesis de sus efectos sobre el entorno y propuestas de consumo responsable. | Aula de informática | 3 sesiones de 55 minutos | Ordenadores, recursos en vídeo sobre basura electrónica (documentales cortos). | **TDAH:** Fragmentación del visionado de vídeos y toma de notas mediante organizadores gráficos. **Apoyo individualizado:** Trabajo apoyado en imágenes sobre el ciclo de vida de un teléfono. **Dislexia / DEA:** Alternativa de presentación oral del resumen en lugar de escrita. **Problemas de conducta:** Trabajo cooperativo (puzzle de Aronson) para asegurar interdependencia positiva. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 3:** Campaña de concienciación en equipo: producto creativo sobre bienestar o sostenibilidad, con recursos reutilizables y fuentes identificadas. Justificar el mensaje, el público y la forma de difusión, evitando discursos de odio y compartición irreflexiva. | Aula de informática | 5 sesiones de 55 minutos | Ordenadores, software de diseño gráfico (Canva, Genially, o similares). | **TDAH:** Puntos de control (checkpoints) cada sesión para asegurar que no se quedan estancados en los detalles estéticos. **Apoyo individualizado:** Uso de plantillas prediseñadas sencillas, modificando solo textos e imágenes clave. **Dislexia / DEA:** Revisión ortográfica cruzada antes de la entrega final y uso de tipografías legibles. **Problemas de conducta:** Fomento de la responsabilidad del proyecto final, exposición pública que incentiva el trabajo bien hecho. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
+| **Actividad 1. El coste oculto de las pantallas y los videojuegos (Calc básico).** Formato de tablas, series y fórmulas para calcular el gasto mensual y anual en microtransacciones y suscripciones; reflexión sobre la monetización de juegos en línea. | Aula de informática (puesto individual) | 3 sesiones | LibreOffice Calc, videotutoriales adaptados de cursos anteriores. | **Representación:** hoja con celdas a completar resaltadas.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Analistas del bienestar digital (funciones y gráficos).** SUMA, PROMEDIO, MAX y MIN sobre perfiles ficticios de pantalla, sueño y pausas; dos gráficos y diagnóstico breve de hábitos saludables. | Aula de informática (puesto individual) | 3 sesiones | Calc, datos ficticios del curso. | **Privacidad:** no se usan hábitos ni datos personales del alumnado.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Auditoría de huella digital y escudo contra el ciberacoso.** Análisis de 3 perfiles simulados, dos noticias virales (real y bulo) y un conflicto en chat o juego: datos en riesgo, configuración de privacidad y 3 pasos ante ciberacoso o discurso de odio. Debate con normas de netiqueta. | Aula de informática / disposición para debate | 3 sesiones | Perfiles ficticios (PixelAzul, RayoNaranja, CometaVerde), Writer o Canva. | **Convivencia:** roles de defensor/mediador y turnos de palabra.<br>**Dislexia/DEA:** casos leídos en voz alta.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Proyecto final: campaña 'Conectando en positivo' (Canva).** En parejas, cartel o carrusel sobre convivencia, privacidad y bienestar digital para 1.º ESO con un gráfico de Calc, imágenes con licencia libre y decálogo de buenas prácticas; exposición breve. | Aula de informática (parejas) | 3 sesiones | Canva Educación, gráficos de Calc. | **Implicación:** elección del tema y formato.<br>**TDAH:** puntos de control por sesión.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-***
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Rúbrica de exposición oral de la campaña y coevaluación entre parejas.
+- Observación del debate (escucha, respeto de turnos, argumentos).
 
+## Matriz de criterios de evaluación y situaciones de aprendizaje
 
-## Matriz de Competencias y Criterios vs Situaciones de Aprendizaje
-
-| Criterio de evaluación | SdA 1 | SdA 2 | SdA 3 | SdA 4 | SdA 5 | SdA 6 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.1 | ✓ |  |  |  |  |  |
-| 1.2 |  |  | ✓ |  |  |  |
-| 1.3 |  |  | ✓ |  |  |  |
-| 1.4 |  |  |  |  |  | ✓ |
-| 1.5 |  |  |  | ✓ |  |  |
-| 2.1 |  |  | ✓ |  |  |  |
-| 2.2 |  |  | ✓ |  |  |  |
-| 2.3 |  |  |  |  |  | ✓ |
-| 2.4 |  |  |  |  |  | ✓ |
-| 2.5 |  | ✓ | ✓ |  |  |  |
-| 2.6 |  |  |  |  |  | ✓ |
-| 3.1 | ✓ |  |  | ✓ |  |  |
-| 3.2 |  |  |  | ✓ |  |  |
-| 3.3 |  |  |  | ✓ |  |  |
-| 3.4 |  |  |  | ✓ |  |  |
-| 4.1 |  |  |  |  | ✓ |  |
-| 4.2 |  |  |  |  | ✓ |  |
-| 4.3 |  |  |  |  | ✓ |  |
-| 4.4 |  |  |  |  | ✓ | ✓ |
-| 4.5 |  |  |  |  | ✓ |  |
-| 4.6 |  |  |  |  | ✓ | ✓ |
+| Criterio | SA 1 | SA 2 | SA 3 | SA 4 | SA 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 1.1 | ✓ | ✓ | ✓ |  |  |
+| 1.2 |  |  | ✓ |  |  |
+| 1.3 |  |  |  | ✓ |  |
+| 1.4 |  |  | ✓ |  |  |
+| 1.5 |  |  |  | ✓ |  |
+| 2.1 |  |  | ✓ |  |  |
+| 2.2 |  |  |  |  | ✓ |
+| 2.3 |  |  |  |  | ✓ |
+| 2.4 |  |  |  |  | ✓ |
+| 2.5 | ✓ | ✓ | ✓ | ✓ |  |
+| 2.6 |  | ✓ | ✓ | ✓ | ✓ |
+| 3.1 | ✓ |  |  |  | ✓ |
+| 3.2 |  |  |  |  | ✓ |
+| 3.3 |  |  |  |  | ✓ |
+| 3.4 |  |  |  | ✓ | ✓ |
+| 4.1 |  |  |  |  | ✓ |
+| 4.2 |  |  |  | ✓ | ✓ |
+| 4.3 |  |  | ✓ | ✓ |  |
+| 4.4 |  |  |  | ✓ | ✓ |
+| 4.5 |  |  |  |  | ✓ |
+| 4.6 |  |  |  |  | ✓ |

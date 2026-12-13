@@ -1,175 +1,276 @@
-# Programación de Aula de Programación, Inteligencia Artificial y Robótica I, 2ºESO, 2026-27
+# Programación de aula · Programación, Inteligencia Artificial y Robótica I (PIAR I) · 2.º ESO · 2026-2027
+
+> Documento sincronizado con [2eso_piari_propuesta-pedagogica-y-programacion-aula.docx](2eso_piari_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **13/12/2026**: SA 1 impartida; SA 2 en curso (comenzando la Actividad 1 en Scratch); SA 3 y 4 previstas.
+{: .alert-info}
+
+**Materia:** Programación, Inteligencia Artificial y Robótica I · **Nivel:** 2.º ESO · **Grupo:** Grupos de 2.º ESO con la optativa · **Propuesta pedagógica:** [2eso_piari_propuesta-pedagogica-departamento.md](2eso_piari_propuesta-pedagogica-departamento.md)
 
 ## Distribución temporal
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :--- | :--- |
-| 1: Pensamiento computacional: de los algoritmos al videojuego | 24 | 1º |
-| 2: Inteligencia artificial: experimentación, límites y creación | 23 | 2º |
-| 3: Dando vida al código: Misión Micro:bit y Maqueen | 23 | 3º |
-| **TOTAL** | **70** | |
+| SA | Título | Sesiones | Periodo | Estado |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | Pensamiento computacional: de los algoritmos a los niveles de Laby | 24 | Septiembre - noviembre 2026 | Impartida (1.er trimestre) |
+| 2 | Programación por bloques: del videojuego en Scratch a las apps móviles con App Inventor | 13 | Diciembre 2026 - febrero 2027 | En curso: comenzando la Actividad 1 (diciembre 2026) |
+| 3 | Inteligencia artificial: entender, usar y crear con IA | 16 | Febrero - abril 2027 | Prevista (materiales en revisión) |
+| 4 | Dando vida al código: misión micro:bit y Maqueen | 14 | Abril - junio 2027 | Prevista |
+| | **Total** | **67** | | |
 
-## SITUACIÓN DE APRENDIZAJE 1: Pensamiento computacional: de los algoritmos al videojuego
+Optativa de 2 h semanales (≈ 68-70 sesiones de 55 min, del 9/9/2026 al 18/6/2027). La SA 1 incluye la actividad inicial y las recuperaciones del primer trimestre.
+
+## Situación de aprendizaje 1: Pensamiento computacional: de los algoritmos a los niveles de Laby
+
+**Estado:** Impartida (1.er trimestre) · **Periodo:** Septiembre - noviembre 2026 · **Sesiones:** 24
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| El alumnado reflexiona sobre cómo organiza su propia información y espacio digital, desarrollando autonomía y responsabilidad sobre sus recursos informáticos. | Se sientan las bases instrumentales transversales (manejo de ordenador, sistema de archivos, procesadores de texto) necesarias para toda la Educación Secundaria. | Se fomenta la cultura del trabajo colaborativo y la comprensión compartida de las licencias y derechos de autor en el ecosistema digital actual. | Se introducen destrezas básicas de lógica algorítmica y pensamiento computacional, cimientos fundamentales en cualquier entorno laboral moderno. |
+| Desarrolla perseverancia y tolerancia al error al depurar sus propias soluciones. | Asienta la lógica algorítmica (secuencias, bucles y condicionales) que usará en el resto de la materia. | Comparte y prueba niveles creados por compañeros, valorando las aportaciones ajenas. | Se inicia en el pensamiento computacional, base de cualquier entorno laboral tecnológico. |
 
 **Descripción / Justificación:**
-Se trabajan conceptos básicos, algoritmos del ratón y del vehículo, Laby inicial, lectura de código en Compute IT, Laby avanzado y diseño de niveles, Minecraft en Code.org y videojuego en Scratch. El alumnado modela, programa, comprueba y depura soluciones de dificultad progresiva. En el cierre de Scratch se comparan entornos y se identifican la autoría y las condiciones de reutilización de recursos y código.
 
-**Relación con los retos del s.XXI y los ODS:**
-Vinculada con el ODS 4 (Educación de calidad), dotando al alumnado de habilidades técnicas instrumentales; y el ODS 9 (Industria, innovación e infraestructura) mediante la iniciación a la programación como motor de la innovación.
+Tras la actividad inicial, el alumnado trabaja los conceptos de pensamiento computacional, programa y algoritmo (vídeos y documento de respuestas), diseña algoritmos en papel y con GIMP (Entrenando ratones, Camino a casa), resuelve niveles de Laby (secuencias, bucles while y condicionales if), lee y ejecuta mentalmente código en Compute IT y crea su propio nivel con Laby Level Editor, con su solución comprobada.
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: algoritmos razonados, capturas de niveles resueltos y un nivel .laby propio con solución.
 
-- **Competencia Específica 2:** Aplicar el pensamiento computacional en el análisis y resolución de problemas básicos significativos para el alumnado mediante el desarrollo de software.
-  - Criterios de evaluación: 2.1, 2.2, 2.3, 2.4, 2.5
-- **Competencia Específica 4:** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la Inteligencia Artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
-  - Criterios de evaluación: 4.1, 4.3, 4.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 4 (educación de calidad) y ODS 9 (industria, innovación e infraestructura): la programación como motor de innovación.
 
-- **Bloque 2. Programación:** Habilidades del pensamiento computacional.
-- **Bloque 2. Programación:** Interpretación de la realidad mediante modelado de problemas.
-- **Bloque 2. Programación:** Abstracción, secuenciación, algorítmica y su representación con lenguaje natural y diagramas de flujo.
-- **Bloque 2. Programación:** Estructuras de control del flujo del programa.
-- **Bloque 2. Programación:** Variables, constantes, condiciones y operadores.
-- **Bloque 2. Programación:** Programación por bloques: composición de las estructuras básicas y encaje de bloques.
-- **Bloque 2. Programación:** Análisis y validación de software.
+Reto del s. XXI: resolución creativa de problemas y alfabetización computacional.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Aplicar el pensamiento computacional en el análisis y resolución de problemas básicos significativos para el alumnado mediante el desarrollo de software.
+- **CE4.** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la inteligencia artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
+  - **2.1** Analizar problemas elementales significativos para el alumnado mediante la abstracción y modelización de la realidad.
+  - **2.2** Analizar y validar aplicaciones informáticas existentes.
+  - **2.3** Resolver de forma guiada problemas elementales utilizando los algoritmos y las estructuras de datos necesarias.
+  - **2.4** Programar aplicaciones sencillas de forma guiada para resolver problemas elementales.
+  - **4.3** Describir y valorar la adecuación de las tecnologías, entornos de desarrollo, dispositivos y componentes para resolver los retos planteados, analizando sus características y especificaciones.
+  - **4.4** Resolver problemas técnicos sencillos surgidos en el análisis, desarrollo y uso de software, módulos de inteligencia artificial y robótica reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 2. Programación:** Habilidades del pensamiento computacional; Interpretación de la realidad mediante modelado de problemas; Abstracción, secuenciación, algorítmica y su representación con lenguaje natural y diagramas de flujo; Estructuras de control del flujo del programa. Variables, constantes, condiciones y operadores; Análisis y validación de software; Iniciativa, autoconfianza y metacognición en el proceso de aprendizaje del desarrollo de software.
+
+**Organización:**
+
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| :--- | :--- | :--- | :--- | :--- |
+| **Actividad inicial y Actividad 1. Conceptos básicos.** Evaluación inicial; vídeos sobre pensamiento computacional, programación y algoritmos; estructura de carpetas de trabajo y documento de respuestas (ODT/PDF). | Aula de informática (puesto individual) | 1 + 2 sesiones | Web de la materia, vídeos, LibreOffice Writer, Aules. | **Dislexia/DEA:** plantilla de Writer estructurada y síntesis de voz.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Entrenando ratones.** Trazado de caminos con GIMP y algoritmo razonado; comparación de soluciones por parejas. | Aula de informática (puesto individual) | 2 sesiones | GIMP, Writer. | **Representación:** códigos de color para los caminos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Camino a casa.** Algoritmos para un vehículo y laberintos con tesoros: modificación del escenario y comprobación de recorridos. | Aula de informática (puesto individual) | 3 sesiones | GIMP, Writer, cuadrículas en papel. | **TDAH:** cuadrícula manipulativa previa al trazado.<br>**Apoyo:** laberintos más cortos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Entrenando hormigas: primeros niveles de Laby.** Resolución de los niveles 1a, 1b y 1c con capturas de las instrucciones. | Aula de informática (puesto individual) | 2 sesiones | Laby, Spectacle. | **Acceso lingüístico:** interfaz de Laby en castellano o valenciano.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 5. ¿Cómo de lejos llegarás en Compute IT?** Interpretación y ejecución mental de secuencias, condiciones y bucles; captura del progreso. | Aula de informática (puesto individual) | 2 sesiones | Compute IT (navegador). | **Implicación:** intentos ilimitados y autosuperación sin comparación competitiva.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 6. Laby avanzado.** Niveles 2a, 2b, 2c y 3a con while e if; guía de bucles y condicionales. | Aula de informática (puesto individual) | 5 sesiones | Laby, guías de la web. | **Representación:** plantillas visuales de while e if.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 7. Diseña tu propio nivel (Laby Level Editor).** Creación de un nivel original y de su solución con bucles y condicionales; prueba cruzada por parejas. | Aula de informática (puesto individual) | 4 sesiones + 3 de repaso/recuperación | Laby Level Editor. | **Altas capacidades:** niveles con más obstáculos y solución más corta.<br>**Convivencia:** turnos de autor y probador.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
+
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Comprobación de la ejecución de los niveles y del archivo .laby propio.
+- Capturas de progreso en Compute IT.
+
+## Situación de aprendizaje 2: Programación por bloques: del videojuego en Scratch a las apps móviles con App Inventor
+
+**Estado:** En curso: comenzando la Actividad 1 (diciembre 2026) · **Periodo:** Diciembre 2026 - febrero 2027 · **Sesiones:** 13
+
+**Contexto:**
+
+| Personal | Educativo | Social | Profesional |
+| :--- | :--- | :--- | :--- |
+| Crea sus propios videojuegos y apps personalizando personajes, sonidos y mecánicas. | Aplica variables, eventos, condicionales y bucles en entornos de programación reales. | Respeta la autoría y las licencias de los recursos y del código reutilizado. | Conoce el ciclo de desarrollo de una aplicación: diseño, programación, prueba y depuración. |
+
+**Descripción / Justificación:**
+
+Se pasa de programar videojuegos por bloques en el ordenador (Scratch) a diseñar aplicaciones para dispositivos Android (MIT App Inventor). En Scratch se crea 'El laberinto de Mario' con sprites editados en GIMP; en App Inventor, una guía/traductor de viaje (disposiciones, TextoAVoz, Traductor, ActivityStarter, acelerómetro) y el videojuego '¡Persígueme!' (Lienzo, Sprites, Reloj, colisiones, Notificador).
+
+Producto: proyecto .sb3, dos proyectos .aia probados con AI2 Companion o emulador y comparativa Scratch / App Inventor con créditos de los recursos.
+
+**Relación con los retos del s. XXI y los ODS:**
+
+ODS 4 y ODS 9: creación tecnológica y no solo consumo.
+
+ODS 10 (reducción de desigualdades): apps accesibles (texto a voz, traducción).
+
+Reto del s. XXI: ciudadanía digital creativa y respeto a la propiedad intelectual.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE2.** Aplicar el pensamiento computacional en el análisis y resolución de problemas básicos significativos para el alumnado mediante el desarrollo de software.
+- **CE4.** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la inteligencia artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
+  - **2.1** Analizar problemas elementales significativos para el alumnado mediante la abstracción y modelización de la realidad.
+  - **2.3** Resolver de forma guiada problemas elementales utilizando los algoritmos y las estructuras de datos necesarias.
+  - **2.4** Programar aplicaciones sencillas de forma guiada para resolver problemas elementales.
+  - **2.5** Describir y valorar los derechos de autoría y licencias de derechos y explotación.
+  - **4.1** Participar activamente en equipos de trabajo para desarrollar soluciones digitales y tecnológicas demostrando empatía y respetando los roles asignados y las aportaciones del resto de integrantes.
+  - **4.3** Describir y valorar la adecuación de las tecnologías, entornos de desarrollo, dispositivos y componentes para resolver los retos planteados, analizando sus características y especificaciones.
+  - **4.4** Resolver problemas técnicos sencillos surgidos en el análisis, desarrollo y uso de software, módulos de inteligencia artificial y robótica reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 2. Programación:** Interpretación de la realidad mediante modelado de problemas; Abstracción, secuenciación, algorítmica y su representación con lenguaje natural y diagramas de flujo; Estructuras de control del flujo del programa. Variables, constantes, condiciones y operadores; Programación por bloques: composición de las estructuras básicas y encaje de bloques; Análisis y validación de software; Licencias de software. El software libre y el software propietario; Iniciativa, autoconfianza y metacognición en el proceso de aprendizaje del desarrollo de software.
+
+**Organización:**
+
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| :--- | :--- | :--- | :--- | :--- |
+| **Actividad 1. El laberinto de Mario (Scratch + GIMP).** Recorte y edición de sprites en GIMP; programación de movimiento, colisiones con el laberinto, objetos, puntuación y niveles; pruebas y depuración. | Aula de informática (puesto individual) | 5 sesiones | Scratch, GIMP, Aules. | **Representación:** esquema de eventos, variables y colisiones.<br>**TDAH:** hitos separados: movimiento, colisiones, puntos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Tu primera app móvil: Guía y Traductor de Viaje (App Inventor).** Diseñador y disposiciones, botones y eventos, TextoAVoz, Traductor, abrir Maps con ActivityStarter y dato curioso aleatorio al agitar (acelerómetro). Exportación del .aia en cada sesión. | Aula de informática (puesto individual) | 4 sesiones | MIT App Inventor (código de acceso sin cuenta), AI2 Companion o emulador, guía rápida de la web. | **Brecha digital:** emulador o parejas con un dispositivo Android por mesa.<br>**Apoyo:** proyecto base con la interfaz creada.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Videojuego móvil ¡Persígueme! (App Inventor).** Lienzo, sprites, reloj, coordenadas táctiles, colisiones, velocidad progresiva, fin de juego con Notificador y sonido; personalización (sprites propios, vidas o récord) y comparativa de 4 líneas Scratch vs. App Inventor. | Aula de informática (puesto individual) | 4 sesiones | App Inventor, recursos gráficos y sonoros con licencia. | **Altas capacidades:** sistema de vidas y récord.<br>**Convivencia:** pruebas cruzadas con roles de autor y revisor.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
+
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Prueba de funcionamiento de los proyectos (.sb3 y .aia) y explicación individual de un fragmento de código.
+- Revisión de créditos y licencias de los recursos usados.
+
+## Situación de aprendizaje 3: Inteligencia artificial: entender, usar y crear con IA
+
+**Estado:** Prevista (materiales en revisión) · **Periodo:** Febrero - abril 2027 · **Sesiones:** 16
+
+**Contexto:**
+
+| Personal | Educativo | Social | Profesional |
+| :--- | :--- | :--- | :--- |
+| Toma conciencia de cómo interactúa a diario con sistemas de IA y de qué datos no debe compartir. | Usa la IA de forma crítica y transparente como apoyo al aprendizaje, sin sustituir su propio trabajo. | Analiza sesgos, deepfakes y desinformación y su impacto en la equidad. | Reflexiona sobre cómo la IA y la automatización transforman las profesiones. |
+
+**Descripción / Justificación:**
+
+Se contrapone la programación clásica (reglas escritas en Scratch y App Inventor) con el aprendizaje automático (ejemplos → patrón → modelo). El alumnado entrena y 'rompe' un clasificador, descubre el origen de los sesgos, entiende cómo funciona un LLM (tokens, predicción, temperatura, alucinaciones y adulación), usa prompts con el esquema R.O.C.F. respetando la privacidad (semáforo de datos) y analiza la IA en robots y profesiones como puente hacia la robótica. Cierra con una app con IA en App Inventor y una ficha de transparencia.
+
+Se propone compactar las ocho actividades publicadas en seis, conforme a la propuesta de secuenciación del Tema 3, para ajustarlas al tiempo disponible.
+
+Producto: clasificador entrenado y probado, fichas breves de experimentación y app con IA con ficha de transparencia.
+
+**Relación con los retos del s. XXI y los ODS:**
+
+ODS 10 (reducción de las desigualdades): sesgos algorítmicos y equidad.
+
+ODS 16 (paz, justicia e instituciones sólidas): ciudadanía crítica ante la información manipulada.
+
+Reto del s. XXI: uso ético y responsable de la IA.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Identificar, investigar y emplear técnicas de inteligencia artificial y virtualización de la realidad en el abordaje y la búsqueda de soluciones a problemas básicos de la sociedad valorando los principios éticos e inclusivos aplicados.
+- **CE2.** Aplicar el pensamiento computacional en el análisis y resolución de problemas básicos significativos para el alumnado mediante el desarrollo de software.
+- **CE4.** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la inteligencia artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
+  - **1.1** Identificar los fundamentos y el funcionamiento de las técnicas básicas de IA.
+  - **1.2** Investigar situaciones donde se aplican técnicas básicas de IA.
+  - **1.3** Valorar las implicaciones éticas y sociales de las técnicas básicas de IA.
+  - **1.4** Emplear funciones de IA en aplicaciones sencillas de forma guiada para buscar soluciones a problemas básicos.
+  - **2.5** Describir y valorar los derechos de autoría y licencias de derechos y explotación.
+  - **4.1** Participar activamente en equipos de trabajo para desarrollar soluciones digitales y tecnológicas demostrando empatía y respetando los roles asignados y las aportaciones del resto de integrantes.
+  - **4.2** Analizar críticamente las implicaciones que la programación y las tecnologías tienen en la transformación de la sociedad valorando las repercusiones éticas y ecosociales.
+  - **4.4** Resolver problemas técnicos sencillos surgidos en el análisis, desarrollo y uso de software, módulos de inteligencia artificial y robótica reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 1. Inteligencia artificial:** El aprendizaje en sistemas biológicos. Decisiones y libre albedrío; Fundamentos de la IA. Árboles de decisión. Big data, redes neuronales; Técnicas iniciales de IA: sistemas expertos, redes neuronales y aprendizaje automático; Procesamiento automático de la información; Equidad e inclusión en sistemas de IA. Sesgos en IA; Implicaciones sociales y éticas de la inteligencia artificial.
 - **Bloque 2. Programación:** Licencias de software. El software libre y el software propietario.
-- **Bloque 2. Programación:** Iniciativa, autoconfianza y metacognición en el proceso de aprendizaje del desarrollo de software.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Conceptos básicos y espacio digital: carpeta estructura de carpetas de trabajo, respuestas personales y documento ODT/PDF. | Aula de informática | 2 sesiones de 55 minutos | Writer, vídeos y Aules | **TDAH:** Lista de pasos numerada e iconizada para la creación de carpetas y guardado. **Dislexia / DEA:** Uso de tipografías legibles y apoyo en lectura de preguntas; opción de síntesis de voz. **Apoyo individualizado:** Plantilla de Writer ya estructurada; respuestas orales o esquemáticas breves. **Idioma:** Interfaz de LibreOffice en lengua materna o soporte visual. **Conducta:** Refuerzo positivo inmediato tras completar la estructura de directorios. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 2:** Entrenando ratones: trazado con GIMP y algoritmo razonado para XC4; imagen y documento. | Aula de informática | 2 sesiones de 55 minutos | GIMP y Writer | **TDAH:** Demostración paso a paso del uso de herramientas en GIMP (lápiz, pincel y selector de color). **Dislexia / DEA:** Apoyo visual con códigos de color para diferenciar los caminos. **Apoyo individualizado:** Resolución guiada del camino único directo antes de pasar al reto general. **Idioma:** Uso de esquemas gráficos y flechas de dirección universales. **Conducta:** Dinamización en parejas para contrastar caminos y validar secuencias. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 3:** Camino a casa: algoritmos del vehículo y laberintos con tesoros; modificación del escenario y comprobación de recorridos. | Aula de informática | 3 sesiones de 55 minutos | GIMP y Writer | **TDAH:** Cuadrículas manipulativas auxiliares en papel para trazar previamente el recorrido antes de redactar. **Dislexia / DEA:** Notación de órdenes simplificada con tarjetas visuales de instrucciones (I, D, A, T). **Apoyo individualizado:** Reducción de la longitud de los laberintos a recorrer. **Idioma:** Glosario visual de órdenes de movimiento. **Conducta:** Fomento de la perseverancia frente a errores lógicos de giro (depuración de código). **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 4:** Laby inicial: resolución de 1a, 1b y 1c y capturas con las instrucciones. | Aula de informática | 2 sesiones de 55 minutos | Laby y Spectacle | **TDAH:** Superación de niveles gamificada y secuencial; apoyo en el cambio de pantalla. **Dislexia / DEA:** Selección de instrucciones en castellano o valenciano según comodidad lingüística; chuleta visual de sintaxis. **Apoyo individualizado:** Uso del nivel 0 demostrativo como guía guiada paso a paso. **Idioma:** Selección de idioma en la interfaz de Laby. **Conducta:** Temporización clara de cada reto y felicitación por nivel superado. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 5:** Compute IT: interpretación y ejecución mental de secuencias, condiciones y bucles; captura del progreso. | Aula de informática | 2 sesiones de 55 minutos | Compute IT y navegador | **TDAH:** Flexibilidad en los intentos sin límite de vidas; sesiones cortas de juego para mantener el foco. **Dislexia / DEA:** Interfaz basada en símbolos y teclas de dirección universales, libre de carga lectora. **Apoyo individualizado:** Acompañamiento en los primeros niveles para identificar los patrones visuales. **Idioma:** Juego independiente del idioma (interfaz gráfica y simbólica). **Conducta:** Clima de autosuperación individual evitando la comparación competitiva entre compañeros. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 6:** Laby avanzado: niveles 2a, 2b, 2c y 3a; creación de un nivel y solución que utiliza while e if. Entrega de archivo .laby, código y capturas. | Aula de informática | 5 sesiones de 55 minutos | Laby, Laby Level Editor y Python | **DUA (representación):** Plantillas visuales de while e if y tablero ampliado. **TDAH / funciones ejecutivas:** Resolver, guardar y comprobar cada nivel por separado. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a laby avanzado. **DUA (acción, expresión e implicación):** Nivel inicial de ejemplo y guía de depuración sin sustituir la solución propia, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 7:** Code.org: Aventurero de Minecraft, resolución de las 14 lecciones y captura de progreso. | Aula de informática | 3 sesiones de 55 minutos | Code.org y Aules | **TDAH:** Refuerzo audiovisual inmediato en la plataforma por cada nivel superado. **Dislexia / DEA:** Bloques diferenciados por colores y formas geométricas con texto locutado integrado. **Apoyo individualizado:** Pistas automáticas activadas y soporte directo del docente en los niveles 11-14. **Idioma:** Plataforma multilingüe con posibilidad de alternar castellano/valenciano/inglés. **Conducta:** Sistema de reconocimientos y diploma oficial generado por la plataforma al finalizar. **DUA:** combinar explicación visual y modelado, ofrecer apoyos para planificar y revisar el trabajo y alternativas de expresión cuando no cambien el aprendizaje evaluado. |
-| **Actividad 8:** Scratch: juego Atrapa Objetos y tres mejoras individuales; pruebas cruzadas por parejas con responsabilidades de autor y revisor, depuración y comparación de entornos. Entrega .sb3, captura y explicación con créditos y condiciones de reutilización. | Aula de informática | 5 sesiones de 55 minutos | Scratch y Aules | **DUA (representación):** Bloques ampliados y esquema de eventos, variables y colisiones. **TDAH / funciones ejecutivas:** Hitos separados de movimiento, puntos y mejoras. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a scratch. **DUA (acción, expresión e implicación):** Proyecto base, guía de créditos y revisión por parejas con turnos de autor y revisor, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. La IA en tu vida y ¿esto lo ha hecho una IA?** Radar de usos reales de IA (y programas sin IA) y juego detector-ia; deepfakes y cómo actuar. | Aula de informática (puesto individual) | 2 sesiones | Mini-web detector-ia, apuntes 'Qué es la IA'. | **Representación:** imágenes ampliables y lectura apoyada.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. Entrena tu propia IA y descubre los sesgos.** Clasificador de 3 clases con Teachable Machine, prueba 'imposible', experimento de datos desequilibrados y versión corta de cazador-de-sesgos. | Aula de informática (puesto individual) | 3 sesiones | Teachable Machine, conjuntos de imágenes de la actividad, mini-web cazador-de-sesgos. | **TDAH:** separar carga de datos, entrenamiento y prueba.<br>**Privacidad:** sin fotos de personas.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Por dentro de un LLM.** Ruleta de palabras (cadena y temperatura), Tiktokenizer y mini-duelo de modelos con prueba de adulación y contraste de fuentes. | Aula de informática (puesto individual) | 2 sesiones | Mini-web ruleta-de-palabras, Tiktokenizer, Duck.ai, Perplexity. | **Representación:** tokens con colores y tabla comparativa.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Usa bien la IA: privacidad, prompts y herramientas útiles.** Semáforo de datos y anonimización antes de usar un chat; taller de prompts R.O.C.F. aplicado a dos tareas reales (estudio y apoyo a la programación) y recorrido por herramientas útiles. | Aula de informática (puesto individual) | 3 sesiones | Mini-webs semaforo-de-datos y taller-de-prompts. | **Apoyo:** ejemplo parcialmente resuelto de prompt.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 5. IA en acción: agentes, robots y mi futuro.** Demostraciones de IA en robots y vehículos (qué es sensor, IA y actuador) y análisis en parejas de las tareas de una profesión: ¿IA o humano? | Aula de informática (parejas) | 1 sesión | Vídeos y materiales de la actividad. | **Implicación:** elección de la profesión analizada.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 6. Proyecto final: mi app con IA (App Inventor).** En parejas, app con IA: clasificador de imágenes propio (PersonalImageClassifier) o asistente de lenguaje (ChatBot / ML4K) según los dispositivos disponibles; pruebas, ficha de transparencia y demostración. | Aula de informática (parejas) | 5 sesiones | App Inventor y extensiones de IA, Teachable Machine o ML4K, dispositivos Android/emulador. | **Convivencia:** reparto rotativo de tareas y registro de aportaciones.<br>**Altas capacidades:** funcionalidades extra de la app.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 2: Inteligencia artificial: experimentación, límites y creación
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Fichas breves de experimentación y ficha de transparencia del proyecto.
+- Demostración oral del proyecto final con preguntas individuales.
+
+## Situación de aprendizaje 4: Dando vida al código: misión micro:bit y Maqueen
+
+**Estado:** Prevista · **Periodo:** Abril - junio 2027 · **Sesiones:** 14
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| El alumnado toma conciencia de cómo interactúa cotidianamente con algoritmos de IA, desarrollando un sentido crítico sobre su dependencia tecnológica. | Se establece un espacio de debate y experimentación para acercar conceptos complejos a un nivel comprensible (13-14 años). | Se analizan los sesgos de la IA y su impacto en minorías, abordando la equidad y la inclusión en la sociedad digital. | Se evalúa el impacto de la automatización en el empleo futuro, diferenciando las capacidades exclusivamente humanas de las tareas delegables. |
+| Desarrolla tolerancia a la frustración ante errores físicos de montaje y programación. | Integra el pensamiento computacional con elementos físicos: sensores, actuadores y controladores. | Trabaja en equipo con roles rotativos y cuida el material compartido del aula. | Se acerca a la automatización, el control y los vehículos autónomos, con vocaciones STEM. |
 
 **Descripción / Justificación:**
-La situación se organiza en ocho actividades de inteligencia artificial. La secuencia combina detección de contenidos sintéticos, entrenamiento y prueba de un clasificador, predicción de texto y verificación, mejora de prompts, privacidad, sesgos, agentes e impacto social y un proyecto final de seis sesiones. Las conclusiones se apoyan en pruebas y fuentes, distinguiendo resultados observados, límites e hipótesis sobre el futuro. El criterio 1.4 se trabaja en el clasificador de la actividad 2 y en el uso aplicado de IA del proyecto. Los itinerarios A y B del proyecto incluyen programación; el C es de creación de contenidos y no acredita por sí solo programación. El aprendizaje común de programación se desarrolla en la SdA 1.
 
-**Relación con los retos del s.XXI y los ODS:**
-Estrechamente conectada con el ODS 10 (Reducción de las desigualdades) al tratar los sesgos algorítmicos; y con el ODS 16 (Paz, justicia e instituciones sólidas) enfatizando una ciudadanía digital ética, responsable y crítica frente a la información manipulada.
+Secuencia con micro:bit y el robot Maqueen: primero individual con la placa (botones, matriz LED, acelerómetro, números aleatorios) y después en grupo con el robot (motores, LED, sensor de distancia y sensores de línea). Los programas se prueban en el simulador de MakeCode antes de transferirlos, y los grupos rotan las tareas de programación, montaje y prueba. Se cierra con un reto de vehículo autónomo que conecta con la IA (percepción con sensores, decisión y actuación).
 
-**Competencias Específicas y Criterios de Evaluación vinculados:**
+Producto: programas .hex probados en la placa y robot que esquiva obstáculos y sigue una línea, con registro de pruebas.
 
-- **Competencia Específica 1:** Identificar, investigar y emplear técnicas de inteligencia artificial y virtualización de la realidad en el abordaje y la búsqueda de soluciones a problemas básicos de la sociedad valorando los principios éticos e inclusivos aplicados.
-  - Criterios de evaluación: 1.1, 1.2, 1.3, 1.4
-- **Competencia Específica 2:** Aplicar el pensamiento computacional en el análisis y resolución de problemas básicos significativos para el alumnado mediante el desarrollo de software.
-  - Criterios de evaluación: 2.5
-- **Competencia Específica 4:** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la Inteligencia Artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
-  - Criterios de evaluación: 4.1, 4.2, 4.3, 4.4
+**Relación con los retos del s. XXI y los ODS:**
 
-**Saberes Básicos:**
+ODS 11 (ciudades y comunidades sostenibles): vehículos autónomos y seguros.
 
-- **Bloque 1. Inteligencia Artificial:** El aprendizaje en sistemas biológicos. Decisiones y libre albedrío.
-- **Bloque 1. Inteligencia Artificial:** Fundamentos de la IA. Árboles de decisión. Big data, redes neuronales.
-- **Bloque 1. Inteligencia Artificial:** Técnicas iniciales de IA: sistemas expertos, redes neuronales y aprendizaje automático.
-- **Bloque 1. Inteligencia Artificial:** Procesamiento automático de la información.
-- **Bloque 1. Inteligencia Artificial:** Equidad e inclusión en sistemas de IA. Sesgos en IA.
-- **Bloque 1. Inteligencia Artificial:** Implicaciones sociales y éticas de la inteligencia artificial.
+ODS 12 (producción y consumo responsables): uso compartido y mantenimiento del material.
+
+Reto del s. XXI: automatización y sus implicaciones ecosociales.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Identificar, investigar y emplear técnicas de inteligencia artificial y virtualización de la realidad en el abordaje y la búsqueda de soluciones a problemas básicos de la sociedad valorando los principios éticos e inclusivos aplicados.
+- **CE3.** Montar sistemas robóticos sencillos, analizando las respuestas que proporcionan en su interacción con el entorno y valorando la eficacia de estas ante los retos sencillos planteados.
+- **CE4.** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la inteligencia artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
+  - **1.2** Investigar situaciones donde se aplican técnicas básicas de IA.
+  - **3.1** Montar robots sencillos siguiendo una guía, empleando los sensores, actuadores y otros operadores que se indican.
+  - **3.2** Conectar, transferir y ejecutar el programa de control seleccionado al robot.
+  - **3.3** Resolver desafíos modificando un robot disponible.
+  - **3.4** Analizar y validar el programa de control del robot que permite que interactúe con el entorno.
+  - **3.5** Programar instrucciones sencillas de forma guiada para controlar un robot programable.
+  - **4.1** Participar activamente en equipos de trabajo para desarrollar soluciones digitales y tecnológicas demostrando empatía y respetando los roles asignados y las aportaciones del resto de integrantes.
+  - **4.2** Analizar críticamente las implicaciones que la programación y las tecnologías tienen en la transformación de la sociedad valorando las repercusiones éticas y ecosociales.
+  - **4.3** Describir y valorar la adecuación de las tecnologías, entornos de desarrollo, dispositivos y componentes para resolver los retos planteados, analizando sus características y especificaciones.
+  - **4.4** Resolver problemas técnicos sencillos surgidos en el análisis, desarrollo y uso de software, módulos de inteligencia artificial y robótica reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 1. Inteligencia artificial:** Sensores, tipología y aplicaciones.
+- **Bloque 3. Robótica:** Robots: tipos, grados de libertad y características técnicas básicas; Montaje de robots; Control de sistemas robotizados; Sensores, actuadores y controladores; Carga y ejecución de los algoritmos en robots.
 
 **Organización:**
 
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** ¿Esto lo ha hecho una IA?: detector, indicios y límites de la identificación; documento de respuestas personales. | Aula de informática | 2 sesiones de 55 minutos | Detector educativo y Writer | **DUA (representación):** Imágenes ampliables y lectura apoyada de las preguntas. **TDAH / funciones ejecutivas:** Rondas breves con registro inmediato de indicios. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a detector de ia. **DUA (acción, expresión e implicación):** Guion para justificar pistas y posibilidad de explicación oral documentada, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Entrena tu propia IA: piedra, papel y tijera con Teachable Machine; clasificación, entrenamiento, pruebas con ejemplos nuevos y análisis de errores. | Aula de informática | 3 sesiones de 55 minutos | Teachable Machine y conjuntos de imágenes de la actividad | **DUA (representación):** Clases con etiquetas visuales y demostración del entrenamiento. **TDAH / funciones ejecutivas:** Separar carga de datos, entrenamiento y prueba. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a clasificador. **DUA (acción, expresión e implicación):** Carpetas preparadas y tabla de resultados, manteniendo ejemplos de las tres clases, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** La máquina que predice: exploración de predicción, comparación de modelos y comprobación de respuestas mediante fuentes. | Aula de informática | 3 sesiones de 55 minutos | Simuladores, modelos y buscadores indicados en la actividad | **DUA (representación):** Ejemplos de tokens con colores y tabla comparativa accesible. **TDAH / funciones ejecutivas:** Comparar una pregunta y dos respuestas cada vez. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a predicción y modelos. **DUA (acción, expresión e implicación):** Glosario de predicción y preguntas guía para contrastar fuentes, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 4:** El reto del prompt perfecto: comparación e iteración de instrucciones y contraste por parejas. | Aula de informática | 2 sesiones de 55 minutos | Herramientas de IA y plantilla ROCF | **DUA (representación):** Plantilla visual de rol, objetivo, contexto y formato. **TDAH / funciones ejecutivas:** Una modificación del prompt por intento y registro breve. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a prompts. **DUA (acción, expresión e implicación):** Ejemplo parcialmente resuelto y alternancia de roles en el contraste por parejas, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 5:** Lo que nunca le cuentas a una IA: clasificación de información, anonimización y decisiones ante suplantación. | Aula de informática | 2 sesiones de 55 minutos | Casos y herramientas educativas de la actividad | **DUA (representación):** Tarjetas de datos con iconos y casos ficticios de lectura sencilla. **TDAH / funciones ejecutivas:** Separar identificación, anonimización y comprobación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a privacidad. **DUA (acción, expresión e implicación):** Modelo de texto anonimizado y guion para explicar decisiones sin aportar datos personales, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 6:** Cazadores de sesgos: recuento de resultados, análisis de decisiones y propuesta de mejoras. | Aula de informática | 3 sesiones de 55 minutos | Galería y simulador de selección | **DUA (representación):** Recuento en tablas y gráficos con etiquetas claras. **TDAH / funciones ejecutivas:** Analizar un reparto o decisión por vez. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a sesgos. **DUA (acción, expresión e implicación):** Preguntas graduadas sobre datos, efectos y propuestas de mejora, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 7:** Agentes, AGI y mi futuro: diferencias entre sistemas actuales e hipótesis, debate y reflexión sobre tareas profesionales. | Aula de informática | 2 sesiones de 55 minutos | Materiales de la actividad y debate guiado | **DUA (representación):** Mapa comparativo de conceptos y textos breves con apoyo visual. **TDAH / funciones ejecutivas:** Debate con turnos y tiempo de preparación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a agentes y futuro. **DUA (acción, expresión e implicación):** Guion de argumentos, vocabulario anticipado y opción de intervención preparada, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 8:** Proyecto final, un itinerario: A, aplicación con clasificador; B, asistente en Scratch; C, producto con IA generativa. Planificar y preparar (sesiones 1-2), construir y mejorar (3-5), probar y presentar (6). Entrega del producto, pruebas y ficha de transparencia, con fuentes y condiciones de reutilización. | Aula de informática | 6 sesiones de 55 minutos | App Inventor y Teachable Machine; Scratch y ML4K; o herramientas generativas | **DUA (representación):** Ejemplos de los tres itinerarios y lista visual de entregables. **TDAH / funciones ejecutivas:** Hitos de preparación, construcción y prueba con revisión breve. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a proyecto de ia. **DUA (acción, expresión e implicación):** Plantilla de transparencia, reparto rotativo de tareas y demostración oral del producto, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
+| **Actividad 1. micro:bit básico y dado electrónico (individual).** Reconocer la placa, primer programa en el simulador y transferencia; dado con evento de agitación, número aleatorio y tabla de pruebas. | Aula de informática (puesto individual) | 3 sesiones | MakeCode, micro:bit, cable USB. | **Representación:** placa y simulador con botones identificados.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 2. LEDs y juego de atrapar LEDs (individual → parejas).** Coordenadas y animaciones en la matriz con bucles y tiempos; juego con posición, botones, puntuación y fin de partida. | Aula de informática (puesto individual) | 3 sesiones | MakeCode, micro:bit. | **TDAH:** animación por fotogramas cortos.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 3. Maqueen: movimiento y LEDs (grupo).** Conexión de placa, alimentación y robot; avances, giros y señales; ajuste de recorridos por tramos. | Aula de informática / zona despejada (grupos de 3) | 4 sesiones | Maqueen, micro:bit, MakeCode, zona de pruebas. | **Acceso motor:** manipulación ajustada y modelado de la conexión.<br>**Convivencia:** roles rotativos programador/montador/probador.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
+| **Actividad 4. Maqueen: sensores y reto final de vehículo autónomo (grupo).** Lectura de distancia y sensores de línea, parada ante obstáculos y seguimiento de un recorrido; diagnóstico y corrección de errores; breve valoración de las implicaciones de los vehículos autónomos. | Aula de informática / zona despejada (grupos de 3) | 4 sesiones | Maqueen, cinta, obstáculos. | **Representación:** lecturas de sensores en tablas.<br>**Apoyo:** rangos de ejemplo y guía de diagnóstico.<br>**DUA:** explicación visual y modelado, guía paso a paso y lista de comprobación; alternativas de expresión sin cambiar el aprendizaje evaluado. |
 
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
-## SITUACIÓN DE APRENDIZAJE 3: Dando vida al código: Misión Micro:bit y Maqueen
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
+- Hoja de pruebas del robot (lecturas de sensores, errores y correcciones).
+- Observación del trabajo en equipo y coevaluación de roles.
 
-**Contexto:**
+## Matriz de criterios de evaluación y situaciones de aprendizaje
 
-| Personal | Educativo | Social | Profesional |
-| :--- | :--- | :--- | :--- |
-| El alumnado desarrolla tolerancia a la frustración y perseverancia frente a errores tangibles en el montaje mecánico y el código físico. | Integración y culminación del pensamiento computacional (Bloque 2) aplicándolo a elementos mecánicos reales (Bloque 3). | Trabajo colaborativo organizado: se distribuyen roles específicos que requieren comunicación efectiva para lograr que el robot interactúe con su entorno. | Acercamiento práctico a la ingeniería de automatización y control, abriendo vocaciones hacia ciclos formativos y grados STEM. |
-
-**Descripción / Justificación:**
-Secuencia de seis actividades con micro:bit y Maqueen: tres individuales de iniciación a la placa y tres en grupo. Se prueban primero los programas en el simulador y después en el material disponible por turnos. Se identifica y conecta el conjunto placa, alimentación, sensores y actuadores; el montaje responde a las operaciones reales del kit. Se programan comportamientos sencillos y se comprueba su respuesta, modificando y depurando el código. Los grupos distribuyen y rotan las tareas de programación, montaje y prueba.
-
-**Relación con los retos del s.XXI y los ODS:**
-Conecta con el ODS 11 (Ciudades y comunidades sostenibles) simulando vehículos autónomos y seguros; y con el ODS 12 (Producción y consumo responsables) a través del cuidado, mantenimiento y uso compartido del material físico del taller de tecnología.
-
-**Competencias Específicas y Criterios de Evaluación vinculados:**
-
-- **Competencia Específica 3:** Montar sistemas robóticos sencillos, analizando las respuestas que proporcionan en su interacción con el entorno y valorando la eficacia de estas ante los retos sencillos planteados.
-  - Criterios de evaluación: 3.1, 3.2, 3.3, 3.4, 3.5
-- **Competencia Específica 4:** Afrontar retos tecnológicos sencillos y proponer soluciones mediante la programación, la Inteligencia Artificial y la robótica, analizando las posibilidades y valorando críticamente las implicaciones éticas y ecosociales.
-  - Criterios de evaluación: 4.1, 4.3, 4.4
-
-**Saberes Básicos:**
-
-- **Bloque 3. Robótica:** Robots: tipos, grados de libertad y características técnicas básicas.
-- **Bloque 3. Robótica:** Montaje de robots.
-- **Bloque 3. Robótica:** Control de sistemas robotizados.
-- **Bloque 3. Robótica:** Sensores, actuadores y controladores.
-- **Bloque 3. Robótica:** Carga y ejecución de los algoritmos en robots.
-- **Bloque 3. Robótica:** Sistemas robotizados en la experimentación con prototipos diseñados.
-- **Bloque 1. Inteligencia Artificial:** Sensores, tipología y aplicaciones.
-
-**Organización:**
-
-| Secuenciación de actividades | Organización de espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
-| :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1:** Micro:bit básico (individual): reconocer la placa, botones y matriz, crear un primer programa, simularlo y transferirlo. | Aula de informática | 3 sesiones de 55 minutos | MakeCode, micro:bit y USB | **DUA (representación):** Placa y simulador ampliados con botones identificados. **TDAH / funciones ejecutivas:** Una acción y una transferencia por comprobación. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a micro:bit básico. **DUA (acción, expresión e implicación):** Programa inicial comentado y uso del simulador antes de la placa, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 2:** Dado con micro:bit (individual): evento de agitación, número aleatorio y representación del resultado; pruebas de funcionamiento. | Aula de informática | 3 sesiones de 55 minutos | MakeCode y micro:bit | **DUA (representación):** Representación visual de evento, número aleatorio y resultado. **TDAH / funciones ejecutivas:** Comprobar cada evento antes de combinarlo. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a dado. **DUA (acción, expresión e implicación):** Plantilla de bloques y tabla de pruebas del dado, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 3:** LEDs (individual): secuencias, coordenadas y animaciones en la matriz LED integrada, utilizando bucles y tiempos. | Aula de informática | 3 sesiones de 55 minutos | MakeCode y micro:bit | **DUA (representación):** Rejilla ampliada con coordenadas y patrones de ejemplo. **TDAH / funciones ejecutivas:** Animación construida por fotogramas cortos. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a leds. **DUA (acción, expresión e implicación):** Tarjetas de coordenadas y secuencia de bloques parcialmente preparada, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 4:** Juego de atrapar LEDs (grupo): posición, botones, puntuación y condiciones; probar, ajustar y explicar el programa. | Aula de informática | 4 sesiones de 55 minutos | MakeCode y micro:bit | **DUA (representación):** Diagrama de entrada, puntuación y final de partida. **TDAH / funciones ejecutivas:** Reparto de programación y prueba en turnos cortos. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a juego de leds. **DUA (acción, expresión e implicación):** Programa base y registro visual de errores, con participación en todos los roles, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 5:** Maqueen: movimiento y LEDs (grupo). Identificar y conectar placa, alimentación y robot; programar avances, giros y señales, y ajustar recorridos. | Aula de informática / zona despejada | 4 sesiones de 55 minutos | Maqueen, micro:bit, MakeCode y zona de pruebas | **DUA (representación):** Guía visual de conexiones, motores y LEDs. **TDAH / funciones ejecutivas:** Zona de piezas ordenada y recorridos por tramos. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a maqueen movimiento. **DUA (acción, expresión e implicación):** Modelado de conexión y prueba, ajustando la manipulación al acceso motor, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-| **Actividad 6:** Maqueen: sensores (grupo). Leer distancia y sensores de línea, modificar el programa para detenerse ante un obstáculo y seguir un recorrido sencillo; comprobar resultados y corregir errores. | Aula de informática / zona despejada | 6 sesiones de 55 minutos | Maqueen, micro:bit, cinta y obstáculos | **DUA (representación):** Lecturas de sensores en tablas y esquema del circuito. **TDAH / funciones ejecutivas:** Probar distancia y línea por separado antes de integrarlas. **Dislexia / DEA y acceso lingüístico:** lectura apoyada, vocabulario anticipado y consignas breves vinculadas a maqueen sensores. **DUA (acción, expresión e implicación):** Rangos de ejemplo, guía de diagnóstico y rotación de roles sin relegar a nadie, retroalimentación por hitos y explicación mediante texto, esquema o demostración, manteniendo el aprendizaje evaluado. **Apoyo individualizado:** ajustar ayudas y tiempos a las necesidades detectadas y al plan de actuación, cuando corresponda. |
-
-**Instrumentos de recogida de información:**
-Rúbricas de las actividades, aplicadas a los productos y explicaciones previstos en la secuencia; registro de observación y comprobación del desempeño durante las prácticas. Las entregas se realizan en Aules. La retroalimentación orientará la revisión y mejora del trabajo.
-
-## Matriz de Competencias y Criterios vs Situaciones de Aprendizaje
-
-| Criterio de evaluación | SdA 1 | SdA 2 | SdA 3 |
-| :--- | :---: | :---: | :---: |
-| 1.1 |  | ✓ |  |
-| 1.2 |  | ✓ |  |
-| 1.3 |  | ✓ |  |
-| 1.4 |  | ✓ |  |
-| 2.1 | ✓ |  |  |
-| 2.2 | ✓ |  |  |
-| 2.3 | ✓ |  |  |
-| 2.4 | ✓ |  |  |
-| 2.5 | ✓ | ✓ |  |
-| 3.1 |  |  | ✓ |
-| 3.2 |  |  | ✓ |
-| 3.3 |  |  | ✓ |
-| 3.4 |  |  | ✓ |
-| 3.5 |  |  | ✓ |
-| 4.1 | ✓ | ✓ | ✓ |
-| 4.2 |  | ✓ |  |
-| 4.3 | ✓ | ✓ | ✓ |
-| 4.4 | ✓ | ✓ | ✓ |
+| Criterio | SA 1 | SA 2 | SA 3 | SA 4 |
+| :--- | :---: | :---: | :---: | :---: |
+| 1.1 |  |  | ✓ |  |
+| 1.2 |  |  | ✓ | ✓ |
+| 1.3 |  |  | ✓ |  |
+| 1.4 |  |  | ✓ |  |
+| 2.1 | ✓ | ✓ |  |  |
+| 2.2 | ✓ |  |  |  |
+| 2.3 | ✓ | ✓ |  |  |
+| 2.4 | ✓ | ✓ |  |  |
+| 2.5 |  | ✓ | ✓ |  |
+| 3.1 |  |  |  | ✓ |
+| 3.2 |  |  |  | ✓ |
+| 3.3 |  |  |  | ✓ |
+| 3.4 |  |  |  | ✓ |
+| 3.5 |  |  |  | ✓ |
+| 4.1 |  | ✓ | ✓ | ✓ |
+| 4.2 |  |  | ✓ | ✓ |
+| 4.3 | ✓ | ✓ |  | ✓ |
+| 4.4 | ✓ | ✓ | ✓ | ✓ |

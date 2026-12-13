@@ -1,151 +1,251 @@
-# Propuesta pedagógica del Departamento de Informática
+# Propuesta pedagógica de departamento · Taller de Relaciones Digitales Responsables (TRDR) · 1.º ESO · 2026-2027
 
-## Taller de Relaciones Digitales Responsables · 1.º ESO · Curso 2026-2027
+> Documento sincronizado con [1eso_trdr_propuesta-pedagogica-y-programacion-aula.docx](1eso_trdr_propuesta-pedagogica-y-programacion-aula.docx) (plantilla oficial GVA traducida al castellano). Situación del curso a fecha **13/12/2026**.
+{: .alert-info}
 
-**Estado:** propuesta para revisión y adopción por el departamento. Se redacta para un centro público de la Comunidad Valenciana; deberá integrarse en la concreción curricular del centro y ajustarse a su línea pedagógica, al grupo y a los acuerdos departamentales. No presupone una aprobación ya realizada.
+**Curso académico:** 2026-2027 · **Departamento:** Informática · **Programación de aula:** [1eso_trdr_prog-aula.md](1eso_trdr_prog-aula.md)
 
-## 1. Marco y elementos de la propuesta
+## 1. Concreción curricular de la materia
 
-Las instrucciones de organización y funcionamiento de 2026-2027, apartado **4.2.2.1.b**, requieren concretar los elementos curriculares necesarios para cada materia e incluir instrumentos de recogida de información, criterios de calificación cualitativa y cuantitativa y medidas de inclusión. También establecen la coordinación departamental y la revisión durante el curso. La organización en los apartados de este documento desarrolla esos elementos; no reproduce una plantilla oficial de títulos obligatorios.
 
-Referencia principal: [Resolución de 15 de julio de 2026, DOGV de 17 de julio, páginas 41-42](https://dogv.gva.es/datos/2026/07/17/pdf/2026_24443_es.pdf), consultada mediante [copia del DOGV](https://www.mclibre.org/consultar/legislacion/files/dogv/DOGV-2026-07-15-R-inicio-curso-secundaria-2627-es.pdf).
+#### Marco normativo
 
-El marco curricular se apoya en los Decretos 107/2022 (ESO) y 108/2022 (Bachillerato), con las modificaciones aplicables recogidas en las instrucciones, y en el currículo de la materia. Para inclusión se atenderá al Decreto 104/2018 y a la Orden 20/2019, en coordinación con orientación. Se utiliza el currículo de ESO correspondiente a la materia y al curso, atendiendo a sus modificaciones vigentes.
 
-- [Currículo de la materia](1eso_trdr_curriculum.pdf).
-- [Programación de aula](1eso_trdr_prog-aula.md), con la concreción de actividades, criterios, tiempos e inclusión.
-- [Criterios de calificación ESO, documento aportado por el profesor](../../archivos/Criterios-de-calificación-ESO.pdf).
+Decreto 107/2022, de 5 de agosto, del Consell (DOGV 9403, 11/08/2022), modificado por el Decreto 66/2024 (DOGV 9878, 26/06/2024): TRDR es materia optativa de 1.º ESO con 2 horas semanales y currículo en el anexo IV. Evaluación según la Orden 19/2023; inclusión según el Decreto 104/2018 y la Orden 20/2019. Elementos de la propuesta según la resolución de inicio de curso 2026-2027 para centros de Secundaria.
 
-## 2. Contextualización y finalidad
 
-Iniciar al alumnado en el uso seguro, saludable y responsable de dispositivos, información e identidades digitales, cuidando las relaciones y la convivencia.
+#### Finalidad y contextualización
 
-La incorporación a Secundaria requiere acompañar el acceso a las plataformas, el uso del ordenador y la organización de archivos. El diagnóstico recogerá experiencia previa y barreras de acceso sin solicitar contraseñas, datos sensibles o historiales personales.
 
-La docencia se organiza en el aula de informática, con una previsión de **2 sesiones semanales**. Las entregas y la retroalimentación se canalizan mediante Aules. Se facilitarán las tareas y los recursos necesarios durante las clases para que la disponibilidad de equipo o conexión en casa no condicione la participación.
+La materia inicia al alumnado en el uso seguro, saludable, sostenible y responsable de los dispositivos, la información y la identidad digital, cuidando las relaciones y la convivencia. En el paso a Secundaria acompaña el acceso a las plataformas del centro (Aules, correo y nube @edu.gva.es), el manejo del ordenador con LliureX y la organización de archivos, para avanzar hacia la creación de documentos, la ciberseguridad, la identidad y el bienestar digital.
 
-## 3. Concreción curricular
 
-Las competencias específicas y sus criterios orientan la selección de actividades y la evaluación. Los códigos de la tabla remiten al texto del currículo enlazado; la matriz de la programación concreta su distribución entre situaciones. Una relación temática no basta para atribuir el logro de un criterio: se comprobará la actuación mediante los productos, las explicaciones y el desempeño.
+#### Contribución a las competencias clave
 
-| Competencia | Finalidad curricular | Criterios utilizados |
-| :--- | :--- | :--- |
-| CE 1 | Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible. | 1.1, 1.2, 1.3, 1.4, 1.5 |
-| CE 2 | Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales. | 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
-| CE 3 | Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla. | 3.1, 3.2, 3.3, 3.4 |
-| CE 4 | Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales. | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6 |
 
-Se contribuye a la competencia digital mediante creación y uso crítico de tecnologías; a la competencia matemática, científica y tecnológica mediante modelización y resolución de problemas; a la comunicación lingüística mediante documentación y explicación; a la competencia personal y de aprender a aprender mediante planificación y revisión; y a la competencia ciudadana mediante decisiones éticas, cooperación e inclusión. El diseño y desarrollo de productos favorece también la iniciativa y la expresión creativa. Esta contribución se concreta en las tareas, sin introducir porcentajes de calificación distintos de los establecidos más adelante.
+Las cuatro competencias específicas desarrollan la competencia digital; además, CE1 contribuye a la STEM, CE2 a la CCL, CP, CPSAA y CCEC, y CE3 y CE4 a la CPSAA y la CC (tabla del currículo). El currículo valenciano no fija descriptores operativos por competencia: los indicados en cada competencia específica son una concreción del departamento (anexo I del Decreto 107/2022).
 
-## 4. Organización de los saberes y secuenciación
 
-Se parte del entorno informático y la organización de información para avanzar hacia búsqueda crítica, privacidad, identidad, convivencia y creación de mensajes. Las tareas técnicas se conectan con decisiones cotidianas y con la repercusión sobre otras personas.
+#### Metodología y organización de la enseñanza
 
-| Situación de Aprendizaje | Número de Sesiones Totales | Trimestre |
-| :--- | :--- | :--- |
-| SITUACIÓN DE APRENDIZAJE 1: Sistemas operativos y aplicaciones | 10 | 1º |
-| SITUACIÓN DE APRENDIZAJE 2: Organización de la información | 10 | 1º |
-| SITUACIÓN DE APRENDIZAJE 3: Exploradores de la red: Navegadores y el despertar de la IA | 12 | 2º |
-| SITUACIÓN DE APRENDIZAJE 4: Guardianes de la privacidad: Seguridad e Identidad Digital | 14 | 2º |
-| SITUACIÓN DE APRENDIZAJE 5: Conectando en positivo: Ciberconvivencia y empatía | 12 | 3º |
-| SITUACIÓN DE APRENDIZAJE 6: Creadores con impacto: Bienestar y creatividad digital | 12 | 3º |
-| **TOTAL** | **70** | |
 
-Los saberes se integran en las situaciones y se revisan cuando reaparecen en retos más complejos. La distribución es orientativa: los ajustes de tiempo responderán al progreso y al calendario real, preservando los aprendizajes y criterios previstos. Las sesiones no determinan automáticamente el peso de cada actividad en la nota.
+La materia se organiza en situaciones de aprendizaje (SA) con un reto o producto final cercano a la realidad del alumnado. Cada SA combina explicaciones breves con modelado, práctica guiada y trabajo autónomo; el profesor pasa progresivamente de guía a observador, y el alumnado comprueba, documenta y explica lo que hace (aprender haciendo, sin reducir el aprendizaje a la reproducción de pasos).
 
-## 5. Metodología y organización de la enseñanza
+Las prácticas extensas se dividen en hitos con retroalimentación formativa. El error se usa para formular hipótesis, depurar y justificar mejoras (metacognición). En el trabajo cooperativo se reparten y rotan roles y se conservan evidencias de la aportación individual.
 
-Se combina explicación breve y modelado con práctica guiada, trabajo autónomo y revisión de resultados. Cada actividad plantea una actuación que el alumnado debe realizar, comprobar y explicar. Se prioriza aprender haciendo, sin sustituir la comprensión por la reproducción de pasos.
+Los apuntes, guías paso a paso y enunciados están publicados en la web de la materia (https://dlopezcastellote.dev/informatica-eso-bat/); las entregas, cuestionarios y retroalimentación se gestionan en Aules. Todas las tareas se pueden completar en el aula, de modo que la disponibilidad de equipo o conexión en casa no condiciona el aprendizaje.
 
-Los proyectos y las prácticas extensas se dividen en hitos de seguimiento. Se emplearán preguntas, demostraciones y pequeñas modificaciones de la tarea para comprobar el aprendizaje individual. En el trabajo cooperativo se distribuirán y rotarán responsabilidades, conservando evidencias de la aportación de cada estudiante. El error se utilizará para formular hipótesis, probar alternativas y justificar mejoras.
+Se trabajan de forma transversal la comprensión lectora (instrucciones técnicas y fuentes), la expresión oral y escrita (documentación y defensa del trabajo), la igualdad de participación, el respeto a la autoría y las licencias, la protección de datos (se usan siempre datos y perfiles ficticios), el bienestar digital y la sostenibilidad.
 
-La lectura de instrucciones y fuentes, la expresión oral, la escritura técnica y la revisión entre iguales forman parte del trabajo habitual. Se cuidarán la igualdad de participación, el lenguaje respetuoso, la autoría de los recursos, el bienestar digital y la sostenibilidad.
+**Uso de la inteligencia artificial:** solo se permite cuando el profesor o el enunciado lo autorizan expresamente y para las partes indicadas; el alumnado declara las ayudas utilizadas (ficha de transparencia) y debe poder explicar su trabajo.
 
-## 6. Recursos, espacios y accesibilidad
 
-Ordenadores con LliureX, Dolphin, LibreOffice Writer y Draw, navegador, Aules y recursos guiados de búsqueda y creación. Perfiles, contraseñas y registros de pantalla ficticios preparados para las prácticas.
+#### Otros elementos exigidos (Resolución de 15 de julio de 2026, instrucciones de inicio de curso)
 
-Se organizarán el guardado y las entregas con criterios claros de identificación y recuperación de archivos. Antes de una práctica se comprobarán disponibilidad, accesibilidad y funcionamiento de los recursos. Los cambios de herramienta conservarán la finalidad y las evidencias de aprendizaje. Se recurrirá a simulación, material preparado o turnos de uso cuando sea necesario.
 
-## 7. Medidas de respuesta educativa para la inclusión
+- **Ajuste personalizado y orientación:** las medidas individuales (Decreto 104/2018 y Orden 20/2019) se acuerdan con el equipo docente y con el asesoramiento del departamento de orientación.
+- **Lectura transversal:** lectura comprensiva diaria de instrucciones técnicas, apuntes y fuentes en la web de la materia, con preguntas de comprensión en las actividades.
+- **Buen uso de las TIC, igualdad y prevención de la violencia y la discriminación:** normas del aula de informática, netiqueta, protección de datos (datos y perfiles ficticios), lenguaje inclusivo y actuación ante cualquier forma de acoso; convivencia positiva conforme al Decreto 193/2025.
+- **Cierre de emergencia del centro:** la continuidad está garantizada porque todos los apuntes y actividades están en la web pública y las entregas en Aules; se priorizarían las actividades realizables con herramientas en línea gratuitas y se mantendría el contacto por Aules y el correo corporativo.
+- **Evaluación de la programación y de la práctica docente:** en cada sesión de evaluación se revisan tiempos, resultados, eficacia de las medidas de inclusión y opinión del alumnado, con los criterios de la COCOPE, y se documentan los ajustes en el departamento.
+- **Publicidad:** la programación y los criterios de calificación están a disposición de la comunidad educativa en la web de la materia (https://dlopezcastellote.dev/informatica-eso-bat/).
 
-El Diseño Universal para el Aprendizaje orienta la anticipación de barreras:
 
-- **Representación:** combinar texto breve, imágenes, diagramas, demostraciones y ejemplos. Facilitar lectura apoyada, tipografía legible y vocabulario técnico anticipado cuando exista dislexia, DEA o dificultad de acceso lingüístico.
-- **Acción y expresión:** permitir apoyos para planificar, ejecutar y revisar, y explicaciones escritas, orales o mediante demostración cuando acrediten el mismo aprendizaje. Mantener los requisitos técnicos esenciales de la tarea.
-- **Implicación:** graduar retos, explicitar metas y ofrecer retroalimentación por hitos. Para dificultades de atención y funciones ejecutivas, utilizar pasos breves, listas de comprobación, tiempos visibles y pausas ajustadas.
-- **Participación y autorregulación:** acordar turnos, roles rotativos y estrategias para pedir ayuda y afrontar errores. Evitar asignar de forma permanente tareas secundarias al alumnado que necesita apoyos.
-- **Respuesta individualizada:** concretar medidas con el equipo docente y orientación según las necesidades y, cuando proceda, el plan de actuación personalizado. La disponibilidad de un apoyo específico no se presupone por incluirlo en una programación.
+#### Secuenciación y temporalización (5 situaciones de aprendizaje)
 
-La columna de inclusión de cada actividad concreta estas medidas en su tarea. Se revisará su eficacia a partir de participación, autonomía y progreso, ajustando el apoyo sin reducir automáticamente los aprendizajes esperados.
 
-## 8. Evaluación del aprendizaje e instrumentos
+- **SA 1.** Sistemas operativos y aplicaciones · sept.-oct. 2026 · 13 sesiones · impartida.
+- **SA 2.** Organización de la información · oct.-dic. 2026 · 13 sesiones · finalizando.
+- **SA 3.** Equipos informáticos, sostenibilidad y documentos digitales · ene.-feb. 2027 · 14 sesiones.
+- **SA 4.** Ciberseguridad, privacidad y comunicación digital segura · mar.-abr. 2027 · 14 sesiones.
+- **SA 5.** Identidad digital, redes sociales y bienestar digital · abr.-jun. 2027 · 12 sesiones.
 
-Se realizará evaluación inicial para ajustar el punto de partida, seguimiento formativo durante las prácticas y valoración de los productos y actuaciones conforme a los criterios curriculares.
+Los 21 criterios de evaluación quedan cubiertos (matriz en la programación de aula). La temporalización es orientativa y se revisa en cada evaluación.
 
-Las **rúbricas** son el instrumento habitual. Se complementan con registros de observación, comprobaciones prácticas, análisis de documentos y código, explicaciones individuales y, cuando el profesor lo determine, pruebas en ordenador. La autoevaluación y la revisión entre iguales ayudan a mejorar el trabajo; la responsabilidad de calificar corresponde al profesor.
 
-Evidencias especialmente relevantes en esta materia:
+#### Recursos
 
-- Identificación de dispositivos y aplicaciones y organización autónoma de archivos y rutas.
-- Elección de acceso a Internet, conexión segura y contraste de información.
-- Reconocimiento de exposición de datos en perfiles ficticios y adopción de medidas de protección.
-- Respuesta razonada ante conflictos, discursos de odio, consumo de contenidos y hábitos de bienestar.
 
-El registro docente relacionará actividad, criterios, instrumento, calificación, peso y observaciones de progreso. Se conservarán entregas y evidencias suficientes para explicar la valoración y orientar las medidas de apoyo o recuperación.
+Aula de informática con LliureX, LibreOffice (Writer, Draw, Calc), navegador, Aules, Microsoft 365 educativo (Outlook, OneDrive, Visio y Word Online), Canva Educación, KeeWeb y simuladores web; web de la materia con apuntes y actividades; perfiles, contraseñas y registros ficticios para las prácticas de privacidad.
 
-## 9. Criterios de calificación
+## 1.1 Elementos curriculares del nivel: 1.º ESO
 
-### 9.1. Calificación cuantitativa
+### 1.1.1 Competencias específicas, criterios de evaluación y saberes básicos
 
-Se adopta como referencia el PDF indicado por el profesor:
+#### Competencia específica n.º 1
 
-1. El curso se organiza en tres trimestres.
-2. La nota de cada trimestre es la **media ponderada de las actividades realizadas en él**: `N = suma(nota de actividad × peso) / suma de pesos`.
-3. Las pruebas o exámenes se consideran una actividad más, con la ponderación específica que se comunique; el PDF prevé que normalmente sea superior a la de otras actividades.
-4. La nota final es la **media de los tres trimestres**. Si la cantidad de trabajo desarrollada justifica dar mayor peso a uno de ellos, se aplicará y comunicará la ponderación correspondiente.
-5. Los pesos concretos de actividades y, si procede, trimestres se fijarán y comunicarán por el profesor. El PDF no establece una tabla universal de pesos; no se convierte su ejemplo en una distribución obligatoria para la materia.
+Utilizar dispositivos digitales de uso personal en el entorno doméstico y educativo de manera saludable, segura y sostenible.
 
-Ejemplo del PDF: notas 6, 7 y 4 con pesos 1,5, 1 y 1 dan `(6 × 1,5 + 7 × 1 + 4 × 1) / 3,5 = 5,714…`, aproximadamente 5,7.
+*Descriptores operativos del perfil de salida: CMCT (STEM), CD. Propuesta del departamento: CD1, CD4, STEM2, STEM5.*
 
-Se podrán agrupar actividades por temas para informar y organizar la recuperación. Esa agrupación no introduce una segunda ponderación adicional que altere el cálculo trimestral establecido en el PDF.
+**Criterios de evaluación**
 
-### 9.2. Expresión cualitativa y redondeo
+- **1.1** Identificar características básicas de los dispositivos digitales de uso personal en el entorno doméstico y educativo.
+- **1.2** Determinar qué dispositivo y forma de acceso a Internet es el más adecuado a las necesidades.
+- **1.3** Conectar dispositivos digitales a Internet de manera segura.
+- **1.4** Reconocer las implicaciones del uso y consumo de tecnología sobre la salud y el medio ambiente.
+- **1.5** Mostrar hábitos básicos de seguridad para proteger los dispositivos.
 
-La referencia interna del PDF se expresa como: menos de 5, Insuficiente; de 5 a menos de 6, Suficiente; de 6 a menos de 7, Bien; de 7 a menos de 9, Notable; de 9 a 10, Sobresaliente.
+**Saberes básicos**
 
-Las rúbricas describirán los niveles de logro mediante corrección, comprensión, autonomía, comprobación y calidad de la explicación, según la tarea. La información cualitativa permitirá identificar qué debe mejorar el alumnado.
 
-El PDF atribuye al profesor el redondeo considerando actitud y trabajo. Su aplicación se apoyará en evidencias registradas y se explicará al alumnado, sin crear un porcentaje independiente de actitud ni una bonificación automática no prevista. Los pesos y la concreción del redondeo deberán quedar comunicados antes de aplicarse.
+#### Bloque 1. Dispositivos digitales e Internet
 
-### 9.3. Autoría, copia y uso de IA
 
-Conforme al PDF, la copia o el plagio acreditados en una actividad o prueba se califican con **0**, tanto para quien copia como para quien permite la copia. Se comprobará la participación de cada persona y se diferenciará de la colaboración autorizada.
+- Ordenador personal, dispositivos móviles y otros dispositivos de uso doméstico y educativo.
+- Funcionamiento básico y características más importantes de los dispositivos digitales.
+- Sistemas operativos comunes y aplicaciones.
+- Redes de dispositivos. Fundamentos y formas de acceso a Internet.
+- La brecha digital.
+- Hábitos básicos de seguridad para proteger los dispositivos.
+- Implicaciones del uso de los dispositivos digitales para la salud, la sostenibilidad y el medio ambiente.
+- Obsolescencia.
 
-El uso de inteligencia artificial está prohibido salvo autorización expresa del profesor o del enunciado de la actividad, y se limita a las partes expresamente indicadas. El uso total o parcial fuera de esa autorización se calificará con **0 en la actividad**, conforme al criterio del PDF adaptado a la excepción indicada por el profesor. Las actividades que incluyen IA como herramienta o contenido mantienen sus usos expresamente autorizados. El alumnado deberá explicar el trabajo y declarar las ayudas cuando se solicite.
+#### Competencia específica n.º 2
 
-La excepción anterior actualiza la prohibición absoluta que figura en el PDF de referencia. No se presume copia o uso de IA únicamente por el estilo de un texto o por la salida de un detector: la comprobación se apoyará en el proceso, las evidencias y la explicación del alumno o alumna.
+Buscar y seleccionar críticamente información digital de diferentes fuentes, interpretarla, organizarla en el entorno personal de aprendizaje y crear contenidos digitales.
 
-## 10. Refuerzo y recuperación
+*Descriptores operativos del perfil de salida: CCL, CP, CD, CPSAA, CCEC. Propuesta del departamento: CCL2, CCL3, CD1, CD2, CD3, CPSAA4, CCEC3.*
 
-El seguimiento de las prácticas permitirá detectar dificultades y proponer apoyos, revisión de errores y nuevas comprobaciones.
+**Criterios de evaluación**
 
-**El profesor establecerá el mecanismo de recuperación de los temas no superados: entrega de las actividades no superadas o realización de una prueba práctica en ordenador.** La modalidad se elegirá en función del tema y se comunicará al alumnado, con las actividades o aprendizajes incluidos y el periodo o fecha y, cuando corresponda, la hora de realización. No se limita la recuperación a actividades sin entregar: comprende también las entregadas que no estén superadas.
+- **2.1** Buscar, seleccionar e interpretar información de acuerdo con las necesidades a partir de diversas fuentes con sentido crítico, contrastando su veracidad.
+- **2.2** Reconocer la importancia de las noticias falsas en la desinformación de la sociedad.
+- **2.3** Detectar los discursos de odio y reconocer sus implicaciones en el desarrollo de la sociedad.
+- **2.4** Identificar y describir las estrategias subyacentes a la difusión y al consumo de contenido en línea.
+- **2.5** Organizar y gestionar el entorno personal de aprendizaje mediante la integración de recursos digitales.
+- **2.6** Crear, integrar y editar contenidos digitales con sentido estético de manera creativa y respetando los derechos de autoría.
 
-La valoración utilizará los criterios de aprendizaje correspondientes y se registrarán los resultados. No se establece una obligación de realizar ambas modalidades ni un límite de nota no indicado por el profesor.
+**Saberes básicos**
 
-**Concreción pendiente para su adopción:** el PDF no determina cómo sustituye o se integra la calificación de recuperación en las notas anteriores. El departamento deberá dejar por escrito ese procedimiento y comunicarlo al alumnado antes de la recuperación, junto con los pesos aplicables. No se fija aquí una regla de sustitución, promedio o tope no proporcionada.
 
-## 11. Información, coordinación y seguimiento
+#### Bloque 2. Búsqueda, selección, organización y creación de contenidos digitales
 
-Al comienzo del curso y antes de cada actividad se facilitarán los requisitos de realización, el instrumento de valoración y la ponderación. Se comunicarán el progreso, los apoyos y las condiciones de recuperación por los canales del centro. Las aclaraciones o revisiones de calificación seguirán los procedimientos establecidos por el centro.
 
-La jefatura de departamento coordinará la coherencia de criterios y materiales, la relación con las programaciones y las revisiones necesarias. Las medidas individualizadas se acordarán con el equipo docente y orientación. Las adaptaciones al PEC y a la concreción curricular se realizarán antes de la adopción del documento.
+- Tipos de buscadores web y sus herramientas de filtrado.
+- Selección de información en medios digitales a través de buscadores web contrastando su veracidad.
+- Lectura e interpretación de información de medios digitales.
+- Propiedad intelectual y derechos de autoría.
+- Detección de noticias falsas, bulos y discursos de odio. Implicaciones sociales.
+- Organización de la información. Operaciones básicas con archivos y carpetas.
+- Personalización del entorno de trabajo.
+- Creación básica de contenidos con herramientas digitales.
+- Estética y lenguaje audiovisual.
 
-## 12. Evaluación de la propuesta y práctica docente
+#### Competencia específica n.º 3
 
-En cada evaluación se revisarán la viabilidad de los tiempos, el grado de realización de las prácticas, el aprendizaje evidenciado, la eficacia de los apoyos y las dificultades recurrentes. Se recogerá información del alumnado sobre claridad de instrucciones, recursos y retroalimentación.
+Construir una identidad digital adecuada y aplicar estrategias básicas para cuidarla y protegerla.
 
-Las decisiones de mejora podrán afectar a secuencia, ejemplos, materiales, tiempos y apoyos; se documentarán y se comprobará que mantienen los referentes curriculares. La revisión final del departamento sintetizará resultados y ajustes para el curso siguiente.
+*Descriptores operativos del perfil de salida: CD, CPSAA, CC. Propuesta del departamento: CD3, CD4, CPSAA1, CPSAA2, CC1, CC2.*
 
-**Antes de su adopción:** concretar la adecuación al centro y grupo, los pesos que se comunicarán, el criterio operativo de redondeo y la incorporación de las calificaciones de recuperación. El presente documento es una propuesta de materia integrada en la propuesta del departamento.
+**Criterios de evaluación**
+
+- **3.1** Identificar y valorar diferentes maneras de representar la identidad en Internet y la huella digital que dejan.
+- **3.2** Gestionar adecuadamente el autoconcepto y la percepción externa a través de la imagen personal en entornos digitales.
+- **3.3** Reconocer las implicaciones de la publicación de datos personales en la red.
+- **3.4** Adoptar conductas básicas que protejan la identidad digital y los datos personales.
+
+**Saberes básicos**
+
+
+#### Bloque 3. Identidad digital
+
+
+- La identidad personal en Internet. Alias y avatares.
+- Autoconcepto y percepción externa de la identidad digital.
+- Referencias socioculturales en la construcción de la identidad digital. Personas influyentes.
+- Exposición personal en la red. La huella digital.
+- Conductas y hábitos para cuidar la identidad digital.
+- La privacidad en la red. La protección de los datos de carácter personal. Información y consentimiento.
+
+#### Competencia específica n.º 4
+
+Mostrar hábitos básicos que fomenten el bienestar en las relaciones a través de entornos digitales.
+
+*Descriptores operativos del perfil de salida: CD, CPSAA, CC. Propuesta del departamento: CD3, CD4, CPSAA2, CPSAA3, CC1, CC2, CC3.*
+
+**Criterios de evaluación**
+
+- **4.1** Analizar el funcionamiento de plataformas de interacción social y juego en red.
+- **4.2** Adoptar conductas básicas que fomenten relaciones personales respetuosas y enriquecedoras.
+- **4.3** Comprender y aprovechar las ventajas de las interacciones en entorno digital.
+- **4.4** Identificar y saber reaccionar de manera básica ante situaciones que representan comportamientos abusivos o amenazas a través de dispositivos digitales valorando el bienestar personal y colectivo.
+- **4.5** Tomar medidas básicas de prevención ante el uso continuado de dispositivos digitales.
+- **4.6** Mostrar empatía hacia los miembros del grupo, reconociendo sus aportaciones y estableciendo un diálogo igualitario e inclusivo para resolver conflictos y discrepancias.
+
+**Saberes básicos**
+
+
+#### Bloque 4. Relaciones en entorno digital
+
+
+- Amistad virtual y física.
+- Entornos digitales de intercambio social y juegos en línea.
+- Estrategias para una ciberconvivencia igualitaria, segura y saludable. Etiqueta digital.
+- Ventajas y beneficios de las interacciones en entorno digital.
+- Riesgos y amenazas del uso de dispositivos y relaciones en red: ciberacoso y fraudes.
+- Adicciones: tecnoadicción, nomofobia y ludopatía en línea.
+
+### 1.1.2 Valoración general del progreso del alumnado
+
+#### Instrumentos de recogida de información
+
+- Evaluación inicial (Actividad inicial en la web del curso) para ajustar el punto de partida, sin solicitar datos personales ni contraseñas.
+- Rúbricas analíticas publicadas en cada actividad, vinculadas a los criterios de evaluación (instrumento principal).
+- Registro de observación sistemática del desempeño en las prácticas (cuaderno digital del profesor).
+- Análisis de productos entregados en Aules: documentos, archivos de proyecto, código, capturas y memorias técnicas.
+- Cuestionarios en Aules y pruebas prácticas en ordenador cuando el profesor lo determine.
+- Comprobación individual oral o práctica (explicar, modificar o depurar el propio trabajo) y autoevaluación/coevaluación con guía.
+
+
+#### Evidencias relevantes
+
+
+- Identificación de componentes, dispositivos y sistemas operativos y organización autónoma de archivos y rutas.
+- Documentos digitales (mapa mental, manual técnico, informe colaborativo, hoja de cálculo, infografía) con autoría y licencias correctas.
+- Elección razonada de dispositivos y accesos a Internet; hábitos de seguridad aplicados con datos ficticios.
+- Análisis de perfiles ficticios, bulos y conflictos en línea con respuestas razonadas, empáticas y respetuosas.
+
+#### Criterios de calificación cualitativa y cuantitativa
+
+
+#### Calificación cuantitativa
+
+
+- El curso se organiza en tres trimestres. La nota de cada trimestre es la media ponderada de las actividades evaluables realizadas en él: N = Σ(nota de actividad × peso) / Σ pesos. Cada actividad se califica de 0 a 10 mediante su rúbrica, referida a los criterios de evaluación vinculados.
+- Las pruebas o exámenes cuentan como una actividad más con la ponderación que se comunique (normalmente superior a la de otras actividades). Los pesos se publican en cada actividad antes de su realización.
+- La nota final es la media de los tres trimestres; si el volumen de trabajo de un trimestre lo justifica, se aplicará y comunicará una ponderación distinta.
+- La entrega fuera de plazo sin justificación se recoge en la rúbrica de cada actividad según lo publicado en ella.
+
+
+#### Calificación cualitativa
+
+
+- Insuficiente (< 5), Suficiente (5 a < 6), Bien (6 a < 7), Notable (7 a < 9) y Sobresaliente (9 a 10).
+- Las rúbricas describen niveles de logro (corrección, comprensión, autonomía, comprobación y calidad de la explicación), de modo que el alumnado sepa qué debe mejorar. El redondeo lo decide el profesor a partir de las evidencias de trabajo registradas.
+
+
+#### Autoría, copia y uso de IA
+
+
+- La copia o el plagio acreditados se califican con 0 en la actividad, tanto para quien copia como para quien lo permite. El uso de IA no autorizado expresamente se califica con 0 en la actividad. No se presume copia solo por el estilo o por un detector: se contrasta con el proceso, las evidencias y la explicación del alumnado.
+
+
+#### Recuperación
+
+
+- Los temas no superados se recuperan, a criterio del profesor, mediante la entrega de las actividades no superadas (corregidas o rehechas) o una prueba práctica en ordenador, con fecha y contenidos comunicados por Aules.
+
+## Medidas de respuesta educativa para la inclusión
+
+Medidas de nivel I y II (Decreto 104/2018 y Orden 20/2019), planificadas con el Diseño Universal para el Aprendizaje (DUA) y coordinadas con el equipo docente y el departamento de orientación:
+
+- **Representación:** apuntes visuales en la web con capturas, vídeos y diagramas; vocabulario técnico anticipado; tipografía legible y lectura apoyada (lector de pantalla, dictado por voz).
+- **Acción y expresión:** guías paso a paso, listas de comprobación por hitos, plantillas de partida y posibilidad de explicar el trabajo por escrito, oralmente o mediante demostración, manteniendo los requisitos técnicos esenciales.
+- **Implicación:** retos graduados con ampliaciones opcionales, metas explícitas, retroalimentación frecuente y temas cercanos a sus intereses.
+- **Atención y funciones ejecutivas (TDAH):** tareas fragmentadas, tiempos visibles, pausas activas, ubicación cerca del profesor y supervisión de agenda/entregas en Aules.
+- **Dislexia / DEA y acceso lingüístico:** más tiempo en cuestionarios, enunciados breves, glosarios y apoyo en castellano/valenciano; la ortografía no penaliza salvo que sea objeto de evaluación.
+- **Altas capacidades:** retos de ampliación y profundización (nuevas funcionalidades, niveles extra, mentoría entre iguales).
+- **Participación y convivencia:** roles rotativos, normas de aula, refuerzo positivo y estrategias para pedir ayuda; no se asignan de forma permanente tareas secundarias a nadie.
+- **Brecha digital:** todo el trabajo puede completarse con los equipos del aula y en horario lectivo; se priorizan herramientas libres y gratuitas.
+- **Respuesta individualizada:** las adaptaciones de acceso o los planes de actuación personalizados (PAP) se concretan con orientación y se revisan en cada sesión de evaluación.
