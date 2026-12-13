@@ -325,3 +325,15 @@ Sube a la tarea de Aules los siguientes **dos archivos**:
 **Criterios de evaluación de la programación:**
 * **CE2 – 2.2.** Organizar la información y los archivos en el entorno personal de aprendizaje.
 * **CE2 – 2.3.** Crear y editar contenidos digitales con sentido estético, respetando los derechos de autor.
+
+**Relación entre la rúbrica y los criterios de evaluación:**
+
+| Apartado de la rúbrica | Puntos | Criterio | Qué demuestra el alumnado |
+| :--- | :---: | :---: | :--- |
+| 1. Estructura y formato de celda | 1 | 2.3 | Edita la hoja con un formato adecuado a su uso (moneda, porcentaje, cabecera) y con sentido estético. |
+| 2. Referencias relativas y absolutas | 2 | 2.3 | Elige la herramienta adecuada (fórmulas con referencias fijas) para elaborar el presupuesto. |
+| 3. Listas desplegables y funciones | 3 | 2.3 | Integra funciones y validación de datos para obtener información nueva a partir de los datos. |
+| 4. Formato condicional | 1 | 2.3 | Presenta la información de forma visual y comprensible. |
+| 5. Gráficos y tablas dinámicas | 2 | 2.3 | Genera conocimiento nuevo (resúmenes y gráficos) a partir de los datos. |
+| 6. Encabezado, pie e impresión PDF | 1 | 2.2 · 2.3 | Gestiona los archivos de su entorno (libro editable y PDF) y cuida la presentación final. |
+| 7. Entrega en plazo y formato | −2 a 0 | — | No evalúa un criterio: es el descuento por retraso previsto en los criterios de calificación. |

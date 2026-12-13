@@ -579,6 +579,22 @@ Muestra al profesor el chat funcionando en producción sobre tu web con tienda d
 > La entrega dentro del plazo no resta puntuación. Las entregas con retraso supondrán una penalización de hasta 2 puntos sobre la calificación.
 {: .alert-error}
 
+### Relación entre la rúbrica y los criterios de evaluación
+
+| Apartado de la rúbrica | Puntos | Criterio | Qué demuestra el alumnado |
+| :--- | :---: | :---: | :--- |
+| Seguridad y credenciales | 2 | 5.4 | Protege las claves y los servicios: credenciales en n8n, ningún secreto en la entrega. |
+| Integración de Qdrant en Docker Compose e ingesta RAG | 2 | 2.3 · 4.4 | Instala y configura un servidor de base de datos (vectorial) en red, con volumen persistente, y lo alimenta con sus datos. |
+| Integración en la web con tienda (WordPress) y Webhooks | 2 | 2.3 | Configura y conecta aplicaciones en red (WordPress, plugin y n8n) y comprueba que funcionan juntas. |
+| Agente IA personalizado (RAG de la tienda en Qdrant) y Baserow | 4 | 1.2 · 4.4 | Programa un flujo de complejidad creciente que consulta y registra datos en bases de datos en red. |
+| Entrega en plazo y documentación | −2 a 0 | — | No evalúa un criterio: es el descuento por retraso previsto en los criterios de calificación. |
+
+**Criterios de evaluación:**
+* **1.2.** Programar de manera autónoma aplicaciones de creciente nivel de dificultad.
+* **2.3.** Instalar, configurar y administrar aplicaciones en pequeños grupos de trabajo.
+* **4.4.** Instalar, configurar y utilizar un servidor de bases de datos en red y herramientas de gestión en red.
+* **5.4.** Diseñar, utilizar y mantener estrategias de seguridad en dispositivos digitales, redes informáticas y servicios en red.
+
 ## 📚 Recursos
 
 * [n8n: AI Agent](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/).

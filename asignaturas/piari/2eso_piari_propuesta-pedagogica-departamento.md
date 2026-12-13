@@ -203,21 +203,30 @@ Afrontar retos tecnológicos sencillos y proponer soluciones mediante la program
 
 
 - Cada actividad evaluable se califica de 0 a 10 con su rúbrica, publicada en la web antes de empezar y vinculada a los criterios de evaluación de la SA. La rúbrica describe niveles de logro (corrección, comprensión, autonomía, comprobación y explicación), para que el alumnado sepa qué tiene que mejorar.
-- Cada actividad tiene un peso según su duración y los criterios que moviliza. Los pesos se publican en la actividad y se reflejan en el libro de calificaciones de Aules. Las pruebas o exámenes, si los hay, son una actividad más con su peso, normalmente mayor.
+- Entrega fuera de plazo: se admite, para que entregar tarde nunca equivalga a un 0. La rúbrica de cada actividad indica el descuento por retraso, que se publica antes de empezar.
+- La programación de aula es flexible: las actividades pueden alargarse, modificarse, añadirse o suprimirse según la marcha del grupo, y los pesos se ajustan con el mismo criterio dentro de su situación de aprendizaje. Los cambios se comunican por Aules y se recogen en la revisión de la programación de cada evaluación.
+
+
+#### Ponderación en dos niveles: actividades y situaciones de aprendizaje
+
+
+- Nota de cada situación de aprendizaje (tema): media ponderada de sus actividades evaluables. El peso de cada actividad lo establece el profesor teniendo en cuenta el número de sesiones dedicadas y su complejidad. Las pruebas o exámenes, si los hay, son una actividad más.
+- Peso de cada situación de aprendizaje: lo establece el profesor teniendo en cuenta las sesiones dedicadas y la relevancia de los criterios de evaluación que trabaja.
+- Los pesos se comunican al alumnado y quedan reflejados en el libro de calificaciones de Aules, organizado en una categoría por situación de aprendizaje.
 
 
 #### Calificación de cada evaluación y calificación final
 
 
-- Nota de cada trimestre: media ponderada de las actividades evaluables realizadas hasta entonces, N = Σ(nota × peso) / Σ(pesos). Tiene carácter informativo del progreso.
-- Nota final (evaluación continua): media ponderada de todas las actividades evaluables del curso con la última nota obtenida en cada una. Las actividades recuperadas sustituyen a la nota anterior y no se promedian con ella.
+- Nota de cada trimestre: media ponderada de las situaciones de aprendizaje trabajadas hasta ese momento (las que están en curso, con las actividades ya calificadas). Tiene carácter informativo del progreso.
+- Nota final (evaluación continua): media ponderada de todas las situaciones de aprendizaje del curso, calculadas con la última nota obtenida en cada actividad. Las actividades recuperadas sustituyen a la nota anterior y no se promedian con ella.
 - Redondeo: la nota se redondea al entero más próximo (desde ,5 hacia arriba), salvo que una media inferior a 5,0 nunca se redondea a 5.
 
 
 #### Expresión de los resultados
 
 
-- Insuficiente (IN) para las calificaciones negativas y Suficiente (SU), Bien (BE), Notable (NT) o Sobresaliente (EX) para las positivas (Decreto 107/2022, art. 36.13), con su equivalente numérico: IN 1-4, SU 5, BE 6, NT 7-8, EX 9-10.
+- Calificación numérica de 0 a 10 sin decimales; las inferiores a 5 son negativas, igual que en Bachillerato.
 
 
 #### Autoría, copia y uso de IA
@@ -236,7 +245,7 @@ Afrontar retos tecnológicos sencillos y proponer soluciones mediante la program
 
 
 - En la ESO no hay prueba extraordinaria. La recuperación forma parte de la evaluación continua: cuando el progreso no es adecuado, se aplican medidas de refuerzo en cualquier momento del curso (Decreto 107/2022, art. 33.2).
-- Actividades: las no entregadas o no superadas se pueden entregar de nuevo, corregidas o rehechas, aunque sea fuera de plazo, hasta la fecha límite de recuperación que se publica en Aules antes de cada sesión de evaluación. La nueva nota sustituye a la anterior. Si la rúbrica de la actividad incluye un criterio de puntualidad, se aplica.
+- Actividades: las no entregadas o no superadas se pueden entregar de nuevo, corregidas o rehechas, aunque sea fuera de plazo, hasta la fecha límite de recuperación que se publica en Aules antes de cada sesión de evaluación. La nueva nota sustituye a la anterior, con el descuento por retraso que indique la rúbrica.
 - Pruebas o exámenes: quien no supere una prueba puede repetirla en una prueba de recuperación con los mismos criterios de evaluación, en la fecha comunicada por Aules.
 - Antes de la evaluación final hay un último plazo para entregar las actividades pendientes de todo el curso y, si procede, para la recuperación de las pruebas.
 - El alumnado que necesite apoyo recibe un plan de refuerzo con las actividades imprescindibles y los apoyos indicados en la columna «Nivel III · Refuerzo» de cada SA (Orden 20/2019, art. 15).
