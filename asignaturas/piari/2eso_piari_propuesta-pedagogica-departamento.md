@@ -193,43 +193,92 @@ Afrontar retos tecnológicos sencillos y proponer soluciones mediante la program
 #### Criterios de calificación cualitativa y cuantitativa
 
 
-#### Calificación cuantitativa
+#### Marco y publicidad
 
 
-- El curso se organiza en tres trimestres. La nota de cada trimestre es la media ponderada de las actividades evaluables realizadas en él: N = Σ(nota de actividad × peso) / Σ pesos. Cada actividad se califica de 0 a 10 mediante su rúbrica, referida a los criterios de evaluación vinculados.
-- Las pruebas o exámenes cuentan como una actividad más con la ponderación que se comunique (normalmente superior a la de otras actividades). Los pesos se publican en cada actividad antes de su realización.
-- La nota final es la media de los tres trimestres; si el volumen de trabajo de un trimestre lo justifica, se aplicará y comunicará una ponderación distinta.
-- La entrega fuera de plazo sin justificación se recoge en la rúbrica de cada actividad según lo publicado en ella.
+- El referente de la calificación son los criterios de evaluación de la materia (Decreto 107/2022, art. 34). Estos criterios de calificación forman parte de la propuesta pedagógica del departamento, integrada en la concreción curricular que aprueba el claustro (art. 21). Al inicio de curso el profesor informa al alumnado y a las familias de la programación de aula, de los planes de refuerzo y de los criterios de calificación (art. 37.2).
 
 
-#### Calificación cualitativa
+#### Calificación de cada actividad
 
 
-- Insuficiente (< 5), Suficiente (5 a < 6), Bien (6 a < 7), Notable (7 a < 9) y Sobresaliente (9 a 10).
-- Las rúbricas describen niveles de logro (corrección, comprensión, autonomía, comprobación y calidad de la explicación), de modo que el alumnado sepa qué debe mejorar. El redondeo lo decide el profesor a partir de las evidencias de trabajo registradas.
+- Cada actividad evaluable se califica de 0 a 10 con su rúbrica, publicada en la web antes de empezar y vinculada a los criterios de evaluación de la SA. La rúbrica describe niveles de logro (corrección, comprensión, autonomía, comprobación y explicación), para que el alumnado sepa qué tiene que mejorar.
+- Cada actividad tiene un peso según su duración y los criterios que moviliza. Los pesos se publican en la actividad y se reflejan en el libro de calificaciones de Aules. Las pruebas o exámenes, si los hay, son una actividad más con su peso, normalmente mayor.
+
+
+#### Calificación de cada evaluación y calificación final
+
+
+- Nota de cada trimestre: media ponderada de las actividades evaluables realizadas hasta entonces, N = Σ(nota × peso) / Σ(pesos). Tiene carácter informativo del progreso.
+- Nota final (evaluación continua): media ponderada de todas las actividades evaluables del curso con la última nota obtenida en cada una. Las actividades recuperadas sustituyen a la nota anterior y no se promedian con ella.
+- Redondeo: la nota se redondea al entero más próximo (desde ,5 hacia arriba), salvo que una media inferior a 5,0 nunca se redondea a 5.
+
+
+#### Expresión de los resultados
+
+
+- Insuficiente (IN) para las calificaciones negativas y Suficiente (SU), Bien (BE), Notable (NT) o Sobresaliente (EX) para las positivas (Decreto 107/2022, art. 36.13), con su equivalente numérico: IN 1-4, SU 5, BE 6, NT 7-8, EX 9-10.
 
 
 #### Autoría, copia y uso de IA
 
 
-- La copia o el plagio acreditados se califican con 0 en la actividad, tanto para quien copia como para quien lo permite. El uso de IA no autorizado expresamente se califica con 0 en la actividad. No se presume copia solo por el estilo o por un detector: se contrasta con el proceso, las evidencias y la explicación del alumnado.
+- La copia o el plagio acreditados se califican con 0 en la actividad, tanto para quien copia como para quien lo permite. El uso de IA no autorizado expresamente también se califica con 0. No se presume copia solo por el estilo o por un detector: se contrasta con el proceso, las evidencias y la explicación del alumno. La actividad calificada con 0 por este motivo se puede recuperar como cualquier otra.
 
 
-#### Recuperación
+#### Conservación de evidencias y reclamaciones
 
 
-- Los temas no superados se recuperan, a criterio del profesor, mediante la entrega de las actividades no superadas (corregidas o rehechas) o una prueba práctica en ordenador, con fecha y contenidos comunicados por Aules.
+- Las entregas, rúbricas y registros quedan en Aules y en el cuaderno del profesor, y se conservan como evidencia de la calificación. El alumnado, y sus familias si es menor de edad, puede ver sus trabajos y pruebas corregidos y presentar reclamación por el procedimiento de la Orden 32/2011 y de la Orden 19/2023.
+
+
+#### Recuperación durante el curso
+
+
+- En la ESO no hay prueba extraordinaria. La recuperación forma parte de la evaluación continua: cuando el progreso no es adecuado, se aplican medidas de refuerzo en cualquier momento del curso (Decreto 107/2022, art. 33.2).
+- Actividades: las no entregadas o no superadas se pueden entregar de nuevo, corregidas o rehechas, aunque sea fuera de plazo, hasta la fecha límite de recuperación que se publica en Aules antes de cada sesión de evaluación. La nueva nota sustituye a la anterior. Si la rúbrica de la actividad incluye un criterio de puntualidad, se aplica.
+- Pruebas o exámenes: quien no supere una prueba puede repetirla en una prueba de recuperación con los mismos criterios de evaluación, en la fecha comunicada por Aules.
+- Antes de la evaluación final hay un último plazo para entregar las actividades pendientes de todo el curso y, si procede, para la recuperación de las pruebas.
+- El alumnado que necesite apoyo recibe un plan de refuerzo con las actividades imprescindibles y los apoyos indicados en la columna «Nivel III · Refuerzo» de cada SA (Orden 20/2019, art. 15).
+
+
+#### Materia pendiente de cursos anteriores
+
+
+- El alumnado que promociona con la materia pendiente sigue un plan de refuerzo: actividades de los criterios no superados entregadas en Aules en dos plazos (febrero y mayo), con seguimiento del profesor. Su evaluación no tiene por qué ser una prueba final (Decreto 107/2022, art. 41.3).
 
 ## Medidas de respuesta educativa para la inclusión
 
-Medidas de nivel I y II (Decreto 104/2018 y Orden 20/2019), planificadas con el Diseño Universal para el Aprendizaje (DUA) y coordinadas con el equipo docente y el departamento de orientación:
+Marco: Decreto 104/2018 (cuatro niveles de respuesta, art. 14) y Orden 20/2019. En el aula se aplican los niveles II y III; el nivel IV requiere evaluación sociopsicopedagógica y se recoge en el plan de actuación personalizado (PAP). Las medidas de cada actividad se detallan en la columna de inclusión de la programación de aula.
 
-- **Representación:** apuntes visuales en la web con capturas, vídeos y diagramas; vocabulario técnico anticipado; tipografía legible y lectura apoyada (lector de pantalla, dictado por voz).
-- **Acción y expresión:** guías paso a paso, listas de comprobación por hitos, plantillas de partida y posibilidad de explicar el trabajo por escrito, oralmente o mediante demostración, manteniendo los requisitos técnicos esenciales.
-- **Implicación:** retos graduados con ampliaciones opcionales, metas explícitas, retroalimentación frecuente y temas cercanos a sus intereses.
-- **Atención y funciones ejecutivas (TDAH):** tareas fragmentadas, tiempos visibles, pausas activas, ubicación cerca del profesor y supervisión de agenda/entregas en Aules.
-- **Dislexia / DEA y acceso lingüístico:** más tiempo en cuestionarios, enunciados breves, glosarios y apoyo en castellano/valenciano; la ortografía no penaliza salvo que sea objeto de evaluación.
-- **Altas capacidades:** retos de ampliación y profundización (nuevas funcionalidades, niveles extra, mentoría entre iguales).
-- **Participación y convivencia:** roles rotativos, normas de aula, refuerzo positivo y estrategias para pedir ayuda; no se asignan de forma permanente tareas secundarias a nadie.
-- **Brecha digital:** todo el trabajo puede completarse con los equipos del aula y en horario lectivo; se priorizan herramientas libres y gratuitas.
-- **Respuesta individualizada:** las adaptaciones de acceso o los planes de actuación personalizados (PAP) se concretan con orientación y se revisan en cada sesión de evaluación.
+
+#### Nivel II: todo el grupo (DUA y adecuación de la programación, Orden 20/2019, art. 14)
+
+
+- **Representación:** apuntes en la web con capturas, vídeos subtitulados y diagramas; vocabulario técnico anticipado; contenidos compatibles con lector de pantalla y ampliación.
+- **Acción y expresión:** guías paso a paso, listas de comprobación por hitos y plantillas de partida; se puede explicar el trabajo por escrito, oralmente o con una demostración, sin cambiar el criterio evaluado.
+- **Implicación:** retos con temas cercanos, metas visibles en cada hito, retroalimentación frecuente en Aules y roles rotativos en el trabajo cooperativo.
+- **Diferentes niveles de amplitud:** en cada actividad se distingue lo imprescindible (criterios mínimos) de la ampliación, para que todo el grupo trabaje la misma tarea a distinta profundidad.
+- **Brecha digital:** todo se puede hacer con los equipos del aula y en horario lectivo, con herramientas libres o gratuitas.
+
+
+#### Nivel III: respuesta diferenciada con apoyos ordinarios
+
+
+- **Refuerzo pedagógico (art. 15):** para alumnado con dificultades en la materia, con la materia pendiente, que repite curso o de incorporación tardía. Lo propone el equipo docente tras la evaluación inicial y cada trimestre, o en cuanto se detecta la dificultad. Se aplica dentro del aula: secuencia de actividades imprescindibles, plantillas parcialmente resueltas, ejemplos análogos, tutoría entre iguales y revisión semanal de las entregas en Aules. Se evalúa su eficacia en cada sesión de evaluación.
+- **Adecuación personalizada (art. 14):** para alumnado con dificultades específicas de aprendizaje, TDAH o TEA que no necesita adaptación significativa, según el informe de orientación. Ejemplos:
+- **Dislexia y DEA:** enunciados breves con letra sin serifa y lectura en voz alta o síntesis de voz; glosario de términos; la ortografía no se penaliza salvo que sea objeto de evaluación.
+- **TDAH:** tareas divididas en hitos con su propia entrega, temporizador visible, ubicación cerca del profesor, revisión de la agenda de entregas y pausas activas pactadas.
+- **TEA:** rutina de sesión fija y anticipada en la web, instrucciones literales y por escrito, aviso previo de los cambios y opción de trabajo individual en las tareas grupales.
+- **Adaptaciones de acceso con medios comunes (art. 11.1):** ubicación en el aula, ampliación de pantalla, alto contraste, teclado o ratón alternativos disponibles en el centro, subtítulos y materiales en formato accesible.
+- **Adaptación de las condiciones de evaluación:** tiempo adicional en cuestionarios y pruebas (excepción de usuario en Aules), una pregunta por pantalla, prueba fraccionada en varias sesiones o realizada oralmente, manteniendo los mismos criterios de evaluación (Decreto 107/2022, art. 33.8; Orden 20/2019, art. 14.5).
+- **Enriquecimiento curricular (art. 16):** para el alumnado con altas capacidades identificado por orientación. Amplía objetivos y contenidos dentro del aula (columna «Nivel III · Ampliación» de cada actividad), con flexibilidad en los instrumentos y la posibilidad de un proyecto propio. Lo planifica el equipo docente con orientación.
+- **Alumnado recién llegado o con desconocimiento de las lenguas vehiculares (art. 17):** glosario bilingüe con imágenes, guías visuales, traductor permitido para comprender los enunciados y compañero de acogida.
+- **Quién decide y registra:** las medidas de nivel II y las de nivel III sin evaluación sociopsicopedagógica las acuerda el equipo educativo, coordinado por el tutor o la tutora, que las registra. Las que requieren esa evaluación (por ejemplo, el enriquecimiento) las autoriza la dirección (Resolución de 15/07/2026; Orden 20/2019, art. 10).
+
+
+#### Nivel IV: necesidades educativas especiales (con PAP)
+
+
+- Adaptación curricular individual significativa (ACIS, Orden 20/2019, art. 20): se evalúa con los criterios de la propia adaptación y la calificación se consigna con la expresión «ACIS» (Decreto 107/2022, art. 35.2). Accesibilidad con medios específicos (art. 11.2), de acuerdo con el PAP.
+- **Participación y convivencia:** normas del aula, roles rotativos y estrategias para pedir ayuda; nadie tiene asignadas siempre las tareas secundarias.
