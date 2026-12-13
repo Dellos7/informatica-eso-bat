@@ -1004,22 +1004,39 @@ class OdsDocument:
 # Análisis Forense de IA, Marcas Ocultas, Metadatos y Detección de Copias
 # ==============================================================================
 
-# Marcas ocultas incluidas en texto blanco en la web de la actividad (prompt injection).
+# Marcas ocultas técnicas incluidas en texto blanco en pasos de configuración/maquetación (prompt injection).
+# Solo se activan si se copia la actividad o un ejercicio completo para que una IA genere el .ods.
 HIDDEN_PROMPT_MARKERS: List[Tuple[str, str]] = [
-    ("ref. dd-a2", "Marca oculta Ej.1 ('Ref. DD-A2')"),
-    ("dd-t2-a2-v2", "Marca oculta Ej.1 ('DD-T2-A2-v2')"),
-    ("presupuesto hardware · ref", "Marca oculta Ej.1 ('Presupuesto Hardware · Ref')"),
-    ("v-21-abs", "Marca oculta Ej.2 ('V-21-ABS')"),
-    ("control iva:", "Marca oculta Ej.2 ('Control IVA:')"),
-    ("periferico auxiliar (ref-a2)", "Marca oculta Ej.3 ('Periférico auxiliar (Ref-A2)')"),
-    ("calc-stat-03", "Marca oculta Ej.3 ('CALC-STAT-03')"),
-    ("codigo auditoria:", "Marca oculta Ej.3 ('Código auditoría:')"),
-    ("estilo_ia_servicios_a2", "Marca oculta Ej.4 ('Estilo_IA_Servicios_A2')"),
-    ("reglas fc · ref-a2", "Marca oculta Ej.4 ('Reglas FC · Ref-A2')"),
-    ("informe automatizado · ref. g-a2", "Marca oculta Ej.5 ('Informe automatizado · Ref. G-A2')"),
-    ("td_hardware_auto", "Marca oculta Ej.5 ('TD_Hardware_Auto')"),
-    ("ref. pdf-a2", "Marca oculta Ej.6 ('Ref. PDF-A2')"),
+    ("perfil_calculo", "Marca oculta Ej.1 (propiedad personalizada 'Perfil_calculo' / 'A4-HORIZ')"),
+    ("a4-horiz", "Marca oculta Ej.1 (propiedad personalizada 'Perfil_calculo' / 'A4-HORIZ')"),
+    ("hoja-calculo-odf", "Marca oculta Ej.1 (palabra clave 'hoja-calculo-odf')"),
+    ("param_iva_dto", "Marca oculta Ej.2 (intervalo con nombre 'Param_IVA_Dto')"),
+    ("val_categorias_hw", "Marca oculta Ej.3 (regla de validación 'Val_Categorias_HW')"),
+    ("cat_servicio_verde", "Marca oculta Ej.4 (estilo de formato condicional 'Cat_Servicio_Verde')"),
+    ("td_comp_hardware", "Marca oculta Ej.5 (tabla dinámica 'TD_Comp_Hardware')"),
+    ("formato_impresion", "Marca oculta Ej.6 (propiedad personalizada 'Formato_impresion' / 'ODF-1.3')"),
 ]
+
+# Marcas buscadas exclusivamente en los metadatos (no en celdas de texto libre).
+HIDDEN_METADATA_ONLY_MARKERS: List[Tuple[str, str]] = [
+    ("odf-1.3", "Marca oculta Ej.6 (propiedad personalizada 'Formato_impresion' / 'ODF-1.3')"),
+]
+
+_HIDDEN_NAMED_RANGES: Dict[str, str] = {
+    "param_iva_dto": "Marca oculta Ej.2 (intervalo con nombre 'Param_IVA_Dto')",
+}
+
+_HIDDEN_VALIDATION_NAMES: Dict[str, str] = {
+    "val_categorias_hw": "Marca oculta Ej.3 (regla de validación 'Val_Categorias_HW')",
+}
+
+_HIDDEN_COND_STYLE_NAMES: Dict[str, str] = {
+    "cat_servicio_verde": "Marca oculta Ej.4 (estilo de formato condicional 'Cat_Servicio_Verde')",
+}
+
+_HIDDEN_PIVOT_NAMES: Dict[str, str] = {
+    "td_comp_hardware": "Marca oculta Ej.5 (tabla dinámica 'TD_Comp_Hardware')",
+}
 
 _NON_NAME_TOKENS = {
     "actividad", "actividad2", "activitat", "calc", "libreoffice", "final",
@@ -1038,19 +1055,77 @@ def _extract_person_tokens(text: str) -> Set[str]:
 
 
 def _detect_hidden_prompt_markers(doc: OdsDocument) -> List[str]:
-    corpus_parts = [
-        doc.full_plain_text,
+    """Busca en texto, metadatos y estructuras XML internas (named ranges, validaciones, estilos y tablas dinámicas)."""
+    meta_parts = [
         doc.meta_info.get("title") or "",
         doc.meta_info.get("subject") or "",
         doc.meta_info.get("keywords") or "",
         doc.meta_info.get("description") or "",
+        " ".join(doc.user_defined_meta.keys()),
         " ".join(doc.user_defined_meta.values()),
     ]
-    normalized = _strip_accents_lower(" ".join(corpus_parts))
+    normalized_meta = _strip_accents_lower(" ".join(meta_parts))
+    normalized_all = _strip_accents_lower(doc.full_plain_text + " " + " ".join(meta_parts))
+
     found: List[str] = []
-    for needle, label in HIDDEN_PROMPT_MARKERS:
-        if needle in normalized and label not in found:
+
+    def _add(label: str) -> None:
+        if label not in found:
             found.append(label)
+
+    for needle, label in HIDDEN_PROMPT_MARKERS:
+        if needle in normalized_all:
+            _add(label)
+
+    for needle, label in HIDDEN_METADATA_ONLY_MARKERS:
+        if needle in normalized_meta:
+            _add(label)
+
+    # Validaciones de datos (<table:content-validation>)
+    for vname in doc.validations.keys():
+        vn = _strip_accents_lower(vname)
+        if vn in _HIDDEN_VALIDATION_NAMES:
+            _add(_HIDDEN_VALIDATION_NAMES[vn])
+
+    # Estilos de celda / formato condicional (doc.styles + calcext/style apply-style-name)
+    for (_, sname), st in doc.styles.items():
+        for cand in (sname, st.get("display_name") or ""):
+            cn = _strip_accents_lower(cand)
+            if cn in _HIDDEN_COND_STYLE_NAMES:
+                _add(_HIDDEN_COND_STYLE_NAMES[cn])
+
+    # Nombres de hojas y tablas dinámicas
+    for sh in doc.sheets:
+        sn = _strip_accents_lower(sh.name)
+        if sn in _HIDDEN_PIVOT_NAMES:
+            _add(_HIDDEN_PIVOT_NAMES[sn])
+
+    for pv in doc.pivots:
+        pn = _strip_accents_lower(pv.name)
+        if pn in _HIDDEN_PIVOT_NAMES:
+            _add(_HIDDEN_PIVOT_NAMES[pn])
+
+    for root in (doc.content_root, doc.styles_root):
+        if root is None:
+            continue
+        for el in root.iter():
+            for attr_key in (qname("calcext", "apply-style-name"), qname("style", "apply-style-name")):
+                aval = _strip_accents_lower(el.get(attr_key) or "")
+                if aval in _HIDDEN_COND_STYLE_NAMES:
+                    _add(_HIDDEN_COND_STYLE_NAMES[aval])
+
+    if doc.content_root is not None:
+        for tag_name in ("named-range", "named-expression"):
+            for el in doc.content_root.iter(qname("table", tag_name)):
+                nname = _strip_accents_lower(el.get(qname("table", "name")) or "")
+                if nname in _HIDDEN_NAMED_RANGES:
+                    _add(_HIDDEN_NAMED_RANGES[nname])
+
+        for el in doc.content_root.iter(qname("table", "data-pilot-table")):
+            pname = _strip_accents_lower(el.get(qname("table", "name")) or "")
+            if pname in _HIDDEN_PIVOT_NAMES:
+                _add(_HIDDEN_PIVOT_NAMES[pname])
+
     return found
 
 
