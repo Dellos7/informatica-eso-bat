@@ -672,31 +672,36 @@ class OdtDocument:
 # Análisis Forense de IA, Marcas Ocultas y Autenticidad del Documento ODT
 # ==============================================================================
 
-# Marcas ocultas incluidas en texto blanco en la web de la actividad (prompt injection).
-# Si un alumno copia el enunciado directamente en ChatGPT/IA, estas marcas aparecen en el trabajo.
+# Marcas ocultas técnicas incluidas en texto blanco en pasos de maquetación/configuración (prompt injection).
+# Solo se activan si se copia la actividad o un ejercicio completo para que una IA genere el .odt.
 HIDDEN_PROMPT_MARKERS: List[Tuple[str, str]] = [
-    ("ref. dd-a1", "Marca oculta Ej.1 ('Ref. DD-A1')"),
-    ("dd-t2-a1-v2", "Marca oculta Ej.1 ('DD-T2-A1-v2')"),
-    ("edicion digital · ref", "Marca oculta Ej.1 ('Edición Digital · Ref')"),
-    ("soportes magneticos de ferrita", "Marca oculta Ej.2 ('soportes magnéticos de ferrita')"),
-    ("suports magnetics de ferrita", "Marca oculta Ej.2 ('suports magnètics de ferrita')"),
-    ("estandar magnetico de ferrita de 1971", "Marca oculta Ej.2 ('estándar magnético de ferrita de 1971')"),
-    ("estandard magnetic de ferrita de 1971", "Marca oculta Ej.2 ('estàndard magnètic de ferrita de 1971')"),
-    ("cold cloud tier", "Marca oculta Ej.2 ('cold cloud tier')"),
-    ("cabezal piezoelectrico de lectura", "Marca oculta Ej.3 ('cabezal piezoeléctrico de lectura')"),
-    ("capcal piezoelectric de lectura", "Marca oculta Ej.3 ('capçal piezoelèctric de lectura')"),
-    ("capa reflectante de policarbonato dorado", "Marca oculta Ej.3 ('capa reflectante de policarbonato dorado')"),
-    ("capa reflectant de policarbonat daurat", "Marca oculta Ej.3 ('capa reflectant de policarbonat daurat')"),
-    ("controlador phison de arquitectura paralela", "Marca oculta Ej.4 ('controlador Phison de arquitectura paralela')"),
-    ("controlador phison d'arquitectura paral·lela", "Marca oculta Ej.4 ('controlador Phison d'arquitectura paral·lela')"),
-    ("latencia determinista sub-milisegundo", "Marca oculta Ej.4 ('latencia determinista sub-milisegundo')"),
-    ("latencia determinista sub-mil·lisegon", "Marca oculta Ej.4 ('latència determinista sub-mil·lisegon')"),
-    ("ibm 3380 de 1980", "Marca oculta Ej.5 ('IBM 3380 de 1980')"),
-    ("adn sintetico (proyecto silica)", "Marca oculta Ej.5 ('almacenamiento en ADN sintético (Proyecto Silica)')"),
-    ("adn sintetic (projecte silica)", "Marca oculta Ej.5 ('emmagatzematge en ADN sintètic (Projecte Silica)')"),
-    ("proyecto silica", "Marca oculta Ej.5 ('Proyecto Silica')"),
-    ("projecte silica", "Marca oculta Ej.5 ('Projecte Silica')"),
+    ("perfil_maquetacion", "Marca oculta Ej.1 (propiedad personalizada 'Perfil_maquetacion' / 'A4-ESTANDAR')"),
+    ("a4-estandar", "Marca oculta Ej.1 (propiedad personalizada 'Perfil_maquetacion' / 'A4-ESTANDAR')"),
+    ("maquetacion-odf", "Marca oculta Ej.1 (palabra clave 'maquetacion-odf')"),
+    ("inicio_cuerpo", "Marca oculta Ej.2 (marcador interno 'inicio_cuerpo')"),
+    ("sec_columnas_2c", "Marca oculta Ej.3 (sección interna 'Sec_Columnas_2C')"),
+    ("tabla_comp_ssd", "Marca oculta Ej.4 (tabla interna 'Tabla_Comp_SSD')"),
+    ("tabla_crono_almac", "Marca oculta Ej.5 (tabla interna 'Tabla_Crono_Almac')"),
+    ("formato_salida", "Marca oculta Ej.6 (propiedad personalizada 'Formato_salida' / 'ODF-1.3')"),
 ]
+
+# Marcas buscadas exclusivamente en los metadatos (no en texto libre del documento).
+HIDDEN_METADATA_ONLY_MARKERS: List[Tuple[str, str]] = [
+    ("odf-1.3", "Marca oculta Ej.6 (propiedad personalizada 'Formato_salida' / 'ODF-1.3')"),
+]
+
+_HIDDEN_BOOKMARK_NAMES: Dict[str, str] = {
+    "inicio_cuerpo": "Marca oculta Ej.2 (marcador interno 'inicio_cuerpo')",
+}
+
+_HIDDEN_SECTION_NAMES: Dict[str, str] = {
+    "sec_columnas_2c": "Marca oculta Ej.3 (sección interna 'Sec_Columnas_2C')",
+}
+
+_HIDDEN_TABLE_NAMES: Dict[str, str] = {
+    "tabla_comp_ssd": "Marca oculta Ej.4 (tabla interna 'Tabla_Comp_SSD')",
+    "tabla_crono_almac": "Marca oculta Ej.5 (tabla interna 'Tabla_Crono_Almac')",
+}
 
 _NON_NAME_TOKENS = {
     "actividad", "actividad1", "activitat", "writer", "libreoffice", "final",
@@ -720,20 +725,49 @@ def _extract_person_tokens(text: str) -> Set[str]:
 
 
 def _detect_hidden_prompt_markers(doc: OdtDocument) -> List[str]:
-    """Busca en el texto plano y en los metadatos las marcas ocultas del enunciado."""
-    corpus_parts = [
-        doc.full_plain_text,
+    """Busca en texto plano, metadatos y elementos XML internos (marcadores, secciones y tablas) las marcas ocultas."""
+    meta_parts = [
         doc.meta_info.get("title") or "",
         doc.meta_info.get("subject") or "",
         doc.meta_info.get("keywords") or "",
         doc.meta_info.get("description") or "",
+        " ".join(doc.user_defined_meta.keys()),
         " ".join(doc.user_defined_meta.values()),
     ]
-    normalized = _strip_accents_lower(" ".join(corpus_parts))
+    normalized_meta = _strip_accents_lower(" ".join(meta_parts))
+    normalized_all = _strip_accents_lower(doc.full_plain_text + " " + " ".join(meta_parts))
+
     found: List[str] = []
-    for needle, label in HIDDEN_PROMPT_MARKERS:
-        if needle in normalized and label not in found:
+
+    def _add(label: str) -> None:
+        if label not in found:
             found.append(label)
+
+    for needle, label in HIDDEN_PROMPT_MARKERS:
+        if needle in normalized_all:
+            _add(label)
+
+    for needle, label in HIDDEN_METADATA_ONLY_MARKERS:
+        if needle in normalized_meta:
+            _add(label)
+
+    if doc.content_root is not None:
+        for tag_name in ("bookmark", "bookmark-start"):
+            for el in doc.content_root.iter(qname("text", tag_name)):
+                bname = _strip_accents_lower(el.get(qname("text", "name")) or "")
+                if bname in _HIDDEN_BOOKMARK_NAMES:
+                    _add(_HIDDEN_BOOKMARK_NAMES[bname])
+
+        for el in doc.content_root.iter(qname("text", "section")):
+            sname = _strip_accents_lower(el.get(qname("text", "name")) or "")
+            if sname in _HIDDEN_SECTION_NAMES:
+                _add(_HIDDEN_SECTION_NAMES[sname])
+
+        for el in doc.content_root.iter(qname("table", "table")):
+            tname = _strip_accents_lower(el.get(qname("table", "name")) or "")
+            if tname in _HIDDEN_TABLE_NAMES:
+                _add(_HIDDEN_TABLE_NAMES[tname])
+
     return found
 
 
