@@ -25,7 +25,7 @@ Para que una combinación de correspondencia funcione a la perfección, la hoja 
 1. Abre **LibreOffice Calc** y guarda (*Archivo -> Guardar* / *Fitxer -> Desa*) el archivo con el nombre `asistentes_festival.ods` en tu carpeta de la actividad.
 2. Renombra la primera pestaña como **`Asistentes`** (doble clic sobre la pestaña inferior «Hoja1» / *«Full1»*).
 
-![Renombrar la pestaña Full1 a Asistentes en LibreOffice Calc](./imagenes/guia_pestanas_hoja.png)
+[![Renombrar la pestaña Full1 a Asistentes en LibreOffice Calc](./imagenes/guia_pestanas_hoja.png)](./imagenes/guia_pestanas_hoja.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 {: .img}
 
 3. **Cabecera de campos (`A1:J1`):**
@@ -61,13 +61,13 @@ Para que una combinación de correspondencia funcione a la perfección, la hoja 
    * Guarda (*Archivo -> Guardar* / *Fitxer -> Desa*) el archivo `asistentes_festival.ods` y **ciérralo en Calc** (es fundamental cerrar Calc para que Writer pueda conectarse al archivo sin bloqueos de lectura).
 {:start="6"}
 
-![Botones de formato, alineación, moneda y bordes en LibreOffice Calc](./imagenes/guia_formato_celdas.png)
+[![Botones de formato, alineación, moneda y bordes en LibreOffice Calc](./imagenes/guia_formato_celdas.png)](./imagenes/guia_formato_celdas.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 {: .img}
 
 **Ejemplo de resultado esperado (Origen de datos en Calc):**
 {: .centrado}
 
-![Ejemplo Ejercicio 1](./imagenes/captura_ejercicio1_calc_real.png)
+[![Ejemplo Ejercicio 1](./imagenes/captura_ejercicio1_calc_real.png)](./imagenes/captura_ejercicio1_calc_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 {: .img}
 
 > **Importante**: Sube a Aules el archivo con el **ejercicio 1 finalizado**: `actividad3_calc_tuapellido_tunombre.ods`
@@ -85,8 +85,8 @@ Para que LibreOffice Writer pueda leer las columnas de nuestra hoja de Calc como
    * Haz clic en el botón **Examinar...** (*Navega...*) y selecciona tu archivo `asistentes_festival.ods`. LibreOffice la registrará automáticamente en *Bases de datos disponibles* con el mismo nombre que tenga el archivo (`asistentes_festival`).
    * Despliega **`asistentes_festival`** en la lista de la derecha, selecciona la tabla **`Asistentes`** y pulsa **Definir** (*Defineix*) (y después **Cerrar** / *Tanca*).
 
-![Ventana Cambiar bases de datos en LibreOffice Writer](./imagenes/guia_cambiar_bd.png)
-{: .img .img-450}
+[![Ventana Cambiar bases de datos en LibreOffice Writer](./imagenes/guia_cambiar_bd.png){: style="max-height: 450px; max-width: 100%; width: auto; height: auto;"}](./imagenes/guia_cambiar_bd.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .img}
 
 **Ventana «Cambiar bases de datos» con `asistentes_festival -> Asistentes` seleccionada antes de pulsar Definir**
 {: .centrado}
@@ -99,7 +99,7 @@ Para que LibreOffice Writer pueda leer las columnas de nuestra hoja de Calc como
 **Ejemplo de resultado esperado (Panel de Orígenes de Datos en Writer):**
 {: .centrado}
 
-![Ejemplo Ejercicio 2](./imagenes/captura_ejercicio2_writer_real.png)
+[![Ejemplo Ejercicio 2](./imagenes/captura_ejercicio2_writer_real.png)](./imagenes/captura_ejercicio2_writer_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 {: .img}
 
 > **Importante**: Sube a Aules el documento con la conexión preparada: `actividad3_writer_tuapellido_tunombre_ej2.odt`
@@ -120,7 +120,7 @@ Diseñaremos una entrada / pase oficial con estilo moderno, limpio y profesional
 3. **Bloque de Localizador y Código de Barras Dinámico de Control de Accesos:**
    * **Instala la fuente tipográfica del código de barras** (sin permisos de administrador): descarga **[`LibreBarcode39Text-Regular.ttf`](./LibreBarcode39Text-Regular.ttf)**, haz doble clic sobre el archivo descargado en tu explorador y pulsa **Instalar -> Personal** (*Instal·la -> Personal*) en LliureX (o **Instalar** / *Instal·la* en Windows). Después, guarda tu documento, cierra LibreOffice Writer y vuelve a abrirlo para que aparezca la fuente **`Libre Barcode 39 Text`**.
 
-     ![Instalación personal de la fuente Libre Barcode 39 Text en LliureX](./imagenes/guia_instalar_fuente.png)
+     [![Instalación personal de la fuente Libre Barcode 39 Text en LliureX](./imagenes/guia_instalar_fuente.png)](./imagenes/guia_instalar_fuente.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
      {: .img}
 
    * Escribe el texto identificativo del pase (fuente *Liberation Sans*, `11 pt`, alineación izquierda / *Alinea a l'esquerra*, con las etiquetas en **negrita** / *Negreta*, y el campo posterior en texto normal negro):
@@ -151,8 +151,8 @@ Diseñaremos una entrada / pase oficial con estilo moderno, limpio y profesional
 **Ejemplo de resultado esperado (Maquetación base de la entrada):**
 {: .centrado}
 
-![Ejemplo Ejercicio 3](./imagenes/captura_ejercicio3_writer_real.png)
-{: .no-border .img .img-450}
+[![Ejemplo Ejercicio 3](./imagenes/captura_ejercicio3_writer_real.png){: .no-border style="max-height: 450px; max-width: 100%; width: auto; height: auto;"}](./imagenes/captura_ejercicio3_writer_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .img}
 
 > **Importante**: Sube a Aules la plantilla maquetada: `actividad3_plantilla_base_tuapellido_tunombre_ej3.odt`
 {: .alert-success}
@@ -181,8 +181,8 @@ Sustituiremos los textos genéricos de la plantilla por **campos de combinación
 **Ejemplo de resultado esperado (Campos de combinación vinculados):**
 {: .centrado}
 
-![Ejemplo Ejercicio 4](./imagenes/captura_ejercicio4_writer_real.png)
-{: .img .img-550}
+[![Ejemplo Ejercicio 4](./imagenes/captura_ejercicio4_writer_real.png)](./imagenes/captura_ejercicio4_writer_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .img}
 
 > **Importante**: Sube a Aules la plantilla con los campos insertados: `actividad3_plantilla_campos_tuapellido_tunombre_ej4.odt`
 {: .alert-success}
@@ -241,7 +241,7 @@ Para que las entradas muestren instrucciones personalizadas según el perfil de 
 **Ejemplo de resultado esperado (Texto condicional dinámico):**
 {: .centrado}
 
-![Ejemplo Ejercicio 5 – Acceso adultos](./imagenes/captura_ejercicio5_writer_real.png){: .no-border style="width: 100%; height: auto;"} ![Ejemplo Ejercicio 5 – Aviso menores](./imagenes/captura_ejercicio5_writer_menor_real.png){: .no-border style="width: 100%; height: auto;"}
+[![Ejemplo Ejercicio 5 – Acceso adultos](./imagenes/captura_ejercicio5_writer_real.png){: .no-border style="width: 100%; height: auto;"}](./imagenes/captura_ejercicio5_writer_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"} [![Ejemplo Ejercicio 5 – Aviso menores](./imagenes/captura_ejercicio5_writer_menor_real.png){: .no-border style="width: 100%; height: auto;"}](./imagenes/captura_ejercicio5_writer_menor_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 {: .img style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start;"}
 
 > **Importante**: Sube a Aules la plantilla maestra con la lógica condicional: `actividad3_plantilla_maestra_tuapellido_tunombre.odt`
@@ -308,8 +308,8 @@ En este paso final realizaremos la combinación (*Combinació de correu*) para g
 **Ejemplo de resultado esperado (Documento combinado multipágina):**
 {: .centrado}
 
-![Ejemplo Ejercicio 6](./imagenes/captura_ejercicio6_writer_real.png)
-{: .no-border .img .img-450}
+[![Ejemplo Ejercicio 6](./imagenes/captura_ejercicio6_writer_real.png){: .no-border style="max-height: 450px; max-width: 100%; width: auto; height: auto;"}](./imagenes/captura_ejercicio6_writer_real.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
+{: .img}
 
 > **Importante**: Sube a Aules los entregables finales indicados a continuación.
 {: .alert-success}
@@ -329,7 +329,7 @@ Sube a la tarea de Aules los siguientes **cuatro archivos**:
 > 2. En la ventana emergente de opciones de PDF, haz clic en **Exportar** (*Exporta*).
 > 3. Selecciona la carpeta de la actividad, asegúrate de nombrarlo como `actividad3_entradas_combinadas_tuapellido_tunombre.pdf` y haz clic en **Guardar** (*Desa*).
 >
-> ![Botón directo Exporta directament a PDF](./imagenes/guia_exportar_pdf.png)
+> [![Botón directo Exporta directament a PDF](./imagenes/guia_exportar_pdf.png)](./imagenes/guia_exportar_pdf.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
 > {: .img}
 {: .alert-info}
 
