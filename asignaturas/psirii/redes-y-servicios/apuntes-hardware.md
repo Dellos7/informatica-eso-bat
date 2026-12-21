@@ -1,102 +1,96 @@
 ---
 layout: default
-title: Apuntes 1. Diseño de sistemas informáticos eficientes y sostenibles
-description: Criterios de selección de componentes, equilibrio de equipos, comparativa entre puesto y servidor local, cálculo de consumo eléctrico y sostenibilidad (RAEE).
+title: Apuntes 1. Arquitectura y diseño de sistemas informáticos
+description: Componentes de un ordenador, compatibilidad física y lógica, conectividad de vídeo y red, equilibrio de equipos, perfiles de oficina y estimación de consumo eléctrico.
 ---
 
-# 1. Diseño de sistemas informáticos eficientes y sostenibles
+# 1. Arquitectura y diseño de sistemas informáticos
 
-> [⬅️ **Volver al Tema 3**](./) · [➡️ **Apuntes 2: Redes, binario, IPv4 y subnetting**](./apuntes-redes)
+> [⬅️ **Volver al Tema 3**](./) · [📊 **Presentación visual de hardware**](./presentacion-hardware/) · [➡️ **Apuntes 2: Redes, binario, IPv4 y subnetting**](./apuntes-redes)
 {: .alert-info}
 
-Cuando una pequeña empresa o grupo de trabajo necesita renovar o montar su equipamiento informático, no basta con elegir «el ordenador más caro» ni «el más barato». Un buen diseño equilibra **prestaciones reales**, **compatibilidad**, **coste**, **consumo energético** y **vida útil**.
+Cuando una pequeña empresa o grupo de trabajo necesita montar o renovar sus ordenadores, no basta con elegir «el equipo más caro» ni «el más barato». Un buen diseño hardware combina **compatibilidad total entre componentes**, **equilibrio sin cuellos de botella**, **coste ajustado al uso real** y criterios básicos de **eficiencia, ampliabilidad y durabilidad**.
 
 ---
 
-## 1. Arquitectura y criterios de selección de componentes
+## 1. Componentes principales de un ordenador
 
-Un ordenador o servidor funciona como una cadena: si un componente es demasiado lento respecto al resto, genera un **cuello de botella** que limita todo el sistema.
+Un ordenador funciona como una cadena: si un componente es incompatible el equipo no se puede montar o no arranca, y si uno es demasiado lento respecto al resto genera un **cuello de botella** que frena todo el sistema.
 
 | Componente | Qué hace | Qué mirar al elegirlo | Error habitual |
 | :--- | :--- | :--- | :--- |
-| **Procesador (CPU)** | Ejecuta las instrucciones del SO y las aplicaciones. | Número de núcleos/hilos, generación reciente, **TDP** (consumo térmico en vatios) y si incluye **gráfica integrada** (evita comprar tarjeta gráfica dedicada si no hace falta). | Comprar una CPU de gama alta para tareas de oficina o elegir un socket incompatible con la placa. |
-| **Placa base** | Conecta CPU, RAM, almacenamiento y periféricos. | **Socket** compatible con la CPU, factor de forma (ATX, mATX, Mini-ITX), ranuras RAM soportadas (DDR4/DDR5), conectores M.2/SATA y tarjeta de red (1 Gbps o 2,5 Gbps). | Elegir memoria DDR5 para una placa DDR4 o una caja incompatible con el formato de la placa. |
-| **Memoria RAM** | Almacena temporalmente los programas y datos en ejecución. | Capacidad (16 GB para puesto actual; 32 GB+ si ejecuta máquinas virtuales o contenedores), frecuencia y **doble canal** (*Dual Channel*, por ejemplo 2×8 GB mejor que 1×16 GB). | Quedarse corto de RAM en un servidor de contenedores (provoca uso lento de disco *swap*). |
-| **Almacenamiento** | Guarda de forma persistente el sistema operativo y los archivos. | **SSD NVMe** para el sistema operativo y bases de datos (máxima velocidad); **HDD** o SSD SATA adicional para copias de seguridad o archivos grandes. En servidores se valora **RAID 1** (espejo en dos discos). | Usar un único disco mecánico (HDD) para el sistema operativo o no prever redundancia ni copias de seguridad en el servidor. |
-| **Fuente de alimentación (PSU)** | Convierte la corriente alterna (CA) de la red eléctrica en corriente continua (CC) para el equipo. | Potencia ajustada (ni muy corta ni absurdamente sobredimensionada), protecciones eléctricas y certificación de eficiencia **80 Plus** (Bronze, Gold, Platinum). | Comprar una fuente genérica sin certificación (desperdicia energía en forma de calor y acorta la vida del hardware). |
-| **Caja y refrigeración** | Protege los componentes y evacua el calor generado. | Flujo de aire adecuado, filtros de polvo y nivel de ruido (importante en oficinas pequeñas). | En un servidor 24/7, usar cajas cerradas sin ventilación o disipadores insuficientes. |
-| **Interfaz de red (NIC)** | Conecta el equipo a la red local por cable o Wi-Fi. | Cable **Ethernet Gigabit (1 Gbps)** para puestos fijos y servidor; Wi-Fi 6/6E solo donde haga falta movilidad. | Conectar un servidor local por Wi-Fi en lugar de cable Ethernet. |
+| **Procesador (CPU)** | Ejecuta las instrucciones del SO y las aplicaciones. | **Socket**, número de núcleos/hilos, generación, **TDP** (calor/potencia en W), si trae **gráfica integrada (iGPU)** y si incluye disipador. | Elegir una CPU sin iGPU (p. ej. Intel «F» o Ryzen sin «G»/AM4) cuando no se monta gráfica dedicada, o un socket incompatible. |
+| **Placa base** | Interconecta CPU, RAM, discos, red y periféricos. | **Socket**, **factor de forma** (ATX, MicroATX, Mini-ITX), tipo y número de ranuras RAM (DDR4/DDR5), ranuras M.2/SATA, ranuras PCIe, **salidas de vídeo** y **red Ethernet** (1 o 2,5 Gbps). | Mezclar placa DDR4 con RAM DDR5, elegir una caja que no admite el formato de la placa o quedarse sin puertos/ranuras. |
+| **Memoria RAM** | Guarda temporalmente los programas y datos activos. | Generación (**DDR4/DDR5**), capacidad (16 GB para puesto general; 32 GB+ para virtualización/Docker), velocidad y **doble canal** (*Dual Channel*, p. ej. 2×8 GB mejor que 1×16 GB). | Montar un solo módulo (*single channel*) o llenar todas las ranuras sin margen de ampliación. |
+| **Almacenamiento** | Guarda de forma persistente el sistema operativo, contenedores y archivos. | **SSD NVMe (M.2)** para el SO y bases de datos por su alta velocidad; **SSD SATA (2,5")** o **HDD (3,5")** para datos masivos o **RAID 1** en servidores. | Usar un disco mecánico (HDD) para el sistema operativo o no comprobar cuántas ranuras M.2 y bahías de 2,5"/3,5" tienen placa y caja. |
+| **Tarjeta gráfica (GPU)** | Procesa gráficos 3D, vídeo y aceleración por GPU. | Solo necesaria para diseño 3D, edición pesada, IA local o videojuegos. Comprobar **longitud (mm)**, ranuras ocupadas, consumo y conectores PCIe de la fuente. | Incluir una GPU dedicada cara y tragona en puestos de ofimática o servidores que no la necesitan. |
+| **Fuente de alimentación (PSU)** | Convierte la corriente alterna (230 V) en corriente continua estable para el PC. | Potencia con **margen (~40 %)** sobre el pico estimado, **formato** (ATX/SFX), conectores suficientes (**EPS CPU, PCIe, SATA**) y certificación **80 Plus** (Bronze/Gold). | Elegir fuentes genéricas sin certificar o sin suficientes conectores SATA/PCIe/EPS, o sobredimensionar a 1000 W sin necesidad. |
+| **Caja y refrigeración** | Protege las piezas y evacua el calor generado. | Formatos de placa y fuente admitidos, altura máxima del disipador, longitud máxima de GPU, **bahías** para discos y **flujo de aire** (entrada frontal + salida trasera). | No instalar ventiladores de caja o comprar un disipador más alto que el espacio interior de la torre. |
+| **Red (Ethernet / Wi-Fi)** | Conecta el equipo a la red local e internet. | **Ethernet por cable (1 Gbps o 2,5 Gbps)** integrado en la placa (o tarjeta PCIe adicional) para puestos fijos y servidores; Wi-Fi solo donde haga falta movilidad. | Conectar un servidor local por Wi-Fi o añadir una tarjeta Wi-Fi PCIe cuando la placa ya lo integra. |
 
 ---
 
-## 2. Interacción entre componentes y equilibrio del sistema
+## 2. Reglas clave de compatibilidad física y lógica
 
-Para evitar cuellos de botella y gastos innecesarios conviene pensar en el **flujo de trabajo completo**:
+Antes de confirmar cualquier presupuesto conviene verificar seis puntos críticos (son exactamente los que pondrás a prueba en el simulador 3D):
+
+1. **CPU ↔ Placa base ↔ Disipador:** el **socket** (AM4, AM5, LGA1700...) debe coincidir en los tres. Además, si la CPU no incluye disipador de serie (o tiene un TDP elevado), hay que añadir uno con capacidad térmica suficiente (`TDP máx. ≥ TDP CPU`) y altura inferior al límite de la caja.
+2. **Memoria RAM ↔ Placa y CPU:** cada generación (DDR3, DDR4, DDR5) tiene la muesca en una posición distinta y no se pueden mezclar. El controlador de memoria está dentro de la CPU y la placa fija el tipo, número de ranuras (2 o 4) y capacidad máxima.
+3. **Formato de caja ↔ Placa, fuente y discos:** una placa **ATX** no cabe en una caja **MicroATX** o **Mini-ITX**; una caja Mini-ITX suele requerir fuente **SFX** (no ATX). Comprueba también las **bahías de 3,5" y 2,5"** si montas varios discos.
+4. **Ranuras PCIe y tarjetas de expansión:** una tarjeta `PCIe x1` cabe en una ranura `x1`, `x4` o `x16` libre, pero una `x4` no cabe físicamente en una `x1`. Además, una GPU gruesa (2–3 ranuras) puede tapar las ranuras contiguas.
+5. **Salida de vídeo y cable del monitor:** los puertos traseros de la placa base (HDMI, DisplayPort, VGA, DVI-D) **solo generan imagen si la CPU tiene gráfica integrada (iGPU)**. Si montas una GPU dedicada, el cable del monitor debe conectarse a la GPU usando un puerto común entre salida y pantalla (VGA es analógico; HDMI, DisplayPort y DVI-D son digitales).
+6. **Potencia y conectores de la fuente:** además de sumar el consumo pico estimado y añadir un margen de seguridad (~40 %), hay que verificar que la fuente tenga suficientes conectores **EPS de 8 pines** para la placa, **SATA** para discos y **PCIe / 12VHPWR** si hay GPU dedicada.
+
+---
+
+## 3. Equilibrio del sistema y perfiles de una pequeña oficina
 
 ```mermaid
 flowchart LR
-    CPU["⚙️ CPU<br/>(Núcleos + TDP)"] <--> RAM["🧠 RAM<br/>(Capacidad + Dual Channel)"]
-    RAM <--> SSD["💾 Almacenamiento<br/>(SSD NVMe / RAID)"]
-    PSU["🔌 Fuente 80 Plus<br/>(Energía estable)"] --> CPU
-    NIC["🌐 Red Ethernet<br/>(1 Gbps)"] <--> CPU
+    CPU["⚙️ CPU<br/>(Socket + Núcleos + iGPU)"] <--> RAM["🧠 RAM<br/>(DDR4/DDR5 + Dual Channel)"]
+    RAM <--> SSD["💾 Almacenamiento<br/>(NVMe + SATA / RAID 1)"]
+    PSU["🔌 Fuente 80 Plus<br/>(Potencia + Conectores)"] --> CPU
+    NIC["🌐 Red Ethernet<br/>(1 / 2,5 Gbps)"] <--> CPU
 ```
 
-- **De nada sirve un i7/Ryzen 7 con 8 GB de RAM y disco mecánico:** el sistema irá lento cargando aplicaciones y paginando en disco.
-- **Tampoco tiene sentido montar una GPU dedicada de 250 W** en un puesto de administración o en un servidor de Nextcloud y Docker: encarece el equipo, consume más electricidad todo el día y genera más calor.
-- **Virtualización y contenedores como medida de ahorro:** en lugar de comprar tres ordenadores físicos distintos (uno para web, otro para Nextcloud y otro para correo), un **único servidor local con Linux y Docker Compose** ejecuta todos esos servicios aislados consumiendo mucha menos energía y espacio.
+- **Evitar cuellos de botella:** de nada sirve un procesador de gama alta con 8 GB de RAM en un solo módulo y un disco mecánico; tampoco tiene sentido gastar 300 € en una GPU dedicada para un puesto de facturación o un servidor de contenedores.
+- **Ventaja de la contenerización (Docker):** en lugar de comprar tres ordenadores físicos distintos (uno para Nextcloud, otro para correo y otro para automatizaciones), un **único servidor local con Linux y Docker Compose** ejecuta todos esos servicios aislados, reduciendo inversión inicial, espacio, ruido y mantenimiento.
 
----
-
-## 3. Comparativa de perfiles en una pequeña oficina
-
-| Característica | Puesto de ofimática / administración | Puesto técnico (desarrollo / redes / edición ligera) | Servidor local de oficina (24/7) |
+| Característica | Puesto de ofimática / administración | Puesto técnico (desarrollo / redes / VMs) | Servidor local de oficina (24/7) |
 | :--- | :--- | :--- | :--- |
-| **Uso principal** | Navegador, suite ofimática, correo, facturación web, Nextcloud. | Programación, Docker en local, simuladores (Packet Tracer), máquinas virtuales puntuales. | Contenedores Docker (Nextcloud + MariaDB, n8n, correo interno, copias locales). |
-| **CPU recomendada** | Gama de entrada/media eficiente (4–6 núcleos, gráfica integrada). | Gama media (6–8 núcleos, gráfica integrada o básica). | Gama media eficiente o bajo consumo (6–8 núcleos, sin GPU dedicada). |
-| **RAM** | 16 GB (2×8 GB). | 16–32 GB. | 32 GB (margen para múltiples servicios simultáneos). |
-| **Almacenamiento** | 1× SSD NVMe de 500 GB. | 1× SSD NVMe de 1 TB. | SSD NVMe para SO/contenedores + configuración redundante (**RAID 1**) y copia externa. |
-| **Conectividad** | Ethernet 1 Gbps. | Ethernet 1 Gbps (+ Wi-Fi si es portátil). | **Cable Ethernet 1 Gbps / 2,5 Gbps obligatorio**. |
-| **Horario de uso** | ~8 h/día en días laborables (~250 días/año). | ~8 h/día en días laborables (~250 días/año). | **24 h/día, 365 días/año (8.760 h/año)**. |
+| **Uso principal** | Navegador, ofimática, facturación web, correo y Nextcloud. | Programación, Docker local, Cisco Packet Tracer y máquinas virtuales puntuales. | Contenedores Docker (Nextcloud + MariaDB, automatizaciones, correo interno). |
+| **CPU recomendada** | 4–6 núcleos con gráfica integrada (p. ej. i3/i5 o Ryzen 3/5 con iGPU). | 6–10 núcleos con gráfica integrada (o GPU básica si el perfil lo exige). | 6–10 núcleos eficiente (65 W) con gráfica integrada, sin GPU dedicada. |
+| **RAM** | 16 GB (2×8 GB en Dual Channel). | 16 o 32 GB (en Dual Channel). | 32 GB (2×16 GB) con margen de ampliación. |
+| **Almacenamiento** | 1× SSD NVMe de 500 GB. | 1× SSD NVMe de 1 TB. | SSD NVMe para SO/contenedores + **2 discos iguales en RAID 1** para datos. |
+| **Red** | Ethernet 1 Gbps. | Ethernet 1 Gbps / 2,5 Gbps. | **Ethernet 1 Gbps / 2,5 Gbps por cable (obligatorio)**. |
+| **Horario habitual** | ~8 h/día en días laborables (~2.000 h/año). | ~8 h/día en días laborables (~2.000 h/año). | **24 h/día, 365 días/año (8.760 h/año)**. |
 
-> **¿Qué es RAID 1?** Es una configuración con **dos discos iguales** donde todo lo que se escribe en uno se copia automáticamente en el otro (*espejo*). Si un disco físico se estropea, el servidor sigue funcionando sin perder datos. **Ojo:** RAID 1 protege frente a fallos de disco, pero **no sustituye a las copias de seguridad** (si alguien borra un archivo por error, se borra en ambos discos).
+> **¿Qué es RAID 1?** Es una configuración con **dos discos iguales** donde todo lo que se escribe en uno se duplica automáticamente en el otro (*espejo*). Si un disco físico falla, el servidor sigue funcionando sin perder los datos. **Importante:** RAID 1 protege frente a averías físicas de disco, pero **no sustituye a las copias de seguridad** (si borras un archivo por error, se borra en ambos discos).
 {: .alert-warning}
 
 ---
 
-## 4. Cálculo básico de consumo y coste eléctrico anual
+## 4. Consumo eléctrico y criterios básicos de eficiencia y ciclo de vida
 
-En un pequeño grupo de trabajo, la factura eléctrica y el impacto ambiental dependen tanto de la **potencia media en carga habitual** (en vatios, W) como de las **horas de funcionamiento al año**.
+Aunque el criterio principal al diseñar un equipo es que funcione de forma **compatible, estable y equilibrada**, en una oficina conviene estimar también el gasto eléctrico anual (especialmente en un servidor 24/7) y tomar decisiones sensatas de durabilidad.
 
-Fórmulas básicas:
+### Potencia nominal, pico estimado y consumo medio
+
+Conviene no confundir tres cifras distintas:
+- **Potencia máxima de la fuente** (p. ej. 450 W o 550 W): es el límite que puede suministrar, **no** lo que gasta el PC cada hora.
+- **Consumo pico estimado** (el que calcula el simulador sumando TDP y componentes): sirve para **elegir una fuente segura** con margen.
+- **Potencia media real en uso cotidiano** (mucho menor que el pico): es la que se utiliza para estimar la factura eléctrica anual.
 
 $$\text{Energía anual (kWh)} = \frac{\text{Potencia media (W)} \times \text{Horas al año (h)}}{1000}$$
 
 $$\text{Coste anual (€)} = \text{Energía anual (kWh)} \times \text{Precio (€/kWh)}$$
 
-### Ejemplo práctico resuelto
+**Ejemplo rápido (0,18 €/kWh, servidor encendido 8.760 h/año):**
+- Servidor eficiente sin GPU dedicada (**45 W** de media): $\frac{45 \times 8.760}{1000} = 394{,}2\text{ kWh/año} \rightarrow \mathbf{70{,}96\text{ €/año}}$.
+- Equipo antiguo con GPU innecesaria (**160 W** de media): $\frac{160 \times 8.760}{1000} = 1.401{,}6\text{ kWh/año} \rightarrow \mathbf{252{,}29\text{ €/año}}$.
 
-Supongamos que comparamos un servidor local eficiente frente a un equipo antiguo sobredimensionado funcionando **24 h/día durante 365 días** ($\text{Horas} = 24 \times 365 = 8.760\text{ h/año}$) con un precio de referencia de **0,18 €/kWh**:
+### Buenas prácticas de eficiencia y durabilidad
 
-1. **Servidor eficiente optimizado** (consumo medio real: **45 W**):
-   - $\text{Energía} = \frac{45 \times 8.760}{1000} = 394{,}2\text{ kWh/año}$
-   - $\text{Coste} = 394{,}2 \times 0{,}18 = 70{,}96\text{ €/año}$
-2. **Equipo antiguo sobredimensionado** (consumo medio real: **180 W**):
-   - $\text{Energía} = \frac{180 \times 8.760}{1000} = 1.576{,}8\text{ kWh/año}$
-   - $\text{Coste} = 1.576{,}8 \times 0{,}18 = 283{,}82\text{ €/año}$
-
-**Conclusión:** elegir hardware ajustado y eficiente ahorra más de **210 € al año** en electricidad en un solo servidor y evita emisiones innecesarias durante toda su vida útil.
-
-> **Nota práctica:** la potencia máxima de la fuente (p. ej. 500 W) indica el **límite máximo** que puede suministrar, **no** lo que el ordenador consume cada hora. Para estimar el consumo anual se usa la **potencia media realista** según el uso (reposo / carga media).
-{: .alert-info}
-
----
-
-## 5. Sostenibilidad, ciclo de vida y bienestar digital
-
-Diseñar sistemas sostenibles implica pensar en todo el ciclo de vida del hardware (*fabricación → uso → ampliación → fin de vida*):
-
-- **Evitar el sobredimensionado:** la fabricación de un ordenador genera una gran huella ecológica y consume metales escasos; comprar justo lo que se necesita reduce costes y residuos.
-- **Ampliabilidad y reparabilidad:** dejar ranuras de RAM libres o bahías de almacenamiento permite alargar la vida del equipo 3–5 años más cambiando una sola pieza en vez de tirar el ordenador entero.
-- **Gestión energética:** activar suspensión automática tras inactividad en los puestos de trabajo (no en el servidor 24/7) y apagar regletas al cerrar la oficina.
-- **Gestión de RAEE (Residuos de Aparatos Eléctricos y Electrónicos):** los equipos obsoletos que no puedan reutilizarse ni donarse deben entregarse en puntos limpios o gestores autorizados de **RAEE**, nunca a la basura convencional (contienen plomo, cadmio, baterías de litio y materiales recuperables como cobre u oro).
-- **Bienestar digital y ergonomía:** pantallas regulables en altura y sin reflejos, iluminación adecuada, nivel de ruido controlado y pausas visuales regulares forman parte de un entorno de trabajo saludable.
+- **Eficiencia eléctrica:** elegir fuentes con certificación **80 Plus Bronze o Gold**, evitar hardware sobredimensionado y configurar suspensión automática en los puestos (nunca en el servidor 24/7).
+- **Ampliabilidad y vida útil:** dejar ranuras de RAM, puertos SATA o bahías libres permite ampliar un equipo dentro de unos años sin tener que sustituirlo entero.
+- **Reutilización y RAEE:** aprovechar periféricos o monitores funcionales cuando tenga sentido y entregar los equipos obsoletos en puntos limpios o gestores autorizados de **RAEE** (previo borrado seguro de los discos).

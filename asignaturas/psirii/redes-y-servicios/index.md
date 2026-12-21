@@ -11,14 +11,15 @@ En los Temas 1 y 2 pusimos en marcha la web de nuestra tienda/empresa en WordPre
 > **Política de uso de la IA en este tema:** la inteligencia artificial está **prohibida** en las actividades de este tema salvo autorización expresa del profesor o indicación explícita en el enunciado. Debes ser capaz de explicar y reproducir tu trabajo en clase.
 {: .alert-info}
 
-## Apuntes
+## Apuntes y presentaciones
 
-- [1. Diseño de sistemas informáticos eficientes y sostenibles](./apuntes-hardware)
+- [📊 Presentación visual: Arquitectura y diseño de hardware](./presentacion-hardware/)
+- [1. Arquitectura y diseño de sistemas informáticos](./apuntes-hardware)
 - [2. Fundamentos de redes, binario, direccionamiento IPv4 y subnetting](./apuntes-redes)
 
 ## Actividades
 
-- [Actividad 1. Diseño hardware eficiente y sostenible para la oficina](./actividad1)
+- [Actividad 1. Auditoría y diseño hardware de la oficina en simulador 3D](./actividad1)
 - [Actividad 2. Binario, direccionamiento IPv4 y subnetting](./actividad2)
 - [Actividad 3. Simulación y administración de la red en Cisco Packet Tracer](./actividad3)
 - [Actividad 4. Almacenamiento compartido en red con Nextcloud y MariaDB](./actividad4)
