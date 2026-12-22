@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de redes, binario, IPv4 y subnetting</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --slide-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #157878;
+    --accent-dark: #0e5a5a;
+    --accent-soft: #e6f4f3;
+    --warn-bg: #fff7ed;
+    --warn-border: #ea580c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --err-bg: #fef2f2;
+    --err-border: #dc2626;
+    --border: #dbe3ec;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.92em;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: #0e5a5a;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 720px;
+    background: var(--slide-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 34px 44px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f2d38 0%, #157878 65%, #1d9a8c 100%);
+    color: #ffffff;
+    justify-content: center;
+    gap: 22px;
+    padding: 56px 64px;
+  }
+  .cover .kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: clamp(2.1rem, 3.9vw, 3.25rem);
+    line-height: 1.12;
+    max-width: 20ch;
+  }
+  .cover p.subtitle {
+    font-size: clamp(1.05rem, 1.65vw, 1.32rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cover-tags span {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Header inside slides */
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+  .slide-head h2 {
+    font-size: clamp(1.32rem, 2.2vw, 1.9rem);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-head .tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 26px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-2.stretch {
+    align-items: stretch;
+  }
+  .grid-2.wide-left {
+    grid-template-columns: 1.22fr 0.88fr;
+  }
+  .grid-2.wide-right {
+    grid-template-columns: 0.9fr 1.15fr;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .media-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+    min-height: 0;
+  }
+  .media-box img {
+    width: 100%;
+    max-height: 415px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+  }
+  .caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Content typography */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(0.92rem, 1.22vw, 1.04rem);
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .points li::before {
+    content: "▸";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .points strong { color: var(--ink); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.92rem;
+    line-height: 1.42;
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+  }
+  .callout.ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+  }
+  .callout.err {
+    background: var(--err-bg);
+    border-left-color: var(--err-border);
+  }
+
+  /* Cards */
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .card.fill { height: 100%; }
+  .card.featured {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.08rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.92rem;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  .card ul li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    margin-top: 4px;
+  }
+  table.clean th, table.clean td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.clean th {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  table.clean tr:nth-child(even) td { background: #f8fafc; }
+  table.clean.center th, table.clean.center td { text-align: center; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+  .pill.teal {
+    background: var(--accent-soft);
+    border-color: #99d6d1;
+    color: var(--accent-dark);
+  }
+  .pill.orange {
+    background: var(--warn-bg);
+    border-color: #fdba74;
+    color: #9a3412;
+  }
+
+  /* Binary interactive widget */
+  .bit-widget {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bit-strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+  }
+  .bit-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .bit-exp {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .bit-weight {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .bit-btn {
+    width: 100%;
+    height: 58px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.55rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .bit-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .bit-btn.on {
+    background: var(--accent);
+    border-color: var(--accent-dark);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(21, 120, 120, 0.28);
+  }
+  .bit-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+  .bit-eq {
+    font-size: 1rem;
+    color: #334155;
+    font-weight: 600;
+  }
+  .bit-result {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .preset-btn {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .preset-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+
+  /* Compact static bit mini-table */
+  .mini-bits {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    margin: 4px 0;
+  }
+  .mini-bits th, .mini-bits td {
+    border: 1px solid var(--border);
+    text-align: center;
+    padding: 6px 4px;
+  }
+  .mini-bits th {
+    background: #eef2f6;
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-size: 0.78rem;
+  }
+  .mini-bits td.b1 {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 800;
+  }
+  .mini-bits td.b0 {
+    background: #ffffff;
+    color: #94a3b8;
+  }
+
+  /* CIDR segmented bar */
+  .cidr-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cidr-row {
+    display: grid;
+    grid-template-columns: 155px 1fr 165px;
+    align-items: center;
+    gap: 12px;
+  }
+  .cidr-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cidr-label small {
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .cidr-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .octet-box {
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .seg-net {
+    background: var(--accent);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .seg-sub {
+    background: #0e5a5a;
+    color: #99f6e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px dashed rgba(255, 255, 255, 0.6);
+  }
+  .seg-host {
+    background: #ffedd5;
+    color: #9a3412;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cidr-note {
+    font-size: 0.83rem;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  /* Subnet proportional 4-block strip */
+  .subnet-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .sub-block {
+    border-radius: 12px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+  }
+  .sub-block strong { font-size: 0.92rem; color: var(--ink); }
+  .sub-block .range {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .sub-block small { font-size: 0.76rem; color: var(--muted); }
+  .sub-block.s1 { background: #e6f4f3; border-color: #157878; }
+  .sub-block.s1 .range { color: #0e5a5a; }
+  .sub-block.s2 { background: #eff6ff; border-color: #3b82f6; }
+  .sub-block.s2 .range { color: #1d4ed8; }
+  .sub-block.s3 { background: #fff7ed; border-color: #ea580c; }
+  .sub-block.s3 .range { color: #c2410c; }
+  .sub-block.s4 { background: #f1f5f9; border-color: #94a3b8; border-style: dashed; }
+  .sub-block.s4 .range { color: #475569; }
+
+  /* TCP/IP Layer stack */
+  .layer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .layer-item {
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .layer-item strong { font-size: 0.98rem; display: block; color: var(--ink); }
+  .layer-item span.desc { font-size: 0.83rem; color: #334155; }
+  .layer-item.l4 { background: #e6f4f3; border-color: #157878; }
+  .layer-item.l3 { background: #eff6ff; border-color: #3b82f6; }
+  .layer-item.l2 { background: #fff7ed; border-color: #ea580c; }
+  .layer-item.l1 { background: #f1f5f9; border-color: #64748b; }
+
+  /* Numbered steps & troubleshooting ladder */
+  .steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .steps-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-size: 0.89rem;
+    line-height: 1.35;
+  }
+  .steps-list .badge-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+
+  .step-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ladder-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 0.87rem;
+    line-height: 1.32;
+  }
+  .ladder-row .lnum {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--accent-dark);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: grid;
+    place-items: center;
+  }
+  .ladder-row.top { background: var(--accent-soft); border-color: var(--accent); }
+  .ladder-row.bot { background: #f1f5f9; border-color: #94a3b8; }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+
+  .cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: var(--accent-dark); }
+  .cta.secondary {
+    background: #f1f5f9;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .cta.secondary:hover { background: #e2e8f0; }
+
+  /* Bottom navigation bar */
+  .controls {
+    height: 58px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #2dd4bf;
+    transition: width 0.25s ease;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: #334155; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 64px;
+    text-align: center;
+  }
+  .kbd-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .ov-item:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .ov-item.current { border-color: var(--accent); }
+  .ov-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .deck { padding: 10px; }
+    .slide { padding: 20px 22px; overflow-y: auto; }
+    .grid-2, .grid-2.wide-left, .grid-2.wide-right, .grid-3, .cidr-row, .subnet-strip { grid-template-columns: 1fr; }
+    .bit-strip { grid-template-columns: repeat(4, 1fr); }
+    .kbd-hint { display: none; }
+  }
+
+  /* Clean PDF / Print mode */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .overview { display: none !important; }
+    .deck { height: auto; display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+      max-width: none;
+      max-height: none;
+      height: 185mm;
+      margin-bottom: 8mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ========================================================= SLIDE 1 -->
+  <section class="slide cover active" data-title="Fundamentos de redes, binario, IPv4 y subnetting">
+    <span class="kicker">Redes locales · Direccionamiento IPv4</span>
+    <h1>Fundamentos de redes, binario, IPv4 y subnetting</h1>
+    <p class="subtitle">
+      Cómo se conectan los equipos en una red local, cómo piensan los routers en binario,
+      cómo dividir una red en subredes y cómo diagnosticar fallos paso a paso.
+    </p>
+    <div class="cover-tags">
+      <span>🌐 LAN y dispositivos</span>
+      <span>📚 Modelo TCP/IP</span>
+      <span>🔢 Sistema binario</span>
+      <span>🏷️ IPv4 y CIDR</span>
+      <span>✂️ Subnetting FLSM</span>
+      <span>🛡️ Seguridad y diagnóstico</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= SLIDE 2 -->
+  <section class="slide" data-title="Red local (LAN) y topología en estrella">
+    <div class="slide-head">
+      <h2>1. Red local (LAN) y topología en estrella</h2>
+      <span class="tag">Arquitectura de red</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <ul class="points">
+          <li><strong>¿Para qué sirve una LAN?</strong> Permite que PCs, servidores (Nextcloud, correo), impresoras y móviles compartan recursos y salgan a Internet de forma organizada.</li>
+          <li><strong>Topología en estrella:</strong> es el estándar actual en oficinas y aulas; todos los equipos cuelgan de un <strong>nodo central</strong> (switch o punto de acceso Wi-Fi).</li>
+          <li><strong>Fácil diagnóstico:</strong> si un cable se rompe, solo cae ese puesto y el resto de la oficina sigue trabajando.</li>
+          <li><strong>Escalabilidad:</strong> añadir un equipo nuevo es tan sencillo como conectarlo a un puerto libre del switch.</li>
+        </ul>
+        <div class="callout">
+          Ejemplo de red segmentada: un mismo router separa <strong>3 subredes</strong> independientes: <strong>Oficina/Servicios</strong>, <strong>Dirección</strong> y <strong>Wi-Fi/IoT</strong>.
+        </div>
+      </div>
+      <div class="card" style="padding:14px 16px; align-items:center;">
+        <svg viewBox="0 0 560 355" width="100%" aria-label="Topología en estrella de la oficina con tres subredes">
+          <!-- Internet -->
+          <rect x="200" y="10" width="160" height="44" rx="22" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="280" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">☁️ Internet / ISP</text>
+          <line x1="280" y1="54" x2="280" y2="86" stroke="#475569" stroke-width="2.5"/>
+          <text x="290" y="74" font-size="10.5" font-weight="700" fill="#475569">WAN</text>
+
+          <!-- Router -->
+          <rect x="205" y="86" width="150" height="48" rx="12" fill="#0e5a5a" stroke="#0f2d38" stroke-width="2"/>
+          <text x="280" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">🔀 Router</text>
+          <text x="280" y="124" text-anchor="middle" font-size="10" fill="#ccfbf1">Enruta entre subredes (IP)</text>
+
+          <!-- Links from router to 3 zones -->
+          <path d="M230 134 L95 184" stroke="#157878" stroke-width="2.5"/>
+          <path d="M280 134 L280 184" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M330 134 L465 184" stroke="#ea580c" stroke-width="2.5"/>
+
+          <!-- Zone 1 box -->
+          <rect x="12" y="176" width="166" height="168" rx="14" fill="#e6f4f3" stroke="#157878" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <text x="95" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e5a5a">Subred 1 · Cable</text>
+          <rect x="35" y="206" width="120" height="36" rx="8" fill="#157878"/>
+          <text x="95" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">🔌 Switch 1</text>
+          <line x1="65" y1="242" x2="45" y2="274" stroke="#157878" stroke-width="2"/>
+          <line x1="95" y1="242" x2="95" y2="274" stroke="#157878" stroke-width="2"/>
+          <line x1="125" y1="242" x2="145" y2="274" stroke="#157878" stroke-width="2"/>
+          <rect x="21" y="274" width="46" height="54" rx="7" fill="#ffffff" stroke="#157878" stroke-width="1.5"/>
+          <text x="44" y="297" text-anchor="middle" font-size="14">💻</text>
+          <text x="44" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PC 1</text>
+          <rect x="72" y="274" width="46" height="54" rx="7" fill="#ffffff" stroke="#157878" stroke-width="1.5"/>
+          <text x="95" y="297" text-anchor="middle" font-size="14">💻</text>
+          <text x="95" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PC 2</text>
+          <rect x="123" y="274" width="46" height="54" rx="7" fill="#ffffff" stroke="#0e5a5a" stroke-width="2"/>
+          <text x="146" y="297" text-anchor="middle" font-size="14">🖥️</text>
+          <text x="146" y="317" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Servidor</text>
+
+          <!-- Zone 2 box -->
+          <rect x="197" y="176" width="166" height="168" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <text x="280" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">Subred 2 · Dirección</text>
+          <rect x="220" y="206" width="120" height="36" rx="8" fill="#2563eb"/>
+          <text x="280" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">🔌 Switch 2</text>
+          <line x1="258" y1="242" x2="245" y2="274" stroke="#2563eb" stroke-width="2"/>
+          <line x1="302" y1="242" x2="315" y2="274" stroke="#2563eb" stroke-width="2"/>
+          <rect x="210" y="274" width="64" height="54" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="242" y="297" text-anchor="middle" font-size="14">💻</text>
+          <text x="242" y="317" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">PC Direc.</text>
+          <rect x="286" y="274" width="64" height="54" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="318" y="297" text-anchor="middle" font-size="14">🖨️</text>
+          <text x="318" y="317" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Impresora</text>
+
+          <!-- Zone 3 box -->
+          <rect x="382" y="176" width="166" height="168" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <text x="465" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Subred 3 · Wi-Fi / IoT</text>
+          <rect x="405" y="206" width="120" height="36" rx="8" fill="#ea580c"/>
+          <text x="465" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">📶 AP Wi-Fi</text>
+          <line x1="443" y1="242" x2="430" y2="274" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="487" y1="242" x2="500" y2="274" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="395" y="274" width="64" height="54" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="427" y="297" text-anchor="middle" font-size="14">💻</text>
+          <text x="427" y="317" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Portátil</text>
+          <rect x="471" y="274" width="64" height="54" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="503" y="297" text-anchor="middle" font-size="14">🌡️</text>
+          <text x="503" y="317" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">IoT</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>LAN y topología en estrella</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 3 -->
+  <section class="slide" data-title="¿Qué hace cada dispositivo de red?">
+    <div class="slide-head">
+      <h2>2. ¿Qué hace cada dispositivo de red?</h2>
+      <span class="tag">Hardware de red</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="padding:14px 16px; align-items:center; justify-content:center; gap:8px;">
+        <svg viewBox="0 0 500 340" width="100%" aria-label="Ilustración de los cuatro dispositivos principales de red: router, switch Ethernet, punto de acceso Wi-Fi y tarjeta de red NIC con cable RJ-45">
+          <!-- Card 1: Router -->
+          <rect x="10" y="10" width="232" height="154" rx="14" fill="#1e293b"/>
+          <rect x="24" y="22" width="66" height="20" rx="10" fill="#157878"/>
+          <text x="57" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">CAPA 3 · IP</text>
+          <!-- Router chassis -->
+          <rect x="52" y="64" width="148" height="44" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <rect x="64" y="75" width="18" height="18" rx="3" fill="#0e5a5a" stroke="#2dd4bf" stroke-width="1.3"/>
+          <rect x="88" y="75" width="18" height="18" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+          <rect x="112" y="75" width="18" height="18" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+          <rect x="136" y="75" width="18" height="18" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="172" cy="80" r="3" fill="#2dd4bf"/>
+          <circle cx="184" cy="80" r="3" fill="#22c55e"/>
+          <circle cx="172" cy="91" r="3" fill="#f59e0b"/>
+          <circle cx="184" cy="91" r="3" fill="#2dd4bf"/>
+          <!-- Routing arrows -->
+          <path d="M106 54 L126 44 L146 54" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="126" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Router</text>
+          <text x="126" y="149" text-anchor="middle" font-size="10.5" fill="#94a3b8">Enruta entre redes por IP</text>
+
+          <!-- Card 2: Switch -->
+          <rect x="258" y="10" width="232" height="154" rx="14" fill="#1e293b"/>
+          <rect x="272" y="22" width="76" height="20" rx="10" fill="#2563eb"/>
+          <text x="310" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">CAPA 2 · MAC</text>
+          <!-- Switch chassis (8 ports) -->
+          <rect x="278" y="66" width="192" height="40" rx="7" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <!-- 8 RJ-45 ports with LEDs -->
+          <g fill="#334155" stroke="#64748b" stroke-width="1.1">
+            <rect x="291" y="79" width="16" height="16" rx="2"/>
+            <rect x="312" y="79" width="16" height="16" rx="2"/>
+            <rect x="333" y="79" width="16" height="16" rx="2"/>
+            <rect x="354" y="79" width="16" height="16" rx="2"/>
+            <rect x="378" y="79" width="16" height="16" rx="2"/>
+            <rect x="399" y="79" width="16" height="16" rx="2"/>
+            <rect x="420" y="79" width="16" height="16" rx="2"/>
+            <rect x="441" y="79" width="16" height="16" rx="2"/>
+          </g>
+          <g>
+            <circle cx="299" cy="74" r="2.2" fill="#22c55e"/>
+            <circle cx="320" cy="74" r="2.2" fill="#22c55e"/>
+            <circle cx="341" cy="74" r="2.2" fill="#f59e0b"/>
+            <circle cx="362" cy="74" r="2.2" fill="#475569"/>
+            <circle cx="386" cy="74" r="2.2" fill="#22c55e"/>
+            <circle cx="407" cy="74" r="2.2" fill="#22c55e"/>
+            <circle cx="428" cy="74" r="2.2" fill="#475569"/>
+            <circle cx="449" cy="74" r="2.2" fill="#22c55e"/>
+          </g>
+          <text x="374" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Switch Ethernet</text>
+          <text x="374" y="149" text-anchor="middle" font-size="10.5" fill="#94a3b8">Conmuta en la LAN por MAC</text>
+
+          <!-- Card 3: Wi-Fi Access Point -->
+          <rect x="10" y="176" width="232" height="154" rx="14" fill="#1e293b"/>
+          <rect x="24" y="188" width="84" height="20" rx="10" fill="#ea580c"/>
+          <text x="66" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">INALÁMBRICO</text>
+          <!-- Signal waves -->
+          <path d="M150 227 A23 23 0 0 1 173 250" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M150 218 A32 32 0 0 1 182 250" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+          <path d="M102 227 A23 23 0 0 0 79 250" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M102 218 A32 32 0 0 0 70 250" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+          <!-- Circular white AP dome -->
+          <circle cx="126" cy="250" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="126" cy="250" r="19" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+          <circle cx="126" cy="250" r="5" fill="#157878"/>
+          <text x="126" y="302" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">AP Wi-Fi</text>
+          <text x="126" y="318" text-anchor="middle" font-size="10.5" fill="#94a3b8">Puente entre Wi-Fi y cable</text>
+
+          <!-- Card 4: NIC + RJ-45 -->
+          <rect x="258" y="176" width="232" height="154" rx="14" fill="#1e293b"/>
+          <rect x="272" y="188" width="90" height="20" rx="10" fill="#059669"/>
+          <text x="317" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">INTERFAZ FÍSICA</text>
+          <!-- NIC PCB -->
+          <rect x="302" y="220" width="90" height="46" rx="5" fill="#0e5a5a" stroke="#2dd4bf" stroke-width="1.5"/>
+          <!-- Gold PCIe contacts -->
+          <rect x="326" y="266" width="44" height="7" rx="1" fill="#fbbf24"/>
+          <line x1="334" y1="266" x2="334" y2="273" stroke="#92400e" stroke-width="1.2"/>
+          <line x1="342" y1="266" x2="342" y2="273" stroke="#92400e" stroke-width="1.2"/>
+          <line x1="350" y1="266" x2="350" y2="273" stroke="#92400e" stroke-width="1.2"/>
+          <line x1="358" y1="266" x2="358" y2="273" stroke="#92400e" stroke-width="1.2"/>
+          <!-- MAC chip -->
+          <rect x="342" y="232" width="32" height="22" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+          <text x="358" y="247" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2dd4bf">MAC</text>
+          <!-- RJ-45 jack & cable -->
+          <rect x="294" y="230" width="22" height="24" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="298" y="235" width="12" height="14" rx="1" fill="#0f172a"/>
+          <path d="M392 242 C418 242 426 226 442 226 C458 226 462 248 446 258 C430 268 416 252 404 252" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+          <!-- RJ-45 plug tip -->
+          <rect x="438" y="220" width="14" height="11" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+          <text x="374" y="298" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">NIC + Cable RJ-45</text>
+          <text x="374" y="315" text-anchor="middle" font-size="10.5" fill="#94a3b8">Tarjeta de red y latiguillo Ethernet</text>
+        </svg>
+        <span class="caption">Equipamiento típico de oficina: router, switch Ethernet, punto de acceso Wi-Fi y tarjeta NIC con cable RJ-45.</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>Tarjeta de red (NIC):</strong> interfaz física (Ethernet o Wi-Fi) de cada equipo; trae grabada una dirección física única llamada <strong>MAC</strong>.</li>
+          <li><strong>Switch (conmutador):</strong> une dispositivos por cable dentro de la <strong>misma LAN</strong> y reenvía tramas solo al puerto destino usando direcciones <strong>MAC</strong>.</li>
+          <li><strong>Router (enrutador):</strong> conecta <strong>redes distintas</strong> entre sí (subredes o salida a Internet) decidiendo el camino según direcciones <strong>IP</strong>.</li>
+          <li><strong>Punto de acceso (AP):</strong> crea la red inalámbrica (Wi-Fi) y la une a la red cableada.</li>
+          <li><strong>Dispositivos IoT:</strong> sensores, cámaras o termostatos. Conviene aislarlos en su propia subred o red de invitados.</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Regla rápida:</strong> Switch = misma red local (<code>MAC</code>) · Router = redes distintas (<code>IP</code>).
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Dispositivos de red</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4 -->
+  <section class="slide" data-title="Modelo TCP/IP: las 4 capas">
+    <div class="slide-head">
+      <h2>3. Modelo TCP/IP: las 4 capas de la comunicación</h2>
+      <span class="tag">Protocolos</span>
+    </div>
+    <div class="grid-2">
+      <div class="layer-stack">
+        <div class="layer-item l4">
+          <div>
+            <strong>4. Capa de Aplicación</strong>
+            <span class="desc">Servicios que usa directamente el usuario o la app.</span>
+          </div>
+          <div class="pill-row" style="margin:0; justify-content:flex-end;">
+            <span class="pill teal">HTTP/S</span><span class="pill teal">DNS</span><span class="pill teal">DHCP</span><span class="pill teal">SMTP/IMAP</span>
+          </div>
+        </div>
+        <div class="layer-item l3">
+          <div>
+            <strong>3. Capa de Transporte</strong>
+            <span class="desc">Comunicación extremo a extremo mediante puertos.</span>
+          </div>
+          <div class="pill-row" style="margin:0; justify-content:flex-end;">
+            <span class="pill">TCP</span><span class="pill">UDP</span>
+          </div>
+        </div>
+        <div class="layer-item l2">
+          <div>
+            <strong>2. Capa de Internet (Red)</strong>
+            <span class="desc">Direccionamiento lógico (IP) y enrutamiento entre redes.</span>
+          </div>
+          <div class="pill-row" style="margin:0; justify-content:flex-end;">
+            <span class="pill orange">IPv4</span><span class="pill orange">ICMP</span>
+          </div>
+        </div>
+        <div class="layer-item l1">
+          <div>
+            <strong>1. Acceso a red</strong>
+            <span class="desc">Bits por cable/Wi-Fi y direcciones físicas (MAC).</span>
+          </div>
+          <div class="pill-row" style="margin:0; justify-content:flex-end;">
+            <span class="pill">Ethernet</span><span class="pill">Wi-Fi</span><span class="pill">ARP</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>TCP vs UDP:</strong> <code>TCP</code> es fiable y confirma la entrega (web, correo, SSH); <code>UDP</code> es rápido y sin conexión previa (DNS, vídeo, DHCP).</li>
+          <li><strong>ICMP:</strong> protocolo de control usado por el comando <code>ping</code> para comprobar si otro equipo responde.</li>
+          <li><strong>ARP:</strong> traduce una dirección IP conocida en la dirección física <code>MAC</code> dentro de la red local.</li>
+          <li><strong>Servicios clave de oficina:</strong> <code>DHCP</code> reparte IPs automáticas; <code>DNS</code> traduce nombres a IP; <code>SMTP/IMAP</code> mueven el correo.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Dependencia en cadena:</strong> si falla una capa inferior (un cable suelto o una IP errónea), <strong>ninguna aplicación superior funcionará</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Modelo TCP/IP</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5 -->
+  <section class="slide" data-title="Dirección física (MAC) vs dirección lógica (IPv4)">
+    <div class="slide-head">
+      <h2>4. Dirección física (MAC) vs dirección lógica (IPv4)</h2>
+      <span class="tag">Identidad en red</span>
+    </div>
+    <div class="col-stack">
+      <div class="grid-2 stretch" style="flex:none;">
+        <div class="card fill">
+          <h3>🪪 Dirección MAC · Capa 2 (Física)</h3>
+          <ul>
+            <li><strong>Tamaño y formato:</strong> <strong>48 bits</strong> escritos en hexadecimal.</li>
+            <li><strong>Ejemplo:</strong> <code>00:1A:2B:3C:4D:5E</code></li>
+            <li><strong>Origen:</strong> viene grabada de fábrica en la tarjeta de red (NIC).</li>
+            <li><strong>Alcance:</strong> solo sirve para hablar dentro de la <strong>misma red local</strong> (switch).</li>
+            <li><strong>Equivalente cotidiano:</strong> es como el <strong>DNI</strong> de la tarjeta; identifica al equipo pero no dice en qué ciudad está.</li>
+          </ul>
+        </div>
+        <div class="card featured fill">
+          <h3>📍 Dirección IPv4 · Capa 3 (Lógica)</h3>
+          <ul>
+            <li><strong>Tamaño y formato:</strong> <strong>32 bits</strong> divididos en 4 octetos decimales (0–255).</li>
+            <li><strong>Ejemplo:</strong> <code>192.168.10.25</code></li>
+            <li><strong>Origen:</strong> se configura manualmente (estática) o por <strong>DHCP</strong> según la red.</li>
+            <li><strong>Alcance:</strong> indica <strong>en qué red está</strong> y <strong>qué equipo es</strong>; permite viajar entre redes mediante routers.</li>
+            <li><strong>Equivalente cotidiano:</strong> es como tu <strong>dirección postal</strong>; si cambias de red, cambias de IP.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout ok" style="margin-top:0; text-align:center; font-size:0.98rem;">
+        <strong>En resumen:</strong> <code>MAC = DNI</code> (quién eres en tu LAN) &nbsp;·&nbsp; <code>IP = dirección postal</code> (dónde estás para que los routers te encuentren).
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>MAC vs IPv4</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6 -->
+  <section class="slide" data-title="Sistema binario: los 8 pesos de un octeto">
+    <div class="slide-head">
+      <h2>5. Sistema binario: los 8 pesos de un octeto</h2>
+      <span class="tag">Interactivo</span>
+    </div>
+    <div class="col-stack" style="gap:12px;">
+      <p style="font-size:0.98rem; color:#334155; line-height:1.45;">
+        Los ordenadores y routers no leen decimal: una IPv4 son <strong>32 bits</strong> en <strong>4 octetos de 8 bits</strong>.
+        Cada bit encendido (<code>1</code>) suma una potencia de 2: rango de <code>00000000</code> (<strong>0</strong>) a <code>11111111</code> (<strong>255</strong>).
+      </p>
+      <div class="bit-widget">
+        <div class="bit-strip" id="bit-strip">
+          <!-- Populated by JS -->
+        </div>
+        <div class="bit-summary">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700;">Suma de pesos activos</div>
+            <div class="bit-eq" id="bit-eq">128 + 64 = 192</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700;">Octeto en binario → decimal</div>
+            <div class="bit-result"><span class="mono" id="bit-bin">11000000</span> = <span id="bit-dec">192</span></div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <span>Ejemplos rápidos:</span>
+          <button type="button" class="preset-btn" data-preset="192">192</button>
+          <button type="button" class="preset-btn" data-preset="168">168</button>
+          <button type="button" class="preset-btn" data-preset="205">205</button>
+          <button type="button" class="preset-btn" data-preset="255">255</button>
+          <button type="button" class="preset-btn" data-preset="0">0</button>
+          <span style="margin-left:auto; font-weight:500;">Haz clic en cualquier bit para activarlo o desactivarlo.</span>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:0;">
+        <strong>Truco de clase:</strong> memoriza la fila <code>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code>. Cada número es el <strong>doble</strong> del de su derecha.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Binario aplicado a redes</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 7 -->
+  <section class="slide" data-title="Conversión paso a paso: Binario ↔ Decimal">
+    <div class="slide-head">
+      <h2>6. Conversión paso a paso: Binario ↔ Decimal</h2>
+      <span class="tag">Método práctico</span>
+    </div>
+    <div class="col-stack" style="gap:12px;">
+      <div class="grid-2 stretch" style="flex:none;">
+        <div class="card fill">
+          <h3>Binario → Decimal (sumar los <code>1</code>)</h3>
+          <p style="font-size:0.89rem; color:#334155;">Coloca los bits bajo los pesos y <strong>suma solo donde haya un 1</strong>.</p>
+          <div style="font-size:0.86rem; font-weight:700; color:var(--accent-dark); margin-top:4px;">Ejemplo 1: <code>11000000</code></div>
+          <table class="mini-bits">
+            <tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+            <tr><td class="b1">1</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td></tr>
+          </table>
+          <div style="font-size:0.9rem; text-align:right;"><code>128 + 64 = <strong>192</strong></code></div>
+
+          <div style="font-size:0.86rem; font-weight:700; color:var(--accent-dark); margin-top:6px;">Ejemplo 2: <code>10101000</code></div>
+          <table class="mini-bits">
+            <tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+            <tr><td class="b1">1</td><td class="b0">0</td><td class="b1">1</td><td class="b0">0</td><td class="b1">1</td><td class="b0">0</td><td class="b0">0</td><td class="b0">0</td></tr>
+          </table>
+          <div style="font-size:0.9rem; text-align:right;"><code>128 + 32 + 8 = <strong>168</strong></code></div>
+        </div>
+
+        <div class="card featured fill">
+          <h3>Decimal → Binario (restas sucesivas)</h3>
+          <p style="font-size:0.89rem; color:#334155;">Recorre de <code>128</code> a <code>1</code>: si cabe, pon <strong>1</strong> y resta; si no, pon <strong>0</strong>.</p>
+          <div style="font-size:0.86rem; font-weight:700; color:var(--accent-dark); margin-top:2px;">Ejemplo: pasar <code>205</code> a binario</div>
+          <table class="clean" style="font-size:0.81rem; margin-top:2px;">
+            <thead><tr><th>Peso</th><th>Comparación</th><th>Bit</th><th>Resto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>128</strong></td><td>205 ≥ 128 → Sí</td><td><code><strong>1</strong></code></td><td>77</td></tr>
+              <tr><td><strong>64</strong></td><td>77 ≥ 64 → Sí</td><td><code><strong>1</strong></code></td><td>13</td></tr>
+              <tr><td><strong>32 / 16</strong></td><td>13 &lt; 32 y 13 &lt; 16</td><td><code>0 0</code></td><td>13</td></tr>
+              <tr><td><strong>8</strong></td><td>13 ≥ 8 → Sí</td><td><code><strong>1</strong></code></td><td>5</td></tr>
+              <tr><td><strong>4</strong></td><td>5 ≥ 4 → Sí</td><td><code><strong>1</strong></code></td><td>1</td></tr>
+              <tr><td><strong>2</strong></td><td>1 &lt; 2 → No</td><td><code>0</code></td><td>1</td></tr>
+              <tr><td><strong>1</strong></td><td>1 ≥ 1 → Sí</td><td><code><strong>1</strong></code></td><td>0</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.92rem; text-align:right;">Resultado: <code><strong>11001101</strong></code></div>
+        </div>
+      </div>
+      <div class="callout ok" style="margin-top:0;">
+        <strong>Autocomprobación rápida:</strong> el último bit vale <code>1</code> → si el número es <strong>par</strong> siempre acaba en <code>0</code>, y si es <strong>impar</strong> siempre acaba en <code>1</code>.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Conversiones binario-decimal</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 8 -->
+  <section class="slide" data-title="IPv4: privadas vs públicas, Gateway y DNS">
+    <div class="slide-head">
+      <h2>7. IPv4: privadas vs públicas, Gateway y DNS</h2>
+      <span class="tag">Direccionamiento IPv4</span>
+    </div>
+    <div class="grid-2 wide-left">
+      <div>
+        <p style="font-size:0.95rem; color:#334155; margin-bottom:8px; line-height:1.4;">
+          Las <strong>IP públicas</strong> son únicas en Internet (ej. <code>8.8.8.8</code>). Dentro de oficinas y casas usamos <strong>IP privadas (RFC 1918)</strong> reutilizables que no se enrutan directamente en Internet:
+        </p>
+        <table class="clean">
+          <thead>
+            <tr><th>Rango privado (RFC 1918)</th><th>CIDR</th><th>Uso habitual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>10.0.0.0</code> – <code>10.255.255.255</code></td><td><code>/8</code></td><td>Grandes redes corporativas</td></tr>
+            <tr><td><code>172.16.0.0</code> – <code>172.31.255.255</code></td><td><code>/12</code></td><td>Redes medianas y Docker</td></tr>
+            <tr><td><code>192.168.0.0</code> – <code>192.168.255.255</code></td><td><code>/16</code></td><td>Pymes, oficinas y hogares</td></tr>
+          </tbody>
+        </table>
+        <div class="pill-row" style="margin-top:12px;">
+          <span class="pill teal"><code>127.0.0.1</code> = loopback / localhost (el propio PC)</span>
+          <span class="pill orange"><code>8.8.8.8</code> = ejemplo de IP pública</span>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>Puerta de enlace (Gateway):</strong> IP del router en tu subred; es la «puerta de salida» hacia otras subredes e Internet.<br>
+          <strong>Servidor DNS:</strong> traduce nombres humanos (<code>intranet.miempresa.local</code>) a su dirección IP.
+        </div>
+      </div>
+      <div class="card" style="padding:16px; align-items:center;">
+        <h3 style="text-align:center;">Cómo salen tus datos y cómo resuelves nombres</h3>
+        <svg viewBox="0 0 380 280" width="100%" aria-label="Flujo de consultas DNS y tráfico por puerta de enlace">
+          <!-- PC -->
+          <rect x="20" y="106" width="106" height="68" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2"/>
+          <text x="73" y="135" text-anchor="middle" font-size="20">💻</text>
+          <text x="73" y="155" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0e5a5a">PC Oficina</text>
+          <text x="73" y="168" text-anchor="middle" font-size="9.5" fill="#475569">.10.10</text>
+
+          <!-- DNS top -->
+          <rect x="220" y="20" width="142" height="72" rx="12" fill="#ffffff" stroke="#157878" stroke-width="2"/>
+          <text x="291" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#0e5a5a">📖 Servidor DNS</text>
+          <text x="291" y="63" text-anchor="middle" font-size="10" fill="#334155">intranet.miempresa.local</text>
+          <text x="291" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#157878">→ 192.168.10.2</text>
+
+          <!-- Gateway bottom -->
+          <rect x="220" y="188" width="142" height="72" rx="12" fill="#0e5a5a" stroke="#0f2d38" stroke-width="2"/>
+          <text x="291" y="213" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">🚪 Gateway (Router)</text>
+          <text x="291" y="231" text-anchor="middle" font-size="10.5" fill="#ccfbf1">192.168.10.1</text>
+          <text x="291" y="248" text-anchor="middle" font-size="10" fill="#99f6e4">Otra subred / Internet</text>
+
+          <!-- Arrows -->
+          <path d="M126 122 Q168 62 214 58" fill="none" stroke="#157878" stroke-width="2.5"/>
+          <polygon points="214,52 222,58 214,64" fill="#157878"/>
+          <text x="126" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#0e5a5a">1. ¿Qué IP es?</text>
+
+          <path d="M126 158 Q168 218 214 222" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+          <polygon points="214,216 222,222 214,228" fill="#ea580c"/>
+          <text x="108" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">2. Fuera de mi</text>
+          <text x="108" y="239" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">subred → router</text>
+
+          <!-- Local label -->
+          <rect x="138" y="126" width="194" height="28" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="235" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Misma subred → directo por Switch</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>IPv4, Gateway y DNS</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 9 -->
+  <section class="slide" data-title="Máscara de subred, CIDR y direcciones reservadas">
+    <div class="slide-head">
+      <h2>8. Máscara de subred, CIDR y direcciones reservadas</h2>
+      <span class="tag">Red vs Host</span>
+    </div>
+    <div class="col-stack" style="gap:14px;">
+      <p style="font-size:0.95rem; color:#334155; line-height:1.4;">
+        Una IP sola no dice dónde acaba la <strong>red</strong> y empieza el <strong>host</strong>. La <strong>máscara</strong> lo marca:
+        los bits a <strong style="color:var(--accent-dark);">1</strong> son <strong>red</strong> y los bits a <strong style="color:#c2410c;">0</strong> son <strong>host</strong>. El prefijo CIDR <code>/N</code> cuenta cuántos bits seguidos valen <code>1</code>.
+      </p>
+
+      <div class="cidr-card">
+        <div class="cidr-row">
+          <div class="cidr-label"><code>/24</code> · 255.255.255.0<small>24 bits red · 8 bits host</small></div>
+          <div class="cidr-bar">
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box"><div class="seg-host" style="width:100%;">00000000</div></div>
+          </div>
+          <div class="cidr-note"><code>2⁸ − 2 = 254</code> hosts útiles</div>
+        </div>
+        <div class="cidr-row">
+          <div class="cidr-label"><code>/26</code> · 255.255.255.192<small>26 bits red · 6 bits host</small></div>
+          <div class="cidr-bar">
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box"><div class="seg-net" style="width:100%;">11111111</div></div>
+            <div class="octet-box">
+              <div class="seg-sub" style="width:25%;">11</div>
+              <div class="seg-host" style="width:75%;">000000</div>
+            </div>
+          </div>
+          <div class="cidr-note"><code>2⁶ − 2 = 62</code> hosts útiles</div>
+        </div>
+        <div style="display:flex; gap:16px; justify-content:center; font-size:0.82rem; color:#475569;">
+          <span><span class="pill teal" style="padding:2px 8px;">1</span> Bits de red (fijos)</span>
+          <span><span class="pill" style="background:#0e5a5a; color:#99f6e4; border-color:#0e5a5a; padding:2px 8px;">1</span> Bits prestados (subred)</span>
+          <span><span class="pill orange" style="padding:2px 8px;">0</span> Bits de host (equipos)</span>
+        </div>
+      </div>
+
+      <div class="grid-2 stretch" style="flex:none;">
+        <div class="card featured">
+          <h3>📐 Fórmula de hosts utilizables</h3>
+          <div style="font-size:1.38rem; font-weight:800; color:var(--accent-dark); text-align:center; padding:8px 0;">
+            Hosts útiles = 2<sup>h</sup> − 2
+          </div>
+          <p style="font-size:0.89rem; color:#334155;">Donde <code>h = 32 − N</code> es el número de bits de host. Restamos <strong>2</strong> por las dos direcciones reservadas de cada subred.</p>
+        </div>
+        <div class="card">
+          <h3>🚫 Dos direcciones que NO se asignan a PCs</h3>
+          <ul>
+            <li><strong>Dirección de red (primera):</strong> todos los bits de host a <code>0</code>. Da nombre a la subred entera (ej. <code>192.168.10.0</code>).</li>
+            <li><strong>Dirección de <em>broadcast</em> (última):</strong> todos los bits de host a <code>1</code>. Envía un mensaje a todos los equipos de esa subred a la vez (ej. <code>192.168.10.255</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Máscara, CIDR y broadcast</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 10 -->
+  <section class="slide" data-title="Subnetting (FLSM): método en 4 pasos">
+    <div class="slide-head">
+      <h2>9. Subnetting (FLSM): método en 4 pasos</h2>
+      <span class="tag">Subnetting</span>
+    </div>
+    <div class="grid-2">
+      <div class="col-stack" style="gap:12px;">
+        <ul class="points">
+          <li><strong>¿Para qué dividir una red?</strong> Para <strong>aislar departamentos</strong> (Oficina, Dirección, Wi-Fi/IoT), reducir el tráfico de <em>broadcast</em> y mejorar la seguridad.</li>
+          <li><strong>FLSM (tamaño fijo):</strong> todas las subredes tienen la <strong>misma máscara</strong> y el mismo tamaño.</li>
+        </ul>
+        <div class="card featured">
+          <h3 style="font-size:0.98rem;">Ejemplo: <code>192.168.10.0/24</code> → 4 subredes</h3>
+          <p style="font-size:0.85rem; color:#334155;">Prestamos <strong>2 bits</strong> del último octeto:</p>
+          <div class="octet-box" style="height:46px; font-size:0.95rem;">
+            <div class="seg-sub" style="width:25%; border-left:none;">1 &nbsp; 1</div>
+            <div class="seg-host" style="width:75%;">0 &nbsp; 0 &nbsp; 0 &nbsp; 0 &nbsp; 0 &nbsp; 0</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#334155; font-weight:600;">
+            <span>↑ 2 bits prestados<br><code>00 · 01 · 10 · 11</code></span>
+            <span style="text-align:right;">6 bits de host ↑<br><code>h = 6 → 62 útiles</code></span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>El salto</strong> coincide con el valor del último bit prestado: en <code>11000000</code> (128 y 64), el último bit vale <strong>64</strong>.
+        </div>
+      </div>
+
+      <div>
+        <ol class="steps-list">
+          <li>
+            <span class="badge-num">1</span>
+            <div><strong>Bits prestados (<code>n</code>)</strong><br>Buscamos <code>2ⁿ ≥ subredes</code>. Para 4 subredes: <code>2² = 4 → <strong>n = 2 bits</strong></code>.</div>
+          </li>
+          <li>
+            <span class="badge-num">2</span>
+            <div><strong>Nueva máscara (CIDR y decimal)</strong><br>Prefijo: <code>24 + 2 = <strong>/26</strong></code>.<br>4.º octeto: <code>11000000 = 128 + 64 = 192</code> → <strong><code>255.255.255.192</code></strong>.</div>
+          </li>
+          <li>
+            <span class="badge-num">3</span>
+            <div><strong>Hosts útiles por subred</strong><br>Quedan <code>h = 32 − 26 = 6</code> bits de host.<br><code>2⁶ − 2 = 64 − 2 = <strong>62 hosts útiles</strong></code> en cada subred.</div>
+          </li>
+          <li>
+            <span class="badge-num">4</span>
+            <div><strong>Salto entre subredes</strong><br><code>256 − 192 = <strong>64</strong></code> (bloques de 64 direcciones).<br>Las subredes empiezan en <code>.0</code>, <code>.64</code>, <code>.128</code> y <code>.192</code>.</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Subnetting FLSM paso a paso</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 11 -->
+  <section class="slide" data-title="Resultado: ejemplo de 4 subredes /26">
+    <div class="slide-head">
+      <h2>10. Resultado: ejemplo de 4 subredes <code>/26</code></h2>
+      <span class="tag">Ejemplo resuelto</span>
+    </div>
+    <div class="col-stack" style="gap:14px;">
+      <div class="subnet-strip">
+        <div class="sub-block s1">
+          <strong>Subred 1 · Oficina</strong>
+          <span class="range">.0 – .63</span>
+          <small>PCs + Servidor local</small>
+        </div>
+        <div class="sub-block s2">
+          <strong>Subred 2 · Dirección</strong>
+          <span class="range">.64 – .127</span>
+          <small>PC Direc. + Impresora</small>
+        </div>
+        <div class="sub-block s3">
+          <strong>Subred 3 · Wi-Fi / IoT</strong>
+          <span class="range">.128 – .191</span>
+          <small>Portátil + IoT (AP)</small>
+        </div>
+        <div class="sub-block s4">
+          <strong>Subred 4 · Reserva</strong>
+          <span class="range">.192 – .255</span>
+          <small>Ampliación futura</small>
+        </div>
+      </div>
+
+      <table class="clean center" style="font-size:0.9rem;">
+        <thead>
+          <tr>
+            <th>Subred</th>
+            <th>Dirección de red</th>
+            <th>Primer host útil</th>
+            <th>Último host útil</th>
+            <th>Broadcast</th>
+            <th>Máscara decimal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>192.168.10.0/26</code></td>
+            <td><code>192.168.10.1</code></td>
+            <td><code>192.168.10.62</code></td>
+            <td><code>192.168.10.63</code></td>
+            <td><code>255.255.255.192</code></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>192.168.10.64/26</code></td>
+            <td><code>192.168.10.65</code></td>
+            <td><code>192.168.10.126</code></td>
+            <td><code>192.168.10.127</code></td>
+            <td><code>255.255.255.192</code></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>192.168.10.128/26</code></td>
+            <td><code>192.168.10.129</code></td>
+            <td><code>192.168.10.190</code></td>
+            <td><code>192.168.10.191</code></td>
+            <td><code>255.255.255.192</code></td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><code>192.168.10.192/26</code></td>
+            <td><code>192.168.10.193</code></td>
+            <td><code>192.168.10.254</code></td>
+            <td><code>192.168.10.255</code></td>
+            <td><code>255.255.255.192</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout ok" style="margin-top:0;">
+        <strong>Regla de oro para no equivocarse:</strong> cada <em>broadcast</em> es siempre <strong>1 menos</strong> que la red siguiente
+        (<code>63 → 64</code>, <code>127 → 128</code>, <code>191 → 192</code>). Como buena práctica habitual, se reserva el <strong>primer host útil</strong> (<code>.1</code>, <code>.65</code>, <code>.129</code>) como <em>Gateway</em> de cada subred.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Tabla de subredes /26</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 12 -->
+  <section class="slide" data-title="Tabla rápida sobre /24 y ampliación a VLSM">
+    <div class="slide-head">
+      <h2>11. Tabla rápida sobre <code>/24</code> y ampliación a VLSM</h2>
+      <span class="tag">Referencia FLSM y VLSM</span>
+    </div>
+    <div class="grid-2 wide-left">
+      <div>
+        <h3 style="margin-bottom:8px; color:var(--accent-dark); font-size:1.05rem;">Atajo FLSM partiendo de una red <code>/24</code></h3>
+        <table class="clean center" style="font-size:0.9rem;">
+          <thead>
+            <tr>
+              <th>Subredes</th>
+              <th>Bits (<code>n</code>)</th>
+              <th>CIDR</th>
+              <th>Máscara decimal</th>
+              <th>Salto</th>
+              <th>Hosts útiles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2</strong></td><td>1</td><td><code>/25</code></td><td><code>255.255.255.128</code></td><td>128</td><td><strong>126</strong></td></tr>
+            <tr style="background:#e6f4f3;"><td><strong>4</strong></td><td>2</td><td><code>/26</code></td><td><code>255.255.255.192</code></td><td>64</td><td><strong>62</strong></td></tr>
+            <tr><td><strong>8</strong></td><td>3</td><td><code>/27</code></td><td><code>255.255.255.224</code></td><td>32</td><td><strong>30</strong></td></tr>
+            <tr><td><strong>16</strong></td><td>4</td><td><code>/28</code></td><td><code>255.255.255.240</code></td><td>16</td><td><strong>14</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:14px;">
+          Si te piden <strong>6 subredes</strong>, con 2 bits solo caben 4 → necesitas <strong>3 bits</strong> (<code>2³ = 8 subredes /27</code>, y te sobran 2 de reserva).
+        </div>
+      </div>
+
+      <div class="card featured">
+        <h3>Ampliación: ¿qué es VLSM?</h3>
+        <p style="font-size:0.89rem; color:#334155; line-height:1.4;">
+          <strong>VLSM</strong> (<em>Variable Length Subnet Mask</em>) asigna <strong>bloques a medida</strong> cuando los departamentos tienen tamaños muy distintos, siempre empezando por el <strong>más grande</strong>.
+        </p>
+        <svg viewBox="0 0 380 185" width="100%" aria-label="Comparativa entre bloques iguales FLSM y bloques variables VLSM">
+          <!-- FLSM -->
+          <text x="6" y="20" font-size="11.5" font-weight="800" fill="#475569">FLSM (4 bloques iguales /26)</text>
+          <rect x="6" y="30" width="90" height="36" rx="6" fill="#cbd5e1" stroke="#64748b"/>
+          <text x="51" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">/26 · 62</text>
+          <rect x="100" y="30" width="90" height="36" rx="6" fill="#cbd5e1" stroke="#64748b"/>
+          <text x="145" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">/26 · 62</text>
+          <rect x="194" y="30" width="90" height="36" rx="6" fill="#cbd5e1" stroke="#64748b"/>
+          <text x="239" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">/26 · 62</text>
+          <rect x="288" y="30" width="86" height="36" rx="6" fill="#cbd5e1" stroke="#64748b"/>
+          <text x="331" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">/26 · 62</text>
+
+          <!-- VLSM -->
+          <text x="6" y="102" font-size="11.5" font-weight="800" fill="#0e5a5a">VLSM (a medida: 30, 14, 14 y 6 hosts)</text>
+          <rect x="6" y="112" width="110" height="38" rx="6" fill="#157878"/>
+          <text x="61" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">/27 · 30h</text>
+          <text x="61" y="143" text-anchor="middle" font-size="9" fill="#ccfbf1">.0–.31</text>
+
+          <rect x="119" y="112" width="58" height="38" rx="6" fill="#2563eb"/>
+          <text x="148" y="129" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">/28</text>
+          <text x="148" y="143" text-anchor="middle" font-size="8.5" fill="#dbeafe">.32–.47</text>
+
+          <rect x="180" y="112" width="58" height="38" rx="6" fill="#ea580c"/>
+          <text x="209" y="129" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">/28</text>
+          <text x="209" y="143" text-anchor="middle" font-size="8.5" fill="#ffedd5">.48–.63</text>
+
+          <rect x="241" y="112" width="38" height="38" rx="6" fill="#059669"/>
+          <text x="260" y="129" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">/29</text>
+          <text x="260" y="143" text-anchor="middle" font-size="8" fill="#d1fae5">6h</text>
+
+          <rect x="282" y="112" width="92" height="38" rx="6" fill="#ffffff" stroke="#157878" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <text x="328" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e5a5a">Libre</text>
+          <text x="328" y="143" text-anchor="middle" font-size="8.5" fill="#64748b">.72–.255</text>
+
+          <text x="190" y="172" text-anchor="middle" font-size="10" fill="#475569">Evita desperdiciar direcciones y deja espacio para crecer</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Tabla FLSM y VLSM</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 13 -->
+  <section class="slide" data-title="Seguridad básica y diagnóstico por capas">
+    <div class="slide-head">
+      <h2>12. Seguridad básica y diagnóstico por capas</h2>
+      <span class="tag">Seguridad y diagnóstico</span>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="col-stack" style="gap:10px;">
+        <h3 style="color:var(--accent-dark); font-size:1.02rem;">4 reglas mínimas de seguridad en red</h3>
+        <ul class="points" style="gap:7px;">
+          <li><strong>Wi-Fi cifrado:</strong> usa siempre <strong>WPA2-PSK (AES)</strong> o <strong>WPA3</strong> con clave larga; nunca redes abiertas ni WEP.</li>
+          <li><strong>Cambiar claves de fábrica:</strong> routers, APs e impresoras; guárdalas en un gestor de contraseñas seguro.</li>
+          <li><strong>Segmentar IoT / invitados:</strong> separados de la subred de servidores y administración.</li>
+          <li><strong>Documentación al día:</strong> conserva siempre tu tabla de IPs y el esquema lógico.</li>
+        </ul>
+
+        <h3 style="color:var(--accent-dark); font-size:1.02rem; margin-top:4px;">Comandos esenciales de diagnóstico</h3>
+        <table class="clean" style="font-size:0.84rem;">
+          <thead><tr><th>Windows</th><th>Linux / macOS</th><th>Qué comprueba</th></tr></thead>
+          <tbody>
+            <tr><td><code>ipconfig /all</code></td><td><code>ip a</code> / <code>ip r</code></td><td>IP, máscara, gateway y DNS</td></tr>
+            <tr><td><code>ping &lt;IP&gt;</code></td><td><code>ping -c 4 &lt;IP&gt;</code></td><td>Conectividad IP (ICMP)</td></tr>
+            <tr><td><code>nslookup &lt;nom&gt;</code></td><td><code>nslookup</code> / <code>dig</code></td><td>Resolución DNS nombre → IP</td></tr>
+            <tr><td><code>tracert &lt;IP&gt;</code></td><td><code>traceroute &lt;IP&gt;</code></td><td>Saltos / routers en la ruta</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="color:var(--accent-dark); font-size:1.02rem; margin-bottom:9px;">Si «no hay red», sube de abajo arriba ↑</h3>
+        <div class="step-ladder">
+          <div class="ladder-row top"><span class="lnum">6</span><div><strong>Servicio y permisos:</strong> puerto abierto, servicio web o aplicación activos y credenciales correctas.</div></div>
+          <div class="ladder-row"><span class="lnum">5</span><div><strong>Resolución DNS:</strong> ¿<code>ping</code> por IP va pero por nombre no? Revisa el servidor DNS.</div></div>
+          <div class="ladder-row"><span class="lnum">4</span><div><strong>Enrutamiento:</strong> <code>ping</code> a un equipo de <strong>otra subred</strong>. Revisa el gateway e interfaces del router.</div></div>
+          <div class="ladder-row"><span class="lnum">3</span><div><strong>Conectividad local:</strong> <code>ping</code> a <code>127.0.0.1</code>, a otro PC de tu subred y a tu gateway.</div></div>
+          <div class="ladder-row"><span class="lnum">2</span><div><strong>Configuración IP:</strong> ¿IP en tu subred, máscara correcta (ej. <code>.192</code>) y gateway válido?</div></div>
+          <div class="ladder-row bot"><span class="lnum">1</span><div><strong>Enlace físico:</strong> cable conectado, luz verde / puerto activo y SSID Wi-Fi correcto.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes, binario, IPv4 y subnetting</span><span>Seguridad y diagnóstico</span></div>
+  </section>
+
+</main>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Bottom Control Bar -->
+<footer class="controls">
+  <div class="progress" id="progress"></div>
+  <div class="ctrl-group">
+    <a class="ctrl-btn" href="../">🏠 Volver</a>
+    <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
+    <span class="counter" id="counter">1 / 13</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="kbd-hint">← → Espacio · G índice · F pantalla completa</span>
+    <button class="ctrl-btn" id="btn-print" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+    <button class="ctrl-btn" id="btn-full" title="Pantalla completa (tecla F)">⛶</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('overview-grid');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    history.replaceState(null, '', '#slide-' + (idx + 1));
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-item' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Diapositiva ' + (i + 1) + '</div><div class="ov-title">' + (s.dataset.title || '') + '</div>';
+      card.addEventListener('click', () => { toggleOverview(false); show(i); });
+      ovGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = force !== undefined ? force : !overview.classList.contains('open');
+    overview.classList.toggle('open', open);
+    overview.setAttribute('aria-hidden', String(!open));
+  }
+
+  prevBtn.addEventListener('click', () => show(idx - 1));
+  nextBtn.addEventListener('click', () => show(idx + 1));
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'Escape') { toggleOverview(false); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  // Interactive 8-bit calculator (Slide 6)
+  const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+  const bits = [1, 1, 0, 0, 0, 0, 0, 0]; // Default: 192
+  const bitStrip = document.getElementById('bit-strip');
+  const bitEq = document.getElementById('bit-eq');
+  const bitBin = document.getElementById('bit-bin');
+  const bitDec = document.getElementById('bit-dec');
+
+  function renderBits() {
+    if (!bitStrip) return;
+    bitStrip.innerHTML = '';
+    const active = [];
+    let total = 0;
+    bits.forEach((b, i) => {
+      if (b) { active.push(weights[i]); total += weights[i]; }
+      const cell = document.createElement('div');
+      cell.className = 'bit-cell';
+      cell.innerHTML =
+        '<span class="bit-exp">2<sup>' + (7 - i) + '</sup></span>' +
+        '<span class="bit-weight">' + weights[i] + '</span>';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bit-btn' + (b ? ' on' : '');
+      btn.textContent = String(b);
+      btn.setAttribute('aria-pressed', String(Boolean(b)));
+      btn.setAttribute('aria-label', 'Bit de peso ' + weights[i] + ', valor ' + b);
+      btn.addEventListener('click', () => {
+        bits[i] = bits[i] ? 0 : 1;
+        btn.blur();
+        renderBits();
+      });
+      cell.appendChild(btn);
+      bitStrip.appendChild(cell);
+    });
+    bitBin.textContent = bits.join('');
+    bitDec.textContent = String(total);
+    bitEq.textContent = active.length ? (active.join(' + ') + ' = ' + total) : 'Ningún bit activo = 0';
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let val = parseInt(btn.dataset.preset, 10);
+      weights.forEach((w, i) => {
+        if (val >= w) { bits[i] = 1; val -= w; }
+        else { bits[i] = 0; }
+      });
+      btn.blur();
+      renderBits();
+    });
+  });
+
+  renderBits();
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  show(m ? parseInt(m[1], 10) - 1 : 0);
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arquitectura y diseño de hardware · PSIRII (2.º Bachillerato)</title>
+<title>Arquitectura y diseño de hardware</title>
 <style>
   :root {
     --bg: #eef2f6;
@@ -442,6 +442,86 @@
     color: var(--ink);
   }
 
+  /* Annotated photo with interactive pins */
+  .annotated-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #1e293b;
+  }
+  .annotated-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    max-height: none;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    z-index: 2;
+  }
+  .pin.hi, .pin:hover {
+    background: #ea580c;
+    transform: translate(-50%, -50%) scale(1.22);
+    z-index: 4;
+  }
+  .parts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .parts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    font-size: 0.87rem;
+    line-height: 1.32;
+    color: #1e293b;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .parts-list li.hi, .parts-list li:hover {
+    background: var(--accent-soft);
+  }
+  .parts-list .num {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .parts-list li.hi .num, .parts-list li:hover .num {
+    background: #ea580c;
+  }
+
   @media (max-width: 900px) {
     .deck { padding: 10px; }
     .slide { padding: 20px 22px; overflow-y: auto; }
@@ -474,18 +554,18 @@
 
   <!-- ========================================================= SLIDE 1 -->
   <section class="slide cover active" data-title="Arquitectura y diseño de hardware">
-    <span class="kicker">PSIRII · 2.º Bachillerato · Tema 3</span>
+    <span class="kicker">Sistemas informáticos · Hardware</span>
     <h1>Arquitectura y diseño de sistemas informáticos</h1>
     <p class="subtitle">
       Componentes internos, compatibilidad física y lógica, conectividad de vídeo y red,
-      refrigeración y equilibrio de equipos antes de pasar al simulador 3D.
+      refrigeración, equilibrio de equipos y eficiencia energética.
     </p>
     <div class="cover-tags">
       <span>🧩 Placa base y formatos</span>
       <span>🧠 CPU, socket e iGPU</span>
       <span>💾 RAM y almacenamiento</span>
       <span>🔌 Fuente y flujo de aire</span>
-      <span>🖥️ Perfiles de oficina y servidor</span>
+      <span>⚡ Eficiencia y perfiles de uso</span>
     </div>
   </section>
 
@@ -514,19 +594,108 @@
         <span class="caption">Interior de una torre ATX: placa base, disipador de CPU, RAM, SSD M.2, GPU, PSU inferior y ventiladores.</span>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Hardware de un PC</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Hardware de un PC</span></div>
   </section>
 
   <!-- ========================================================= SLIDE 3 -->
-  <section class="slide" data-title="La placa base y factores de forma">
+  <section class="slide" data-title="Anatomía de la placa base: qué hace cada parte">
     <div class="slide-head">
-      <h2>2. La placa base y los factores de forma</h2>
-      <span class="tag">Compatibilidad mecánica</span>
+      <h2>2. La placa base al detalle: qué hace cada componente</h2>
+      <span class="tag">Anatomía de la placa</span>
     </div>
     <div class="grid-2">
       <div class="media-box">
-        <img src="./img/placa-base.jpg" alt="Vista cenital de una placa base ATX moderna">
-        <span class="caption">Elementos clave: zócalo CPU, 4 ranuras DIMM, ranuras M.2, PCIe x16/x1, puertos SATA y panel trasero E/S.</span>
+        <div class="annotated-wrap">
+          <img src="./img/placa-base.jpg" alt="Placa base ATX con los 8 componentes principales numerados">
+          <span class="pin" data-part="1" style="left: 50.8%; top: 36%;" title="Zócalo (Socket) de la CPU">1</span>
+          <span class="pin" data-part="2" style="left: 63.5%; top: 34%;" title="Ranuras DIMM (RAM)">2</span>
+          <span class="pin" data-part="3" style="left: 48%; top: 14%;" title="VRM y conectores de energía">3</span>
+          <span class="pin" data-part="4" style="left: 32%; top: 31%;" title="Panel trasero de E/S (I/O)">4</span>
+          <span class="pin" data-part="5" style="left: 46%; top: 57.5%;" title="Ranuras M.2 (NVMe)">5</span>
+          <span class="pin" data-part="6" style="left: 44%; top: 76%;" title="Ranuras PCIe (x16 y x1)">6</span>
+          <span class="pin" data-part="7" style="left: 62.5%; top: 70.5%;" title="Chipset">7</span>
+          <span class="pin" data-part="8" style="left: 63.2%; top: 85.2%;" title="Pila CMOS, puertos SATA y cabeceras">8</span>
+        </div>
+        <span class="caption">Pasa el cursor sobre un número o componente para localizarlo en la placa base.</span>
+      </div>
+      <div>
+        <ol class="parts-list">
+          <li data-part="1"><span class="num">1</span><div><strong>Zócalo (Socket) de la CPU:</strong> encaje físico y eléctrico donde se instala el procesador; conecta sus pines directamente con la RAM, las ranuras PCIe y el chipset.</div></li>
+          <li data-part="2"><span class="num">2</span><div><strong>Ranuras DIMM (RAM):</strong> alojan los módulos de memoria RAM; poblarlas por parejas alternas activa el <em>Dual Channel</em> y duplica el ancho de banda.</div></li>
+          <li data-part="3"><span class="num">3</span><div><strong>VRM y conectores de energía (ATX 24p / EPS 8p):</strong> reciben la corriente de la fuente y la estabilizan en voltaje exacto para alimentar la CPU y la placa sin picos.</div></li>
+          <li data-part="4"><span class="num">4</span><div><strong>Panel trasero de E/S (I/O):</strong> reúne los puertos externos de la torre: USB, red Ethernet (RJ-45), audio, antenas Wi-Fi y salidas de vídeo (activas si la CPU tiene iGPU).</div></li>
+          <li data-part="5"><span class="num">5</span><div><strong>Ranuras M.2 (NVMe):</strong> conectores directos en la placa (sin cables) que permiten montar discos SSD NVMe ultrarrápidos para el sistema operativo y bases de datos.</div></li>
+          <li data-part="6"><span class="num">6</span><div><strong>Ranuras PCIe (<code>x16</code> y <code>x1</code>):</strong> autopistas de expansión para añadir tarjeta gráfica dedicada (<code>x16</code>), tarjetas de red adicionales, Wi-Fi o capturadoras (<code>x1</code>/<code>x4</code>).</div></li>
+          <li data-part="7"><span class="num">7</span><div><strong>Chipset (bajo disipador):</strong> es el «controlador de tráfico» de la placa; gestiona los puertos USB, SATA, Ethernet, audio y las ranuras de expansión secundarias.</div></li>
+          <li data-part="8"><span class="num">8</span><div><strong>Pila CMOS, puertos SATA y cabeceras:</strong> la pila mantiene la hora y ajustes de la <strong>BIOS/UEFI</strong> sin corriente; los <strong>SATA</strong> conectan discos 2,5"/3,5" y las <strong>cabeceras</strong> el botón de encendido y ventiladores.</div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Anatomía de la placa base</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4 -->
+  <section class="slide" data-title="Factores de forma y compatibilidad de la placa">
+    <div class="slide-head">
+      <h2>3. Factores de forma y compatibilidad de la placa base</h2>
+      <span class="tag">Compatibilidad mecánica</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="justify-content:center; align-items:center; gap:10px;">
+        <h3 style="text-align:center;">Comparativa a escala de formatos</h3>
+        <svg viewBox="0 0 440 350" width="100%" style="max-width:430px;" aria-label="Comparativa a escala de placas base ATX, MicroATX y Mini-ITX">
+          <!-- ATX: 24.4 x 30.5 cm (scale 1cm = 9.5px -> 232 x 290) -->
+          <rect x="34" y="20" width="232" height="290" rx="10" fill="#e6f4f3" stroke="#157878" stroke-width="2.6"/>
+
+          <!-- MicroATX: 24.4 x 24.4 cm (232 x 232) -->
+          <rect x="34" y="20" width="232" height="232" rx="10" fill="#fff7ed" fill-opacity="0.78" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="7 4"/>
+
+          <!-- Mini-ITX: 17 x 17 cm (162 x 162) -->
+          <rect x="34" y="20" width="162" height="162" rx="10" fill="#fef2f2" fill-opacity="0.92" stroke="#dc2626" stroke-width="2.4"/>
+          <text x="115" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">Mini-ITX</text>
+          <text x="115" y="82" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">17 × 17 cm</text>
+          <!-- Socket + 2 RAM + 1 PCIe mini icon -->
+          <rect x="78" y="96" width="38" height="38" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="97" y="119" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">CPU</text>
+          <rect x="130" y="96" width="6" height="40" rx="1" fill="#dc2626" opacity="0.7"/>
+          <rect x="142" y="96" width="6" height="40" rx="1" fill="#dc2626" opacity="0.7"/>
+          <rect x="52" y="152" width="110" height="8" rx="2" fill="#dc2626" opacity="0.7"/>
+          <text x="115" y="173" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">2 RAM · 1 PCIe</text>
+
+          <!-- MicroATX labels (on top, in clear bottom cream band y=182..252) -->
+          <text x="254" y="218" text-anchor="end" font-size="13" font-weight="800" fill="#c2410c">MicroATX</text>
+          <text x="254" y="233" text-anchor="end" font-size="11" fill="#0f172a">24,4 × 24,4 cm</text>
+          <text x="48" y="233" font-size="10.2" font-weight="600" fill="#c2410c">2–4 RAM · hasta 4 PCIe</text>
+
+          <!-- ATX labels & PCIe stripes (on top, in clear bottom teal band y=252..310) -->
+          <rect x="48" y="268" width="84" height="7" rx="2" fill="#157878" opacity="0.55"/>
+          <rect x="48" y="282" width="84" height="7" rx="2" fill="#157878" opacity="0.55"/>
+          <text x="48" y="302" font-size="10.2" font-weight="600" fill="#0e5a5a">4 RAM · hasta 7 PCIe</text>
+          <text x="254" y="279" text-anchor="end" font-size="13.5" font-weight="800" fill="#0e5a5a">ATX</text>
+          <text x="254" y="295" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">30,5 × 24,4 cm</text>
+
+          <!-- Legend panel on right -->
+          <rect x="282" y="36" width="144" height="232" rx="12" fill="#ffffff" stroke="#dbe3ec" stroke-width="1.5"/>
+          <text x="354" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Regla de caja</text>
+          <line x1="296" y1="69" x2="412" y2="69" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <text x="296" y="92" font-size="10.5" font-weight="700" fill="#0e5a5a">Caja ATX</text>
+          <text x="296" y="107" font-size="10" fill="#334155">✓ ATX</text>
+          <text x="296" y="121" font-size="10" fill="#334155">✓ MicroATX</text>
+          <text x="296" y="135" font-size="10" fill="#334155">✓ Mini-ITX</text>
+
+          <text x="296" y="160" font-size="10.5" font-weight="700" fill="#c2410c">Caja MicroATX</text>
+          <text x="296" y="175" font-size="10" fill="#dc2626">✗ ATX (no cabe)</text>
+          <text x="296" y="189" font-size="10" fill="#334155">✓ MicroATX</text>
+          <text x="296" y="203" font-size="10" fill="#334155">✓ Mini-ITX</text>
+
+          <text x="296" y="228" font-size="10.5" font-weight="700" fill="#b91c1c">Caja Mini-ITX</text>
+          <text x="296" y="243" font-size="10" fill="#334155">✓ Solo Mini-ITX</text>
+          <text x="296" y="257" font-size="9.5" fill="#64748b">(suele exigir PSU SFX)</text>
+
+          <!-- Dimension axis label -->
+          <text x="150" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Una caja ATX admite las 3; una caja MicroATX no admite ATX</text>
+        </svg>
       </div>
       <div>
         <ul class="points">
@@ -546,13 +715,13 @@
         </div>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Placa base</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Factores de forma</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 4 -->
+  <!-- ========================================================= SLIDE 5 -->
   <section class="slide" data-title="Procesador (CPU), socket e iGPU">
     <div class="slide-head">
-      <h2>3. Procesador (CPU): socket, TDP y gráfica integrada</h2>
+      <h2>4. Procesador (CPU): socket, TDP y gráfica integrada</h2>
       <span class="tag">Compatibilidad crítica</span>
     </div>
     <div class="grid-2">
@@ -572,13 +741,13 @@
         <span class="caption">Encaje de precisión entre los contactos de la CPU y el socket de la placa base (fíjate en el triángulo de alineación).</span>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Procesador (CPU)</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Procesador (CPU)</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 5 -->
+  <!-- ========================================================= SLIDE 6 -->
   <section class="slide" data-title="Memoria RAM: DDR4, DDR5 y Dual Channel">
     <div class="slide-head">
-      <h2>4. Memoria RAM: generaciones y Dual Channel</h2>
+      <h2>5. Memoria RAM: generaciones y Dual Channel</h2>
       <span class="tag">Rendimiento y ampliación</span>
     </div>
     <div class="grid-2">
@@ -601,13 +770,13 @@
         </ul>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Memoria RAM</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Memoria RAM</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 6 -->
+  <!-- ========================================================= SLIDE 7 -->
   <section class="slide" data-title="Almacenamiento: NVMe, SATA, HDD y RAID 1">
     <div class="slide-head">
-      <h2>5. Almacenamiento: SSD NVMe, SATA, HDD y RAID 1</h2>
+      <h2>6. Almacenamiento: SSD NVMe, SATA, HDD y RAID 1</h2>
       <span class="tag">Velocidad y redundancia</span>
     </div>
     <div class="grid-2">
@@ -635,13 +804,13 @@
         <span class="caption">Comparativa física real: SSD M.2 NVMe (izq.), SSD SATA 2,5" (centro) y disco mecánico HDD 3,5" (der.).</span>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Almacenamiento</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Almacenamiento</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 7 -->
+  <!-- ========================================================= SLIDE 8 -->
   <section class="slide" data-title="Ranuras PCIe, GPU y conectores de vídeo">
     <div class="slide-head">
-      <h2>6. Ranuras PCIe, gráfica y salidas de vídeo</h2>
+      <h2>7. Ranuras PCIe, gráfica y salidas de vídeo</h2>
       <span class="tag">Conectividad</span>
     </div>
     <div class="grid-2">
@@ -661,13 +830,13 @@
         </ul>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Vídeo y PCIe</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Vídeo y PCIe</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 8 -->
+  <!-- ========================================================= SLIDE 9 -->
   <section class="slide" data-title="Fuente de alimentación (PSU) y 80 Plus">
     <div class="slide-head">
-      <h2>7. Fuente de alimentación (PSU) y certificación 80 Plus</h2>
+      <h2>8. Fuente de alimentación (PSU) y certificación 80 Plus</h2>
       <span class="tag">Alimentación segura</span>
     </div>
     <div class="grid-2">
@@ -691,13 +860,13 @@
         <span class="caption">Fuente modular ATX y cableado principal: permite conectar solo los cables necesarios y mejorar el flujo de aire.</span>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Fuente de alimentación</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Fuente de alimentación</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 9 -->
+  <!-- ========================================================= SLIDE 10 -->
   <section class="slide" data-title="Caja, refrigeración y flujo de aire">
     <div class="slide-head">
-      <h2>8. Caja, refrigeración y flujo de aire</h2>
+      <h2>9. Caja, refrigeración y flujo de aire</h2>
       <span class="tag">Física y térmica</span>
     </div>
     <div class="grid-2">
@@ -712,17 +881,17 @@
           <li><strong>Ventilación mínima:</strong> al menos <strong>1 ventilador frontal (entrada) + 1 trasero (salida)</strong>. En un servidor encendido 24/7 la evacuación continua evita sobrecalentamiento y fallos prematuros.</li>
         </ul>
         <div class="callout">
-          En el simulador 3D, si un disipador es demasiado alto o una gráfica demasiado larga, <strong>los verás sobresalir físicamente de la caja</strong>.
+          Antes de elegir la caja, compara siempre sus <strong>milímetros máximos</strong> con la altura del disipador y la longitud de la GPU para evitar choques físicos con el lateral o el frontal.
         </div>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Refrigeración</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Refrigeración</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 10 -->
+  <!-- ========================================================= SLIDE 11 -->
   <section class="slide" data-title="Equilibrio del sistema y ventaja de Docker">
     <div class="slide-head">
-      <h2>9. Equilibrio, cuellos de botella y consolidación con Docker</h2>
+      <h2>10. Equilibrio, cuellos de botella y consolidación con Docker</h2>
       <span class="tag">Diseño de sistemas</span>
     </div>
     <div class="grid-2">
@@ -776,30 +945,30 @@
         </svg>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Equilibrio y Docker</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Equilibrio y Docker</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 11 -->
-  <section class="slide" data-title="Los 3 perfiles de nuestra oficina">
+  <!-- ========================================================= SLIDE 12 -->
+  <section class="slide" data-title="Perfiles de uso: elegir el equipo adecuado">
     <div class="slide-head">
-      <h2>10. Los tres perfiles de la oficina (Actividad 1)</h2>
-      <span class="tag">Encargo real</span>
+      <h2>11. Perfiles de uso: elegir el equipo adecuado</h2>
+      <span class="tag">Perfiles de uso</span>
     </div>
     <div class="grid-3">
       <div class="card featured">
-        <h3>🖥️ Perfil A · Servidor 24/7 (×1)</h3>
+        <h3>🖥️ Servidor local 24/7</h3>
         <ul>
-          <li><strong>Uso:</strong> Linux + Docker Compose (Nextcloud, correo y automatizaciones).</li>
+          <li><strong>Uso:</strong> Linux y contenedores Docker (archivos compartidos, correo, automatizaciones).</li>
           <li><strong>CPU:</strong> 6–10 núcleos eficiente con iGPU (sin GPU dedicada).</li>
           <li><strong>RAM:</strong> 32 GB en doble canal (2×16 GB) + margen de ampliación.</li>
           <li><strong>Disco:</strong> NVMe SO + 2 discos iguales en <strong>RAID 1</strong>.</li>
-          <li><strong>Extra:</strong> fuente 80 Plus, buena ventilación, Ethernet cable y monitor VGA reutilizado.</li>
+          <li><strong>Extra:</strong> fuente 80 Plus, buena ventilación y conexión Ethernet por cable.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>💼 Perfil B · Ofimática (×4)</h3>
+        <h3>💼 Puesto de ofimática</h3>
         <ul>
-          <li><strong>Uso:</strong> navegador, suite ofimática, facturación web, Nextcloud y correo.</li>
+          <li><strong>Uso:</strong> navegador, suite ofimática, correo y aplicaciones web de gestión.</li>
           <li><strong>CPU:</strong> 4–6 núcleos con iGPU (sin GPU dedicada).</li>
           <li><strong>RAM:</strong> 16 GB en doble canal (2×8 GB).</li>
           <li><strong>Disco:</strong> 1× SSD NVMe 500 GB.</li>
@@ -807,9 +976,9 @@
         </ul>
       </div>
       <div class="card">
-        <h3>🛠️ Perfil C · Técnico (×2)</h3>
+        <h3>🛠️ Puesto técnico / desarrollo</h3>
         <ul>
-          <li><strong>Uso:</strong> desarrollo, Packet Tracer, Docker local y máquinas virtuales puntuales.</li>
+          <li><strong>Uso:</strong> programación, contenedores locales, simuladores y máquinas virtuales puntuales.</li>
           <li><strong>CPU:</strong> 6–10 núcleos de gama media.</li>
           <li><strong>RAM:</strong> 16 o 32 GB en doble canal.</li>
           <li><strong>Disco:</strong> 1× SSD NVMe 1 TB.</li>
@@ -817,46 +986,43 @@
         </ul>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Perfiles de equipamiento</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Perfiles de equipamiento</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 12 -->
-  <section class="slide" data-title="Consumo eléctrico, buenas prácticas y Simulador 3D">
+  <!-- ========================================================= SLIDE 13 -->
+  <section class="slide" data-title="Consumo eléctrico, eficiencia y ciclo de vida">
     <div class="slide-head">
-      <h2>11. Consumo eléctrico, buenas prácticas y paso al Simulador 3D</h2>
-      <span class="tag">Manos a la obra</span>
+      <h2>12. Consumo eléctrico, eficiencia y ciclo de vida</h2>
+      <span class="tag">Eficiencia y sostenibilidad</span>
     </div>
     <div class="grid-2">
       <div>
         <h3 style="margin-bottom:8px; color:var(--accent-dark);">Cálculo eléctrico anual (sin confundir vatios)</h3>
         <ul class="points">
           <li><strong>Potencia nominal de la fuente (p. ej. 550 W):</strong> límite máximo, <em>nunca</em> se usa para la factura.</li>
-          <li><strong>Consumo pico del simulador:</strong> sirve para dimensionar la fuente (+40 %).</li>
+          <li><strong>Consumo pico estimado:</strong> sirve para dimensionar la fuente (+40 % de margen).</li>
           <li><strong>Potencia media real en uso diario:</strong> sirve para calcular el coste anual:
             <div class="callout" style="margin-top:8px;">
               <strong>kWh/año</strong> = (Potencia media W × Horas/año) / 1.000<br>
               <strong>Coste (€)</strong> = kWh/año × 0,18 €/kWh<br>
-              <small>Servidor: 8.760 h/año · Puestos: 2.000 h/año (+ W del monitor)</small>
+              <small>Uso continuo 24/7: 8.760 h/año · Uso laboral (~8 h/día): ~2.000 h/año</small>
             </div>
           </li>
-          <li><strong>3 criterios básicos de ciclo de vida:</strong> fuentes 80 Plus + suspensión en puestos, dejar ranuras/bahías libres para ampliar y entrega de equipos retirados en puntos <strong>RAEE</strong> (tras borrado seguro).</li>
         </ul>
       </div>
       <div class="card featured" style="justify-content:center;">
-        <h3>🚀 Cómo trabajaremos en Actividad 1</h3>
-        <ul>
-          <li><strong>Paso 1 (Auditoría):</strong> importa <code>propuesta-inicial-servidor.json</code>, detecta sus errores antes de comprobar y repáralo hasta dejar tu Perfil A en verde.</li>
-          <li><strong>Paso 2 (Diseño):</strong> monta los Perfiles B y C con 0 errores y 0 avisos y rellena <strong>✍ Mis decisiones</strong>.</li>
-          <li><strong>Paso 3 (Informe):</strong> exporta los 3 JSON, saca capturas en <strong>Vista despiezada</strong> y justifica compatibilidad, equilibrio y consumo.</li>
-        </ul>
-        <div class="cta-bar">
-          <a class="cta" href="https://dlopezcastellote.dev/pcbuildsimulator3d/" target="_blank" rel="noopener">🖥️ Abrir Simulador 3D</a>
-          <a class="cta secondary" href="../actividad1/">📋 Ir a la Actividad 1</a>
-          <a class="cta secondary" href="../apuntes-hardware">📖 Ver apuntes</a>
+        <h3>♻️ Eficiencia, ejemplo real y ciclo de vida</h3>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>Ejemplo a 0,18 €/kWh (24/7):</strong> un servidor eficiente de <strong>45 W</strong> medios cuesta <strong>~71 €/año</strong>, frente a <strong>~252 €/año</strong> de un equipo antiguo de 160 W con GPU innecesaria.
         </div>
+        <ul>
+          <li><strong>Eficiencia energética:</strong> fuentes <strong>80 Plus</strong> (Bronze/Gold), evitar hardware sobredimensionado y suspensión automática en puestos de trabajo.</li>
+          <li><strong>Ampliabilidad:</strong> dejar ranuras de RAM, puertos SATA y bahías libres alarga la vida útil sin cambiar el equipo entero.</li>
+          <li><strong>Sostenibilidad y RAEE:</strong> reutilizar periféricos funcionales y entregar el hardware retirado en puntos limpios <strong>RAEE</strong> tras un borrado seguro de los discos.</li>
+        </ul>
       </div>
     </div>
-    <div class="slide-foot"><span>PSIRII · Tema 3</span><span>Resumen y práctica</span></div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Eficiencia y ciclo de vida</span></div>
   </section>
 
 </main>
@@ -870,13 +1036,12 @@
 <footer class="controls">
   <div class="progress" id="progress"></div>
   <div class="ctrl-group">
-    <a class="ctrl-btn" href="../">🏠 Tema 3</a>
-    <a class="ctrl-btn" href="../apuntes-hardware">📖 Apuntes</a>
+    <a class="ctrl-btn" href="../">🏠 Volver</a>
     <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
   </div>
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
-    <span class="counter" id="counter">1 / 12</span>
+    <span class="counter" id="counter">1 / 13</span>
     <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
   </div>
   <div class="ctrl-group">
@@ -959,6 +1124,21 @@
 
   const m = location.hash.match(/^#slide-(\d+)$/);
   show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Bidirectional highlight for annotated photo pins and legends
+  const partItems = [...document.querySelectorAll('[data-part]')];
+  let lockedPart = null;
+  function setHighlight(part) {
+    partItems.forEach(el => el.classList.toggle('hi', part !== null && el.dataset.part === part));
+  }
+  partItems.forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!lockedPart) setHighlight(el.dataset.part); });
+    el.addEventListener('mouseleave', () => { if (!lockedPart) setHighlight(null); });
+    el.addEventListener('click', () => {
+      lockedPart = lockedPart === el.dataset.part ? null : el.dataset.part;
+      setHighlight(lockedPart);
+    });
+  });
 })();
 </script>
 </body>

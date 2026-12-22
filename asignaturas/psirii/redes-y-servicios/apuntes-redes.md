@@ -6,7 +6,7 @@ description: Topología de red local, modelo TCP/IP, conversión binario-decimal
 
 # 2. Fundamentos de redes, binario, direccionamiento IPv4 y subnetting
 
-> [⬅️ **Apuntes 1: Diseño hardware eficiente**](./apuntes-hardware) · [🏠 **Índice del Tema 3**](./)
+> [⬅️ **Apuntes 1: Diseño hardware eficiente**](./apuntes-hardware) · [📊 **Presentación visual de redes y subnetting**](./presentacion-redes/) · [🏠 **Índice del Tema 3**](./)
 {: .alert-info}
 
 Para que los ordenadores, servidores, impresoras y dispositivos móviles de una oficina puedan compartir archivos (Nextcloud), enviar correos o navegar por Internet, necesitan una **red local (LAN)** bien diseñada y configurada.

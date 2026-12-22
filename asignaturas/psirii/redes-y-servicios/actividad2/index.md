@@ -6,7 +6,7 @@ description: Ejercicios paso a paso de conversión binario-decimal, análisis de
 
 # Actividad 2. Binario, direccionamiento IPv4 y subnetting
 
-> [📖 **Apuntes 2: Redes, binario, IPv4 y subnetting**](../apuntes-redes) · [⬅️ **Actividad 1: Diseño hardware**](../actividad1)
+> [📊 **Presentación visual de redes**](../presentacion-redes/) · [📖 **Apuntes 2: Redes, binario, IPv4 y subnetting**](../apuntes-redes) · [⬅️ **Actividad 1: Diseño hardware**](../actividad1)
 {: .alert-info}
 
 Antes de montar y configurar la red de nuestra oficina en **Cisco Packet Tracer**, necesitas dominar cómo «piensan» los routers: convertir direcciones IP a binario, interpretar máscaras de subred y dividir una red en subredes para organizar cada zona de la oficina sin conflictos.

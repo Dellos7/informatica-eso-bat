@@ -6,7 +6,7 @@ description: Montaje y configuración de la red con tres subredes /26 en Cisco P
 
 # Actividad 3. Simulación y administración de la red en Cisco Packet Tracer
 
-> [📖 **Apuntes 2: Redes, binario, IPv4 y subnetting**](../apuntes-redes) · [⬅️ **Actividad 2: Binario, IPv4 y subnetting**](../actividad2)
+> [📊 **Presentación visual de redes**](../presentacion-redes/) · [📖 **Apuntes 2: Redes, binario, IPv4 y subnetting**](../apuntes-redes) · [⬅️ **Actividad 2: Binario, IPv4 y subnetting**](../actividad2)
 {: .alert-info}
 
 En esta actividad trasladarás el diseño de red de tu **Actividad 2** (`192.168.X.0/24` dividida en subredes `/26`) a un simulador real de redes: **Cisco Packet Tracer**. Configuraremos el enrutamiento entre las tres subredes de la oficina, los servicios internos (**DHCP**, **DNS** y **Web HTTP**) y una red inalámbrica segura con **WPA2-PSK** para equipos portátiles e **IoT**.
