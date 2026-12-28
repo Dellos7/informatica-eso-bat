@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia Artificial local</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --slide-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #157878;
+    --accent-dark: #0e5a5a;
+    --accent-soft: #e6f4f3;
+    --warn-bg: #fff7ed;
+    --warn-border: #ea580c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --err-bg: #fef2f2;
+    --err-border: #dc2626;
+    --border: #dbe3ec;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.9em;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: #0e5a5a;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 720px;
+    background: var(--slide-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 32px 44px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f2d38 0%, #157878 65%, #1d9a8c 100%);
+    color: #ffffff;
+    justify-content: center;
+    gap: 22px;
+    padding: 56px 64px;
+  }
+  .cover .kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    line-height: 1.12;
+    max-width: 19ch;
+  }
+  .cover p.subtitle {
+    font-size: clamp(1.05rem, 1.7vw, 1.32rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cover-tags span {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Header inside slides */
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+  .slide-head h2 {
+    font-size: clamp(1.32rem, 2.2vw, 1.88rem);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-head .tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 26px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-2.wide-left { grid-template-columns: 1.2fr 0.88fr; }
+  .grid-2.wide-right { grid-template-columns: 0.92fr 1.12fr; }
+  .grid-2.stretch { align-items: stretch; }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .media-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+    min-height: 0;
+  }
+  .media-box img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+  }
+  .svg-box {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Content typography */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(0.92rem, 1.2vw, 1.03rem);
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .points li::before {
+    content: "▸";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .points strong { color: var(--ink); }
+
+  .lead-mini {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.9rem;
+    line-height: 1.42;
+    color: #0f172a;
+  }
+  .callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+  .callout.ok   { background: var(--ok-bg);   border-left-color: var(--ok-border); }
+  .callout.err  { background: var(--err-bg);  border-left-color: var(--err-border); }
+
+  /* Cards */
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+  }
+  .card.featured {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.08rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .card ul li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    margin-top: 6px;
+  }
+  table.clean th, table.clean td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.clean th {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  table.clean tr:nth-child(even) td { background: #f8fafc; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    justify-content: center;
+  }
+  .pill {
+    font-size: 0.81rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+  a.pill-link {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  a.pill-link:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Interactive model card parts list & SVG highlights */
+  .parts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .parts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: #1e293b;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    cursor: pointer;
+  }
+  .parts-list li.hi, .parts-list li:hover {
+    background: #fff7ed;
+    border-color: #fdba74;
+  }
+  .parts-list .num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.77rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .parts-list li.hi .num, .parts-list li:hover .num {
+    background: #ea580c;
+    transform: scale(1.08);
+  }
+  svg .svg-part {
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  svg .svg-part .part-box {
+    transition: stroke 0.15s, stroke-width 0.15s, fill 0.15s;
+  }
+  svg .svg-part .part-pin {
+    transition: fill 0.15s;
+  }
+  svg .svg-part.hi .part-box, svg .svg-part:hover .part-box {
+    stroke: #ea580c;
+    stroke-width: 2.5;
+    fill: #fff7ed;
+  }
+  svg .svg-part.hi .part-pin, svg .svg-part:hover .part-pin {
+    fill: #ea580c;
+  }
+
+  .model-tag {
+    display: inline-block;
+    width: fit-content;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: -2px;
+  }
+  .card.featured .model-tag {
+    background: #ffffff;
+    color: var(--accent-dark);
+    border: 1px solid #99d5d0;
+  }
+
+  /* Bandwidth mini-bars (Slide 7) */
+  .bw-box {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bw-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 128px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.83rem;
+  }
+  .bw-row .mono { white-space: nowrap; text-align: right; }
+  .bw-track {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bw-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bw-fill.vram { width: 92%; background: linear-gradient(90deg, #157878, #2dd4bf); }
+  .bw-fill.ram  { width: 12%; background: #ea580c; }
+
+  /* Formula box (Slide 8) */
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    font-size: 0.89rem;
+    line-height: 1.5;
+  }
+  .formula-box .f-line {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 0.84rem;
+  }
+
+  /* Interactive VRAM estimator widget (Slide 8) */
+  .vram-widget {
+    background: #f8fafc;
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    box-shadow: 0 8px 24px rgba(21, 120, 120, 0.08);
+  }
+  .vram-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .vram-title span.badge {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .vram-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .vram-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .seg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .seg-btn {
+    flex: 1;
+    min-width: 58px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .seg-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .seg-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent-dark);
+  }
+
+  .vram-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vram-bar {
+    width: 100%;
+    height: 22px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .vb-weights { background: #157878; height: 100%; transition: width 0.22s ease; }
+  .vb-kv      { background: #ea580c; height: 100%; transition: width 0.22s ease; }
+  .vb-margin  { background: #64748b; height: 100%; transition: width 0.22s ease; }
+
+  .vram-legend {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #334155;
+  }
+  .vram-legend .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .vram-result {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .vram-total-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .vram-total-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .vram-gpu-pill {
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: 0.86rem;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .vram-gpu-pill.multi {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: #9a3412;
+  }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom navigation bar */
+  .controls {
+    height: 58px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #2dd4bf;
+    transition: width 0.25s ease;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: #334155; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 64px;
+    text-align: center;
+  }
+  .kbd-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .ov-item:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .ov-item.current { border-color: var(--accent); }
+  .ov-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .deck { padding: 10px; }
+    .slide { padding: 20px 22px; overflow-y: auto; }
+    .grid-2, .grid-2.wide-left, .grid-2.wide-right, .grid-3 { grid-template-columns: 1fr; }
+    .kbd-hint { display: none; }
+  }
+
+  /* Clean PDF / Print mode */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .overview { display: none !important; }
+    .deck { height: auto; display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+      max-width: none;
+      max-height: none;
+      height: 185mm;
+      margin-bottom: 8mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ========================================================= SLIDE 1: PORTADA -->
+  <section class="slide cover active" data-title="Inteligencia Artificial local">
+    <span class="kicker">Inteligencia Artificial · Sistemas</span>
+    <h1>Inteligencia Artificial local</h1>
+    <p class="subtitle">
+      Cómo ejecutar modelos de lenguaje en tu propio equipo o servidor: conceptos esenciales, memoria VRAM, RAG y arquitectura en red.
+    </p>
+    <div class="cover-tags">
+      <span>🔒 Privacidad total</span>
+      <span>🧠 Modelos abiertos</span>
+      <span>🎮 VRAM y hardware</span>
+      <span>🐳 Despliegue en red</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= SLIDE 2: NUBE VS LOCAL -->
+  <section class="slide" data-title="¿Qué es la IA local? Nube vs. equipo propio">
+    <div class="slide-head">
+      <h2>1. ¿Qué es la IA local? Nube vs. equipo propio</h2>
+      <span class="tag">Fundamentos</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="lead-mini">
+          Ejecutar una IA en local (<em>self-hosted</em> u <em>on-premise</em>) es como <strong>cocinar en casa en lugar de pedir comida fuera</strong>: el modelo se descarga y funciona en tu propio ordenador o servidor.
+        </p>
+        <ul class="points">
+          <li><strong>Privacidad total:</strong> ningún texto, documento ni código sale de tu red local.</li>
+          <li><strong>Sin cuotas por uso:</strong> pagas el equipo una vez, sin suscripciones ni límites por token.</li>
+          <li><strong>Funciona sin internet:</strong> disponible incluso en redes aisladas o ante caídas externas.</li>
+          <li><strong>A cambio requiere:</strong> inversión inicial en hardware (sobre todo GPU), energía y mantenimiento.</li>
+        </ul>
+        <div class="callout">
+          <strong>¿Cuándo es imprescindible?</strong> Si trabajas con datos confidenciales (clientes, contabilidad, sanidad o código privado), la IA local evita exponerlos en servidores externos.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box">
+          <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa entre IA en la nube e IA local">
+            <!-- Nube panel -->
+            <rect x="12" y="14" width="496" height="136" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+            <text x="30" y="40" font-size="14" font-weight="800" fill="#9a3412">IA EN LA NUBE (servicios externos)</text>
+
+            <rect x="30" y="58" width="110" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="85" y="88" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Tu equipo</text>
+            <text x="85" y="108" font-size="11" fill="#475569" text-anchor="middle">Navegador</text>
+
+            <line x1="142" y1="92" x2="198" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <polygon points="198,86 210,92 198,98" fill="#ea580c"/>
+
+            <rect x="212" y="58" width="104" height="68" rx="34" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="264" y="88" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">Internet</text>
+            <text x="264" y="106" font-size="10.5" fill="#9a3412" text-anchor="middle">⚠ datos salen</text>
+
+            <line x1="318" y1="92" x2="366" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <polygon points="366,86 378,92 366,98" fill="#ea580c"/>
+
+            <rect x="380" y="58" width="112" height="68" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="436" y="88" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">Servidor</text>
+            <text x="436" y="108" font-size="11" fill="#475569" text-anchor="middle">externo (API)</text>
+
+            <!-- Local panel -->
+            <rect x="12" y="176" width="496" height="140" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="30" y="202" font-size="14" font-weight="800" fill="#065f46">IA LOCAL (self-hosted / on-premise)</text>
+
+            <rect x="20" y="216" width="356" height="84" rx="12" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+            <text x="198" y="294" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">🔒 Red local privada (LAN) — ningún dato sale</text>
+
+            <rect x="34" y="226" width="102" height="54" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+            <text x="85" y="250" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Tu equipo</text>
+            <text x="85" y="267" font-size="10.5" fill="#475569" text-anchor="middle">Navegador</text>
+
+            <line x1="138" y1="253" x2="188" y2="253" stroke="#059669" stroke-width="2.5"/>
+            <polygon points="188,247 200,253 188,259" fill="#059669"/>
+            <text x="169" y="244" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">LAN</text>
+
+            <rect x="202" y="226" width="160" height="54" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+            <text x="282" y="250" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="middle">Servidor propio</text>
+            <text x="282" y="267" font-size="10.5" fill="#065f46" text-anchor="middle">GPU + modelo local</text>
+
+            <rect x="398" y="226" width="96" height="54" rx="27" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="446" y="250" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">Internet</text>
+            <text x="446" y="267" font-size="10.5" fill="#dc2626" font-weight="700" text-anchor="middle">✕ opcional</text>
+          </svg>
+        </div>
+        <span class="caption">En la IA local el procesamiento ocurre dentro de tu propia red, sin depender de APIs externas.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Fundamentos</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 3: TRES PIEZAS -->
+  <section class="slide" data-title="Las tres piezas de una IA local">
+    <div class="slide-head">
+      <h2>2. Las tres piezas de una IA local</h2>
+      <span class="tag">Arquitectura</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="lead-mini">Montar un asistente en casa no es magia: se compone de tres elementos independientes que colaboran entre sí.</p>
+        <ul class="points">
+          <li><strong>1. Modelo (<code>.GGUF</code>):</strong> es el «cerebro» ya entrenado, descargado como un archivo grande que contiene millones de pesos numéricos.</li>
+          <li><strong>2. Motor de inferencia:</strong> programa que carga el modelo en la GPU y genera respuestas token a token. Ejemplos: <code>Ollama</code>, <code>LM Studio</code>, <code>llama.cpp</code> o <code>vLLM</code>.</li>
+          <li><strong>3. Interfaz web:</strong> chat amigable accesible desde el navegador (como <code>Open WebUI</code> en Docker) para que cualquiera lo use sin tocar la terminal.</li>
+        </ul>
+        <div class="callout">
+          <strong>Analogía rápida:</strong> el <strong>modelo</strong> es la película, el <strong>motor</strong> es el reproductor y la <strong>interfaz web</strong> es la pantalla donde la ves.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box">
+          <svg viewBox="0 0 490 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de tres capas de una IA local">
+            <!-- Layer 3: Web UI -->
+            <rect x="40" y="20" width="410" height="78" rx="14" fill="#e6f4f3" stroke="#157878" stroke-width="2"/>
+            <rect x="56" y="36" width="50" height="46" rx="10" fill="#157878"/>
+            <text x="81" y="65" font-size="22" text-anchor="middle" fill="#ffffff">💬</text>
+            <text x="122" y="51" font-size="14.5" font-weight="800" fill="#0e5a5a">3. Interfaz web (Usuario)</text>
+            <text x="122" y="72" font-size="12" fill="#1e293b">Open WebUI en Docker · acceso por navegador</text>
+
+            <!-- Arrow 3 <-> 2 -->
+            <line x1="245" y1="100" x2="245" y2="128" stroke="#157878" stroke-width="2.5"/>
+            <polygon points="239,122 245,132 251,122" fill="#157878"/>
+            <polygon points="239,106 245,96 251,106" fill="#157878"/>
+            <text x="260" y="118" font-size="10.5" font-weight="700" fill="#475569">API HTTP local</text>
+
+            <!-- Layer 2: Inference Engine -->
+            <rect x="40" y="132" width="410" height="78" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+            <rect x="56" y="148" width="50" height="46" rx="10" fill="#0f172a"/>
+            <text x="81" y="177" font-size="22" text-anchor="middle" fill="#ffffff">⚙</text>
+            <text x="122" y="163" font-size="14.5" font-weight="800" fill="#0f172a">2. Motor de inferencia</text>
+            <text x="122" y="184" font-size="12" fill="#334155">Ollama · LM Studio · llama.cpp · vLLM</text>
+
+            <!-- Arrow 2 <-> 1 -->
+            <line x1="245" y1="212" x2="245" y2="240" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="239,234 245,244 251,234" fill="#0f172a"/>
+            <polygon points="239,218 245,208 251,218" fill="#0f172a"/>
+            <text x="260" y="230" font-size="10.5" font-weight="700" fill="#475569">Carga en VRAM</text>
+
+            <!-- Layer 1: Model on GPU -->
+            <rect x="40" y="244" width="410" height="78" rx="14" fill="#0f2d38" stroke="#0f2d38" stroke-width="2"/>
+            <rect x="56" y="260" width="50" height="46" rx="10" fill="#1d9a8c"/>
+            <text x="81" y="289" font-size="22" text-anchor="middle" fill="#ffffff">🧠</text>
+            <text x="122" y="275" font-size="14.5" font-weight="800" fill="#ffffff">1. Modelo abierto (.GGUF)</text>
+            <text x="122" y="296" font-size="12" fill="#cbd5e1">Pesos ejecutándose dentro de la GPU / VRAM</text>
+          </svg>
+        </div>
+        <span class="caption">Puedes cambiar de modelo o de interfaz sin reinstalar todo el sistema.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Arquitectura</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4: PESOS NUMERICOS -->
+  <section class="slide" data-title="¿Qué son en realidad los pesos numéricos?">
+    <div class="slide-head">
+      <h2>3. ¿Qué son en realidad los «pesos numéricos»?</h2>
+      <span class="tag">Por dentro</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="lead-mini">
+          Un modelo de IA no guarda «respuestas escritas» ni páginas de Wikipedia: solo guarda <strong>miles de millones de números decimales</strong> ajustados durante su entrenamiento.
+        </p>
+        <ul class="points">
+          <li><strong>Analogía de la mesa de mezclas:</strong> imagina una mesa con miles de millones de ruedecitas (cada una es un peso: <code>+0,94</code>, <code>−0,72</code>, <code>+0,05</code>…) que indican cuánto «empuja» o «frena» cada conexión.</li>
+          <li><strong>Cómo responde:</strong> convierte tu frase en números, los multiplica por esos pesos en cadena y calcula la <strong>probabilidad</strong> de la siguiente palabra.</li>
+          <li><strong>Qué se guarda en el disco:</strong> el archivo <code>.gguf</code> contiene exactamente esa tabla gigante de números ya «congelados» tras el entrenamiento.</li>
+        </ul>
+        <div class="callout">
+          <strong>En resumen:</strong> un modelo <code>8B</code> es un archivo con <strong>8.000 millones de números</strong> que permiten predecir el texto más coherente paso a paso.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box" style="padding:12px 14px;">
+          <svg viewBox="0 0 520 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ejemplo visual de cómo los pesos numéricos deciden la siguiente palabra">
+            <!-- Input prompt bar -->
+            <rect x="16" y="14" width="488" height="44" rx="10" fill="#0f2d38"/>
+            <text x="260" y="41" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Entrada: «La capital de Francia es <tspan fill="#2dd4bf">___</tspan>»</text>
+
+            <!-- Column headers -->
+            <text x="84" y="76" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle">PALABRAS CLAVE</text>
+            <text x="242" y="76" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle">PESOS (EJEMPLO)</text>
+            <text x="418" y="76" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle">PROBABILIDAD</text>
+
+            <!-- Lines (drawn behind nodes and labels) -->
+            <line x1="142" y1="112" x2="334" y2="112" stroke="#157878" stroke-width="4"/>
+            <line x1="142" y1="176" x2="334" y2="122" stroke="#157878" stroke-width="5"/>
+            <line x1="142" y1="184" x2="334" y2="182" stroke="#ea580c" stroke-width="3" stroke-dasharray="6,4"/>
+            <line x1="142" y1="252" x2="334" y2="252" stroke="#94a3b8" stroke-width="1.8"/>
+
+            <!-- Weight pill labels -->
+            <rect x="196" y="100" width="54" height="22" rx="11" fill="#e6f4f3" stroke="#157878" stroke-width="1.3"/>
+            <text x="223" y="115" font-size="11.5" font-weight="800" fill="#0e5a5a" text-anchor="middle">+0,88</text>
+
+            <rect x="206" y="138" width="54" height="22" rx="11" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+            <text x="233" y="153" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">+0,94</text>
+
+            <rect x="218" y="172" width="54" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+            <text x="245" y="187" font-size="11.5" font-weight="800" fill="#9a3412" text-anchor="middle">−0,72</text>
+
+            <rect x="212" y="241" width="54" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="239" y="256" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">+0,05</text>
+
+            <!-- Input nodes -->
+            <rect x="24" y="90" width="118" height="44" rx="10" fill="#f8fafc" stroke="#157878" stroke-width="1.8"/>
+            <text x="83" y="117" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">capital</text>
+
+            <rect x="24" y="160" width="118" height="44" rx="10" fill="#f8fafc" stroke="#157878" stroke-width="1.8"/>
+            <text x="83" y="187" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">Francia</text>
+
+            <rect x="24" y="230" width="118" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="83" y="257" font-size="13.5" font-weight="700" fill="#475569" text-anchor="middle">es</text>
+
+            <!-- Output nodes -->
+            <rect x="336" y="90" width="164" height="44" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+            <text x="352" y="117" font-size="14" font-weight="800" fill="#065f46">París</text>
+            <text x="486" y="117" font-size="13.5" font-weight="800" fill="#059669" text-anchor="end">94 % ✓</text>
+
+            <rect x="336" y="160" width="164" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="352" y="187" font-size="13.5" font-weight="700" fill="#475569">Madrid</text>
+            <text x="486" y="187" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="end">2 %</text>
+
+            <rect x="336" y="230" width="164" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="352" y="257" font-size="13.5" font-weight="700" fill="#64748b">azul</text>
+            <text x="486" y="257" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="end">0,1 %</text>
+
+            <!-- Bottom caption inside SVG -->
+            <rect x="24" y="290" width="476" height="32" rx="8" fill="#f1f5f9"/>
+            <text x="262" y="311" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Cada flecha es un peso numérico: positivo refuerza · negativo descarta.</text>
+          </svg>
+        </div>
+        <span class="caption">En un LLM real este cálculo ocurre en decenas de capas con miles de millones de pesos a la vez.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cómo funciona por dentro</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5: DENSO VS MOE -->
+  <section class="slide" data-title="Parámetros y arquitecturas: Denso vs. MoE">
+    <div class="slide-head">
+      <h2>4. Parámetros y arquitecturas: Denso vs. MoE</h2>
+      <span class="tag">Modelos</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Parámetros (<code>7B</code>, <code>14B</code>, <code>32B</code>, <code>70B</code>…):</strong> miles de millones (<em>billions</em>) de pesos numéricos. Más parámetros suelen dar mejor razonamiento, pero exigen más memoria.</li>
+          <li><strong>Modelo denso:</strong> activa <strong>todos</strong> sus parámetros para generar cada palabra. Sencillo y predecible en consumo y velocidad.</li>
+          <li><strong>Modelo MoE (<em>Mixture of Experts</em>):</strong> divide la red en «especialistas» y un enrutador activa solo una pequeña fracción en cada paso (p. ej. <code>30B</code> totales con <code>3B</code> activos) → <strong>responde mucho más rápido</strong>.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Cuidado con la memoria en MoE:</strong> la velocidad depende de los parámetros <strong>activos</strong> (3B), pero la <strong>VRAM necesaria depende de los totales</strong> (30B), porque todo el modelo debe residir en memoria.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box">
+          <svg viewBox="0 0 500 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa entre modelo denso y modelo Mixture of Experts">
+            <!-- Dense -->
+            <rect x="14" y="14" width="472" height="128" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="32" y="40" font-size="14" font-weight="800" fill="#0f172a">Modelo DENSO · ej. 14B</text>
+            <text x="468" y="40" font-size="11.5" font-weight="700" fill="#157878" text-anchor="end">100 % activo por token</text>
+            <g transform="translate(32,56)">
+              <rect x="0" y="0" width="98" height="30" rx="7" fill="#157878"/><text x="49" y="20" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 1</text>
+              <rect x="112" y="0" width="98" height="30" rx="7" fill="#157878"/><text x="161" y="20" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 2</text>
+              <rect x="224" y="0" width="98" height="30" rx="7" fill="#157878"/><text x="273" y="20" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 3</text>
+              <rect x="336" y="0" width="98" height="30" rx="7" fill="#157878"/><text x="385" y="20" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 4</text>
+              <rect x="0" y="40" width="98" height="30" rx="7" fill="#157878"/><text x="49" y="60" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 5</text>
+              <rect x="112" y="40" width="98" height="30" rx="7" fill="#157878"/><text x="161" y="60" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 6</text>
+              <rect x="224" y="40" width="98" height="30" rx="7" fill="#157878"/><text x="273" y="60" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 7</text>
+              <rect x="336" y="40" width="98" height="30" rx="7" fill="#157878"/><text x="385" y="60" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Bloque 8</text>
+            </g>
+
+            <!-- MoE -->
+            <rect x="14" y="160" width="472" height="156" rx="14" fill="#e6f4f3" stroke="#157878" stroke-width="1.5"/>
+            <text x="32" y="186" font-size="14" font-weight="800" fill="#0e5a5a">Modelo MoE · ej. 30B totales / 3B activos</text>
+            <text x="468" y="186" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">Solo 2 expertos activos</text>
+
+            <!-- Router -->
+            <rect x="180" y="198" width="140" height="28" rx="14" fill="#0f2d38"/>
+            <text x="250" y="216" font-size="11.5" font-weight="700" fill="#2dd4bf" text-anchor="middle">Router / Selector</text>
+
+            <!-- Connections to active experts -->
+            <polyline points="220,226 220,235 193,235 193,244" fill="none" stroke="#157878" stroke-width="2.2"/>
+            <polyline points="280,226 280,235 478,235 478,292 466,292" fill="none" stroke="#157878" stroke-width="2.2" stroke-dasharray="4,3"/>
+
+            <!-- Experts grid -->
+            <g transform="translate(32,244)">
+              <rect x="0" y="0" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="49" y="18" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 1</text>
+              <rect x="112" y="0" width="98" height="28" rx="7" fill="#157878" stroke="#0f2d38" stroke-width="1.8"/><text x="161" y="18" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Experto 2 ✓</text>
+              <rect x="224" y="0" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="273" y="18" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 3</text>
+              <rect x="336" y="0" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="385" y="18" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 4</text>
+              <rect x="0" y="34" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="49" y="52" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 5</text>
+              <rect x="112" y="34" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="161" y="52" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 6</text>
+              <rect x="224" y="34" width="98" height="28" rx="7" fill="#cbd5e1"/><text x="273" y="52" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Experto 7</text>
+              <rect x="336" y="34" width="98" height="28" rx="7" fill="#157878" stroke="#0f2d38" stroke-width="1.8"/><text x="385" y="52" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Experto 8 ✓</text>
+            </g>
+          </svg>
+        </div>
+        <span class="caption">En MoE todos los expertos ocupan VRAM, pero solo unos pocos trabajan en cada palabra.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Modelos</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6: CUANTIZACION Y GGUF -->
+  <section class="slide" data-title="Cuantización y formato GGUF">
+    <div class="slide-head">
+      <h2>5. Cuantización y formato <code>GGUF</code></h2>
+      <span class="tag">Optimización</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="lead-mini">
+          <strong>Cuantizar</strong> es reducir la precisión numérica de cada peso (p. ej. de 16 bits a 4 bits), de forma parecida a <strong>pasar una foto RAW a JPEG de alta calidad</strong>.
+        </p>
+        <ul class="points">
+          <li><strong>Menos memoria, más velocidad:</strong> al ocupar menos bits, el modelo cabe en GPUs más asequibles y genera texto más rápido.</li>
+          <li><strong>Formato <code>GGUF</code>:</strong> empaqueta en un solo archivo listo para usar los <strong>pesos cuantizados + vocabulario + configuración</strong> (como un <code>.mp4</code> frente a pistas sueltas); estándar en <code>Ollama</code>, <code>LM Studio</code> y <code>llama.cpp</code>.</li>
+          <li><strong>Niveles habituales:</strong> <code>Q4_K_M</code> (4 bits, equilibrado), <code>Q5_K_M</code> (5 bits, mayor fidelidad) y <code>Q8_0</code> (8 bits, casi idéntico al original).</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Punto dulce:</strong> <code>Q4_K_M</code> reduce el tamaño casi a la <strong>cuarta parte</strong> frente a <code>FP16</code> conservando la mayor parte de la calidad en tareas cotidianas.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box" style="padding:10px 14px;">
+          <svg viewBox="0 0 510 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa de tamaño y precisión de un peso según cuantización">
+            <text x="18" y="24" font-size="13.5" font-weight="800" fill="#0f172a">Tamaño aproximado · Modelo 14B según bits</text>
+            <text x="18" y="40" font-size="10.8" fill="#475569">Referencia orientativa de los pesos del modelo (sin KV Cache)</text>
+
+            <!-- FP16 -->
+            <text x="18" y="70" font-size="12.5" font-weight="800" fill="#0f172a">FP16</text>
+            <text x="18" y="84" font-size="10" fill="#64748b">16 bits (~2,0 GB/B)</text>
+            <rect x="142" y="55" width="290" height="28" rx="7" fill="#cbd5e1"/>
+            <text x="440" y="74" font-size="12" font-weight="800" fill="#334155">~28 GB</text>
+
+            <!-- Q8_0 -->
+            <text x="18" y="112" font-size="12.5" font-weight="800" fill="#0f172a">Q8_0</text>
+            <text x="18" y="126" font-size="10" fill="#64748b">8 bits (~1,05 GB/B)</text>
+            <rect x="142" y="97" width="155" height="28" rx="7" fill="#64748b"/>
+            <text x="306" y="116" font-size="12" font-weight="800" fill="#334155">~15 GB</text>
+
+            <!-- Q5_K_M -->
+            <text x="18" y="154" font-size="12.5" font-weight="800" fill="#0f172a">Q5_K_M</text>
+            <text x="18" y="168" font-size="10" fill="#64748b">5 bits (~0,72 GB/B)</text>
+            <rect x="142" y="139" width="104" height="28" rx="7" fill="#0e5a5a"/>
+            <text x="255" y="158" font-size="12" font-weight="800" fill="#0e5a5a">~10 GB</text>
+
+            <!-- Q4_K_M (highlighted) -->
+            <rect x="10" y="177" width="490" height="44" rx="9" fill="#e6f4f3" stroke="#157878" stroke-width="1.5"/>
+            <text x="18" y="197" font-size="12.5" font-weight="800" fill="#0e5a5a">Q4_K_M ★</text>
+            <text x="18" y="211" font-size="10" fill="#0e5a5a">4 bits (~0,60 GB/B)</text>
+            <rect x="142" y="185" width="87" height="28" rx="7" fill="#157878"/>
+            <text x="238" y="204" font-size="12" font-weight="800" fill="#0e5a5a">~8,4 GB</text>
+            <text x="320" y="204" font-size="11" font-weight="700" fill="#059669">Equilibrio ideal</text>
+
+            <!-- Divider -->
+            <line x1="16" y1="234" x2="494" y2="234" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+            <!-- Precision ruler comparison -->
+            <text x="18" y="255" font-size="12.5" font-weight="800" fill="#0f172a">¿Cómo cambia un mismo peso (+0,9418)?</text>
+
+            <!-- FP16 ruler -->
+            <text x="18" y="279" font-size="11" font-weight="800" fill="#334155">FP16</text>
+            <line x1="88" y1="275" x2="310" y2="275" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="88" y1="270" x2="88" y2="280" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="310" y1="270" x2="310" y2="280" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="88" y1="272" x2="310" y2="272" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="1.5,2.5"/>
+            <circle cx="288" cy="275" r="4.5" fill="#0f172a"/>
+            <text x="322" y="279" font-size="11" font-weight="800" fill="#0f172a" font-family="ui-monospace, Consolas, monospace">+0,9418</text>
+            <text x="392" y="279" font-size="10.2" fill="#64748b">65.536 niveles</text>
+
+            <!-- Q8_0 ruler -->
+            <text x="18" y="305" font-size="11" font-weight="800" fill="#334155">Q8_0</text>
+            <line x1="88" y1="301" x2="310" y2="301" stroke="#64748b" stroke-width="2"/>
+            <line x1="88" y1="296" x2="88" y2="306" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="310" y1="296" x2="310" y2="306" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="88" y1="298" x2="310" y2="298" stroke="#94a3b8" stroke-width="2" stroke-dasharray="1.5,6"/>
+            <circle cx="286" cy="301" r="4.5" fill="#475569"/>
+            <text x="322" y="305" font-size="11" font-weight="800" fill="#334155" font-family="ui-monospace, Consolas, monospace">+0,94</text>
+            <text x="392" y="305" font-size="10.2" fill="#64748b">256 niveles</text>
+
+            <!-- Q5_K_M ruler -->
+            <text x="18" y="331" font-size="11" font-weight="800" fill="#0e5a5a">Q5_K_M</text>
+            <line x1="88" y1="327" x2="310" y2="327" stroke="#0e5a5a" stroke-width="2"/>
+            <line x1="88" y1="322" x2="88" y2="332" stroke="#0e5a5a" stroke-width="1.4"/>
+            <line x1="310" y1="322" x2="310" y2="332" stroke="#0e5a5a" stroke-width="1.4"/>
+            <g stroke="#0e5a5a" stroke-width="1.3">
+              <line x1="102" y1="324" x2="102" y2="330"/><line x1="116" y1="324" x2="116" y2="330"/>
+              <line x1="130" y1="324" x2="130" y2="330"/><line x1="144" y1="324" x2="144" y2="330"/>
+              <line x1="158" y1="324" x2="158" y2="330"/><line x1="171" y1="324" x2="171" y2="330"/>
+              <line x1="185" y1="324" x2="185" y2="330"/><line x1="199" y1="324" x2="199" y2="330"/>
+              <line x1="213" y1="324" x2="213" y2="330"/><line x1="227" y1="324" x2="227" y2="330"/>
+              <line x1="241" y1="324" x2="241" y2="330"/><line x1="255" y1="324" x2="255" y2="330"/>
+              <line x1="268" y1="324" x2="268" y2="330"/><line x1="282" y1="324" x2="282" y2="330"/>
+              <line x1="296" y1="324" x2="296" y2="330"/>
+            </g>
+            <circle cx="282" cy="327" r="4.5" fill="#0e5a5a"/>
+            <text x="322" y="331" font-size="11" font-weight="800" fill="#0e5a5a" font-family="ui-monospace, Consolas, monospace">+0,94</text>
+            <text x="392" y="331" font-size="10.2" fill="#475569">32 niveles</text>
+
+            <!-- Q4_K_M ruler (highlighted) -->
+            <rect x="10" y="341" width="490" height="28" rx="7" fill="#e6f4f3"/>
+            <text x="18" y="359" font-size="11" font-weight="800" fill="#0e5a5a">Q4_K_M ★</text>
+            <line x1="88" y1="355" x2="310" y2="355" stroke="#157878" stroke-width="2.2"/>
+            <g stroke="#157878" stroke-width="1.6">
+              <line x1="88" y1="349" x2="88" y2="361"/><line x1="116" y1="350" x2="116" y2="360"/>
+              <line x1="144" y1="350" x2="144" y2="360"/><line x1="171" y1="350" x2="171" y2="360"/>
+              <line x1="199" y1="350" x2="199" y2="360"/><line x1="227" y1="350" x2="227" y2="360"/>
+              <line x1="255" y1="350" x2="255" y2="360"/><line x1="282" y1="350" x2="282" y2="360"/>
+              <line x1="310" y1="349" x2="310" y2="361"/>
+            </g>
+            <circle cx="282" cy="355" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="322" y="359" font-size="11" font-weight="800" fill="#9a3412" font-family="ui-monospace, Consolas, monospace">+0,93</text>
+            <text x="392" y="359" font-size="10.2" font-weight="700" fill="#059669">16 niveles ★</text>
+
+            <text x="255" y="389" font-size="10.2" font-weight="600" fill="#475569" text-anchor="middle">Menos bits = menos escalones (con bloques _K_M la pérdida es mínima).</text>
+          </svg>
+        </div>
+        <span class="caption">Cuanto menos bits, menos VRAM ocupan los pesos y más margen queda para contexto.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Optimización</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 7: TOKENS, CONTEXTO Y KV CACHE -->
+  <section class="slide" data-title="Tokens, ventana de contexto y KV Cache">
+    <div class="slide-head">
+      <h2>6. Tokens, ventana de contexto y <em>KV Cache</em></h2>
+      <span class="tag">Memoria</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Token:</strong> fragmento de palabra en el que se divide el texto (aprox. ¾ de palabra en español).</li>
+          <li><strong>Ventana de contexto (<code>8K</code>, <code>32K</code>, <code>128K</code>):</strong> es la «mesa de trabajo» del modelo. Incluye instrucciones, documentos adjuntos, historial de chat y la propia respuesta.</li>
+          <li><strong><em>KV Cache</em>:</strong> memoria temporal dentro de la VRAM donde el modelo guarda sus cálculos del contexto para no releer todo desde cero en cada nueva palabra.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Crece muy rápido:</strong> ampliar el contexto para PDFs o código largo, o atender a <strong>varios usuarios a la vez</strong>, multiplica el tamaño de la <em>KV Cache</em> y puede llenar la GPU.
+        </div>
+      </div>
+      <div class="media-box">
+        <div class="svg-box">
+          <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reparto de la memoria VRAM entre pesos, KV Cache y margen">
+            <text x="20" y="30" font-size="14" font-weight="800" fill="#0f172a">¿Qué ocupa realmente la VRAM de tu GPU?</text>
+
+            <!-- GPU frame -->
+            <rect x="20" y="54" width="460" height="92" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+
+            <!-- Weights -->
+            <rect x="28" y="62" width="236" height="76" rx="10" fill="#157878"/>
+            <text x="146" y="96" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Pesos del modelo</text>
+            <text x="146" y="116" font-size="11.5" fill="#d1fae5" text-anchor="middle">(tamaño fijo · depende de B y Q)</text>
+
+            <!-- KV Cache -->
+            <rect x="270" y="62" width="126" height="76" rx="10" fill="#ea580c"/>
+            <text x="333" y="96" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">KV Cache</text>
+            <text x="333" y="116" font-size="11" fill="#ffedd5" text-anchor="middle">(variable ⇄)</text>
+
+            <!-- Margin -->
+            <rect x="402" y="62" width="70" height="76" rx="10" fill="#64748b"/>
+            <text x="437" y="96" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">Motor</text>
+            <text x="437" y="114" font-size="10.5" fill="#e2e8f0" text-anchor="middle">1,5–2 GB</text>
+
+            <!-- Annotations below -->
+            <line x1="146" y1="148" x2="146" y2="178" stroke="#157878" stroke-width="2"/>
+            <rect x="20" y="178" width="150" height="90" rx="10" fill="#e6f4f3" stroke="#157878" stroke-width="1.3"/>
+            <text x="95" y="200" font-size="12" font-weight="800" fill="#0e5a5a" text-anchor="middle">1. Fijo</text>
+            <text x="95" y="220" font-size="11" fill="#1e293b" text-anchor="middle">Archivo .GGUF</text>
+            <text x="95" y="236" font-size="11" fill="#1e293b" text-anchor="middle">cargado al iniciar</text>
+            <text x="95" y="252" font-size="11" fill="#475569" text-anchor="middle">el modelo</text>
+
+            <line x1="333" y1="148" x2="333" y2="178" stroke="#ea580c" stroke-width="2"/>
+            <rect x="184" y="178" width="180" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+            <text x="274" y="200" font-size="12" font-weight="800" fill="#9a3412" text-anchor="middle">2. Dinámico</text>
+            <text x="274" y="220" font-size="11" fill="#1e293b" text-anchor="middle">Sube con ventanas</text>
+            <text x="274" y="236" font-size="11" fill="#1e293b" text-anchor="middle">32K / 128K y usuarios</text>
+            <text x="274" y="252" font-size="11" fill="#475569" text-anchor="middle">simultáneos</text>
+
+            <line x1="437" y1="148" x2="437" y2="178" stroke="#64748b" stroke-width="2"/>
+            <rect x="378" y="178" width="102" height="90" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <text x="429" y="200" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">3. Margen</text>
+            <text x="429" y="220" font-size="11" fill="#1e293b" text-anchor="middle">CUDA / ROCm</text>
+            <text x="429" y="236" font-size="11" fill="#1e293b" text-anchor="middle">y búferes del</text>
+            <text x="429" y="252" font-size="11" fill="#475569" text-anchor="middle">motor</text>
+
+            <text x="250" y="298" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">Si la suma supera tu VRAM total → empieza el offloading a RAM</text>
+          </svg>
+        </div>
+        <span class="caption">Reserva siempre espacio libre por encima del tamaño del archivo del modelo.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Memoria</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 8: VRAM VS RAM -->
+  <section class="slide" data-title="VRAM vs. RAM: por qué manda la tarjeta gráfica">
+    <div class="slide-head">
+      <h2>7. VRAM vs. RAM: por qué manda la tarjeta gráfica</h2>
+      <span class="tag">Hardware</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/gpu-vram.jpg" alt="Tarjeta gráfica moderna de alto rendimiento sobre fondo oscuro de estudio">
+        <span class="caption">La VRAM dedicada de la GPU determina qué tamaño de modelo puede ejecutarse con fluidez.</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>VRAM (GPU):</strong> memoria ultrarrápida conectada directamente a miles de núcleos pensados para operar en paralelo.</li>
+          <li><strong>RAM (sistema):</strong> tiene más capacidad y es más barata, pero su ancho de banda es mucho menor.</li>
+          <li><strong>El cuello de botella (<em>offloading</em>):</strong> si el modelo no cabe entero en la VRAM, parte pasa a la RAM/CPU y la velocidad cae en picado (de ~50 a ~3–5 tokens/s).</li>
+        </ul>
+        <div class="bw-box" aria-label="Comparativa de ancho de banda VRAM frente a RAM">
+          <div style="font-size:0.82rem;font-weight:800;color:#0f172a;">Ancho de banda típico (velocidad de lectura)</div>
+          <div class="bw-row">
+            <strong>VRAM (GPU)</strong>
+            <div class="bw-track"><div class="bw-fill vram"></div></div>
+            <span class="mono">300–1.000+ GB/s</span>
+          </div>
+          <div class="bw-row">
+            <strong>RAM (DDR4/5)</strong>
+            <div class="bw-track"><div class="bw-fill ram"></div></div>
+            <span class="mono">40–90 GB/s</span>
+          </div>
+        </div>
+        <div class="callout err">
+          <strong>Regla básica:</strong> el modelo + su <em>KV Cache</em> deben caber íntegros en VRAM. No confundas 32 GB de RAM con 32 GB de VRAM.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Hardware</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 9: CALCULAR VRAM (WIDGET) -->
+  <section class="slide" data-title="Cómo calcular la VRAM necesaria">
+    <div class="slide-head">
+      <h2>8. Cómo calcular la VRAM necesaria</h2>
+      <span class="tag">Interactivo</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <div class="formula-box">
+          <div style="font-weight:800;color:#0f172a;margin-bottom:3px;">Fórmula práctica de estimación</div>
+          <div class="f-line">VRAM_pesos ≈ Parámetros (B) × (bits / 8)</div>
+          <div class="f-line">VRAM_total ≈ Pesos + KV Cache + 1,5 GB</div>
+          <div style="font-size:0.8rem;color:#475569;margin-top:4px;">
+            Orientación rápida: <code>Q4_K_M</code> ≈ 0,60 · <code>Q5_K_M</code> ≈ 0,72 · <code>Q8_0</code> ≈ 1,05 · <code>FP16</code> ≈ 2,0 GB por cada <code>1B</code>.
+          </div>
+        </div>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Modelo ejemplo</th>
+              <th>Pesos</th>
+              <th>Contexto</th>
+              <th>GPU habitual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>8B · <code>Q4_K_M</code></strong></td>
+              <td>~4,8 GB</td>
+              <td>8K – 32K</td>
+              <td><strong>8–12 GB</strong></td>
+            </tr>
+            <tr>
+              <td><strong>14B · <code>Q4_K_M</code></strong></td>
+              <td>~8,4 GB</td>
+              <td>32K</td>
+              <td><strong>16 GB</strong></td>
+            </tr>
+            <tr>
+              <td><strong>32B · <code>Q4_K_M</code></strong></td>
+              <td>~19,2 GB</td>
+              <td>32K</td>
+              <td><strong>24–32 GB</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:10px;">
+          Contrasta siempre tu cálculo con el tamaño exacto publicado en la pestaña <em>Tags</em> del motor que uses.
+        </div>
+      </div>
+
+      <div class="vram-widget" id="vram-widget">
+        <div class="vram-title">
+          <span>🧮 Estimador rápido de VRAM</span>
+          <span class="badge">En vivo</span>
+        </div>
+
+        <div class="vram-group">
+          <span class="vram-label">Parámetros del modelo</span>
+          <div class="seg-row" data-group="params">
+            <button type="button" class="seg-btn" data-val="8">8B</button>
+            <button type="button" class="seg-btn active" data-val="14">14B</button>
+            <button type="button" class="seg-btn" data-val="27">27B</button>
+            <button type="button" class="seg-btn" data-val="32">32B</button>
+            <button type="button" class="seg-btn" data-val="70">70B</button>
+          </div>
+        </div>
+
+        <div class="vram-group">
+          <span class="vram-label">Cuantización</span>
+          <div class="seg-row" data-group="quant">
+            <button type="button" class="seg-btn active" data-val="Q4_K_M">Q4_K_M</button>
+            <button type="button" class="seg-btn" data-val="Q5_K_M">Q5_K_M</button>
+            <button type="button" class="seg-btn" data-val="Q8_0">Q8_0</button>
+            <button type="button" class="seg-btn" data-val="FP16">FP16</button>
+          </div>
+        </div>
+
+        <div class="vram-group">
+          <span class="vram-label">Ventana de contexto (KV Cache)</span>
+          <div class="seg-row" data-group="ctx">
+            <button type="button" class="seg-btn" data-val="8K">8K</button>
+            <button type="button" class="seg-btn active" data-val="32K">32K</button>
+            <button type="button" class="seg-btn" data-val="128K">128K</button>
+          </div>
+        </div>
+
+        <div class="vram-bar-wrap">
+          <div class="vram-bar">
+            <div class="vb-weights" id="vb-weights" style="width:68%;"></div>
+            <div class="vb-kv" id="vb-kv" style="width:20%;"></div>
+            <div class="vb-margin" id="vb-margin" style="width:12%;"></div>
+          </div>
+          <div class="vram-legend">
+            <span><i class="dot" style="background:#157878;"></i>Pesos: <strong id="v-weights">8,4 GB</strong></span>
+            <span><i class="dot" style="background:#ea580c;"></i>KV Cache: <strong id="v-kv">2,5 GB</strong></span>
+            <span><i class="dot" style="background:#64748b;"></i>Margen: <strong id="v-margin">1,5 GB</strong></span>
+          </div>
+        </div>
+
+        <div class="vram-result">
+          <div>
+            <div class="vram-total-val" id="v-total">12,4 GB</div>
+            <div class="vram-total-sub" id="v-summary">14B · Q4_K_M · 32K (estimación orientativa)</div>
+          </div>
+          <div class="vram-gpu-pill" id="v-gpu">Recomendado<br>GPU de 16 GB VRAM</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cálculo de memoria</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 10: RAG -->
+  <section class="slide" data-title="RAG: consultar tus propios documentos">
+    <div class="slide-head">
+      <h2>9. RAG: consultar tus propios documentos</h2>
+      <span class="tag">Datos propios</span>
+    </div>
+    <div class="col-stack">
+      <div class="svg-box" style="padding:12px 16px;">
+        <svg viewBox="0 0 980 205" style="max-height:255px;margin:0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de funcionamiento de RAG en cuatro pasos">
+          <!-- Step 1 -->
+          <rect x="14" y="24" width="206" height="150" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+          <circle cx="42" cy="52" r="14" fill="#0f2d38"/><text x="42" y="57" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+          <text x="128" y="57" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">Documentos</text>
+          <text x="117" y="96" font-size="30" text-anchor="middle">📄</text>
+          <text x="117" y="130" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">PDFs, CSV, manuales</text>
+          <text x="117" y="149" font-size="11.5" fill="#64748b" text-anchor="middle">o apuntes internos</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="224" y1="99" x2="254" y2="99" stroke="#157878" stroke-width="3"/>
+          <polygon points="249,91 264,99 249,107" fill="#157878"/>
+
+          <!-- Step 2 -->
+          <rect x="268" y="24" width="210" height="150" rx="14" fill="#e6f4f3" stroke="#157878" stroke-width="1.8"/>
+          <circle cx="296" cy="52" r="14" fill="#157878"/><text x="296" y="57" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+          <text x="386" y="57" font-size="14" font-weight="800" fill="#0e5a5a" text-anchor="middle">Indexación</text>
+          <text x="373" y="96" font-size="30" text-anchor="middle">🗄️</text>
+          <text x="373" y="130" font-size="12.5" font-weight="600" fill="#0e5a5a" text-anchor="middle">Troceado + Embeddings</text>
+          <text x="373" y="149" font-size="11.5" fill="#334155" text-anchor="middle">Base de datos vectorial</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="482" y1="99" x2="512" y2="99" stroke="#157878" stroke-width="3"/>
+          <polygon points="507,91 522,99 507,107" fill="#157878"/>
+
+          <!-- Step 3 -->
+          <rect x="526" y="24" width="206" height="150" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+          <circle cx="554" cy="52" r="14" fill="#ea580c"/><text x="554" y="57" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+          <text x="642" y="57" font-size="14" font-weight="800" fill="#9a3412" text-anchor="middle">Búsqueda</text>
+          <text x="629" y="96" font-size="30" text-anchor="middle">🔎</text>
+          <text x="629" y="130" font-size="12.5" font-weight="600" fill="#9a3412" text-anchor="middle">Tu pregunta recupera</text>
+          <text x="629" y="149" font-size="11.5" fill="#475569" text-anchor="middle">solo los trozos útiles</text>
+
+          <!-- Arrow 3->4 -->
+          <line x1="736" y1="99" x2="766" y2="99" stroke="#157878" stroke-width="3"/>
+          <polygon points="761,91 776,99 761,107" fill="#157878"/>
+
+          <!-- Step 4 -->
+          <rect x="780" y="24" width="186" height="150" rx="14" fill="#0f2d38" stroke="#0f2d38" stroke-width="1.8"/>
+          <circle cx="808" cy="52" r="14" fill="#2dd4bf"/><text x="808" y="57" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>
+          <text x="886" y="57" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Respuesta</text>
+          <text x="873" y="96" font-size="30" text-anchor="middle">✨</text>
+          <text x="873" y="130" font-size="12.5" font-weight="600" fill="#d1fae5" text-anchor="middle">Fragmentos + Pregunta</text>
+          <text x="873" y="149" font-size="11.5" fill="#cbd5e1" text-anchor="middle">→ LLM local preciso</text>
+
+          <text x="490" y="195" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">El modelo no memoriza tus archivos: consulta solo los fragmentos relevantes en cada pregunta.</text>
+        </svg>
+      </div>
+      <div class="grid-2" style="flex:0;margin-top:4px;">
+        <div>
+          <ul class="points">
+            <li><strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>) funciona como una <strong>biblioteca con índice</strong>: evita volcar cientos de páginas en la ventana de contexto.</li>
+            <li>Reduce errores (alucinaciones) porque las respuestas se basan directamente en tus propios documentos actualizados.</li>
+          </ul>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>Impacto en el hardware:</strong> además de la GPU para el modelo, indexar y consultar muchos documentos con RAG exige <strong>RAM del sistema suficiente</strong> (índices y archivos en memoria) y un <strong>SSD NVMe rápido</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Datos propios</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 11: ELEGIR Y BUSCAR MODELOS -->
+  <section class="slide" data-title="Cómo elegir y dónde buscar modelos abiertos">
+    <div class="slide-head">
+      <h2>10. Cómo elegir y dónde buscar modelos abiertos</h2>
+      <span class="tag">Selección</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <p class="lead-mini">Antes de descargar el modelo más grande que exista, evalúa estos cuatro criterios:</p>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Qué debes revisar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Uso / Perfil</strong></td>
+              <td>Ofimática rápida (<code>7B–14B</code>) frente a código o razonamiento complejo (<code>24B–32B+</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Idioma</strong></td>
+              <td>Calidad real en <strong>español</strong> (algunos modelos rinden bien en inglés pero flaquean fuera de él).</td>
+            </tr>
+            <tr>
+              <td><strong>Licencia</strong></td>
+              <td><em>Open weights</em> con permiso de uso comercial interno (<code>Apache 2.0</code>, <code>MIT</code>, <code>Qwen</code>, <code>Gemma</code>, <code>Llama</code>…).</td>
+            </tr>
+            <tr>
+              <td><strong>Formato y contexto</strong></td>
+              <td>Disponibilidad en <code>GGUF</code> (<code>Q4_K_M</code> / <code>Q5_K_M</code>) y ventana acorde a tus documentos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card featured" style="justify-content:center;height:auto;padding:24px 24px;">
+        <h3>🔍 Dónde investigar y contrastar</h3>
+        <ul>
+          <li><strong>Ollama Library (pestaña <em>Tags</em>):</strong> muestra el peso exacto en GB, nivel de cuantización y ventana de contexto de cada versión.</li>
+          <li><strong>Hugging Face (<em>Models</em>):</strong> filtra por <code>Text Generation</code> + <code>GGUF</code> y lee la <em>Model Card</em> (licencia, idioma y variantes).</li>
+          <li><strong>Leaderboards objetivos:</strong> <em>Artificial Analysis</em> y <em>Open LLM Leaderboard</em> comparan calidad y velocidad entre candidatos parecidos.</li>
+          <li><strong>Calculadoras de VRAM:</strong> validan tu cálculo manual antes de decidir qué tarjeta gráfica necesitas.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Selección</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 12: ANALIZAR FICHA REAL -->
+  <section class="slide" data-title="Cómo analizar la ficha de un modelo real">
+    <div class="slide-head">
+      <h2>11. Cómo analizar la ficha de un modelo real</h2>
+      <span class="tag">Análisis</span>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="media-box">
+        <div class="svg-box" style="padding:12px 14px;">
+          <svg viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomía interactiva de una ficha real de Ollama Library y Hugging Face">
+            <!-- Outer mock card -->
+            <rect x="8" y="8" width="544" height="342" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="8" y="8" width="544" height="36" rx="14" fill="#0f2d38"/>
+            <rect x="8" y="28" width="544" height="16" fill="#0f2d38"/>
+            <circle cx="28" cy="26" r="5" fill="#f87171"/>
+            <circle cx="44" cy="26" r="5" fill="#fbbf24"/>
+            <circle cx="60" cy="26" r="5" fill="#34d399"/>
+            <text x="280" y="30" font-size="11.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ficha real · Ollama Library (Tags) &amp; Hugging Face</text>
+
+            <!-- Section header: Ollama tag -->
+            <text x="24" y="66" font-size="10.5" font-weight="800" fill="#64748b">OLLAMA TAG</text>
+            <rect x="24" y="73" width="512" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+            <text x="40" y="108" font-size="16" font-weight="800" fill="#0f172a" font-family="ui-monospace, Consolas, monospace">qwen3:</text>
+
+            <!-- Part 1: Params & architecture -->
+            <g class="svg-part" data-part="1">
+              <rect class="part-box" x="108" y="84" width="112" height="36" rx="7" fill="#e6f4f3" stroke="#157878" stroke-width="1.6"/>
+              <text x="164" y="107" font-size="15" font-weight="800" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">30b-a3b</text>
+              <circle class="part-pin" cx="164" cy="77" r="10" fill="#157878" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="164" y="81" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+            </g>
+
+            <!-- Part 2: Instruct / it -->
+            <g class="svg-part" data-part="2">
+              <rect class="part-box" x="232" y="84" width="110" height="36" rx="7" fill="#e6f4f3" stroke="#157878" stroke-width="1.6"/>
+              <text x="287" y="107" font-size="13.5" font-weight="800" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">-it / instruct</text>
+              <circle class="part-pin" cx="287" cy="77" r="10" fill="#157878" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="287" y="81" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+            </g>
+
+            <!-- Part 3: Quantization -->
+            <g class="svg-part" data-part="3">
+              <rect class="part-box" x="354" y="84" width="166" height="36" rx="7" fill="#e6f4f3" stroke="#157878" stroke-width="1.6"/>
+              <text x="437" y="107" font-size="14.5" font-weight="800" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">-q4_K_M</text>
+              <circle class="part-pin" cx="437" cy="77" r="10" fill="#157878" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="437" y="81" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+            </g>
+
+            <!-- Quick comparison line -->
+            <text x="24" y="149" font-size="10.2" fill="#475569">También verás variantes densas:</text>
+            <text x="198" y="149" font-size="10.2" font-weight="700" fill="#0e5a5a" font-family="ui-monospace, Consolas, monospace">gemma3:12b-it-q4_K_M</text>
+            <text x="348" y="149" font-size="10.2" fill="#475569">y</text>
+            <text x="362" y="149" font-size="10.2" font-weight="700" fill="#0e5a5a" font-family="ui-monospace, Consolas, monospace">qwen2.5-coder:32b</text>
+
+            <!-- Part 4: Size & context table row -->
+            <text x="24" y="176" font-size="10.5" font-weight="800" fill="#64748b">PESTAÑA TAGS (PESO REAL Y VENTANA)</text>
+            <g class="svg-part" data-part="4">
+              <rect class="part-box" x="24" y="185" width="512" height="60" rx="10" fill="#f8fafc" stroke="#157878" stroke-width="1.6"/>
+              <text x="42" y="207" font-size="10" font-weight="700" fill="#64748b">TAMAÑO DESCARGA</text>
+              <text x="42" y="229" font-size="16" font-weight="800" fill="#0f172a">~19 GB</text>
+              <line x1="184" y1="196" x2="184" y2="234" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="202" y="207" font-size="10" font-weight="700" fill="#64748b">CONTEXTO MÁX.</text>
+              <text x="202" y="229" font-size="16" font-weight="800" fill="#0f172a">32K – 128K+</text>
+              <line x1="358" y1="196" x2="358" y2="234" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="376" y="207" font-size="10" font-weight="700" fill="#64748b">VRAM SUGERIDA</text>
+              <text x="376" y="229" font-size="16" font-weight="800" fill="#0e5a5a">24 – 32 GB</text>
+              <circle class="part-pin" cx="524" cy="186" r="10" fill="#157878" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="524" y="190" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+            </g>
+
+            <!-- Part 5: Hugging Face Model Card -->
+            <text x="24" y="272" font-size="10.5" font-weight="800" fill="#64748b">HUGGING FACE · MODEL CARD</text>
+            <g class="svg-part" data-part="5">
+              <rect class="part-box" x="24" y="281" width="512" height="54" rx="10" fill="#f8fafc" stroke="#157878" stroke-width="1.6"/>
+              <rect x="38" y="294" width="118" height="28" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+              <text x="97" y="312" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">License: Apache 2.0</text>
+              <rect x="166" y="294" width="136" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+              <text x="234" y="312" font-size="11.5" font-weight="700" fill="#075985" text-anchor="middle">Multilingüe (ES ✓)</text>
+              <rect x="312" y="294" width="196" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+              <text x="410" y="312" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Task: Text Generation · GGUF</text>
+              <circle class="part-pin" cx="524" cy="282" r="10" fill="#157878" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="524" y="286" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+            </g>
+          </svg>
+        </div>
+        <div class="pill-row" style="margin-top:2px;">
+          <a class="pill pill-link" href="https://ollama.com/library/qwen3:30b" target="_blank" rel="noopener">🔗 Ver en Ollama (qwen3:30b) ↗</a>
+          <a class="pill pill-link" href="https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF" target="_blank" rel="noopener">🤗 Ver en Hugging Face (GGUF) ↗</a>
+        </div>
+        <span class="caption">Pasa el cursor o haz clic en cada número para resaltar su significado.</span>
+      </div>
+
+      <div>
+        <ol class="parts-list">
+          <li data-part="1"><span class="num">1</span><div><strong>Parámetros y arquitectura:</strong> distingue densos (<code>12B</code>) de MoE (<code>30B-A3B</code>: 30B totales, 3B activos).</div></li>
+          <li data-part="2"><span class="num">2</span><div><strong>Variante <code>instruct</code> / <code>it</code>:</strong> elige versiones entrenadas para chat y órdenes; evita los modelos <code>Base</code>.</div></li>
+          <li data-part="3"><span class="num">3</span><div><strong>Cuantización (y <code>GGUF</code>):</strong> busca <code>Q4_K_M</code> (equilibrio) o <code>Q5_K_M</code> (más fidelidad); Ollama usa <code>GGUF</code> internamente y en Hugging Face se descarga como archivo <code>.gguf</code>.</div></li>
+          <li data-part="4"><span class="num">4</span><div><strong>Peso real y contexto:</strong> parte de los GB reales en <em>Tags</em> y suma siempre margen para <em>KV Cache</em> + motor.</div></li>
+          <li data-part="5"><span class="num">5</span><div><strong>Licencia y español (<em>Model Card</em>):</strong> confirma uso comercial (<code>Apache 2.0</code>, <code>MIT</code>, <em>Gemma</em>…) y buen soporte en español.</div></li>
+        </ol>
+        <div class="callout warn" style="margin-top:10px;">
+          <strong>Ojo con el contexto anunciado:</strong> que un modelo admita <code>128K</code> no significa que quepa en cualquier GPU. Configura solo la ventana que necesites.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Análisis práctico</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 13: TRES MODELOS REALES -->
+  <section class="slide" data-title="Tres modelos reales analizados">
+    <div class="slide-head">
+      <h2>12. Tres modelos reales analizados</h2>
+      <span class="tag">Ejemplos reales</span>
+    </div>
+    <div class="col-stack" style="gap:14px;justify-content:center;">
+      <div class="grid-3" style="flex:0 0 auto;align-content:start;">
+        <div class="card" style="height:auto;padding:15px 18px;gap:8px;">
+          <h3>🟢 Gemma 3 12B</h3>
+          <code class="model-tag">gemma3:12b · Google</code>
+          <ul style="gap:6px;font-size:0.89rem;">
+            <li><strong>Arquitectura:</strong> denso (<code>12B</code>), <strong>multimodal</strong> (texto + imagen).</li>
+            <li><strong>Peso y contexto:</strong> ~8,2 GB (<code>Q4_K_M</code>) · hasta <code>128K</code>.</li>
+            <li><strong>GPU sugerida:</strong> <strong>12–16 GB VRAM</strong>.</li>
+            <li><strong>Licencia:</strong> <em>Gemma Terms</em> (uso comercial con condiciones).</li>
+            <li><strong>Ideal para:</strong> ofimática, redacción fluida en español, resúmenes y análisis de imágenes con hardware moderado.</li>
+          </ul>
+        </div>
+        <div class="card featured" style="height:auto;padding:15px 18px;gap:8px;">
+          <h3>🔵 Qwen 2.5 Coder 32B</h3>
+          <code class="model-tag">qwen2.5-coder:32b · Qwen</code>
+          <ul style="gap:6px;font-size:0.89rem;">
+            <li><strong>Arquitectura:</strong> denso (<code>32B</code>), <strong>especialista en código</strong>.</li>
+            <li><strong>Peso y contexto:</strong> ~20 GB (<code>Q4_K_M</code>) · hasta <code>128K</code>.</li>
+            <li><strong>GPU sugerida:</strong> <strong>24–32 GB VRAM</strong>.</li>
+            <li><strong>Licencia:</strong> <strong>Apache 2.0</strong> (muy permisiva y comercial).</li>
+            <li><strong>Ideal para:</strong> generar, depurar y documentar código complejo; en 24 GB conviene moderar el contexto para evitar <em>offloading</em>.</li>
+          </ul>
+        </div>
+        <div class="card" style="height:auto;padding:15px 18px;gap:8px;">
+          <h3>🟣 Qwen3 30B-A3B</h3>
+          <code class="model-tag">qwen3:30b · Qwen (MoE)</code>
+          <ul style="gap:6px;font-size:0.89rem;">
+            <li><strong>Arquitectura:</strong> <strong>MoE</strong> (<code>30B</code> totales / <code>3B</code> activos).</li>
+            <li><strong>Peso y contexto:</strong> ~19 GB (<code>Q4_K_M</code>) · <code>32K</code> (ampliable <code>128K+</code>).</li>
+            <li><strong>GPU sugerida:</strong> <strong>24–32 GB VRAM</strong>.</li>
+            <li><strong>Licencia:</strong> <strong>Apache 2.0</strong> (libre y comercial).</li>
+            <li><strong>Ideal para:</strong> razonamiento avanzado a <strong>velocidad de modelo pequeño</strong>, recordando que la VRAM depende de los <code>30B</code> totales.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout ok" style="margin-top:0;flex-shrink:0;">
+        <strong>Método replicable:</strong> usa los mismos pasos con cualquier modelo nuevo en Ollama Library o Hugging Face: define la tarea, lee <strong>arquitectura + peso <code>Q4_K_M</code> + licencia</strong> y comprueba que cabe entero en tu VRAM con margen para contexto.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Modelos reales</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 14: IA CENTRALIZADA EN RED -->
+  <section class="slide" data-title="IA local centralizada en red">
+    <div class="slide-head">
+      <h2>13. IA local centralizada en red</h2>
+      <span class="tag">Infraestructura</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Un servidor, varios usuarios:</strong> en vez de comprar una GPU cara para cada ordenador, se instala en <strong>un único servidor local</strong> con Docker (<code>Ollama</code> + <code>Open WebUI</code>).</li>
+          <li><strong>Puestos ligeros:</strong> el resto de equipos se conecta desde el navegador por <strong>Ethernet (1 / 2,5 Gbps)</strong> sin necesitar gráfica dedicada.</li>
+          <li><strong>Servicios compartidos:</strong> el mismo servidor suele alojar otros contenedores (nube privada, correo interno o automatizaciones).</li>
+          <li><strong>Eficiencia energética:</strong> descargar el modelo de la VRAM tras un tiempo sin uso (p. ej. <code>keep_alive</code> en Ollama) baja el consumo en reposo fuera de horario.</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Ventaja clave:</strong> centralizar la IA reduce costes de compra, consumo eléctrico y mantenimiento, manteniendo el control total de los datos.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/servidor-oficina.jpg" alt="Torre servidor compacta junto a un switch Ethernet en una oficina tecnológica moderna">
+        <div class="pill-row" style="gap:6px;">
+          <span class="pill" style="padding:4px 9px;font-size:0.78rem;">💻 Navegador</span>
+          <span class="pill" style="padding:4px 9px;font-size:0.78rem;">🔌 LAN 1/2,5 Gbps</span>
+          <span class="pill" style="padding:4px 9px;font-size:0.78rem;">🖥️ 1 GPU compartida</span>
+          <span class="pill" style="padding:4px 9px;font-size:0.78rem;">🐳 Docker</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Infraestructura</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 15: ESCALAS DE HARDWARE -->
+  <section class="slide" data-title="Escalas de hardware para IA local">
+    <div class="slide-head">
+      <h2>14. Escalas de hardware para IA local</h2>
+      <span class="tag">Hardware</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🟢 Nivel 1: Ofimática</h3>
+        <ul>
+          <li><strong>GPU:</strong> 12–16 GB de VRAM.</li>
+          <li><strong>Modelos:</strong> <code>7B–14B</code> (<code>Q4_K_M</code> o <code>Q5_K_M</code>).</li>
+          <li><strong>Equipo base:</strong> 32 GB RAM, CPU de 6–10 núcleos y SSD NVMe.</li>
+          <li><strong>Uso ideal:</strong> redacción de correos, resúmenes, atención y respuestas muy rápidas.</li>
+        </ul>
+      </div>
+      <div class="card featured">
+        <h3>🔵 Nivel 2: Técnico y RAG</h3>
+        <ul>
+          <li><strong>GPU:</strong> 24–32 GB de VRAM.</li>
+          <li><strong>Modelos:</strong> <code>24B–32B</code> densos o MoE equivalente.</li>
+          <li><strong>Equipo base:</strong> 64 GB RAM, CPU de 8–12 núcleos, NVMe rápido y datos en RAID 1.</li>
+          <li><strong>Uso ideal:</strong> programación, cruce de PDFs/CSV extensos y contexto amplio (<code>32K–128K</code>).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🟣 Nivel 3: Gran escala</h3>
+        <ul>
+          <li><strong>Arquitectura:</strong> <strong>Multi-GPU</strong> o <strong>memoria unificada</strong> (Apple Silicon, AMD Ryzen AI Max).</li>
+          <li><strong>Modelos:</strong> <code>70B+</code> o grandes MoE (<code>100B+</code>).</li>
+          <li><strong>Clave técnica:</strong> cuando el modelo supera una sola tarjeta doméstica, la GPU comparte 64–512 GB de RAM unificada.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Hardware</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 16: RESUMEN -->
+  <section class="slide" data-title="Resumen, buenas prácticas y errores a evitar">
+    <div class="slide-head">
+      <h2>15. Resumen, buenas prácticas y errores a evitar</h2>
+      <span class="tag">Síntesis</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <ul class="points">
+          <li><strong>Privacidad y control:</strong> la IA local mantiene datos, documentos y código dentro de tu propia red.</li>
+          <li><strong>Tres capas claras:</strong> archivo de modelo (<code>GGUF</code>) + motor de inferencia + interfaz web en Docker.</li>
+          <li><strong>Cálculo de VRAM:</strong> suma siempre <em>pesos + KV Cache + margen</em> antes de elegir la gráfica.</li>
+          <li><strong>RAG para documentos largos:</strong> evita saturar el contexto y aprovecha RAM y SSD NVMe rápidos.</li>
+          <li><strong>Servidor centralizado:</strong> una GPU bien elegida da servicio eficiente y privado a todo el equipo.</li>
+        </ul>
+      </div>
+      <div class="card featured" style="justify-content:center;height:auto;padding:24px 24px;">
+        <h3>✅ Buenas prácticas y errores típicos</h3>
+        <ul>
+          <li><strong>Prioriza la VRAM</strong> sobre la frecuencia o gama máxima de la CPU.</li>
+          <li><strong>Usa <code>Q4_K_M</code> o <code>Q5_K_M</code></strong> y comprueba licencia y rendimiento en español en la <em>Model Card</em>.</li>
+          <li><strong>Evita el <em>offloading</em>:</strong> no confundas RAM del sistema con VRAM dedicada.</li>
+          <li><strong>No olvides la <em>KV Cache</em></strong> ni los parámetros <strong>totales</strong> de un modelo MoE.</li>
+        </ul>
+        <div class="callout ok" style="margin-top:8px;">
+          <strong>Regla de oro:</strong> primero define el uso y el modelo; calcula su VRAM real; solo entonces diseña el servidor.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Resumen</span></div>
+  </section>
+
+</main>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Bottom Control Bar -->
+<footer class="controls">
+  <div class="progress" id="progress"></div>
+  <div class="ctrl-group">
+    <a class="ctrl-btn" href="../">🏠 Volver</a>
+    <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
+    <span class="counter" id="counter">1 / 16</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="kbd-hint">← → Espacio · G índice · F pantalla completa</span>
+    <button class="ctrl-btn" id="btn-print" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+    <button class="ctrl-btn" id="btn-full" title="Pantalla completa (tecla F)">⛶</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('overview-grid');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    history.replaceState(null, '', '#slide-' + (idx + 1));
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-item' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Diapositiva ' + (i + 1) + '</div><div class="ov-title">' + (s.dataset.title || '') + '</div>';
+      card.addEventListener('click', () => { toggleOverview(false); show(i); });
+      ovGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = force !== undefined ? force : !overview.classList.contains('open');
+    overview.classList.toggle('open', open);
+    overview.setAttribute('aria-hidden', String(!open));
+  }
+
+  prevBtn.addEventListener('click', () => show(idx - 1));
+  nextBtn.addEventListener('click', () => show(idx + 1));
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'Escape') { toggleOverview(false); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  // Interactive VRAM Estimator (Slide 8)
+  const quantFactors = {
+    Q4_K_M: 0.60,
+    Q5_K_M: 0.72,
+    Q8_0:   1.05,
+    FP16:   2.00
+  };
+  const kvTable = {
+    8:  { '8K': 0.6, '32K': 2.0, '128K': 6.0 },
+    14: { '8K': 0.8, '32K': 2.5, '128K': 8.0 },
+    27: { '8K': 1.2, '32K': 4.0, '128K': 12.0 },
+    32: { '8K': 1.4, '32K': 4.5, '128K': 14.0 },
+    70: { '8K': 2.2, '32K': 7.5, '128K': 22.0 }
+  };
+  const marginGB = 1.5;
+  const state = { params: 14, quant: 'Q4_K_M', ctx: '32K' };
+
+  const elW = document.getElementById('v-weights');
+  const elK = document.getElementById('v-kv');
+  const elM = document.getElementById('v-margin');
+  const elT = document.getElementById('v-total');
+  const elS = document.getElementById('v-summary');
+  const elG = document.getElementById('v-gpu');
+  const barW = document.getElementById('vb-weights');
+  const barK = document.getElementById('vb-kv');
+  const barM = document.getElementById('vb-margin');
+
+  function fmt(n) {
+    return n.toFixed(1).replace('.', ',') + ' GB';
+  }
+
+  function pickGpu(total) {
+    if (total <= 8)  return { text: 'GPU de 8 GB VRAM', multi: false };
+    if (total <= 12) return { text: 'GPU de 12 GB VRAM', multi: false };
+    if (total <= 16) return { text: 'GPU de 16 GB VRAM', multi: false };
+    if (total <= 24) return { text: 'GPU de 24 GB VRAM', multi: false };
+    if (total <= 32) return { text: 'GPU de 32 GB VRAM', multi: false };
+    return { text: 'Multi-GPU / Memoria unificada', multi: true };
+  }
+
+  function updateVram() {
+    if (!elT) return;
+    const weights = state.params * quantFactors[state.quant];
+    const kv = kvTable[state.params][state.ctx];
+    const total = weights + kv + marginGB;
+    const rec = pickGpu(total);
+
+    elW.textContent = fmt(weights);
+    elK.textContent = fmt(kv);
+    elM.textContent = fmt(marginGB);
+    elT.textContent = fmt(total);
+    elS.textContent = state.params + 'B · ' + state.quant + ' · ' + state.ctx + ' (estimación orientativa)';
+    elG.innerHTML = 'Recomendado<br>' + rec.text;
+    elG.classList.toggle('multi', rec.multi);
+
+    barW.style.width = ((weights / total) * 100).toFixed(1) + '%';
+    barK.style.width = ((kv / total) * 100).toFixed(1) + '%';
+    barM.style.width = ((marginGB / total) * 100).toFixed(1) + '%';
+  }
+
+  document.querySelectorAll('#vram-widget .seg-row').forEach(row => {
+    const group = row.dataset.group;
+    row.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[group] = group === 'params' ? parseInt(btn.dataset.val, 10) : btn.dataset.val;
+        btn.blur();
+        updateVram();
+      });
+    });
+  });
+
+  updateVram();
+
+  // Bidirectional highlight for annotated model card (Slide 11)
+  const partItems = [...document.querySelectorAll('[data-part]')];
+  let lockedPart = null;
+  function setHighlight(part) {
+    partItems.forEach(el => el.classList.toggle('hi', part !== null && el.dataset.part === part));
+  }
+  partItems.forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!lockedPart) setHighlight(el.dataset.part); });
+    el.addEventListener('mouseleave', () => { if (!lockedPart) setHighlight(null); });
+    el.addEventListener('click', () => {
+      lockedPart = lockedPart === el.dataset.part ? null : el.dataset.part;
+      setHighlight(lockedPart);
+    });
+  });
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  show(m ? parseInt(m[1], 10) - 1 : 0);
+})();
+</script>
+</body>
+</html>

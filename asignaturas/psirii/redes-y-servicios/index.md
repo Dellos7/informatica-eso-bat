@@ -10,6 +10,7 @@ description: Diseño hardware eficiente, binario e IPv4, subnetting, simulación
 
 - [📊 Presentación visual: Arquitectura y diseño de hardware](./presentacion-hardware/)
 - [📊 Presentación visual: Fundamentos de redes, binario, IPv4 y subnetting](./presentacion-redes/)
+- [📊 Presentación visual: Inteligencia Artificial local](./presentacion-ia-local/)
 
 <!--
 - [1. Arquitectura y diseño de sistemas informáticos](./apuntes-hardware)
@@ -18,7 +19,7 @@ description: Diseño hardware eficiente, binario e IPv4, subnetting, simulación
 
 ## Actividades
 
-- [Actividad 1. Auditoría y diseño hardware de la oficina en simulador 3D](./actividad1)
+- [Actividad 1. Diseño hardware de la oficina y servidores de IA local en simulador 3D](./actividad1)
 - [Actividad 2. Binario, direccionamiento IPv4 y subnetting](./actividad2)
 - [Actividad 3. Simulación y administración de la red en Cisco Packet Tracer](./actividad3)
 - [Actividad 4. Almacenamiento compartido en red con Nextcloud y MariaDB](./actividad4)
