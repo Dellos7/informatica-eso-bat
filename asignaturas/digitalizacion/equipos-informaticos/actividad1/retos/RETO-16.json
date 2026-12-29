@@ -1,0 +1,43 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-16",
+    "title": "Equipo de biblioteca con grabadora Blu-ray",
+    "level": 2,
+    "brief": "Una filmoteca municipal necesita reproducir y archivar películas en Blu-ray en un monitor multi-entrada. Requiere grabadora Blu-ray, un disco de al menos 2 TB y sistema operativo Linux.\n\nExplica en «Mis decisiones» por qué elegiste esa caja y qué bahías revisaste.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1080
+      },
+      {
+        "type": "use",
+        "id": "odd-bluray"
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 2500
+      },
+      {
+        "type": "use",
+        "id": "monitor-multi"
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

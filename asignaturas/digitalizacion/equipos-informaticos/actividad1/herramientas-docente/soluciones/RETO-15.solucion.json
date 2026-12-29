@@ -1,0 +1,93 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.437Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-pp12m-550"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-home-oem"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Puesto administrativo eficiente en estudio de arquitectura.",
+      "reasoning": "Fuente be quiet! Pure Power 12 M 550 W (80 Plus Gold modular) en caja 4000D Airflow (trae 2 ventiladores), placa con 2,5 Gbps y Wi-Fi.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto de oficina con fuente modular Gold",
+      "brief": "Un estudio de arquitectura quiere un equipo de administración muy ordenado por dentro y eficiente: pide una fuente modular con certificación 80 PLUS Gold, red de 2,5 Gbps y Windows 11 Home.\n\nExplica en «Mis decisiones» qué ventaja aporta una fuente modular y 80 PLUS Gold.",
+      "code": "RETO-15",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1130
+        },
+        {
+          "type": "spec",
+          "cat": "psu",
+          "key": "efficiency",
+          "op": "is",
+          "value": "80 PLUS Gold"
+        },
+        {
+          "type": "spec",
+          "cat": "psu",
+          "key": "modular",
+          "op": "is",
+          "value": "Sí (total)"
+        },
+        {
+          "type": "spec",
+          "cat": "motherboard",
+          "key": "lan",
+          "op": "is",
+          "value": "2,5 Gbps"
+        },
+        {
+          "type": "use",
+          "id": "os-win11-home-oem"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

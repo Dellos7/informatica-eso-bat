@@ -1,0 +1,52 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-05",
+    "title": "Archivo parroquial con grabadora de DVD",
+    "level": 2,
+    "brief": "Un archivo histórico local digitaliza documentos y todavía necesita leer y grabar copias en DVD para entregar a investigadores. Quiere un disco duro adicional de al menos 2 TB y un monitor multi-entrada.\n\nJustifica en «Mis decisiones» qué característica de la caja permitió instalar la unidad óptica.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1010
+      },
+      {
+        "type": "count",
+        "cat": "optical",
+        "min": 1
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "hdd"
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 2500
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-12",
+    "title": "Equipo para editar vídeos en casa",
+    "level": 2,
+    "brief": "Un aficionado a grabar cortos quiere montar un ordenador con al menos 10 núcleos, 32 GB de RAM, una gráfica con 6 GB de VRAM o más y un SSD de 1 TB.\n\nCompara en «Mis decisiones» el consumo estimado del equipo frente a un PC de oficina sin gráfica.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1360
+      },
+      {
+        "type": "spec",
+        "cat": "cpu",
+        "key": "cores",
+        "op": "min",
+        "value": 10
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 32
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 6
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-03",
+    "title": "Ordenador para la asociación de senderismo",
+    "level": 1,
+    "brief": "Un club de senderismo quiere ordenar sus actas y mapas en un equipo económico con Linux y un monitor de 22\" con entrada DVI-D/VGA. El presupuesto incluye la pantalla.\n\nAnota en «Mis decisiones» por qué dos módulos de 8 GB funcionan mejor que uno de 16 GB.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 650
+      },
+      {
+        "type": "use",
+        "id": "monitor-dvi"
+      },
+      {
+        "type": "count",
+        "cat": "ram",
+        "min": 2
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

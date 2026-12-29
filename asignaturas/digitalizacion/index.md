@@ -20,4 +20,4 @@ description: Asignatura optativa de 4º ESO.
 
 - [Tema 1. Sistemas Operativos](./sistemas-operativos)
 - [Tema 2. Documentos digitales](./documentos-digitales)
-- [Tema 3. Equipos informáticos](./equipos-informaticos)
+- [Tema 3. Equipos informáticos y representación digital](./equipos-informaticos)

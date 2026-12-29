@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.447Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-purebase500"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-pro"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Equipo silencioso de despacho jurídico con Windows 11 Pro Retail.",
+      "reasoning": "be quiet! Pure Base 500 con 2 bahías de 3,5\" y 5 de 2,5\", i5-12400 con iGPU, NVMe 1 TB y Windows 11 Pro transferible.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Despacho de abogado con Windows 11 Pro Retail",
+      "brief": "Un abogado quiere renovar su equipo con Windows 11 Pro completo (transferible), caja silenciosa o amplia con al menos 2 bahías de 3,5\" para copias futuras y un SSD NVMe de 1 TB.\n\nExplica en «Mis decisiones» qué elementos de seguridad o gestión ofrece Windows Pro frente a Home.",
+      "code": "RETO-20",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1220
+        },
+        {
+          "type": "use",
+          "id": "os-win11-pro"
+        },
+        {
+          "type": "spec",
+          "cat": "case",
+          "key": "bays35",
+          "op": "min",
+          "value": 2
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

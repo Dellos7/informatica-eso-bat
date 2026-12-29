@@ -1,0 +1,96 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.458Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-a320m"
+      },
+      {
+        "compId": "cpu-5600g"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dvi"
+      },
+      {
+        "compId": "os-win11-pro-oem"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "DVI-D"
+    },
+    "notes": {
+      "purpose": "Contabilidad en cooperativa aprovechando monitor 22\" DVI-D.",
+      "reasoning": "Placa A320M-HDV con salida digital DVI-D, Ryzen 5 5600G con iGPU y compatible con Windows 11 Pro OEM, 16 GB DDR4 y NVMe 500 GB.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto de contabilidad con monitor 22\" DVI-D",
+      "brief": "Una cooperativa agrícola quiere renovar la torre de contabilidad pero mantener su monitor de oficina de 22\" (DVI-D / VGA). Usa placa base con socket AM4 o LGA1151, 16 GB de RAM y Windows 11 Pro OEM.\n\nOjo: comprueba en «Mis decisiones» que tu CPU sea admitida por Windows 11.",
+      "code": "RETO-25",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 860
+        },
+        {
+          "type": "use",
+          "id": "monitor-dvi"
+        },
+        {
+          "type": "use",
+          "id": "os-win11-pro-oem"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

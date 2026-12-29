@@ -1,0 +1,97 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.454Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "cool-h100i"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Equipo de club de robótica con refrigeración líquida AIO 240 mm.",
+      "reasoning": "Corsair 4000D Airflow admite radiadores de 240/280/360 mm y placa MicroATX/ATX; AIO H100i de 240 mm para el i5-14400.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Torre de refrigeración líquida para club de robótica",
+      "brief": "El club de robótica del centro quiere montar un equipo llamativo con refrigeración líquida (AIO) de 240 mm, procesador de al menos 10 núcleos y SSD NVMe de 1 TB en una caja ATX.\n\nJustifica en «Mis decisiones» si realmente hace falta refrigeración líquida o habría valido aire.",
+      "code": "RETO-23",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1060
+        },
+        {
+          "type": "spec",
+          "cat": "cooler",
+          "key": "radiator",
+          "op": "min",
+          "value": 240
+        },
+        {
+          "type": "spec",
+          "cat": "cpu",
+          "key": "cores",
+          "op": "min",
+          "value": 10
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

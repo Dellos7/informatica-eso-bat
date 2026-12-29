@@ -1,0 +1,91 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.443Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-home"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Teletrabajo con licencia transferible de Windows 11 Home.",
+      "reasoning": "Placa ATX B760-PLUS WIFI D4 en Corsair 4000D Airflow (2 ventiladores incluidos), 16 GB DDR4, NVMe 500 GB y Windows 11 Home Retail.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto de teletrabajo con Windows 11 Retail",
+      "brief": "Una consultora autónoma quiere una licencia de Windows 11 Home completa (Retail) para poder pasarla a su próximo ordenador dentro de unos años. También necesita Wi-Fi y caja ATX bien ventilada.\n\nExplica en «Mis decisiones» la diferencia entre licencia OEM y Retail a largo plazo.",
+      "code": "RETO-18",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1140
+        },
+        {
+          "type": "use",
+          "id": "os-win11-home"
+        },
+        {
+          "type": "spec",
+          "cat": "motherboard",
+          "key": "wifi",
+          "op": "is",
+          "value": true
+        },
+        {
+          "type": "spec",
+          "cat": "case",
+          "key": "formFactors",
+          "op": "is",
+          "value": "ATX"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

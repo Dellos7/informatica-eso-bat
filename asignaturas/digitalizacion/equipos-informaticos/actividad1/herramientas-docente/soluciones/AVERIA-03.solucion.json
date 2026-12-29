@@ -1,0 +1,116 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.475Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600x"
+      },
+      {
+        "compId": "cool-freezer36"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Reparación de apagado instantáneo por protección térmica.",
+      "reasoning": "El AMD Ryzen 5 7600X no incluye disipador en la caja y el equipo se montó sin refrigeración de CPU.",
+      "correction": "Se instala un Arctic Freezer 36 (26 €, 159 mm, 220 W) compatible con AM5."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: se apaga a los pocos segundos",
+      "brief": "El ordenador arranca, muestra el mensaje inicial de la placa y a los tres segundos se apaga solo. Cada vez que lo encienden pasa exactamente lo mismo.\n\nObserva el montaje en 3D, consulta las fichas y resuelve la causa cambiando una sola pieza.",
+      "code": "AVERIA-03",
+      "level": 2,
+      "start": {
+        "items": [
+          {
+            "compId": "case-q300l"
+          },
+          {
+            "compId": "mb-b650m-k"
+          },
+          {
+            "compId": "cpu-7600x"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ssd-sn580-500"
+          },
+          {
+            "compId": "psu-sp10-450"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-hdmi"
+          },
+          {
+            "compId": "os-ubuntu"
+          }
+        ],
+        "video": {
+          "source": "motherboard",
+          "port": "HDMI"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "changes",
+          "max": 1
+        },
+        {
+          "type": "use",
+          "id": "cpu-7600x"
+        },
+        {
+          "type": "spend",
+          "max": 60
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

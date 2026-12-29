@@ -1,0 +1,92 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.414Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-a320m"
+      },
+      {
+        "compId": "cpu-3200g"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-a400-480"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dvi"
+      },
+      {
+        "compId": "os-mint"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "DVI-D"
+    },
+    "notes": {
+      "purpose": "Equipo de gestión básica para el club de senderismo.",
+      "reasoning": "Placa A320M-HDV con salida digital DVI-D compatible con el monitor de 22\", 2x8 GB DDR4 en doble canal, SSD SATA 480 GB y Linux Mint sin coste de licencia.",
+      "correction": "Sin incidencias: todo compatible y verificado."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Ordenador para la asociación de senderismo",
+      "brief": "Un club de senderismo quiere ordenar sus actas y mapas en un equipo económico con Linux y un monitor de 22\" con entrada DVI-D/VGA. El presupuesto incluye la pantalla.\n\nAnota en «Mis decisiones» por qué dos módulos de 8 GB funcionan mejor que uno de 16 GB.",
+      "code": "RETO-03",
+      "level": 1,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 650
+        },
+        {
+          "type": "use",
+          "id": "monitor-dvi"
+        },
+        {
+          "type": "count",
+          "cat": "ram",
+          "min": 2
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

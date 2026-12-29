@@ -1,0 +1,46 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-18",
+    "title": "Puesto de teletrabajo con Windows 11 Retail",
+    "level": 2,
+    "brief": "Una consultora autónoma quiere una licencia de Windows 11 Home completa (Retail) para poder pasarla a su próximo ordenador dentro de unos años. También necesita Wi-Fi y caja ATX bien ventilada.\n\nExplica en «Mis decisiones» la diferencia entre licencia OEM y Retail a largo plazo.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1140
+      },
+      {
+        "type": "use",
+        "id": "os-win11-home"
+      },
+      {
+        "type": "spec",
+        "cat": "motherboard",
+        "key": "wifi",
+        "op": "is",
+        "value": true
+      },
+      {
+        "type": "spec",
+        "cat": "case",
+        "key": "formFactors",
+        "op": "is",
+        "value": "ATX"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

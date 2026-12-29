@@ -1,0 +1,61 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-01",
+    "title": "Avería: hay luz, pero la pantalla sigue negra",
+    "level": 1,
+    "brief": "Un cliente trae el PC que montó ayer. Al pulsar el botón giran los ventiladores y se enciende la luz, pero la pantalla dice «Sin señal». «He revisado el cable HDMI dos veces».\n\nEnciéndelo, deduce la causa y repáralo cambiando una sola pieza.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-basic"
+        },
+        {
+          "compId": "mb-h610m"
+        },
+        {
+          "compId": "cpu-13400f"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ssd-a400-480"
+        },
+        {
+          "compId": "psu-cx550"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-hdmi"
+        },
+        {
+          "compId": "os-mint"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "spend",
+        "max": 250
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

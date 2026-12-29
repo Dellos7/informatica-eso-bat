@@ -1,0 +1,65 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-02",
+    "title": "Avería: monitor de aula sin señal",
+    "level": 1,
+    "brief": "Un centro educativo conectó su monitor antiguo VGA a un equipo recién comprado, pero la pantalla se queda en negro. No quieren tirar el monitor ni comprar adaptadores.\n\nRevisa los conectores y soluciona el problema cambiando una sola pieza.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-q300l"
+        },
+        {
+          "compId": "mb-b650m-pro-rs"
+        },
+        {
+          "compId": "cpu-7600"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "ssd-sn580-500"
+        },
+        {
+          "compId": "psu-sp10-450"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-vga"
+        },
+        {
+          "compId": "os-ubuntu"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "VGA"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "use",
+        "id": "cpu-7600"
+      },
+      {
+        "type": "spend",
+        "max": 140
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

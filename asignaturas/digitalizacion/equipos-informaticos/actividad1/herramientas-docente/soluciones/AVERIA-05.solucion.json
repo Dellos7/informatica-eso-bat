@@ -1,0 +1,109 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.479Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-h110m"
+      },
+      {
+        "compId": "cpu-i3-6100"
+      },
+      {
+        "compId": "ram-value8-2666"
+      },
+      {
+        "compId": "ram-value8-2666"
+      },
+      {
+        "compId": "ssd-a400-480"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dvi"
+      },
+      {
+        "compId": "os-mint"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "VGA"
+    },
+    "notes": {
+      "purpose": "Reutilización sostenible de un equipo de 2016.",
+      "reasoning": "El Intel Core i3-6100 no está admitido por Windows 11, pero funciona sobradamente con Linux.",
+      "correction": "Se sustituye Windows 11 por Linux Mint (0 €), alargando la vida útil del hardware sin generar residuos."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: el sistema se niega a instalarse",
+      "brief": "Una asociación heredó un ordenador de 2016 que funciona perfectamente y compraron una licencia de Windows 11, pero el instalador se bloquea. No les queda presupuesto (0 €).\n\nDale una segunda vida útil y explica en «Mis decisiones» por qué es más sostenible que tirarlo.",
+      "code": "AVERIA-05",
+      "level": 2,
+      "start": {
+        "items": [
+          {
+            "compId": "case-basic"
+          },
+          {
+            "compId": "mb-h110m"
+          },
+          {
+            "compId": "cpu-i3-6100"
+          },
+          {
+            "compId": "ram-value8-2666"
+          },
+          {
+            "compId": "ram-value8-2666"
+          },
+          {
+            "compId": "ssd-a400-480"
+          },
+          {
+            "compId": "psu-sp10-450"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-dvi"
+          },
+          {
+            "compId": "os-win11-home-oem"
+          }
+        ],
+        "video": {
+          "source": "motherboard",
+          "port": "VGA"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "changes",
+          "max": 1
+        },
+        {
+          "type": "spend",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

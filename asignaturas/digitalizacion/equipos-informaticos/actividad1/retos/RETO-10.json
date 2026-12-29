@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-10",
+    "title": "Servidor doméstico de copias en casa",
+    "level": 2,
+    "brief": "Una familia quiere un pequeño PC para guardar sus fotos y documentos con Debian y discos en red por cable. Necesitan al menos 4 TB de disco duro (dos discos de 2 TB o uno de 4 TB) y red Ethernet de 2,5 Gbps.\n\nJustifica en «Mis decisiones» si elegiste dos discos iguales (RAID 1) o uno solo.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1400
+      },
+      {
+        "type": "spec",
+        "cat": "motherboard",
+        "key": "lan",
+        "op": "is",
+        "value": "2,5 Gbps"
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 4000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "hdd"
+      },
+      {
+        "type": "use",
+        "id": "os-debian"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

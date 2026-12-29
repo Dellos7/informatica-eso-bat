@@ -1,0 +1,44 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-14",
+    "title": "Ordenador para streamer principiante",
+    "level": 2,
+    "brief": "Un creador de contenido quiere capturar la señal de su consola en el PC para hacer directos en local. Necesita una capturadora 4K PCIe x4, al menos 16 GB de RAM y SSD NVMe de 1 TB.\n\nOjo al formato de ranura: explica en «Mis decisiones» en qué tipo de ranura PCIe entra la capturadora.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1390
+      },
+      {
+        "type": "use",
+        "id": "exp-capture"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Windows"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

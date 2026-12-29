@@ -1,0 +1,94 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.424Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-13400f"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "gpu-1650lp"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-home-oem"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Equipo de serigrafía partiendo del i5-13400F.",
+      "reasoning": "Al no tener iGPU, se añade GTX 1650 de perfil bajo (75 W, sin conector PCIe adicional) y se conecta el monitor HDMI directamente a la gráfica.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "PC de diseño básico con procesador sin gráfica",
+      "brief": "Un taller de serigrafía ya compró el procesador Intel Core i5-13400F y quiere montar el resto del ordenador para diseño vectorial sencillo en pantalla Full HD HDMI con Windows 11 Home.\n\nExplica en «Mis decisiones» qué ocurre si conectas el cable a la placa con ese procesador.",
+      "code": "RETO-08",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1170
+        },
+        {
+          "type": "use",
+          "id": "cpu-13400f"
+        },
+        {
+          "type": "use",
+          "id": "monitor-hdmi"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Windows"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.427Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "exp-sound"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-fedora"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Equipo de audio para local de ensayo con salida 5.1.",
+      "reasoning": "Placa MSI PRO B760M-P DDR4 con 2 ranuras PCIe x1 libres para la Sound Blaster Audigy FX, i5-12400 con iGPU, NVMe de 1 TB y Fedora.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Estudio de música con tarjeta de sonido 5.1",
+      "brief": "Un pequeño local de ensayo quiere grabar maquetas y escuchar mezclas con altavoces 5.1. Piden una tarjeta de sonido PCIe dedicada, al menos 1 TB de almacenamiento NVMe y una caja silenciosa o bien ventilada.\n\nExplica en «Mis decisiones» en qué ranura PCIe se conecta la tarjeta de sonido.",
+      "code": "RETO-09",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 960
+        },
+        {
+          "type": "use",
+          "id": "exp-sound"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

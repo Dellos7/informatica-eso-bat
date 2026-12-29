@@ -1,0 +1,58 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-29",
+    "title": "Estación local para proyectos de IA en el aula",
+    "level": 3,
+    "brief": "El departamento de Tecnología quiere probar modelos de IA en local sin subir datos a internet. Pide GPU con al menos 12 GB de VRAM, 32 GB de RAM, SSD NVMe de 2 TB, fuente 80 PLUS Gold y Ubuntu.\n\nExplica en «Mis decisiones» por qué importa tanto la VRAM para ejecutar IA local.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1910
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 12
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 32
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 2000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "spec",
+        "cat": "psu",
+        "key": "efficiency",
+        "op": "is",
+        "value": "80 PLUS Gold"
+      },
+      {
+        "type": "use",
+        "id": "os-ubuntu"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

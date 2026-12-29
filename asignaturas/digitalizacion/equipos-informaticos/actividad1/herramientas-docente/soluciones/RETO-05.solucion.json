@@ -1,0 +1,106 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.418Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "hdd-barracuda-2t"
+      },
+      {
+        "compId": "odd-dvd"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-multi"
+      },
+      {
+        "compId": "os-debian"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Digitalización y copia de archivo histórico con soporte DVD.",
+      "reasoning": "Torre básica con bahía 5,25\" para grabadora LG DVD y 2 bahías 3,5\" para el HDD de 2 TB, SSD NVMe 500 GB para Debian 13 y monitor con HDMI/DP/VGA.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Archivo parroquial con grabadora de DVD",
+      "brief": "Un archivo histórico local digitaliza documentos y todavía necesita leer y grabar copias en DVD para entregar a investigadores. Quiere un disco duro adicional de al menos 2 TB y un monitor multi-entrada.\n\nJustifica en «Mis decisiones» qué característica de la caja permitió instalar la unidad óptica.",
+      "code": "RETO-05",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1010
+        },
+        {
+          "type": "count",
+          "cat": "optical",
+          "min": 1
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "hdd"
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 2500
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-08",
+    "title": "Avería: arranca pero no carga nada y la fuente da desconfianza",
+    "level": 2,
+    "brief": "Han entregado un equipo de segunda mano sin terminar de preparar: enciende y da imagen, pero se queda en un mensaje de error de arranque. Además, la fuente no tiene ninguna certificación de eficiencia.\n\nDeja el equipo listo para trabajar y sin avisos gastando lo mínimo.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-basic"
+        },
+        {
+          "compId": "mb-h610m"
+        },
+        {
+          "compId": "cpu-12100"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ssd-a400-480"
+        },
+        {
+          "compId": "psu-generic400"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-hdmi"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 2
+      },
+      {
+        "type": "spend",
+        "max": 70
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.432Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "gpu-3050"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Edición de vídeo doméstica y montaje en 1080p.",
+      "reasoning": "i5-14400 (10 núcleos), 32 GB DDR4 en doble canal, RTX 3050 6 GB (70 W), NVMe 1 TB y fuente Corsair CX550 Bronze.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Equipo para editar vídeos en casa",
+      "brief": "Un aficionado a grabar cortos quiere montar un ordenador con al menos 10 núcleos, 32 GB de RAM, una gráfica con 6 GB de VRAM o más y un SSD de 1 TB.\n\nCompara en «Mis decisiones» el consumo estimado del equipo frente a un PC de oficina sin gráfica.",
+      "code": "RETO-12",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1360
+        },
+        {
+          "type": "spec",
+          "cat": "cpu",
+          "key": "cores",
+          "op": "min",
+          "value": 10
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 32
+        },
+        {
+          "type": "spec",
+          "cat": "gpu",
+          "key": "vramGb",
+          "op": "min",
+          "value": 6
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

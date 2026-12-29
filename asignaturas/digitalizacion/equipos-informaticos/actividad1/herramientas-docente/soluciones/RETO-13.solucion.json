@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.433Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "exp-lan25"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Puesto de academia de programación con monitor 27\" QHD y LAN rápida.",
+      "reasoning": "Placa B760M-P con salida DisplayPort para el monitor QHD y tarjeta TP-Link TX201 PCIe x1 para llegar a 2,5 Gbps.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Aula de programación con red de 2,5 Gbps",
+      "brief": "Una academia de programación actualiza sus puestos. Sus equipos deben conectarse por Ethernet a 2,5 Gbps (en placa o tarjeta de expansión), tener 16 GB de RAM y trabajar con pantalla DisplayPort QHD de 27\".\n\nExplica en «Mis decisiones» qué ventaja tiene DisplayPort frente a VGA.",
+      "code": "RETO-13",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 980
+        },
+        {
+          "type": "use",
+          "id": "monitor-dp"
+        },
+        {
+          "type": "use",
+          "id": "exp-lan25"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

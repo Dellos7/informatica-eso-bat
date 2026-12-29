@@ -1,0 +1,48 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-13",
+    "title": "Aula de programación con red de 2,5 Gbps",
+    "level": 2,
+    "brief": "Una academia de programación actualiza sus puestos. Sus equipos deben conectarse por Ethernet a 2,5 Gbps (en placa o tarjeta de expansión), tener 16 GB de RAM y trabajar con pantalla DisplayPort QHD de 27\".\n\nExplica en «Mis decisiones» qué ventaja tiene DisplayPort frente a VGA.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 980
+      },
+      {
+        "type": "use",
+        "id": "monitor-dp"
+      },
+      {
+        "type": "use",
+        "id": "exp-lan25"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

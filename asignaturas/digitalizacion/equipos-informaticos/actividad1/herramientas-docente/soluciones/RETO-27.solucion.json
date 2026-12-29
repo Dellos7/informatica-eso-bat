@@ -1,0 +1,104 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.462Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-lancool216"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "cool-pa120se"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "gpu-arc750"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-focus650"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Puesto de laminado 3D para sala calurosa.",
+      "reasoning": "Lian Li Lancool 216 incluye ventiladores frontales de 160 mm y trasero de 140 mm; Peerless Assassin 120 SE (155 mm) y GPU Intel Arc A750 (8 GB VRAM, 225 W) con Seasonic Focus GX-650.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto con ventilación mejorada en caja de rejilla",
+      "brief": "Un pequeño estudio de impresión 3D está en una habitación calurosa en verano y pide una caja ATX con frontal de rejilla (`Lian Li Lancool 216`), disipador de doble torre, GPU de al menos 8 GB VRAM y Debian o Ubuntu.\n\nExplica en «Mis decisiones» cómo circula el aire dentro de la caja.",
+      "code": "RETO-27",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1260
+        },
+        {
+          "type": "use",
+          "id": "case-lancool216"
+        },
+        {
+          "type": "spec",
+          "cat": "gpu",
+          "key": "vramGb",
+          "op": "min",
+          "value": 8
+        },
+        {
+          "type": "spec",
+          "cat": "cooler",
+          "key": "tdpMax",
+          "op": "min",
+          "value": 220
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "psu",
+          "key": "efficiency",
+          "op": "is",
+          "value": "80 PLUS Gold"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

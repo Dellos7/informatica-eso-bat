@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.422Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-vga"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "VGA"
+    },
+    "notes": {
+      "purpose": "Puesto de gestoría AM5 reutilizando monitor VGA.",
+      "reasoning": "Ryzen 5 7600 (65 W con disipador incluido e iGPU) en ASUS PRIME B650M-K que conserva salida VGA, 2x8 GB DDR5 y SSD NVMe 500 GB.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Equipo reutilizando monitor VGA en una gestoría",
+      "brief": "Una gestoría quiere un equipo moderno de plataforma AM5 con Linux, pero quiere aprovechar una pantalla de 19\" que solo tiene entrada VGA (sin adaptadores) para reducir residuos electrónicos.\n\nJustifica en «Mis decisiones» el criterio de sostenibilidad y qué requisito cumplió tu placa base.",
+      "code": "RETO-07",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1040
+        },
+        {
+          "type": "spec",
+          "cat": "motherboard",
+          "key": "socket",
+          "op": "is",
+          "value": "AM5"
+        },
+        {
+          "type": "use",
+          "id": "monitor-vga"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

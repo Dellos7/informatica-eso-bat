@@ -1,0 +1,136 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.491Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600x"
+      },
+      {
+        "compId": "cool-freezer36"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-fedora"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Reparación de doble fallo físico y lógico.",
+      "reasoning": "El disipador Noctua NH-D15 (165 mm) es demasiado alto para la Q300L (máx. 159 mm) y la RAM LPX es DDR4 en una placa AM5 DDR5.",
+      "correction": "Se cambia el disipador por Arctic Freezer 36 (159 mm, 26 €) y la RAM por 2x8 GB Crucial DDR5-5600 (350 €). Total cambios: 3 (376 €)."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: no cierra la tapa y no arranca",
+      "brief": "Un cliente compró piezas por internet guiándose solo por reseñas y ahora tiene varios problemas: algunas piezas no entran bien en la torre y el equipo no enciende. Quiere conservar la caja, la placa y el procesador.\n\nEncuentra todos los fallos antes de cambiar nada.",
+      "code": "AVERIA-09",
+      "level": 3,
+      "start": {
+        "items": [
+          {
+            "compId": "case-q300l"
+          },
+          {
+            "compId": "mb-b650m-k"
+          },
+          {
+            "compId": "cpu-7600x"
+          },
+          {
+            "compId": "cool-nhd15"
+          },
+          {
+            "compId": "ram-lpx8-3200"
+          },
+          {
+            "compId": "ram-lpx8-3200"
+          },
+          {
+            "compId": "ssd-sn580-1t"
+          },
+          {
+            "compId": "psu-cx550"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-hdmi"
+          },
+          {
+            "compId": "os-fedora"
+          }
+        ],
+        "video": {
+          "source": "motherboard",
+          "port": "HDMI"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "use",
+          "id": "case-q300l"
+        },
+        {
+          "type": "use",
+          "id": "mb-b650m-k"
+        },
+        {
+          "type": "use",
+          "id": "cpu-7600x"
+        },
+        {
+          "type": "changes",
+          "max": 3
+        },
+        {
+          "type": "spend",
+          "max": 420
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

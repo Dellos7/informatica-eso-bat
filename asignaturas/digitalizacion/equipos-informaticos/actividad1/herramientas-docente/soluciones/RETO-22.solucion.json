@@ -1,0 +1,102 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.451Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600x"
+      },
+      {
+        "compId": "cool-freezer36"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Estación de traducción silenciosa basada en Ryzen 5 7600X.",
+      "reasoning": "Arctic Freezer 36 (159 mm, 220 W) encaja en Q300L (máx. 159 mm) y deja espacio para la RAM Crucial de 32 mm (altura libre 42 mm).",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Estación de trabajo silenciosa con refrigeración extra",
+      "brief": "Un traductor que trabaja en casa quiere un equipo con Ryzen 5 7600X. Como ese procesador no trae disipador de serie, hay que elegir un disipador compatible que quepa en la caja y Linux.\n\nIndica en «Mis decisiones» el TDP de la CPU y la disipación máxima del disipador.",
+      "code": "RETO-22",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1130
+        },
+        {
+          "type": "use",
+          "id": "cpu-7600x"
+        },
+        {
+          "type": "count",
+          "cat": "cooler",
+          "min": 1
+        },
+        {
+          "type": "spec",
+          "cat": "cooler",
+          "key": "tdpMax",
+          "op": "min",
+          "value": 150
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.416Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-12100"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-pro-oem"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Puesto de recepción en clínica dental con Windows 11 Pro.",
+      "reasoning": "i3-12100 con iGPU Intel UHD 730, placa H610M DDR4 con HDMI, 2x8 GB DDR4, NVMe 500 GB, fuente Bronze 450 W y Windows 11 Pro OEM para contener el coste.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto de secretaría para una clínica dental",
+      "brief": "Una clínica dental necesita renovar el ordenador de recepción: gestión de citas web, correo y documentos. Usará Windows 11 Pro por el programa de gestión y pide un SSD NVMe rápido.\n\nExplica en «Mis decisiones» la diferencia entre licencia OEM y completa (Retail).",
+      "code": "RETO-04",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 870
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "use",
+          "id": "os-win11-pro-oem"
+        },
+        {
+          "type": "spec",
+          "cat": "monitor",
+          "key": "inches",
+          "op": "min",
+          "value": 24
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

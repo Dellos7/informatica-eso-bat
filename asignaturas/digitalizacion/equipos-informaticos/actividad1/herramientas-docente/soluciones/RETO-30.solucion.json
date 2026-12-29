@@ -1,0 +1,109 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.469Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-nr200"
+      },
+      {
+        "compId": "mb-b760i"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "gpu-4060"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-v850sfx"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-win11-home-oem"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "PC gaming compacto Mini-ITX para escritorio pequeño.",
+      "reasoning": "NR200 admite GPU de hasta 330 mm y 3 ranuras; RTX 4060 (227 mm, 2 ranuras) encaja holgadamente con fuente SFX V850 y monitor QHD 144 Hz por DP.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "PC compacto gaming Mini-ITX a 144 Hz",
+      "brief": "Una estudiante quiere un ordenador gaming compacto que quepa en su escritorio: caja Cooler Master NR200, gráfica dedicada de al menos 8 GB VRAM, 16 GB de RAM, SSD NVMe de 1 TB y monitor de 144 Hz.\n\nRevisa longitudes y ranuras: explica en «Mis decisiones» qué medidas comprobaste.",
+      "code": "RETO-30",
+      "level": 3,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 2280
+        },
+        {
+          "type": "use",
+          "id": "case-nr200"
+        },
+        {
+          "type": "spec",
+          "cat": "gpu",
+          "key": "vramGb",
+          "op": "min",
+          "value": 8
+        },
+        {
+          "type": "spec",
+          "cat": "monitor",
+          "key": "refreshHz",
+          "op": "min",
+          "value": 144
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

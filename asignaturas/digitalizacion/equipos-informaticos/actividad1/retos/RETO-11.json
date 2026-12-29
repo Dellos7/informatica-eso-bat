@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-11",
+    "title": "Puesto de desarrollo web con 32 GB de RAM",
+    "level": 2,
+    "brief": "Una estudiante de FP de desarrollo web usa contenedores Docker y máquinas virtuales en Fedora. Necesita 32 GB de RAM, un SSD NVMe de 1 TB y pantalla Full HD de 24\" o mayor.\n\nJustifica en «Mis decisiones» si dejaste ranuras de RAM libres para ampliar en el futuro.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1040
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 32
+      },
+      {
+        "type": "spec",
+        "cat": "cpu",
+        "key": "cores",
+        "op": "min",
+        "value": 8
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "use",
+        "id": "os-fedora"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

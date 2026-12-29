@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-07",
+    "title": "Equipo reutilizando monitor VGA en una gestoría",
+    "level": 2,
+    "brief": "Una gestoría quiere un equipo moderno de plataforma AM5 con Linux, pero quiere aprovechar una pantalla de 19\" que solo tiene entrada VGA (sin adaptadores) para reducir residuos electrónicos.\n\nJustifica en «Mis decisiones» el criterio de sostenibilidad y qué requisito cumplió tu placa base.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1040
+      },
+      {
+        "type": "spec",
+        "cat": "motherboard",
+        "key": "socket",
+        "op": "is",
+        "value": "AM5"
+      },
+      {
+        "type": "use",
+        "id": "monitor-vga"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

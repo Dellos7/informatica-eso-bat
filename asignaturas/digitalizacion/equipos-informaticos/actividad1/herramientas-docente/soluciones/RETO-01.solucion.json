@@ -1,0 +1,92 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.406Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-a320m"
+      },
+      {
+        "compId": "cpu-3200g"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-a400-480"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-mint"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Equipo básico de consulta web y ofimática para la biblioteca del barrio.",
+      "reasoning": "CPU AMD Ryzen 3 3200G con gráfica integrada y disipador de serie en placa AM4 A320M-HDV, 16 GB DDR4 en doble canal, SSD SATA 480 GB, fuente 80 Plus Bronze y Linux Mint gratuito.",
+      "correction": "Sin incidencias: compatible y arranca con 0 avisos."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Equipo básico para la biblioteca de barrio",
+      "brief": "La biblioteca vecinal necesita un ordenador sencillo para consultar el catálogo web y redactar avisos. Trabaja con poco presupuesto y quiere evitar licencias de pago.\n\nJustifica en «Mis decisiones» por qué has elegido un sistema operativo gratuito y por qué no hace falta tarjeta gráfica dedicada.",
+      "code": "RETO-01",
+      "level": 1,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 680
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "use",
+          "id": "monitor-hdmi"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.467Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "gpu-3060-12"
+      },
+      {
+        "compId": "ssd-kc3000-2t"
+      },
+      {
+        "compId": "psu-focus650"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Estación de IA local educativa con GPU de 12 GB VRAM.",
+      "reasoning": "RTX 3060 12 GB (170 W), 32 GB DDR4 en doble canal, NVMe KC3000 2 TB, fuente Seasonic Focus GX-650 80 Plus Gold y Ubuntu 26.04 LTS.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Estación local para proyectos de IA en el aula",
+      "brief": "El departamento de Tecnología quiere probar modelos de IA en local sin subir datos a internet. Pide GPU con al menos 12 GB de VRAM, 32 GB de RAM, SSD NVMe de 2 TB, fuente 80 PLUS Gold y Ubuntu.\n\nExplica en «Mis decisiones» por qué importa tanto la VRAM para ejecutar IA local.",
+      "code": "RETO-29",
+      "level": 3,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1910
+        },
+        {
+          "type": "spec",
+          "cat": "gpu",
+          "key": "vramGb",
+          "op": "min",
+          "value": 12
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 32
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 2000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "spec",
+          "cat": "psu",
+          "key": "efficiency",
+          "op": "is",
+          "value": "80 PLUS Gold"
+        },
+        {
+          "type": "use",
+          "id": "os-ubuntu"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

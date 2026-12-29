@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura y diseño de hardware</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --slide-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #157878;
+    --accent-dark: #0e5a5a;
+    --accent-soft: #e6f4f3;
+    --warn-bg: #fff7ed;
+    --warn-border: #ea580c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --err-bg: #fef2f2;
+    --err-border: #dc2626;
+    --border: #dbe3ec;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 720px;
+    background: var(--slide-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 36px 46px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f2d38 0%, #157878 65%, #1d9a8c 100%);
+    color: #ffffff;
+    justify-content: center;
+    gap: 22px;
+    padding: 56px 64px;
+  }
+  .cover .kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    line-height: 1.12;
+    max-width: 18ch;
+  }
+  .cover p.subtitle {
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cover-tags span {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Header inside slides */
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+  .slide-head h2 {
+    font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-head .tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Two-column layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-2.media-left {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+  }
+
+  .media-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+    min-height: 0;
+  }
+  .media-box img {
+    width: 100%;
+    max-height: 415px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+  }
+  .caption {
+    font-size: 0.84rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Content typography */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 24px;
+    font-size: clamp(0.95rem, 1.28vw, 1.08rem);
+    line-height: 1.45;
+    color: #1e293b;
+  }
+  .points li::before {
+    content: "▸";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .points strong { color: var(--ink); }
+
+  .callout {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+  }
+  .callout.ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+  }
+  .callout.err {
+    background: var(--err-bg);
+    border-left-color: var(--err-border);
+  }
+
+  /* Cards */
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+  }
+  .card.featured {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.12rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.94rem;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .card ul li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin-top: 6px;
+  }
+  table.clean th, table.clean td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.clean th {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  table.clean tr:nth-child(even) td { background: #f8fafc; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pill {
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 12px;
+    flex-shrink: 0;
+  }
+
+  .cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: var(--accent-dark); }
+  .cta.secondary {
+    background: #f1f5f9;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .cta.secondary:hover { background: #e2e8f0; }
+
+  /* Bottom navigation bar */
+  .controls {
+    height: 58px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #2dd4bf;
+    transition: width 0.25s ease;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: #334155; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 64px;
+    text-align: center;
+  }
+  .kbd-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .ov-item:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .ov-item.current { border-color: var(--accent); }
+  .ov-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Annotated photo with interactive pins */
+  .annotated-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #1e293b;
+  }
+  .annotated-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    max-height: none;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    z-index: 2;
+  }
+  .pin.hi, .pin:hover {
+    background: #ea580c;
+    transform: translate(-50%, -50%) scale(1.22);
+    z-index: 4;
+  }
+  .parts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .parts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    font-size: 0.87rem;
+    line-height: 1.32;
+    color: #1e293b;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .parts-list li.hi, .parts-list li:hover {
+    background: var(--accent-soft);
+  }
+  .parts-list .num {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .parts-list li.hi .num, .parts-list li:hover .num {
+    background: #ea580c;
+  }
+
+  @media (max-width: 900px) {
+    .deck { padding: 10px; }
+    .slide { padding: 20px 22px; overflow-y: auto; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .kbd-hint { display: none; }
+  }
+
+  /* Clean PDF / Print mode */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .overview { display: none !important; }
+    .deck { height: auto; display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+      max-width: none;
+      max-height: none;
+      height: 185mm;
+      margin-bottom: 8mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ========================================================= SLIDE 1 -->
+  <section class="slide cover active" data-title="Arquitectura y diseño de hardware">
+    <span class="kicker">Sistemas informáticos · Hardware</span>
+    <h1>Arquitectura y diseño de sistemas informáticos</h1>
+    <p class="subtitle">
+      Componentes internos, compatibilidad física y lógica, conectividad de vídeo y red,
+      refrigeración, equilibrio de equipos y eficiencia energética.
+    </p>
+    <div class="cover-tags">
+      <span>🧩 Placa base y formatos</span>
+      <span>🧠 CPU, socket e iGPU</span>
+      <span>💾 RAM y almacenamiento</span>
+      <span>🔌 Fuente y flujo de aire</span>
+      <span>⚡ Eficiencia y perfiles de uso</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= SLIDE 2 -->
+  <section class="slide" data-title="Anatomía de un ordenador por dentro">
+    <div class="slide-head">
+      <h2>1. ¿Qué hay dentro de una torre?</h2>
+      <span class="tag">Visión global</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Placa base:</strong> la «columna vertebral» donde se conectan todos los componentes.</li>
+          <li><strong>CPU + refrigeración:</strong> ejecuta los programas y disipa el calor generado.</li>
+          <li><strong>Memoria RAM:</strong> espacio de trabajo rápido para el SO y aplicaciones abiertas.</li>
+          <li><strong>Almacenamiento (SSD/HDD):</strong> guarda el sistema, contenedores y archivos de forma permanente.</li>
+          <li><strong>Tarjeta gráfica (GPU):</strong> opcional si la CPU ya integra gráficos y el uso no exige 3D pesado.</li>
+          <li><strong>Fuente de alimentación (PSU) y ventiladores:</strong> energía estable y evacuación del calor.</li>
+        </ul>
+        <div class="callout">
+          Un equipo funciona como una <strong>cadena</strong>: si una pieza es incompatible no arranca, y si está mal dimensionada crea un <strong>cuello de botella</strong>.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/torre-interior.jpg" alt="Interior organizado de una torre de ordenador moderna">
+        <span class="caption">Interior de una torre ATX: placa base, disipador de CPU, RAM, SSD M.2, GPU, PSU inferior y ventiladores.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Hardware de un PC</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 3 -->
+  <section class="slide" data-title="Anatomía de la placa base: qué hace cada parte">
+    <div class="slide-head">
+      <h2>2. La placa base al detalle: qué hace cada componente</h2>
+      <span class="tag">Anatomía de la placa</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <div class="annotated-wrap">
+          <img src="./img/placa-base.jpg" alt="Placa base ATX con los 8 componentes principales numerados">
+          <span class="pin" data-part="1" style="left: 50.8%; top: 36%;" title="Zócalo (Socket) de la CPU">1</span>
+          <span class="pin" data-part="2" style="left: 63.5%; top: 34%;" title="Ranuras DIMM (RAM)">2</span>
+          <span class="pin" data-part="3" style="left: 48%; top: 14%;" title="VRM y conectores de energía">3</span>
+          <span class="pin" data-part="4" style="left: 32%; top: 31%;" title="Panel trasero de E/S (I/O)">4</span>
+          <span class="pin" data-part="5" style="left: 46%; top: 57.5%;" title="Ranuras M.2 (NVMe)">5</span>
+          <span class="pin" data-part="6" style="left: 44%; top: 76%;" title="Ranuras PCIe (x16 y x1)">6</span>
+          <span class="pin" data-part="7" style="left: 62.5%; top: 70.5%;" title="Chipset">7</span>
+          <span class="pin" data-part="8" style="left: 63.2%; top: 85.2%;" title="Pila CMOS, puertos SATA y cabeceras">8</span>
+        </div>
+        <span class="caption">Pasa el cursor sobre un número o componente para localizarlo en la placa base.</span>
+      </div>
+      <div>
+        <ol class="parts-list">
+          <li data-part="1"><span class="num">1</span><div><strong>Zócalo (Socket) de la CPU:</strong> encaje físico y eléctrico donde se instala el procesador; conecta sus pines directamente con la RAM, las ranuras PCIe y el chipset.</div></li>
+          <li data-part="2"><span class="num">2</span><div><strong>Ranuras DIMM (RAM):</strong> alojan los módulos de memoria RAM; poblarlas por parejas alternas activa el <em>Dual Channel</em> y duplica el ancho de banda.</div></li>
+          <li data-part="3"><span class="num">3</span><div><strong>VRM y conectores de energía (ATX 24p / EPS 8p):</strong> reciben la corriente de la fuente y la estabilizan en voltaje exacto para alimentar la CPU y la placa sin picos.</div></li>
+          <li data-part="4"><span class="num">4</span><div><strong>Panel trasero de E/S (I/O):</strong> reúne los puertos externos de la torre: USB, red Ethernet (RJ-45), audio, antenas Wi-Fi y salidas de vídeo (activas si la CPU tiene iGPU).</div></li>
+          <li data-part="5"><span class="num">5</span><div><strong>Ranuras M.2 (NVMe):</strong> conectores directos en la placa (sin cables) que permiten montar discos SSD NVMe ultrarrápidos para el sistema operativo y bases de datos.</div></li>
+          <li data-part="6"><span class="num">6</span><div><strong>Ranuras PCIe (<code>x16</code> y <code>x1</code>):</strong> autopistas de expansión para añadir tarjeta gráfica dedicada (<code>x16</code>), tarjetas de red adicionales, Wi-Fi o capturadoras (<code>x1</code>/<code>x4</code>).</div></li>
+          <li data-part="7"><span class="num">7</span><div><strong>Chipset (bajo disipador):</strong> es el «controlador de tráfico» de la placa; gestiona los puertos USB, SATA, Ethernet, audio y las ranuras de expansión secundarias.</div></li>
+          <li data-part="8"><span class="num">8</span><div><strong>Pila CMOS, puertos SATA y cabeceras:</strong> la pila mantiene la hora y ajustes de la <strong>BIOS/UEFI</strong> sin corriente; los <strong>SATA</strong> conectan discos 2,5"/3,5" y las <strong>cabeceras</strong> el botón de encendido y ventiladores.</div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Anatomía de la placa base</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4 -->
+  <section class="slide" data-title="Factores de forma y compatibilidad de la placa">
+    <div class="slide-head">
+      <h2>3. Factores de forma y compatibilidad de la placa base</h2>
+      <span class="tag">Compatibilidad mecánica</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="justify-content:center; align-items:center; gap:10px;">
+        <h3 style="text-align:center;">Comparativa a escala de formatos</h3>
+        <svg viewBox="0 0 440 350" width="100%" style="max-width:430px;" aria-label="Comparativa a escala de placas base ATX, MicroATX y Mini-ITX">
+          <!-- ATX: 24.4 x 30.5 cm (scale 1cm = 9.5px -> 232 x 290) -->
+          <rect x="34" y="20" width="232" height="290" rx="10" fill="#e6f4f3" stroke="#157878" stroke-width="2.6"/>
+
+          <!-- MicroATX: 24.4 x 24.4 cm (232 x 232) -->
+          <rect x="34" y="20" width="232" height="232" rx="10" fill="#fff7ed" fill-opacity="0.78" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="7 4"/>
+
+          <!-- Mini-ITX: 17 x 17 cm (162 x 162) -->
+          <rect x="34" y="20" width="162" height="162" rx="10" fill="#fef2f2" fill-opacity="0.92" stroke="#dc2626" stroke-width="2.4"/>
+          <text x="115" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">Mini-ITX</text>
+          <text x="115" y="82" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">17 × 17 cm</text>
+          <!-- Socket + 2 RAM + 1 PCIe mini icon -->
+          <rect x="78" y="96" width="38" height="38" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="97" y="119" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">CPU</text>
+          <rect x="130" y="96" width="6" height="40" rx="1" fill="#dc2626" opacity="0.7"/>
+          <rect x="142" y="96" width="6" height="40" rx="1" fill="#dc2626" opacity="0.7"/>
+          <rect x="52" y="152" width="110" height="8" rx="2" fill="#dc2626" opacity="0.7"/>
+          <text x="115" y="173" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">2 RAM · 1 PCIe</text>
+
+          <!-- MicroATX labels (on top, in clear bottom cream band y=182..252) -->
+          <text x="254" y="218" text-anchor="end" font-size="13" font-weight="800" fill="#c2410c">MicroATX</text>
+          <text x="254" y="233" text-anchor="end" font-size="11" fill="#0f172a">24,4 × 24,4 cm</text>
+          <text x="48" y="233" font-size="10.2" font-weight="600" fill="#c2410c">2–4 RAM · hasta 4 PCIe</text>
+
+          <!-- ATX labels & PCIe stripes (on top, in clear bottom teal band y=252..310) -->
+          <rect x="48" y="268" width="84" height="7" rx="2" fill="#157878" opacity="0.55"/>
+          <rect x="48" y="282" width="84" height="7" rx="2" fill="#157878" opacity="0.55"/>
+          <text x="48" y="302" font-size="10.2" font-weight="600" fill="#0e5a5a">4 RAM · hasta 7 PCIe</text>
+          <text x="254" y="279" text-anchor="end" font-size="13.5" font-weight="800" fill="#0e5a5a">ATX</text>
+          <text x="254" y="295" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">30,5 × 24,4 cm</text>
+
+          <!-- Legend panel on right -->
+          <rect x="282" y="36" width="144" height="232" rx="12" fill="#ffffff" stroke="#dbe3ec" stroke-width="1.5"/>
+          <text x="354" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Regla de caja</text>
+          <line x1="296" y1="69" x2="412" y2="69" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <text x="296" y="92" font-size="10.5" font-weight="700" fill="#0e5a5a">Caja ATX</text>
+          <text x="296" y="107" font-size="10" fill="#334155">✓ ATX</text>
+          <text x="296" y="121" font-size="10" fill="#334155">✓ MicroATX</text>
+          <text x="296" y="135" font-size="10" fill="#334155">✓ Mini-ITX</text>
+
+          <text x="296" y="160" font-size="10.5" font-weight="700" fill="#c2410c">Caja MicroATX</text>
+          <text x="296" y="175" font-size="10" fill="#dc2626">✗ ATX (no cabe)</text>
+          <text x="296" y="189" font-size="10" fill="#334155">✓ MicroATX</text>
+          <text x="296" y="203" font-size="10" fill="#334155">✓ Mini-ITX</text>
+
+          <text x="296" y="228" font-size="10.5" font-weight="700" fill="#b91c1c">Caja Mini-ITX</text>
+          <text x="296" y="243" font-size="10" fill="#334155">✓ Solo Mini-ITX</text>
+          <text x="296" y="257" font-size="9.5" fill="#64748b">(suele exigir PSU SFX)</text>
+
+          <!-- Dimension axis label -->
+          <text x="150" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Una caja ATX admite las 3; una caja MicroATX no admite ATX</text>
+        </svg>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>Socket y chipset:</strong> definen qué procesadores encajan y qué conectividad ofrece la placa (PCIe, USB, M.2, overclock).</li>
+          <li><strong>Factores de forma principales:</strong>
+            <div class="pill-row">
+              <span class="pill">ATX (30,5 × 24,4 cm)</span>
+              <span class="pill">MicroATX (24,4 × 24,4 cm)</span>
+              <span class="pill">Mini-ITX (17 × 17 cm)</span>
+            </div>
+          </li>
+          <li><strong>Regla de caja ↔ placa:</strong> una caja ATX suele admitir ATX, MicroATX y Mini-ITX; una caja MicroATX <strong>no</strong> admite placas ATX.</li>
+          <li><strong>Conectividad integrada:</strong> revisa el número de ranuras de RAM (2 o 4), ranuras M.2, puertos SATA, <strong>red Ethernet (1 o 2,5 Gbps)</strong> y salidas de vídeo.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Ojo al tamaño Mini-ITX:</strong> permite cajas muy compactas, pero encarece placa y fuente (suelen exigir fuente <strong>SFX</strong>) y limita ranuras de RAM y expansión.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Factores de forma</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5 -->
+  <section class="slide" data-title="Procesador (CPU), socket e iGPU">
+    <div class="slide-head">
+      <h2>4. Procesador (CPU): socket, TDP y gráfica integrada</h2>
+      <span class="tag">Compatibilidad crítica</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Socket:</strong> el anclaje físico y eléctrico debe coincidir en <strong>CPU, placa base y disipador</strong> (ejemplos: <code>AM4</code>, <code>AM5</code>, <code>LGA1700</code>).</li>
+          <li><strong>Núcleos e hilos:</strong> para ofimática bastan 4–6 núcleos; para programación, Docker o un servidor conviene subir a 6–10 núcleos.</li>
+          <li><strong>TDP (vatios):</strong> indica el calor que el disipador debe evacuar. Comprueba siempre si la CPU <strong>incluye disipador de serie</strong> o debes comprar uno aparte.</li>
+          <li><strong>Gráfica integrada (iGPU):</strong> permite conectar el monitor a la placa base sin gastar en tarjeta gráfica dedicada.</li>
+        </ul>
+        <div class="callout err">
+          <strong>Error clásico de montaje:</strong> procesadores como <em>Intel «F»</em> (p. ej. i5-13400F) o <em>AMD Ryzen 5 5600</em> <strong>no llevan iGPU</strong>. Si no montas GPU dedicada, el monitor se quedará en negro aunque la placa tenga HDMI/VGA.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/cpu-socket.jpg" alt="Procesador moderno sobre un zócalo LGA de placa base">
+        <span class="caption">Encaje de precisión entre los contactos de la CPU y el socket de la placa base (fíjate en el triángulo de alineación).</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Procesador (CPU)</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6 -->
+  <section class="slide" data-title="Memoria RAM: DDR4, DDR5 y Dual Channel">
+    <div class="slide-head">
+      <h2>5. Memoria RAM: generaciones y Dual Channel</h2>
+      <span class="tag">Rendimiento y ampliación</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/ram-modulos.jpg" alt="Módulos de memoria RAM instalados en doble canal y muesca inferior">
+        <span class="caption">Dos módulos en doble canal (ranuras alternas) y detalle de la muesca física que impide mezclar DDR4 y DDR5.</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>DDR4 vs DDR5:</strong> tienen distinta posición de muesca y voltaje; <strong>no se pueden mezclar</strong>. Debe coincidir en <strong>placa y CPU</strong> (el controlador de memoria va dentro de la CPU).</li>
+          <li><strong>Doble canal (Dual Channel):</strong> montar <strong>2 módulos iguales</strong> (p. ej. 2×8 GB o 2×16 GB) duplica el ancho de banda frente a 1 solo módulo (<em>single channel</em>).</li>
+          <li><strong>Capacidad recomendada:</strong>
+            <div class="pill-row">
+              <span class="pill">Ofimática: 16 GB (2×8)</span>
+              <span class="pill">Técnico: 16–32 GB</span>
+              <span class="pill">Servidor Docker: 32 GB (2×16)</span>
+            </div>
+          </li>
+          <li><strong>Ampliabilidad:</strong> en una placa de 4 ranuras, montar 2×16 GB deja <strong>2 ranuras libres</strong> para llegar a 64 GB en el futuro sin tirar los módulos actuales.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Memoria RAM</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 7 -->
+  <section class="slide" data-title="Almacenamiento: NVMe, SATA, HDD y RAID 1">
+    <div class="slide-head">
+      <h2>6. Almacenamiento: SSD NVMe, SATA, HDD y RAID 1</h2>
+      <span class="tag">Velocidad y redundancia</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <table class="clean">
+          <thead>
+            <tr><th>Tipo</th><th>Conexión / Bahía</th><th>Velocidad</th><th>Uso ideal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>SSD NVMe</strong></td><td>Ranura M.2 en placa</td><td>3.000–7.400 MB/s</td><td>SO, apps, bases de datos y Docker</td></tr>
+            <tr><td><strong>SSD SATA</strong></td><td>Cable SATA + bahía 2,5"</td><td>~550 MB/s</td><td>Almacenamiento rápido adicional</td></tr>
+            <tr><td><strong>HDD 3,5"</strong></td><td>Cable SATA + bahía 3,5"</td><td>~150–200 MB/s</td><td>Gran capacidad y copias / RAID 1</td></tr>
+          </tbody>
+        </table>
+        <div class="callout ok" style="margin-top:14px;">
+          <strong>RAID 1 (espejo) en servidores:</strong> dos discos <strong>idénticos</strong> guardan exactamente lo mismo. Si uno falla físicamente, el servidor sigue funcionando.
+          <br>⚠️ <em>RAID 1 protege ante avería de disco, pero <strong>no sustituye a las copias de seguridad</strong> externas.</em>
+        </div>
+        <div class="callout warn" style="margin-top:10px;">
+          Comprueba siempre <strong>3 límites</strong>: ranuras M.2 en placa, puertos SATA en placa/fuente y <strong>bahías físicas de 3,5" / 2,5"</strong> en la caja.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/almacenamiento-tipos.jpg" alt="Comparativa a escala de SSD M.2 NVMe, SSD SATA 2,5 pulgadas y HDD 3,5 pulgadas">
+        <span class="caption">Comparativa física real: SSD M.2 NVMe (izq.), SSD SATA 2,5" (centro) y disco mecánico HDD 3,5" (der.).</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Almacenamiento</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 8 -->
+  <section class="slide" data-title="Ranuras PCIe, GPU y conectores de vídeo">
+    <div class="slide-head">
+      <h2>7. Ranuras PCIe, gráfica y salidas de vídeo</h2>
+      <span class="tag">Conectividad</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/puertos-video.jpg" alt="Comparativa de conectores VGA, DVI-D, HDMI y DisplayPort">
+        <span class="caption">Conectores de vídeo: VGA (analógico) frente a DVI-D, HDMI y DisplayPort (digitales).</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>Ruta de la señal de vídeo:</strong>
+            <br><code>CPU con iGPU → Placa base → Cable → Monitor</code>
+            <br><code>GPU dedicada → Cable → Monitor</code>
+          </li>
+          <li><strong>Sin adaptadores:</strong> el puerto de salida (placa o GPU) y la entrada del monitor deben coincidir. <strong>VGA</strong> es analógico; <strong>HDMI, DisplayPort y DVI-D</strong> son digitales.</li>
+          <li><strong>Ranuras PCIe (físico vs eléctrico):</strong> una tarjeta <code>x1</code> (Wi-Fi o red Ethernet) entra en ranuras <code>x1</code>, <code>x4</code> o <code>x16</code>; una <code>x4</code> no cabe en una <code>x1</code>. Una GPU de 2–3 ranuras puede tapar ranuras contiguas.</li>
+          <li><strong>¿Cuándo montar GPU dedicada?</strong> Solo si hace falta potencia 3D, edición pesada, <strong>IA local</strong> o la CPU elegida no tiene iGPU (en puestos de oficina o servidores sin IA suele sobrar).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Vídeo y PCIe</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 9 -->
+  <section class="slide" data-title="Fuente de alimentación (PSU) y 80 Plus">
+    <div class="slide-head">
+      <h2>8. Fuente de alimentación (PSU) y certificación 80 Plus</h2>
+      <span class="tag">Alimentación segura</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Potencia con margen:</strong> suma el consumo pico estimado del equipo y añade ~<strong>40 % de margen</strong> (picos de carga, eficiencia óptima y durabilidad). Evita tanto quedarse corto como pagar 1.000 W sin necesitarlos.</li>
+          <li><strong>Conectores obligatorios a comprobar:</strong>
+            <div class="pill-row">
+              <span class="pill">ATX 24 pines (placa)</span>
+              <span class="pill">EPS 8 pines (CPU, 1 o 2)</span>
+              <span class="pill">PCIe 8p / 12VHPWR (GPU)</span>
+              <span class="pill">SATA (discos 2,5"/3,5")</span>
+            </div>
+          </li>
+          <li><strong>Formato físico:</strong> la mayoría de torres usan fuente <strong>ATX</strong>; las cajas Mini-ITX suelen requerir <strong>SFX</strong>.</li>
+          <li><strong>Certificación 80 Plus (Bronze, Gold...):</strong> garantiza ≥80–90 % de eficiencia, menos calor interno y mejores protecciones eléctricas que una fuente genérica sin certificar.</li>
+        </ul>
+      </div>
+      <div class="media-box">
+        <img src="./img/fuente-alimentacion.jpg" alt="Fuente de alimentación modular ATX con sus cables principales">
+        <span class="caption">Fuente modular ATX y cableado principal: permite conectar solo los cables necesarios y mejorar el flujo de aire.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Fuente de alimentación</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 10 -->
+  <section class="slide" data-title="Caja, refrigeración y flujo de aire">
+    <div class="slide-head">
+      <h2>9. Caja, refrigeración y flujo de aire</h2>
+      <span class="tag">Física y térmica</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/flujo-aire.jpg" alt="Esquema de flujo de aire frío frontal y salida caliente trasera y superior en una torre PC">
+        <span class="caption">Flujo de aire correcto: entrada de aire frío por el frontal y expulsión de aire caliente por detrás y arriba.</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>Límites físicos de la caja:</strong> revisa siempre <strong>altura máxima de disipador (mm)</strong>, <strong>longitud máxima de GPU (mm)</strong>, soporte de radiadores y número de huecos de ventilador.</li>
+          <li><strong>Disipador de CPU:</strong> las CPU de 65 W suelen funcionar bien con el disipador de serie o una torre de aire económica; las CPU de >100 W o servidores silenciosos agradecen un disipador dedicado (ojo con la altura de la RAM).</li>
+          <li><strong>Ventilación mínima:</strong> al menos <strong>1 ventilador frontal (entrada) + 1 trasero (salida)</strong>. En un servidor encendido 24/7 la evacuación continua evita sobrecalentamiento y fallos prematuros.</li>
+        </ul>
+        <div class="callout">
+          Antes de elegir la caja, compara siempre sus <strong>milímetros máximos</strong> con la altura del disipador y la longitud de la GPU para evitar choques físicos con el lateral o el frontal.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Refrigeración</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 11 -->
+  <section class="slide" data-title="Equilibrio del sistema y cuellos de botella">
+    <div class="slide-head">
+      <h2>10. Equilibrio del sistema y cuellos de botella</h2>
+      <span class="tag">Diseño equilibrado</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:10px; color:var(--accent-dark);">Errores típicos de desequilibrio</h3>
+        <ul class="points">
+          <li><strong>CPU potente + poca RAM o disco mecánico (HDD):</strong> el procesador espera constantemente a la memoria o al almacenamiento.</li>
+          <li><strong>GPU dedicada cara en un equipo de ofimática o uso básico:</strong> encarece cientos de euros, aumenta consumo y calor y casi no se aprovecha.</li>
+          <li><strong>Recortar en fuente, placa o refrigeración:</strong> una fuente sin certificar o mala ventilación comprometen la estabilidad y la vida útil de todo el equipo.</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Regla de oro:</strong> diseña siempre a partir del <strong>uso real</strong> y el <strong>presupuesto</strong>. Un equipo equilibrado rinde más, dura más y gasta menos que uno con una sola pieza «estrella».
+        </div>
+      </div>
+      <div class="card" style="justify-content:center; align-items:center; gap:14px;">
+        <h3 style="text-align:center;">Cuello de botella vs. equipo equilibrado</h3>
+        <svg viewBox="0 0 460 278" width="100%" style="max-width:445px;" aria-label="Comparativa entre equipo desequilibrado con cuello de botella y equipo equilibrado">
+          <!-- Top: Desequilibrado -->
+          <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">✗ Equipo desequilibrado (cuello de botella)</text>
+          <rect x="18" y="32" width="424" height="94" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+
+          <!-- Boxes inside unbalanced -->
+          <rect x="34" y="48" width="88" height="44" rx="8" fill="#157878"/>
+          <text x="78" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">CPU muy cara</text>
+          <text x="78" y="82" text-anchor="middle" font-size="9" fill="#ccfbf1">Rinde al 25 %</text>
+
+          <path d="M126 70 L142 70" stroke="#dc2626" stroke-width="2.5"/>
+          <polygon points="142,65 150,70 142,75" fill="#dc2626"/>
+
+          <rect x="152" y="54" width="82" height="32" rx="7" fill="#dc2626"/>
+          <text x="193" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1× RAM lenta</text>
+          <text x="193" y="80" text-anchor="middle" font-size="8.2" fill="#fee2e2">Sin doble canal</text>
+
+          <path d="M238 70 L254 70" stroke="#dc2626" stroke-width="2.5"/>
+          <polygon points="254,65 262,70 254,75" fill="#dc2626"/>
+
+          <rect x="264" y="54" width="76" height="32" rx="7" fill="#dc2626"/>
+          <text x="302" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">HDD lento</text>
+          <text x="302" y="80" text-anchor="middle" font-size="8.2" fill="#fee2e2">Arranque lento</text>
+
+          <path d="M344 70 L358 70" stroke="#dc2626" stroke-width="2.5"/>
+          <polygon points="358,65 366,70 358,75" fill="#dc2626"/>
+
+          <rect x="368" y="54" width="60" height="32" rx="7" fill="#991b1b"/>
+          <text x="398" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">PSU barata</text>
+          <text x="398" y="80" text-anchor="middle" font-size="8" fill="#fee2e2">Riesgo</text>
+
+          <text x="230" y="114" text-anchor="middle" font-size="10.2" font-weight="600" fill="#991b1b">El eslabón más débil frena a todo el ordenador</text>
+
+          <!-- Divider arrow -->
+          <path d="M230 132 L230 148" stroke="#157878" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="222,144 230,155 238,144" fill="#157878"/>
+
+          <!-- Bottom: Equilibrado -->
+          <text x="230" y="174" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a5a">✓ Equipo equilibrado (ajustado al uso)</text>
+          <rect x="18" y="186" width="424" height="84" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2"/>
+
+          <rect x="34" y="200" width="88" height="44" rx="8" fill="#0e5a5a"/>
+          <text x="78" y="219" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">CPU acorde</text>
+          <text x="78" y="234" text-anchor="middle" font-size="8.6" fill="#ccfbf1">iGPU si aplica</text>
+
+          <path d="M126 222 L140 222" stroke="#059669" stroke-width="2.5"/>
+          <polygon points="140,217 148,222 140,227" fill="#059669"/>
+
+          <rect x="150" y="200" width="86" height="44" rx="8" fill="#059669"/>
+          <text x="193" y="219" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">2× RAM igual</text>
+          <text x="193" y="234" text-anchor="middle" font-size="8.6" fill="#d1fae5">Doble canal</text>
+
+          <path d="M240 222 L254 222" stroke="#059669" stroke-width="2.5"/>
+          <polygon points="254,217 262,222 254,227" fill="#059669"/>
+
+          <rect x="264" y="200" width="80" height="44" rx="8" fill="#059669"/>
+          <text x="304" y="219" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">SSD NVMe</text>
+          <text x="304" y="234" text-anchor="middle" font-size="8.6" fill="#d1fae5">SO y apps</text>
+
+          <path d="M348 222 L360 222" stroke="#059669" stroke-width="2.5"/>
+          <polygon points="360,217 368,222 360,227" fill="#059669"/>
+
+          <rect x="370" y="200" width="58" height="44" rx="8" fill="#0e5a5a"/>
+          <text x="399" y="219" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">80 Plus</text>
+          <text x="399" y="234" text-anchor="middle" font-size="8.2" fill="#ccfbf1">+40 % W</text>
+
+          <text x="230" y="261" text-anchor="middle" font-size="10.2" font-weight="600" fill="#047857">Todas las piezas rinden a la par, con menos gasto y calor</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Equilibrio del sistema</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 12 -->
+  <section class="slide" data-title="Perfiles de uso: elegir el equipo adecuado">
+    <div class="slide-head">
+      <h2>11. Perfiles de uso: elegir el equipo adecuado</h2>
+      <span class="tag">Perfiles de uso</span>
+    </div>
+    <div class="grid-3">
+      <div class="card featured">
+        <h3>🖥️ Servidor local 24/7</h3>
+        <ul>
+          <li><strong>Uso:</strong> Linux y contenedores Docker (archivos compartidos, correo, automatizaciones).</li>
+          <li><strong>CPU:</strong> 6–10 núcleos eficiente con iGPU (sin GPU dedicada, salvo si también aloja IA local).</li>
+          <li><strong>RAM:</strong> 32–64 GB en doble canal (2×16 o 2×32 GB) + margen de ampliación.</li>
+          <li><strong>Disco:</strong> NVMe SO + 2 discos iguales en <strong>RAID 1</strong>.</li>
+          <li><strong>Extra:</strong> fuente 80 Plus, buena ventilación y conexión Ethernet por cable.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>💼 Puesto de ofimática</h3>
+        <ul>
+          <li><strong>Uso:</strong> navegador, suite ofimática, correo y aplicaciones web de gestión.</li>
+          <li><strong>CPU:</strong> 4–6 núcleos con iGPU (sin GPU dedicada).</li>
+          <li><strong>RAM:</strong> 16 GB en doble canal (2×8 GB).</li>
+          <li><strong>Disco:</strong> 1× SSD NVMe 500 GB.</li>
+          <li><strong>Extra:</strong> caja compacta con flujo de aire, fuente 80 Plus, Ethernet 1 Gbps y monitor 24" Full HD.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛠️ Puesto técnico / desarrollo</h3>
+        <ul>
+          <li><strong>Uso:</strong> programación, contenedores locales, simuladores y máquinas virtuales puntuales.</li>
+          <li><strong>CPU:</strong> 6–10 núcleos de gama media.</li>
+          <li><strong>RAM:</strong> 16 o 32 GB en doble canal.</li>
+          <li><strong>Disco:</strong> 1× SSD NVMe 1 TB.</li>
+          <li><strong>Extra:</strong> buena refrigeración, fuente 80 Plus, Ethernet 1/2,5 Gbps y monitor 24" o 27".</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Perfiles de equipamiento</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 13 -->
+  <section class="slide" data-title="Sistema operativo y licencias: Linux vs. Windows">
+    <div class="slide-head">
+      <h2>12. Sistema operativo y licencias: Linux vs. Windows</h2>
+      <span class="tag">Software y coste</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <table class="clean">
+          <thead>
+            <tr><th>Opción</th><th>Licencia y transferencia</th><th>Requisitos y uso ideal</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Linux</strong><br><small>Debian, Ubuntu LTS, Mint, Fedora</small></td>
+              <td>Gratuita y código abierto (<strong>0 €</strong>). Transferible a cualquier equipo.</td>
+              <td>CPU 64 bits, 1–6 GB RAM. Estándar para <strong>servidores 24/7</strong>, Docker, IA, desarrollo y ofimática.</td>
+            </tr>
+            <tr>
+              <td><strong>Windows 11 Completa</strong><br><small><em>Retail</em> (Home / Pro)</small></td>
+              <td>Pago (<strong>~145–235 €</strong>). <strong>Sí se transfiere</strong> a otro equipo al retirarla del anterior.</td>
+              <td>CPU compatible (Intel ≥ 8.ª gen / Ryzen ≥ 2000). Equipos que requieren software Windows y renovaciones futuras.</td>
+            </tr>
+            <tr>
+              <td><strong>Windows 11 <em>OEM</em></strong><br><small>Home / Pro</small></td>
+              <td>Más económica (<strong>~96–113 €</strong>). <strong>Ligada a la placa base</strong> (no transferible).</td>
+              <td>Mismos requisitos de CPU. La edición <em>Pro</em> añade dominio, cifrado y escritorio remoto.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card featured" style="justify-content:center;">
+        <h3>⚖️ Qué valorar al elegir el sistema</h3>
+        <ul>
+          <li><strong>Sin SO no carga nada:</strong> el equipo puede encender y dar imagen, pero necesita un sistema operativo instalado en el disco para usarse.</li>
+          <li><strong>Servidores 24/7:</strong> las distribuciones Linux (<code>Debian</code>, <code>Ubuntu LTS</code>) son la opción habitual por estabilidad, rendimiento con Docker/IA y coste cero.</li>
+          <li><strong>Puestos de oficina:</strong> multiplicar licencias de pago por varios equipos impacta mucho en el presupuesto; valora si realmente hace falta Windows y si compensa <em>OEM</em> frente a completa.</li>
+        </ul>
+        <div class="callout warn" style="margin-top:8px;">
+          <strong>Compatibilidad de CPU:</strong> un procesador antiguo que no cumple los requisitos de Windows 11 sigue siendo plenamente válido con Linux.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Sistema operativo y licencias</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 14 -->
+  <section class="slide" data-title="Consumo eléctrico, eficiencia y ciclo de vida">
+    <div class="slide-head">
+      <h2>13. Consumo eléctrico, eficiencia y ciclo de vida</h2>
+      <span class="tag">Eficiencia y sostenibilidad</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:8px; color:var(--accent-dark);">Cálculo eléctrico anual (sin confundir vatios)</h3>
+        <ul class="points">
+          <li><strong>Potencia nominal de la fuente (p. ej. 550 W):</strong> límite máximo, <em>nunca</em> se usa para la factura.</li>
+          <li><strong>Consumo pico estimado:</strong> sirve para dimensionar la fuente (+40 % de margen).</li>
+          <li><strong>Monitor:</strong> se alimenta aparte de la fuente (~20–40 W), pero <strong>sí se suma</strong> al gasto eléctrico anual del puesto.</li>
+          <li><strong>Potencia media real en uso diario:</strong> sirve para calcular el coste anual:
+            <div class="callout" style="margin-top:8px;">
+              <strong>kWh/año</strong> = (Potencia media W × Horas/año) / 1.000<br>
+              <strong>Coste (€)</strong> = kWh/año × 0,18 €/kWh<br>
+              <small>Uso continuo 24/7: 8.760 h/año · Uso laboral (~8 h/día): ~2.000 h/año<br>
+              Con carga variable en servidores 24/7, divide las 8.760 h en tramos realistas (carga activa + reposo/<em>idle</em>).</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card featured" style="justify-content:center;">
+        <h3>♻️ Eficiencia, ejemplo real y ciclo de vida</h3>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>Ejemplo a 0,18 €/kWh (24/7):</strong> un servidor eficiente de <strong>45 W</strong> medios cuesta <strong>~71 €/año</strong>, frente a <strong>~252 €/año</strong> de un equipo antiguo de 160 W con GPU innecesaria.
+        </div>
+        <ul>
+          <li><strong>Consumo responsable y eficiencia:</strong> fuentes <strong>80 Plus</strong> (Bronze/Gold), no pagar ni gastar electricidad en potencia innecesaria y suspensión automática en puestos.</li>
+          <li><strong>Ampliar, reparar y dar segunda vida:</strong> dejar ranuras de RAM, M.2 y bahías libres; cambiar solo la pieza averiada; reutilizar monitores o usar <strong>Linux</strong> en equipos antiguos.</li>
+          <li><strong>RAEE (Residuos de Aparatos Eléctricos y Electrónicos):</strong> nunca a la basura común (llevan sustancias tóxicas y metales recuperables). Entregar en <strong>punto limpio (ecoparque)</strong> o en la tienda al renovar, tras un <strong>borrado seguro</strong> de los discos.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Arquitectura y diseño de hardware</span><span>Eficiencia y ciclo de vida</span></div>
+  </section>
+
+</main>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Bottom Control Bar -->
+<footer class="controls">
+  <div class="progress" id="progress"></div>
+  <div class="ctrl-group">
+    <a class="ctrl-btn" id="btn-back" href="../">🏠 Volver</a>
+    <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
+    <span class="counter" id="counter">1 / 14</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="kbd-hint">← → Espacio · G índice · F pantalla completa</span>
+    <button class="ctrl-btn" id="btn-print" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+    <button class="ctrl-btn" id="btn-full" title="Pantalla completa (tecla F)">⛶</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('overview-grid');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    history.replaceState(null, '', '#slide-' + (idx + 1));
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-item' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Diapositiva ' + (i + 1) + '</div><div class="ov-title">' + (s.dataset.title || '') + '</div>';
+      card.addEventListener('click', () => { toggleOverview(false); show(i); });
+      ovGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = force !== undefined ? force : !overview.classList.contains('open');
+    overview.classList.toggle('open', open);
+    overview.setAttribute('aria-hidden', String(!open));
+  }
+
+  prevBtn.addEventListener('click', () => show(idx - 1));
+  nextBtn.addEventListener('click', () => show(idx + 1));
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'Escape') { toggleOverview(false); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Botón Volver inteligente: respeta ?volver= relativo seguro o usa history.back() en el mismo origen
+  const backBtn = document.getElementById('btn-back');
+  if (backBtn) {
+    const params = new URLSearchParams(location.search);
+    const volver = params.get('volver');
+    const safeRelative = volver && /^[a-zA-Z0-9_./-]+$/.test(volver) && !volver.includes('//');
+    if (safeRelative) {
+      backBtn.href = volver;
+    } else {
+      backBtn.addEventListener('click', (e) => {
+        if (!document.referrer) return;
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch { /* usar href="../" por defecto */ }
+      });
+    }
+  }
+
+  // Bidirectional highlight for annotated photo pins and legends
+  const partItems = [...document.querySelectorAll('[data-part]')];
+  let lockedPart = null;
+  function setHighlight(part) {
+    partItems.forEach(el => el.classList.toggle('hi', part !== null && el.dataset.part === part));
+  }
+  partItems.forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!lockedPart) setHighlight(el.dataset.part); });
+    el.addEventListener('mouseleave', () => { if (!lockedPart) setHighlight(null); });
+    el.addEventListener('click', () => {
+      lockedPart = lockedPart === el.dataset.part ? null : el.dataset.part;
+      setHighlight(lockedPart);
+    });
+  });
+})();
+</script>
+</body>
+</html>

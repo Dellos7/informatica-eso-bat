@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-04",
+    "title": "Puesto de secretaría para una clínica dental",
+    "level": 2,
+    "brief": "Una clínica dental necesita renovar el ordenador de recepción: gestión de citas web, correo y documentos. Usará Windows 11 Pro por el programa de gestión y pide un SSD NVMe rápido.\n\nExplica en «Mis decisiones» la diferencia entre licencia OEM y completa (Retail).",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 870
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "use",
+        "id": "os-win11-pro-oem"
+      },
+      {
+        "type": "spec",
+        "cat": "monitor",
+        "key": "inches",
+        "op": "min",
+        "value": 24
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

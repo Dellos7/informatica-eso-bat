@@ -1,0 +1,85 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-10",
+    "title": "Avería: torre Mini-ITX imposible de cerrar",
+    "level": 3,
+    "brief": "Un cliente intentó montar un ordenador compacto en una Cooler Master NR200, pero varias piezas se han quedado literalmente fuera de la caja. Quiere conservar la caja, la placa y el procesador, y mantener una gráfica dedicada.\n\nRevisa los formatos y dimensiones en 3D y resuélvelo.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-nr200"
+        },
+        {
+          "compId": "mb-b760i"
+        },
+        {
+          "compId": "cpu-12400"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "gpu-4090"
+        },
+        {
+          "compId": "ssd-sn580-1t"
+        },
+        {
+          "compId": "psu-cx550"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-dp"
+        },
+        {
+          "compId": "os-ubuntu"
+        }
+      ],
+      "video": {
+        "source": "gpu",
+        "port": "DisplayPort"
+      }
+    },
+    "requirements": [
+      {
+        "type": "use",
+        "id": "case-nr200"
+      },
+      {
+        "type": "use",
+        "id": "mb-b760i"
+      },
+      {
+        "type": "use",
+        "id": "cpu-12400"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "min": 1
+      },
+      {
+        "type": "changes",
+        "max": 2
+      },
+      {
+        "type": "spend",
+        "max": 850
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

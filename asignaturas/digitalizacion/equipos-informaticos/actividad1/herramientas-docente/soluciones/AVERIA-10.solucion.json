@@ -1,0 +1,136 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.495Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-nr200"
+      },
+      {
+        "compId": "mb-b760i"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "gpu-4060"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-v850sfx"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Reparación de doble incompatibilidad dimensional en Mini-ITX.",
+      "reasoning": "La NR200 solo admite fuente SFX (no ATX como CX550) y gráficas de hasta 330 mm y 3 ranuras (la RTX 4090 mide 340 mm y ocupa 4 ranuras).",
+      "correction": "Se instala fuente Cooler Master V850 SFX (160 €) y RTX 4060 (227 mm, 2 ranuras, 650 €). Total: 810 €."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: torre Mini-ITX imposible de cerrar",
+      "brief": "Un cliente intentó montar un ordenador compacto en una Cooler Master NR200, pero varias piezas se han quedado literalmente fuera de la caja. Quiere conservar la caja, la placa y el procesador, y mantener una gráfica dedicada.\n\nRevisa los formatos y dimensiones en 3D y resuélvelo.",
+      "code": "AVERIA-10",
+      "level": 3,
+      "start": {
+        "items": [
+          {
+            "compId": "case-nr200"
+          },
+          {
+            "compId": "mb-b760i"
+          },
+          {
+            "compId": "cpu-12400"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "gpu-4090"
+          },
+          {
+            "compId": "ssd-sn580-1t"
+          },
+          {
+            "compId": "psu-cx550"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-dp"
+          },
+          {
+            "compId": "os-ubuntu"
+          }
+        ],
+        "video": {
+          "source": "gpu",
+          "port": "DisplayPort"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "use",
+          "id": "case-nr200"
+        },
+        {
+          "type": "use",
+          "id": "mb-b760i"
+        },
+        {
+          "type": "use",
+          "id": "cpu-12400"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "min": 1
+        },
+        {
+          "type": "changes",
+          "max": 2
+        },
+        {
+          "type": "spend",
+          "max": 850
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

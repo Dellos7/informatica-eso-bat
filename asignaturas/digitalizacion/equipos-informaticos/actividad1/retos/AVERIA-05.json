@@ -1,0 +1,61 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-05",
+    "title": "Avería: el sistema se niega a instalarse",
+    "level": 2,
+    "brief": "Una asociación heredó un ordenador de 2016 que funciona perfectamente y compraron una licencia de Windows 11, pero el instalador se bloquea. No les queda presupuesto (0 €).\n\nDale una segunda vida útil y explica en «Mis decisiones» por qué es más sostenible que tirarlo.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-basic"
+        },
+        {
+          "compId": "mb-h110m"
+        },
+        {
+          "compId": "cpu-i3-6100"
+        },
+        {
+          "compId": "ram-value8-2666"
+        },
+        {
+          "compId": "ram-value8-2666"
+        },
+        {
+          "compId": "ssd-a400-480"
+        },
+        {
+          "compId": "psu-sp10-450"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-dvi"
+        },
+        {
+          "compId": "os-win11-home-oem"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "VGA"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "spend",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-08",
+    "title": "PC de diseño básico con procesador sin gráfica",
+    "level": 2,
+    "brief": "Un taller de serigrafía ya compró el procesador Intel Core i5-13400F y quiere montar el resto del ordenador para diseño vectorial sencillo en pantalla Full HD HDMI con Windows 11 Home.\n\nExplica en «Mis decisiones» qué ocurre si conectas el cable a la placa con ese procesador.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1170
+      },
+      {
+        "type": "use",
+        "id": "cpu-13400f"
+      },
+      {
+        "type": "use",
+        "id": "monitor-hdmi"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Windows"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

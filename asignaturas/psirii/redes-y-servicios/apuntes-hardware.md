@@ -6,7 +6,7 @@ description: Componentes de un ordenador, compatibilidad física y lógica, cone
 
 # 1. Arquitectura y diseño de sistemas informáticos
 
-> [⬅️ **Volver al Tema 3**](./) · [📊 **Presentación visual de hardware**](./presentacion-hardware/) · [➡️ **Apuntes 2: Redes, binario, IPv4 y subnetting**](./apuntes-redes)
+> [⬅️ **Volver al Tema 3**](./) · [📊 **Presentación visual de hardware**](../../../presentaciones/hardware/) · [➡️ **Apuntes 2: Redes, binario, IPv4 y subnetting**](./apuntes-redes)
 {: .alert-info}
 
 Cuando una pequeña empresa o grupo de trabajo necesita montar o renovar sus ordenadores, no basta con elegir «el equipo más caro» ni «el más barato». Un buen diseño hardware combina **compatibilidad total entre componentes**, **equilibrio sin cuellos de botella**, **coste ajustado al uso real** y criterios básicos de **eficiencia, ampliabilidad y durabilidad**.

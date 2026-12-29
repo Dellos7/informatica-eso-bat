@@ -1,0 +1,113 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.473Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-vga"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "VGA"
+    },
+    "notes": {
+      "purpose": "Reparación de conexión de vídeo con pantalla VGA existente.",
+      "reasoning": "La placa ASRock B650M Pro RS solo tiene HDMI y DisplayPort; el cable VGA queda suelto.",
+      "correction": "Se sustituye por la ASUS PRIME B650M-K (121 €), que sí dispone de salida VGA."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: monitor de aula sin señal",
+      "brief": "Un centro educativo conectó su monitor antiguo VGA a un equipo recién comprado, pero la pantalla se queda en negro. No quieren tirar el monitor ni comprar adaptadores.\n\nRevisa los conectores y soluciona el problema cambiando una sola pieza.",
+      "code": "AVERIA-02",
+      "level": 1,
+      "start": {
+        "items": [
+          {
+            "compId": "case-q300l"
+          },
+          {
+            "compId": "mb-b650m-pro-rs"
+          },
+          {
+            "compId": "cpu-7600"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ssd-sn580-500"
+          },
+          {
+            "compId": "psu-sp10-450"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-vga"
+          },
+          {
+            "compId": "os-ubuntu"
+          }
+        ],
+        "video": {
+          "source": "motherboard",
+          "port": "VGA"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "changes",
+          "max": 1
+        },
+        {
+          "type": "use",
+          "id": "cpu-7600"
+        },
+        {
+          "type": "spend",
+          "max": 140
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

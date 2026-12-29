@@ -1,0 +1,53 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-27",
+    "title": "Puesto con ventilación mejorada en caja de rejilla",
+    "level": 2,
+    "brief": "Un pequeño estudio de impresión 3D está en una habitación calurosa en verano y pide una caja ATX con frontal de rejilla (Lian Li Lancool 216), disipador de doble torre, GPU de al menos 8 GB VRAM y Debian o Ubuntu.\n\nExplica en «Mis decisiones» cómo circula el aire dentro de la caja.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1260
+      },
+      {
+        "type": "use",
+        "id": "case-lancool216"
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 8
+      },
+      {
+        "type": "spec",
+        "cat": "cooler",
+        "key": "tdpMax",
+        "op": "min",
+        "value": 220
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "psu",
+        "key": "efficiency",
+        "op": "is",
+        "value": "80 PLUS Gold"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

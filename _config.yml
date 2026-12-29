@@ -17,3 +17,20 @@ kramdown:
   math_engine: mathjax
 include:
   - favicon.svg
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - "**/herramientas-docente/"
+  - "**/soluciones-docente/"
+  - "**/entregas/"
+  - "**/__pycache__/"
+  - "**/validar_entregas.py"
+  - "**/validar_entregas.mjs"
+  - "**/asignar_retos.mjs"
+  - "**/guia-docente.md"
+  - "**/asignaciones_privadas.csv"

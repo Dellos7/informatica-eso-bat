@@ -1,0 +1,43 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-17",
+    "title": "Taller de fotografía con Ryzen 5 5600",
+    "level": 2,
+    "brief": "Una tienda de fotografía tiene un AMD Ryzen 5 5600 sin estrenar y necesita montar un PC completo con monitor DisplayPort QHD de 27\" y al menos 1 TB de disco NVMe.\n\nExplica en «Mis decisiones» por qué ese procesador obliga a instalar una tarjeta gráfica dedicada.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1350
+      },
+      {
+        "type": "use",
+        "id": "cpu-5600"
+      },
+      {
+        "type": "use",
+        "id": "monitor-dp"
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

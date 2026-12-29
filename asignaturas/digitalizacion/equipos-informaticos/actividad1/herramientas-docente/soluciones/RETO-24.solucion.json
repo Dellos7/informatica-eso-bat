@@ -1,0 +1,97 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.456Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "gpu-rx6600"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Estación de diseño gráfico con monitor QHD y gráfica AMD.",
+      "reasoning": "Radeon RX 6600 (8 GB VRAM, 132 W) conectada por DisplayPort al monitor 27\" QHD, fuente CX550 con cable PCIe 8p y NVMe 1 TB.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "PC de diseño con monitor 27\" y GPU AMD",
+      "brief": "Un diseñador gráfico junior necesita un equipo con tarjeta gráfica AMD dedicada (al menos 8 GB de VRAM), pantalla QHD de 27\" (DisplayPort) y SSD de 1 TB.\n\nExplica en «Mis decisiones» por qué el monitor de 27\" obliga a usar cable DisplayPort.",
+      "code": "RETO-24",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1560
+        },
+        {
+          "type": "use",
+          "id": "monitor-dp"
+        },
+        {
+          "type": "spec",
+          "cat": "gpu",
+          "key": "vramGb",
+          "op": "min",
+          "value": 8
+        },
+        {
+          "type": "spec",
+          "cat": "monitor",
+          "key": "refreshHz",
+          "op": "min",
+          "value": 144
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

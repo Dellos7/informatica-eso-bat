@@ -1,0 +1,105 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.428Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-b650m-k"
+      },
+      {
+        "compId": "cpu-7600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ram-crucial8-5600"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "hdd-redplus-2t"
+      },
+      {
+        "compId": "hdd-redplus-2t"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-debian"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Servidor doméstico de archivos y copias 24/7.",
+      "reasoning": "Placa B650M-K con Ethernet 2,5 Gbps, NVMe para Debian 13 y dos HDD WD Red Plus 2 TB aptos para RAID 1 en las 2 bahías de 3,5\".",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Servidor doméstico de copias en casa",
+      "brief": "Una familia quiere un pequeño PC para guardar sus fotos y documentos con Debian y discos en red por cable. Necesitan al menos 4 TB de disco duro (dos discos de 2 TB o uno de 4 TB) y red Ethernet de 2,5 Gbps.\n\nJustifica en «Mis decisiones» si elegiste dos discos iguales (RAID 1) o uno solo.",
+      "code": "RETO-10",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1400
+        },
+        {
+          "type": "spec",
+          "cat": "motherboard",
+          "key": "lan",
+          "op": "is",
+          "value": "2,5 Gbps"
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 4000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "hdd"
+        },
+        {
+          "type": "use",
+          "id": "os-debian"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

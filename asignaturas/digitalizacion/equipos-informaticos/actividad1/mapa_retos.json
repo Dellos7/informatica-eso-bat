@@ -1,0 +1,14 @@
+{
+  "actividad": "4eso-equipos-informaticos-act1-2026-27",
+  "salt": "demo-4eso-2026-27",
+  "generado": "2026-12-29",
+  "modo_demo": true,
+  "total_retos_montaje": 30,
+  "total_retos_averia": 10,
+  "hashes": {
+    "b9cb4812b1d6": {
+      "montaje": "RETO-04",
+      "averia": "AVERIA-03"
+    }
+  }
+}

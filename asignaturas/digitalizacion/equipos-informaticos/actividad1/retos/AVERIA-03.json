@@ -1,0 +1,65 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-03",
+    "title": "Avería: se apaga a los pocos segundos",
+    "level": 2,
+    "brief": "El ordenador arranca, muestra el mensaje inicial de la placa y a los tres segundos se apaga solo. Cada vez que lo encienden pasa exactamente lo mismo.\n\nObserva el montaje en 3D, consulta las fichas y resuelve la causa cambiando una sola pieza.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-q300l"
+        },
+        {
+          "compId": "mb-b650m-k"
+        },
+        {
+          "compId": "cpu-7600x"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "ram-crucial8-5600"
+        },
+        {
+          "compId": "ssd-sn580-500"
+        },
+        {
+          "compId": "psu-sp10-450"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-hdmi"
+        },
+        {
+          "compId": "os-ubuntu"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "use",
+        "id": "cpu-7600x"
+      },
+      {
+        "type": "spend",
+        "max": 60
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

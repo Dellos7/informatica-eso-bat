@@ -1,0 +1,85 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-09",
+    "title": "Avería: no cierra la tapa y no arranca",
+    "level": 3,
+    "brief": "Un cliente compró piezas por internet guiándose solo por reseñas y ahora tiene varios problemas: algunas piezas no entran bien en la torre y el equipo no enciende. Quiere conservar la caja, la placa y el procesador.\n\nEncuentra todos los fallos antes de cambiar nada.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-q300l"
+        },
+        {
+          "compId": "mb-b650m-k"
+        },
+        {
+          "compId": "cpu-7600x"
+        },
+        {
+          "compId": "cool-nhd15"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ssd-sn580-1t"
+        },
+        {
+          "compId": "psu-cx550"
+        },
+        {
+          "compId": "fan-p12"
+        },
+        {
+          "compId": "monitor-hdmi"
+        },
+        {
+          "compId": "os-fedora"
+        }
+      ],
+      "video": {
+        "source": "motherboard",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "use",
+        "id": "case-q300l"
+      },
+      {
+        "type": "use",
+        "id": "mb-b650m-k"
+      },
+      {
+        "type": "use",
+        "id": "cpu-7600x"
+      },
+      {
+        "type": "changes",
+        "max": 3
+      },
+      {
+        "type": "spend",
+        "max": 420
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-02",
+    "title": "PC de consulta para el aula de estudio",
+    "level": 1,
+    "brief": "El AMPA quiere un equipo económico y ágil para el aula de estudio. Se usará con LibreOffice, navegador y presentaciones en un monitor VGA que ya está en el centro.\n\nNo se permiten adaptadores. Explica en «Mis decisiones» qué salidas comprobaste para conectar la pantalla.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 620
+      },
+      {
+        "type": "use",
+        "id": "monitor-vga"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

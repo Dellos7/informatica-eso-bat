@@ -1,0 +1,58 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-30",
+    "title": "PC compacto gaming Mini-ITX a 144 Hz",
+    "level": 3,
+    "brief": "Una estudiante quiere un ordenador gaming compacto que quepa en su escritorio: caja Cooler Master NR200, gráfica dedicada de al menos 8 GB VRAM, 16 GB de RAM, SSD NVMe de 1 TB y monitor de 144 Hz.\n\nRevisa longitudes y ranuras: explica en «Mis decisiones» qué medidas comprobaste.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 2280
+      },
+      {
+        "type": "use",
+        "id": "case-nr200"
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 8
+      },
+      {
+        "type": "spec",
+        "cat": "monitor",
+        "key": "refreshHz",
+        "op": "min",
+        "value": 144
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

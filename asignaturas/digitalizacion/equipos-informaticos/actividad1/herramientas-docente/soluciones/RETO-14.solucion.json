@@ -1,0 +1,92 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.435Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "exp-capture"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-win11-home-oem"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "PC secundario de streaming con capturadora 4K.",
+      "reasoning": "La capturadora Elgato 4K60 Pro requiere ranura PCIe x4; la placa ATX B760-PLUS WIFI D4 ofrece una ranura PCIe x16 secundaria con ancho eléctrico x4.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Ordenador para streamer principiante",
+      "brief": "Un creador de contenido quiere capturar la señal de su consola en el PC para hacer directos en local. Necesita una capturadora 4K PCIe x4, al menos 16 GB de RAM y SSD NVMe de 1 TB.\n\nOjo al formato de ranura: explica en «Mis decisiones» en qué tipo de ranura PCIe entra la capturadora.",
+      "code": "RETO-14",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1390
+        },
+        {
+          "type": "use",
+          "id": "exp-capture"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Windows"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.449Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12100"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "exp-lan"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-mint"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "PC de prácticas de redes con doble interfaz Ethernet.",
+      "reasoning": "Placa B760M-P (1 Gbps integrado) + tarjeta TP-Link TG-3468 PCIe x1, i3-12100, 16 GB DDR4 y Linux Mint.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "PC de aula multimedia con Ethernet extra",
+      "brief": "Un profesor prepara un laboratorio de redes y pide un equipo con **dos conexiones Ethernet**: la integrada de la placa y una tarjeta Ethernet Gigabit PCIe adicional, además de Linux Mint.\n\nExplica en «Mis decisiones» para qué sirve un ordenador con dos interfaces de red.",
+      "code": "RETO-21",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 830
+        },
+        {
+          "type": "use",
+          "id": "exp-lan"
+        },
+        {
+          "type": "use",
+          "id": "os-mint"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

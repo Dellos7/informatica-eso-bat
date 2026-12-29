@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-06",
+    "title": "Mostrador con Wi-Fi para una floristería",
+    "level": 2,
+    "brief": "Una floristería va a poner un ordenador en el mostrador donde no llega el cable Ethernet. Solo usa facturación web, redes sociales y hojas de cálculo, pero necesita Wi-Fi obligatoriamente y un SSD NVMe.\n\nExplica en «Mis decisiones» si añadiste tarjeta PCIe o elegiste placa con Wi-Fi integrado y por qué.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 780
+      },
+      {
+        "type": "use",
+        "id": "exp-wifi6"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

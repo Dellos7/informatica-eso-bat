@@ -1,0 +1,46 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-24",
+    "title": "PC de diseño con monitor 27\" y GPU AMD",
+    "level": 2,
+    "brief": "Un diseñador gráfico junior necesita un equipo con tarjeta gráfica AMD dedicada (al menos 8 GB de VRAM), pantalla QHD de 27\" (DisplayPort) y SSD de 1 TB.\n\nExplica en «Mis decisiones» por qué el monitor de 27\" obliga a usar cable DisplayPort.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1560
+      },
+      {
+        "type": "use",
+        "id": "monitor-dp"
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 8
+      },
+      {
+        "type": "spec",
+        "cat": "monitor",
+        "key": "refreshHz",
+        "op": "min",
+        "value": 144
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

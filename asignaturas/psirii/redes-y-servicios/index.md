@@ -8,7 +8,7 @@ description: Diseño hardware eficiente, binario e IPv4, subnetting, simulación
 
 ## Apuntes y presentaciones
 
-- [📊 Presentación visual: Arquitectura y diseño de hardware](./presentacion-hardware/)
+- [📊 Presentación visual: Arquitectura y diseño de hardware](../../../presentaciones/hardware/)
 - [📊 Presentación visual: Fundamentos de redes, binario, IPv4 y subnetting](./presentacion-redes/)
 - [📊 Presentación visual: Inteligencia Artificial local](./presentacion-ia-local/)
 

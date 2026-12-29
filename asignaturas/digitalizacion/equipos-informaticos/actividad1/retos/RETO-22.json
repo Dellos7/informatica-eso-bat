@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-22",
+    "title": "Estación de trabajo silenciosa con refrigeración extra",
+    "level": 2,
+    "brief": "Un traductor que trabaja en casa quiere un equipo con Ryzen 5 7600X. Como ese procesador no trae disipador de serie, hay que elegir un disipador compatible que quepa en la caja y Linux.\n\nIndica en «Mis decisiones» el TDP de la CPU y la disipación máxima del disipador.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1130
+      },
+      {
+        "type": "use",
+        "id": "cpu-7600x"
+      },
+      {
+        "type": "count",
+        "cat": "cooler",
+        "min": 1
+      },
+      {
+        "type": "spec",
+        "cat": "cooler",
+        "key": "tdpMax",
+        "op": "min",
+        "value": 150
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

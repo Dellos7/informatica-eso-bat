@@ -1,0 +1,48 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-28",
+    "title": "Torre Mini-ITX con Wi-Fi y pantalla QHD",
+    "level": 3,
+    "brief": "Una boutique de diseño no tiene espacio bajo el mostrador y exige la caja compacta Cooler Master NR200 (Mini-ITX), Wi-Fi integrado en la placa, pantalla QHD de 27\" (DisplayPort) y Linux.\n\nExplica en «Mis decisiones» qué tres restricciones especiales impone una caja Mini-ITX.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1470
+      },
+      {
+        "type": "use",
+        "id": "case-nr200"
+      },
+      {
+        "type": "spec",
+        "cat": "motherboard",
+        "key": "wifi",
+        "op": "is",
+        "value": true
+      },
+      {
+        "type": "use",
+        "id": "monitor-dp"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

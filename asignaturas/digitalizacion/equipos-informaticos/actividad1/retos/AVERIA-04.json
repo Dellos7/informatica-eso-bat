@@ -1,0 +1,76 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-04",
+    "title": "Avería: se corta de golpe al abrir programas pesados",
+    "level": 2,
+    "brief": "El equipo enciende y empieza a cargar el sistema, pero cuando le exigen trabajo se apaga de golpe como si desenchufaran la torre. El dueño ya ha reinstalado Ubuntu dos veces.\n\nConserva el procesador y la tarjeta gráfica, y deja el equipo sin avisos.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-4000d"
+        },
+        {
+          "compId": "mb-b760m-p"
+        },
+        {
+          "compId": "cpu-14700"
+        },
+        {
+          "compId": "cool-freezer36"
+        },
+        {
+          "compId": "ram-lpx16-3200"
+        },
+        {
+          "compId": "ram-lpx16-3200"
+        },
+        {
+          "compId": "gpu-4060ti-16"
+        },
+        {
+          "compId": "ssd-sn580-1t"
+        },
+        {
+          "compId": "psu-sp10-450"
+        },
+        {
+          "compId": "monitor-hdmi"
+        },
+        {
+          "compId": "os-ubuntu"
+        }
+      ],
+      "video": {
+        "source": "gpu",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "use",
+        "id": "cpu-14700"
+      },
+      {
+        "type": "use",
+        "id": "gpu-4060ti-16"
+      },
+      {
+        "type": "spend",
+        "max": 120
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

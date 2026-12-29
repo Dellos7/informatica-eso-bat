@@ -1,0 +1,48 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-21",
+    "title": "PC de aula multimedia con Ethernet extra",
+    "level": 2,
+    "brief": "Un profesor prepara un laboratorio de redes y pide un equipo con **dos conexiones Ethernet**: la integrada de la placa y una tarjeta Ethernet Gigabit PCIe adicional, además de Linux Mint.\n\nExplica en «Mis decisiones» para qué sirve un ordenador con dos interfaces de red.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 830
+      },
+      {
+        "type": "use",
+        "id": "exp-lan"
+      },
+      {
+        "type": "use",
+        "id": "os-mint"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

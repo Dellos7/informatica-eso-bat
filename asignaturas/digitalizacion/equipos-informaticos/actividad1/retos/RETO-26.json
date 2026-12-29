@@ -1,0 +1,48 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-26",
+    "title": "Equipo para escuela de idiomas con Wi-Fi y altavoces",
+    "level": 2,
+    "brief": "Un aula de idiomas necesita un equipo con Wi-Fi, tarjeta de sonido 5.1 para auriculares y altavoces de sala, pantalla HDMI de 24\" y Ubuntu. No hace falta tarjeta gráfica dedicada.\n\nExplica en «Mis decisiones» cuántas ranuras PCIe x1 usaste y cuántas quedan libres.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 940
+      },
+      {
+        "type": "use",
+        "id": "exp-wifi6"
+      },
+      {
+        "type": "use",
+        "id": "exp-sound"
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

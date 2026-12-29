@@ -1,0 +1,92 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.412Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-a320m"
+      },
+      {
+        "compId": "cpu-3200g"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-a400-480"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-vga"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "VGA"
+    },
+    "notes": {
+      "purpose": "Puesto de estudio con reutilización del monitor VGA del centro.",
+      "reasoning": "Ryzen 3 3200G con iGPU y placa A320M-HDV con salida VGA directa, 16 GB DDR4 en doble canal, SSD 480 GB y Ubuntu 26.04 LTS gratuito.",
+      "correction": "Sin incidencias: señal analógica VGA coincide en placa y monitor."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "PC de consulta para el aula de estudio",
+      "brief": "El AMPA quiere un equipo económico y ágil para el aula de estudio. Se usará con LibreOffice, navegador y presentaciones en un monitor VGA que ya está en el centro.\n\nNo se permiten adaptadores. Explica en «Mis decisiones» qué salidas comprobaste para conectar la pantalla.",
+      "code": "RETO-02",
+      "level": 1,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 620
+        },
+        {
+          "type": "use",
+          "id": "monitor-vga"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

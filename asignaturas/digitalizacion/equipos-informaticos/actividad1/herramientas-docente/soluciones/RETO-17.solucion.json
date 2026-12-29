@@ -1,0 +1,94 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.441Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b550m-pro"
+      },
+      {
+        "compId": "cpu-5600"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "gpu-1650lp"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-win11-home-oem"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Revelado fotográfico partiendo de un Ryzen 5 5600.",
+      "reasoning": "Placa AM4 B550M-P GEN3, GTX 1650 porque el Ryzen 5 5600 no tiene iGPU, conexión DisplayPort desde la gráfica al monitor QHD 27\" y NVMe 1 TB.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Taller de fotografía con Ryzen 5 5600",
+      "brief": "Una tienda de fotografía tiene un AMD Ryzen 5 5600 sin estrenar y necesita montar un PC completo con monitor DisplayPort QHD de 27\" y al menos 1 TB de disco NVMe.\n\nExplica en «Mis decisiones» por qué ese procesador obliga a instalar una tarjeta gráfica dedicada.",
+      "code": "RETO-17",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1350
+        },
+        {
+          "type": "use",
+          "id": "cpu-5600"
+        },
+        {
+          "type": "use",
+          "id": "monitor-dp"
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

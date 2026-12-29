@@ -1,0 +1,73 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "AVERIA-07",
+    "title": "Avería: la torre enciende pero el monitor no responde",
+    "level": 2,
+    "brief": "Un cliente compró una gráfica potente para su PC de juegos, pero al encender solo giran los ventiladores y no hay imagen en la pantalla. Dice que conectó bien el cable HDMI a la gráfica.\n\nRevisa las fichas de alimentación y conserva tanto la CPU como la gráfica.",
+    "start": {
+      "items": [
+        {
+          "compId": "case-4000d"
+        },
+        {
+          "compId": "mb-b760m-p"
+        },
+        {
+          "compId": "cpu-12400"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "ram-lpx8-3200"
+        },
+        {
+          "compId": "gpu-7800xt"
+        },
+        {
+          "compId": "ssd-sn580-1t"
+        },
+        {
+          "compId": "psu-sp10-450"
+        },
+        {
+          "compId": "monitor-hdmi"
+        },
+        {
+          "compId": "os-ubuntu"
+        }
+      ],
+      "video": {
+        "source": "gpu",
+        "port": "HDMI"
+      }
+    },
+    "requirements": [
+      {
+        "type": "changes",
+        "max": 1
+      },
+      {
+        "type": "use",
+        "id": "cpu-12400"
+      },
+      {
+        "type": "use",
+        "id": "gpu-7800xt"
+      },
+      {
+        "type": "spend",
+        "max": 120
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

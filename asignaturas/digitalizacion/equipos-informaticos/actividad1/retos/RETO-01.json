@@ -1,0 +1,44 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-01",
+    "title": "Equipo básico para la biblioteca de barrio",
+    "level": 1,
+    "brief": "La biblioteca vecinal necesita un ordenador sencillo para consultar el catálogo web y redactar avisos. Trabaja con poco presupuesto y quiere evitar licencias de pago.\n\nJustifica en «Mis decisiones» por qué has elegido un sistema operativo gratuito y por qué no hace falta tarjeta gráfica dedicada.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 680
+      },
+      {
+        "type": "count",
+        "cat": "gpu",
+        "max": 0
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "use",
+        "id": "monitor-hdmi"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

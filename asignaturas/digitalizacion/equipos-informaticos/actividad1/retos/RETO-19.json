@@ -1,0 +1,47 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-19",
+    "title": "Ordenador económico para gaming en 1080p",
+    "level": 2,
+    "brief": "Un instituto de FP quiere un equipo de demostración capaz de ejecutar motores 3D y juegos en 1080p. Pide tarjeta gráfica dedicada, 16 GB de RAM, SSD de 1 TB y Linux.\n\nJustifica en «Mis decisiones» qué gráfica descartaste por precio o por consumo.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1200
+      },
+      {
+        "type": "spec",
+        "cat": "gpu",
+        "key": "vramGb",
+        "op": "min",
+        "value": 6
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Propuesta pedagógica de departamento · Digitalización · 4.º ESO · 2026-2027
 
-> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx) (plantilla oficial GVA traducida al castellano). Situación del curso a fecha **13/12/2026**.
+> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx) (plantilla oficial GVA traducida al castellano). Situación del curso a fecha **29/12/2026**.
 {: .alert-info}
 
 **Curso académico:** 2026-2027 · **Departamento:** Informática · **Programación de aula:** [4eso_digitalizacion_prog-aula.md](4eso_digitalizacion_prog-aula.md)
@@ -51,15 +51,16 @@ Se trabajan de forma transversal la comprensión lectora (instrucciones técnica
 - **Publicidad:** la programación y los criterios de calificación están a disposición de la comunidad educativa en la web de la materia (https://dlopezcastellote.dev/informatica-eso-bat/).
 
 
-#### Secuenciación y temporalización (6 situaciones de aprendizaje)
+#### Secuenciación y temporalización (7 situaciones de aprendizaje)
 
 
 - **SA 1.** Sistemas operativos: LliureX, virtualización, terminal y scripts · sept.-nov. 2026 · 30 sesiones · impartida.
 - **SA 2.** Documentos digitales: creación, cálculo y automatización · nov. 2026-ene. 2027 · 18 sesiones · en curso.
-- **SA 3.** Equipos y redes domésticas · ene.-feb. 2027 · 15 sesiones.
-- **SA 4.** Escudo digital: seguridad, privacidad y bienestar · mar. 2027 · 12 sesiones.
-- **SA 5.** Creamos y publicamos en la web · abr.-may. 2027 · 14 sesiones.
-- **SA 6.** Ciudadanía digital crítica · may.-jun. 2027 · 12 sesiones.
+- **SA 3.** Equipos informáticos y representación digital · ene.-feb. 2027 · 9 sesiones · prevista (materiales preparados).
+- **SA 4.** Redes domésticas, dispositivos móviles e incidencias · feb. 2027 · 6 sesiones · prevista.
+- **SA 5.** Escudo digital: seguridad, privacidad y bienestar · mar. 2027 · 12 sesiones · prevista.
+- **SA 6.** Creamos y publicamos en la web · abr.-may. 2027 · 14 sesiones · prevista.
+- **SA 7.** Ciudadanía digital crítica · may.-jun. 2027 · 12 sesiones · prevista.
 
 Los 27 criterios de evaluación quedan cubiertos (matriz en la programación de aula). La temporalización es orientativa y se revisa en cada evaluación.
 
@@ -67,7 +68,7 @@ Los 27 criterios de evaluación quedan cubiertos (matriz en la programación de 
 #### Recursos
 
 
-Aula de informática con LliureX, VirtualBox, terminal bash y OpenSSH, LibreOffice, simuladores de hardware y de redes, editor de código y navegador, gestores de contraseñas, escape room y simuladores de phishing, herramientas de diseño; web de la materia y Aules.
+Aula de informática con LliureX, VirtualBox, terminal bash y OpenSSH, LibreOffice, presentación visual interactiva de hardware, simulador 3D de montaje (`pcbuildsimulator3d`, modos Aprendizaje y Retos) y simulador de redes, editor de código y navegador, gestores de contraseñas, escape room y simuladores de phishing, herramientas de diseño; web de la materia y Aules.
 
 ## 1.1 Elementos curriculares del nivel: 4.º ESO
 

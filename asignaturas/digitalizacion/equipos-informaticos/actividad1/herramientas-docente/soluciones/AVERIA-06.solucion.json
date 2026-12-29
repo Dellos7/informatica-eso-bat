@@ -1,0 +1,126 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.480Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Reparación de incompatibilidad física de memoria RAM.",
+      "reasoning": "La placa MSI PRO B760M-P DDR4 solo admite módulos DDR4; se habían montado dos DDR5 Crucial.",
+      "correction": "Se cambian los dos módulos por 2x8 GB DDR4-3200 LPX (156 € total)."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Avería: imposible arrancar el equipo recién montado",
+      "brief": "Un vecino montó su PC siguiendo ofertas sueltas y ni siquiera consigue encenderlo. Gira el modelo en 3D y fíjate en qué piezas no han entrado bien.\n\nConserva la placa base y el procesador, deja al menos 16 GB de RAM y ajusta el gasto.",
+      "code": "AVERIA-06",
+      "level": 2,
+      "start": {
+        "items": [
+          {
+            "compId": "case-q300l"
+          },
+          {
+            "compId": "mb-b760m-p"
+          },
+          {
+            "compId": "cpu-12400"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ram-crucial8-5600"
+          },
+          {
+            "compId": "ssd-sn580-500"
+          },
+          {
+            "compId": "psu-sp10-450"
+          },
+          {
+            "compId": "fan-p12"
+          },
+          {
+            "compId": "monitor-hdmi"
+          },
+          {
+            "compId": "os-ubuntu"
+          }
+        ],
+        "video": {
+          "source": "motherboard",
+          "port": "HDMI"
+        }
+      },
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "changes",
+          "max": 2
+        },
+        {
+          "type": "use",
+          "id": "mb-b760m-p"
+        },
+        {
+          "type": "use",
+          "id": "cpu-12400"
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spend",
+          "max": 180
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

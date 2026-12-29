@@ -1,0 +1,99 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.430Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-fedora"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Estación de desarrollo web, Docker y máquinas virtuales.",
+      "reasoning": "i5-14400 de 10 núcleos con iGPU en placa B760M-P de 4 ranuras RAM (2x16 GB instalados dejando 2 libres), NVMe 1 TB y Fedora.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Puesto de desarrollo web con 32 GB de RAM",
+      "brief": "Una estudiante de FP de desarrollo web usa contenedores Docker y máquinas virtuales en Fedora. Necesita 32 GB de RAM, un SSD NVMe de 1 TB y pantalla Full HD de 24\" o mayor.\n\nJustifica en «Mis decisiones» si dejaste ranuras de RAM libres para ampliar en el futuro.",
+      "code": "RETO-11",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1040
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 32
+        },
+        {
+          "type": "spec",
+          "cat": "cpu",
+          "key": "cores",
+          "op": "min",
+          "value": 8
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 1000
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "use",
+          "id": "os-fedora"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

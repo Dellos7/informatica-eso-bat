@@ -1,0 +1,97 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.438Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-12400"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "hdd-barracuda-2t"
+      },
+      {
+        "compId": "odd-bluray"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-multi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Estación de consulta y archivo Blu-ray para filmoteca.",
+      "reasoning": "Torre básica con bahía 5,25\" para grabadora ASUS Blu-ray y bahía 3,5\" para el HDD de 2 TB, más NVMe 500 GB para Ubuntu.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Equipo de biblioteca con grabadora Blu-ray",
+      "brief": "Una filmoteca municipal necesita reproducir y archivar películas en Blu-ray en un monitor multi-entrada. Requiere grabadora Blu-ray, un disco de al menos 2 TB y sistema operativo Linux.\n\nExplica en «Mis decisiones» por qué elegiste esa caja y qué bahías revisaste.",
+      "code": "RETO-16",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 1080
+        },
+        {
+          "type": "use",
+          "id": "odd-bluray"
+        },
+        {
+          "type": "total",
+          "of": "storage",
+          "min": 2500
+        },
+        {
+          "type": "use",
+          "id": "monitor-multi"
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}

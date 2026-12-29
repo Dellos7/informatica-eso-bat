@@ -1,0 +1,48 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-15",
+    "title": "Puesto de oficina con fuente modular Gold",
+    "level": 2,
+    "brief": "Un estudio de arquitectura quiere un equipo de administración muy ordenado por dentro y eficiente: pide una fuente modular con certificación 80 PLUS Gold, red de 2,5 Gbps y Windows 11 Home.\n\nExplica en «Mis decisiones» qué ventaja aporta una fuente modular y 80 PLUS Gold.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 1130
+      },
+      {
+        "type": "spec",
+        "cat": "psu",
+        "key": "efficiency",
+        "op": "is",
+        "value": "80 PLUS Gold"
+      },
+      {
+        "type": "spec",
+        "cat": "psu",
+        "key": "modular",
+        "op": "is",
+        "value": "Sí (total)"
+      },
+      {
+        "type": "spec",
+        "cat": "motherboard",
+        "key": "lan",
+        "op": "is",
+        "value": "2,5 Gbps"
+      },
+      {
+        "type": "use",
+        "id": "os-win11-home-oem"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Programación de aula · Digitalización · 4.º ESO · 2026-2027
 
-> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **13/12/2026**: SA 1 impartida; SA 2 en curso (Actividad 1 de Writer terminada, comenzando la Actividad 2 de Calc); SA 3 a 6 previstas.
+> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **29/12/2026**: SA 1 impartida; SA 2 en curso (Actividad 1 de Writer terminada, comenzando la Actividad 2 de Calc); SA 3 prevista (materiales preparados); SA 4 a 7 previstas.
 {: .alert-info}
 
 **Materia:** Digitalización · **Nivel:** 4.º ESO · **Grupo:** Grupos de 4.º ESO con la materia de opción · **Propuesta pedagógica:** [4eso_digitalizacion_propuesta-pedagogica-departamento.md](4eso_digitalizacion_propuesta-pedagogica-departamento.md)
@@ -11,10 +11,11 @@
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | Sistemas operativos: de LliureX y la virtualización a la terminal y los scripts | 30 | Septiembre - noviembre 2026 | Impartida (1.er trimestre) |
 | 2 | Documentos digitales: creación, cálculo y automatización | 18 | Noviembre 2026 - enero 2027 | En curso: comenzando la Actividad 2 (diciembre 2026) |
-| 3 | Equipos y redes domésticas: diseño, montaje y administración | 15 | Enero - febrero 2027 | Prevista (materiales iniciados) |
-| 4 | Escudo digital: seguridad, privacidad y bienestar | 12 | Marzo 2027 | Prevista |
-| 5 | Creamos y publicamos en la web: HTML, CSS y programación | 14 | Abril - mayo 2027 | Prevista (material HTML disponible) |
-| 6 | Ciudadanía digital crítica: administración, comercio, IA y activismo | 12 | Mayo - junio 2027 | Prevista |
+| 3 | Equipos informáticos y representación digital | 9 | Enero - febrero 2027 | Prevista (materiales preparados) |
+| 4 | Redes domésticas, dispositivos móviles e incidencias | 6 | Febrero 2027 | Prevista |
+| 5 | Escudo digital: seguridad, privacidad y bienestar | 12 | Marzo 2027 | Prevista |
+| 6 | Creamos y publicamos en la web: HTML, CSS y programación | 14 | Abril - mayo 2027 | Prevista (material HTML disponible) |
+| 7 | Ciudadanía digital crítica: administración, comercio, IA y activismo | 12 | Mayo - junio 2027 | Prevista |
 | | **Total** | **101** | | |
 
 Materia de opción de 3 h semanales (≈ 100-102 sesiones de 55 min, del 9/9/2026 al 18/6/2027). La SA 1 incluye la actividad inicial; la previsión del resto deja un pequeño margen para festivos y evaluaciones.
@@ -135,35 +136,86 @@ Reto del s. XXI: gestión eficiente de la información.
 - Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
 - Validador de entregas y comprobación del uso real de estilos, fórmulas y campos (no solo del aspecto final).
 
-## Situación de aprendizaje 3: Equipos y redes domésticas: diseño, montaje y administración
+## Situación de aprendizaje 3: Equipos informáticos y representación digital
 
-**Estado:** Prevista (materiales iniciados) · **Periodo:** Enero - febrero 2027 · **Sesiones:** 15
+**Estado:** Prevista (materiales preparados) · **Periodo:** Enero - febrero 2027 · **Sesiones:** 9
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Sabe elegir y presupuestar un equipo y configurar con seguridad la red de su casa. | Comprende cómo se representan los datos y cómo interactúan los componentes de un ordenador. | Valora la reparación, la reutilización y el consumo responsable frente a la obsolescencia. | Simula tareas de técnico de sistemas y redes: presupuestos, montaje y diagnóstico. |
+| Sabe elegir, presupuestar y reparar un equipo y entiende las capacidades y velocidades reales. | Comprende cómo interactúan los componentes y cómo se representa digitalmente la información. | Valora la reparación, la reutilización, el software libre y el consumo responsable frente a la obsolescencia. | Simula tareas de técnico de sistemas: presupuestos, montaje, diagnóstico por síntomas e informe técnico. |
 
 **Descripción / Justificación:**
 
-Partiendo del encargo de un cliente, el alumnado estudia la representación digital de la información y las unidades de medida, diseña y presupuesta un ordenador compatible y sostenible, lo monta en un simulador y diagnostica incidencias; después diseña en parejas una red doméstica con dispositivos IoT, la configura en un simulador (direccionamiento, Wi-Fi seguro, DHCP) y resuelve fallos sencillos.
+Partiendo de la presentación visual de hardware y del Modo Aprendizaje guiado del simulador 3D (`pcbuildsimulator3d`), cada estudiante resuelve dos retos personalizados en Modo Retos (un montaje completo desde cero con presupuesto y sistema operativo y una avería a reparar a partir de sus síntomas de encendido), documenta sus decisiones en un informe `.odt`/`.pdf` y consolida la representación digital de la información (bits, bytes, binario de 8 bits, GB vs GiB y Mbps vs MB/s) mediante una práctica aplicada en LibreOffice Calc.
 
-Producto: informe de configuración y presupuesto del equipo, montaje simulado y esquema y simulación de la red doméstica con informe de decisiones.
+Producto: `montaje_final.json`, `averia_reparada.json`, informe técnico `.odt`/`.pdf` y libro de cálculo `.ods`/`.pdf` de unidades digitales.
 
 **Relación con los retos del s. XXI y los ODS:**
 
-ODS 12 (producción y consumo responsables): reparación, reutilización y residuos electrónicos.
+ODS 12 (producción y consumo responsables): reparación, reutilización, segunda vida con Linux y residuos electrónicos (RAEE).
 
-ODS 9: infraestructuras digitales y conectividad.
+ODS 9: infraestructuras digitales y eficiencia energética.
 
-Reto del s. XXI: brecha digital de acceso.
+Reto del s. XXI: consumo tecnológico consciente y alfabetización digital aplicada.
 
 **Competencias específicas y criterios de evaluación vinculados:**
 
 - **CE1.** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
 - **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
   - **1.1** Diseñar ordenadores personales tomando decisiones razonadas sobre la base de sus requisitos, así como la sostenibilidad y el consumo responsable.
+  - **1.3** Conectar componentes de sistemas informáticos y redes domésticas, utilizando dispositivos físicos o simuladores.
+  - **5.1** Gestionar situaciones de incertidumbre en entornos digitales con una actitud positiva, y afrontarlas utilizando el conocimiento adquirido y sintiéndose competente.
+  - **5.4** Resolver problemas técnicos sencillos analizando componentes y funciones de los dispositivos digitales, evaluando las soluciones de manera crítica y reformulando el procedimiento utilizado en caso necesario.
+
+**Saberes básicos:**
+
+- **Bloque 1. Arquitectura de ordenadores:** Representación digital de la información. Unidades de medida; Diseño de un ordenador personal. Elementos, componentes físicos y sus características; Criterios de selección de los componentes de un ordenador personal. Montaje de ordenadores personales. Simuladores de hardware. Configuración de componentes; Actitud crítica y razonada en la utilización de equipos informáticos. Consumo responsable. Sostenibilidad; Interacción de los componentes del equipo en su funcionamiento. Prestaciones y rendimiento.
+- **Bloque 1. Resolución de problemas:** Estrategias para la prevención de problemas técnicos; Detección y solución de problemas en equipos informáticos.
+
+**Organización:**
+
+| Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
+| :--- | :--- | :--- | :--- | :--- |
+| **Actividad 1. Monta y repara un ordenador en simulador 3D.** Presentación visual de hardware; Fase 1 en Modo Aprendizaje (13 pasos guiados); Fase 2 con reto personalizado único de montaje (presupuesto, compatibilidad, SO, licencias, sostenibilidad y prueba de encendido); Fase 3 con reto personalizado de avería por síntomas; informe completado en LibreOffice Writer (`.odt`/`.pdf`). | Aula de informática (puesto individual) | 7 sesiones | Presentación visual de hardware, simulador 3D `pcbuildsimulator3d` (modos Aprendizaje y Retos), banco de 40 retos JSON, LibreOffice Writer, Aules. | **Nivel II · Representación y acción:** presentación visual, vista 3D despiezada, fichas ampliables y ayudas graduadas (zona → pista → explicación).<br>**Nivel III · Refuerzo:** completar Modo Aprendizaje + reto de montaje y avería de Nivel 1 con verificación automática de requisitos.<br>**Nivel III · Ampliación:** reto de montaje y avería de Nivel 3 (Mini-ITX, IA local o doble fallo) y comparativa de eficiencia energética. |
+| **Actividad 2. Del bit al terabyte: almacenamiento y velocidades reales.** Bits, bytes y binario en 8 bits; codificación básica de texto e imagen; diferencias entre unidades decimales (`GB/TB`) y binarias (`GiB/TiB`); conversión de velocidades de red (`Mbps`) a descargas reales (`MB/s`) y tiempos de transferencia con fórmulas y gráfico en Calc. | Aula de informática (puesto individual) | 2 sesiones | Mini-apuntes visuales de la web, LibreOffice Calc, Aules. | **Nivel II · Representación:** tabla visual de pesos de 8 bits y fórmulas modelo.<br>**Nivel III · Refuerzo:** Imprescindible: conversiones básicas de 8 bits, GB/GiB y `Mbps → MB/s` con plantilla de Calc.<br>**Nivel III · Ampliación:** calcular tiempos de transferencia con sobrecarga real de protocolo y comparar discos NVMe/SATA/HDD. |
+
+**Instrumentos de recogida de información para la valoración del progreso del alumnado:**
+
+- Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
+- Validación automática de los archivos JSON (`montaje_final.json` y `averia_reparada.json`) con verificación de integridad del reto asignado y retroalimentación personalizada.
+- Registro de observación del desempeño en el aula y comprobación individual cuando proceda.
+- Informe técnico `.odt`/`.pdf` (capturas, alternativas descartadas, licencias, sostenibilidad y declaración de ayudas) y libro de cálculo `.ods`/`.pdf`.
+
+## Situación de aprendizaje 4: Redes domésticas, dispositivos móviles e incidencias
+
+**Estado:** Prevista · **Periodo:** Febrero 2027 · **Sesiones:** 6
+
+**Contexto:**
+
+| Personal | Educativo | Social | Profesional |
+| :--- | :--- | :--- | :--- |
+| Sabe configurar con seguridad la red doméstica y sus dispositivos móviles. | Comprende cómo se conectan e identifican los dispositivos en una red local. | Valora la conectividad responsable, la privacidad y la sostenibilidad en dispositivos móviles e IoT. | Simula tareas de técnico de redes: diseño, configuración DHCP/Wi-Fi y resolución de incidencias. |
+
+**Descripción / Justificación:**
+
+En parejas, el alumnado diseña una red doméstica cableada e inalámbrica integrando router, punto de acceso, equipos fijos, dispositivos IoT y dispositivos móviles (características básicas y administración segura y sostenible), la configura en un simulador de redes (direccionamiento, DHCP, Wi-Fi seguro) y resuelve fallos preparados en red con una hoja de diagnóstico.
+
+Producto: esquema y simulación de red doméstica con informe de decisiones, hoja de diagnóstico de incidencias de red y coevaluación.
+
+**Relación con los retos del s. XXI y los ODS:**
+
+ODS 9: infraestructuras digitales y conectividad.
+
+ODS 12: uso y administración sostenible de dispositivos móviles e IoT.
+
+Reto del s. XXI: brecha digital de acceso y seguridad en redes domésticas.
+
+**Competencias específicas y criterios de evaluación vinculados:**
+
+- **CE1.** Diseñar equipos y redes de comunicación de uso personal y doméstico, administrarlos y utilizarlos de manera segura y sostenible.
+- **CE5.** Afrontar los desafíos informáticos y digitales que la sociedad de la información plantea en los ámbitos personal, doméstico y educativo, y formular posibles soluciones.
   - **1.2** Diseñar redes domésticas aplicando los conocimientos y procesos asociados a sistemas de comunicaciones cableados e inalámbricos.
   - **1.3** Conectar componentes de sistemas informáticos y redes domésticas, utilizando dispositivos físicos o simuladores.
   - **1.5** Administrar dispositivos móviles y redes domésticas de manera segura y sostenible, según el uso al que están destinados.
@@ -173,7 +225,7 @@ Reto del s. XXI: brecha digital de acceso.
 
 **Saberes básicos:**
 
-- **Bloque 1. Arquitectura de ordenadores:** Representación digital de la información. Unidades de medida; Diseño de un ordenador personal. Elementos, componentes físicos y sus características; Criterios de selección de los componentes de un ordenador personal. Montaje de ordenadores personales. Simuladores de hardware. Configuración de componentes; Actitud crítica y razonada en la utilización de equipos informáticos. Consumo responsable. Sostenibilidad; Interacción de los componentes del equipo en su funcionamiento. Prestaciones y rendimiento; Dispositivos móviles. Características básicas.
+- **Bloque 1. Arquitectura de ordenadores:** Dispositivos móviles. Características básicas.
 - **Bloque 1. Sistemas de comunicación e Internet:** Tipos de redes de ordenadores. Redes cableadas e inalámbricas; Dispositivos de red. Internet de las cosas; Instalación, configuración y mantenimiento de redes personales y domésticas. Simulación de redes.
 - **Bloque 1. Resolución de problemas:** Estrategias para la prevención de problemas técnicos; Herramientas de monitorización; Detección y solución de problemas en equipos informáticos y redes.
 
@@ -181,18 +233,17 @@ Reto del s. XXI: brecha digital de acceso.
 
 | Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1. Monta un ordenador para un cliente.** Representación de la información y unidades; selección razonada de componentes compatibles según necesidades, consumo, reparabilidad y reutilización; presupuesto y montaje en simulador con diagnóstico de una incompatibilidad. | Aula de informática (puesto individual) | 7 sesiones | Tiendas en línea y comparadores, simulador de montaje de hardware, Calc. | **Nivel II · Representación:** fichas visuales de componentes y compatibilidades.<br>**Nivel III · Refuerzo:** Imprescindible: configuración válida para un perfil con componentes compatibles; tabla de compatibilidad guiada.<br>**Nivel III · Ampliación:** Comparar tres presupuestos justificando consumo y reparabilidad. |
-| **Actividad 2. Diseña y configura la red de una casa.** En parejas: esquema de la red doméstica (router, punto de acceso, dispositivos IoT), configuración simulada de direcciones, DHCP y Wi-Fi seguro, comprobación de conectividad y monitorización. | Aula de informática (parejas) | 5 sesiones | Simulador de redes (Packet Tracer o similar), plantilla de esquema. | **Nivel II · Convivencia:** roles rotativos de diseñador y configurador.<br>**Nivel III · Refuerzo:** Imprescindible: esquema con router, punto de acceso y dispositivos y tabla de direcciones; plantilla de esquema.<br>**Nivel III · Ampliación:** Red de invitados y medidas de seguridad para los dispositivos IoT. |
-| **Actividad 3. Técnicos de guardia: diagnóstico de incidencias.** Resolución de fallos preparados en equipos y redes (cable, IP, puerta de enlace, componente) con hoja de diagnóstico y cuestionario de cierre. | Aula de informática (puesto individual) | 3 sesiones | Simuladores, Aules. | **Nivel III · Refuerzo:** Imprescindible: resolver dos incidencias siguiendo la hoja de diagnóstico paso a paso.<br>**Nivel III · Ampliación:** Preparar una incidencia, con su solución, para otro grupo. |
+| **Actividad 1. Diseña y configura la red doméstica y los dispositivos móviles.** En parejas: esquema de la red doméstica (router, punto de acceso, PC, dispositivos IoT y móviles), configuración simulada de direcciones, DHCP y Wi-Fi seguro, pautas de administración segura y sostenible de móviles y comprobación de conectividad. | Aula de informática (parejas) | 4 sesiones | Simulador de redes (Packet Tracer o similar), plantilla de esquema. | **Nivel II · Convivencia:** roles rotativos de diseñador y configurador.<br>**Nivel III · Refuerzo:** Imprescindible: esquema con router, punto de acceso, móvil y dispositivos y tabla de direcciones con plantilla.<br>**Nivel III · Ampliación:** Red de invitados y segmentación/medidas de seguridad para dispositivos IoT. |
+| **Actividad 2. Técnicos de guardia: diagnóstico de incidencias de red.** Resolución de fallos preparados en simulación de red (cable, IP, máscara, puerta de enlace, DNS o Wi-Fi) con hoja de diagnóstico paso a paso y cuestionario de cierre. | Aula de informática (puesto individual) | 2 sesiones | Simulador de redes, Aules. | **Nivel III · Refuerzo:** Imprescindible: resolver dos incidencias siguiendo la hoja de diagnóstico guiada.<br>**Nivel III · Ampliación:** Diseñar una incidencia de red con su solución para otro equipo. |
 
 **Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
 - Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
-- Registro de observación del desempeño durante las prácticas y comprobación individual (explicar o modificar el propio trabajo).
-- Hoja de diagnóstico de incidencias y cuestionario de Aules.
+- Registro de observación del desempeño durante las prácticas y comprobación individual.
+- Hoja de diagnóstico de incidencias de red y cuestionario de Aules.
 - Coevaluación del trabajo en parejas.
 
-## Situación de aprendizaje 4: Escudo digital: seguridad, privacidad y bienestar
+## Situación de aprendizaje 5: Escudo digital: seguridad, privacidad y bienestar
 
 **Estado:** Prevista · **Periodo:** Marzo 2027 · **Sesiones:** 12
 
@@ -244,7 +295,7 @@ Reto del s. XXI: ciberseguridad y salud digital.
 - Registro de decisiones justificadas en el escape room.
 - Observación del trabajo en equipo y del respeto en los debates.
 
-## Situación de aprendizaje 5: Creamos y publicamos en la web: HTML, CSS y programación
+## Situación de aprendizaje 6: Creamos y publicamos en la web: HTML, CSS y programación
 
 **Estado:** Prevista (material HTML disponible) · **Periodo:** Abril - mayo 2027 · **Sesiones:** 14
 
@@ -299,7 +350,7 @@ Reto del s. XXI: creación responsable de contenidos y propiedad intelectual.
 - Validación automática del código y comprobación del sitio publicado.
 - Coevaluación con rúbrica y explicación individual de una parte del código.
 
-## Situación de aprendizaje 6: Ciudadanía digital crítica: administración, comercio, IA y activismo
+## Situación de aprendizaje 7: Ciudadanía digital crítica: administración, comercio, IA y activismo
 
 **Estado:** Prevista · **Periodo:** Mayo - junio 2027 · **Sesiones:** 12
 
@@ -363,32 +414,32 @@ ODS 12: obsolescencia y digitalización sostenible.
 
 ## Matriz de criterios de evaluación y situaciones de aprendizaje
 
-| Criterio | SA 1 | SA 2 | SA 3 | SA 4 | SA 5 | SA 6 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.1 |  |  | ✓ |  |  |  |
-| 1.2 |  |  | ✓ |  |  |  |
-| 1.3 |  |  | ✓ |  |  |  |
-| 1.4 | ✓ |  |  |  |  |  |
-| 1.5 |  |  | ✓ |  |  |  |
-| 1.6 |  |  | ✓ |  |  |  |
-| 2.1 |  | ✓ |  |  |  | ✓ |
-| 2.2 | ✓ | ✓ |  |  |  |  |
-| 2.3 |  | ✓ |  |  | ✓ |  |
-| 2.4 | ✓ |  |  |  | ✓ |  |
-| 2.5 |  |  |  |  | ✓ |  |
-| 2.6 |  |  |  |  | ✓ |  |
-| 3.1 | ✓ |  |  | ✓ |  |  |
-| 3.2 |  |  |  | ✓ |  |  |
-| 3.3 |  |  |  | ✓ |  |  |
-| 3.4 |  |  |  | ✓ |  |  |
-| 3.5 |  |  |  | ✓ |  |  |
-| 3.6 |  |  |  | ✓ |  |  |
-| 4.1 |  |  |  |  |  | ✓ |
-| 4.2 |  |  |  |  |  | ✓ |
-| 4.3 |  |  |  |  |  | ✓ |
-| 4.4 |  |  |  |  |  | ✓ |
-| 4.5 |  |  |  |  |  | ✓ |
-| 5.1 | ✓ |  |  |  |  |  |
-| 5.2 |  | ✓ |  |  | ✓ | ✓ |
-| 5.3 |  |  | ✓ |  | ✓ |  |
-| 5.4 | ✓ |  | ✓ |  |  |  |
+| Criterio | SA 1 | SA 2 | SA 3 | SA 4 | SA 5 | SA 6 | SA 7 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1.1 |  |  | ✓ |  |  |  |  |
+| 1.2 |  |  |  | ✓ |  |  |  |
+| 1.3 |  |  | ✓ | ✓ |  |  |  |
+| 1.4 | ✓ |  |  |  |  |  |  |
+| 1.5 |  |  |  | ✓ |  |  |  |
+| 1.6 |  |  |  | ✓ |  |  |  |
+| 2.1 |  | ✓ |  |  |  |  | ✓ |
+| 2.2 | ✓ | ✓ |  |  |  |  |  |
+| 2.3 |  | ✓ |  |  |  | ✓ |  |
+| 2.4 | ✓ |  |  |  |  | ✓ |  |
+| 2.5 |  |  |  |  |  | ✓ |  |
+| 2.6 |  |  |  |  |  | ✓ |  |
+| 3.1 | ✓ |  |  |  | ✓ |  |  |
+| 3.2 |  |  |  |  | ✓ |  |  |
+| 3.3 |  |  |  |  | ✓ |  |  |
+| 3.4 |  |  |  |  | ✓ |  |  |
+| 3.5 |  |  |  |  | ✓ |  |  |
+| 3.6 |  |  |  |  | ✓ |  |  |
+| 4.1 |  |  |  |  |  |  | ✓ |
+| 4.2 |  |  |  |  |  |  | ✓ |
+| 4.3 |  |  |  |  |  |  | ✓ |
+| 4.4 |  |  |  |  |  |  | ✓ |
+| 4.5 |  |  |  |  |  |  | ✓ |
+| 5.1 | ✓ |  | ✓ |  |  |  |  |
+| 5.2 |  | ✓ |  |  |  | ✓ | ✓ |
+| 5.3 |  |  |  | ✓ |  | ✓ |  |
+| 5.4 | ✓ |  | ✓ | ✓ |  |  |  |

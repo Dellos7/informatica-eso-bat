@@ -1,0 +1,51 @@
+{
+  "format": "pcsim3d-reto",
+  "version": 1,
+  "challenge": {
+    "code": "RETO-09",
+    "title": "Estudio de música con tarjeta de sonido 5.1",
+    "level": 2,
+    "brief": "Un pequeño local de ensayo quiere grabar maquetas y escuchar mezclas con altavoces 5.1. Piden una tarjeta de sonido PCIe dedicada, al menos 1 TB de almacenamiento NVMe y una caja silenciosa o bien ventilada.\n\nExplica en «Mis decisiones» en qué ranura PCIe se conecta la tarjeta de sonido.",
+    "requirements": [
+      {
+        "type": "budget",
+        "max": 960
+      },
+      {
+        "type": "use",
+        "id": "exp-sound"
+      },
+      {
+        "type": "total",
+        "of": "ram",
+        "min": 16
+      },
+      {
+        "type": "total",
+        "of": "storage",
+        "min": 1000
+      },
+      {
+        "type": "spec",
+        "cat": "storage",
+        "key": "kind",
+        "op": "is",
+        "value": "nvme"
+      },
+      {
+        "type": "spec",
+        "cat": "os",
+        "key": "family",
+        "op": "is",
+        "value": "Linux"
+      },
+      {
+        "type": "warnings",
+        "max": 0
+      },
+      {
+        "type": "boots"
+      }
+    ]
+  }
+}

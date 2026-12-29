@@ -1,0 +1,102 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-29T19:07:02.420Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-basic"
+      },
+      {
+        "compId": "mb-h610m"
+      },
+      {
+        "compId": "cpu-12100"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "exp-wifi6"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-mint"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "TPV y gestión web para floristería sin cable de red.",
+      "reasoning": "Placa H610M con ranura PCIe x1 libre para la tarjeta TP-Link Archer TX50E Wi-Fi 6, i3-12100 con iGPU, 16 GB DDR4 y Linux Mint.",
+      "correction": "Sin incidencias."
+    },
+    "checks": [],
+    "challenge": {
+      "title": "Mostrador con Wi-Fi para una floristería",
+      "brief": "Una floristería va a poner un ordenador en el mostrador donde no llega el cable Ethernet. Solo usa facturación web, redes sociales y hojas de cálculo, pero necesita Wi-Fi obligatoriamente y un SSD NVMe.\n\nExplica en «Mis decisiones» si añadiste tarjeta PCIe o elegiste placa con Wi-Fi integrado y por qué.",
+      "code": "RETO-06",
+      "level": 2,
+      "requirements": [
+        {
+          "type": "compatible"
+        },
+        {
+          "type": "budget",
+          "max": 780
+        },
+        {
+          "type": "use",
+          "id": "exp-wifi6"
+        },
+        {
+          "type": "count",
+          "cat": "gpu",
+          "max": 0
+        },
+        {
+          "type": "total",
+          "of": "ram",
+          "min": 16
+        },
+        {
+          "type": "spec",
+          "cat": "storage",
+          "key": "kind",
+          "op": "is",
+          "value": "nvme"
+        },
+        {
+          "type": "spec",
+          "cat": "os",
+          "key": "family",
+          "op": "is",
+          "value": "Linux"
+        },
+        {
+          "type": "warnings",
+          "max": 0
+        },
+        {
+          "type": "boots"
+        }
+      ]
+    }
+  }
+}
