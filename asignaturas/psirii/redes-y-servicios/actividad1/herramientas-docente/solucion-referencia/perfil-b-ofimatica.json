@@ -1,0 +1,71 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-30T19:50:14.032Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-q300l"
+      },
+      {
+        "compId": "mb-b760m-p"
+      },
+      {
+        "compId": "cpu-12100"
+      },
+      {
+        "compId": "cool-laminar"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ram-lpx8-3200"
+      },
+      {
+        "compId": "ssd-sn580-500"
+      },
+      {
+        "compId": "psu-sp10-450"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "fan-p12"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Puesto de administración y ofimática (4 unidades). Navegador, suite ofimática, correo, facturación web, Nextcloud y acceso web al asistente de IA local del servidor.",
+      "reasoning": "Al multiplicarse por 4 unidades se evita cualquier sobrecoste innecesario: sin GPU dedicada gracias a la gráfica integrada Intel UHD 730 del i3-12100 (4c/8h, 89 W), suficiente para ofimática y cliente web de IA. Disipador de serie Intel Laminar RM1 (0 €). 16 GB DDR4 en doble canal (2×8 GB LPX) en placa MicroATX MSI PRO B760M-P con 2 ranuras DIMM libres. SSD NVMe WD Blue SN580 500 GB. Caja compacta Cooler Master Q300L con 2 ventiladores Arctic P12 (entrada frontal y salida trasera). Fuente be quiet! System Power 10 450 W 80 PLUS Bronze (holgada sobre 155 W de pico). Ethernet 1 Gbps integrado. Monitor 24\" Full HD conectado por HDMI a la placa base. Ubuntu 26.04 LTS (0 €), ahorrando 384–940 € en licencias frente a Windows en las 4 unidades.",
+      "correction": "Se añadieron 2 ventiladores Arctic P12 de 120 mm porque la caja Q300L no incluye ventiladores de serie, garantizando flujo de aire de entrada y salida."
+    },
+    "checks": [
+      {
+        "at": "2026-12-30T19:30:00Z",
+        "prediction": {
+          "verdict": "good",
+          "zones": [],
+          "why": "Sockets, RAM, bahías, fuentes, conectores y salidas de vídeo verificados."
+        },
+        "errors": 0,
+        "warnings": 0,
+        "aids": {
+          "zone": 0,
+          "hint": 0,
+          "explanation": 0
+        }
+      }
+    ]
+  }
+}

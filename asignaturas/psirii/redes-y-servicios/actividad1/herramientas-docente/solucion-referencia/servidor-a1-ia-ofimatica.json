@@ -1,0 +1,74 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-30T19:50:14.015Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-lancool216"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "cool-freezer36"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "gpu-4060ti-16"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "hdd-redplus-2t"
+      },
+      {
+        "compId": "hdd-redplus-2t"
+      },
+      {
+        "compId": "psu-focus650"
+      },
+      {
+        "compId": "monitor-hdmi"
+      },
+      {
+        "compId": "os-debian"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "HDMI"
+    },
+    "notes": {
+      "purpose": "Servidor local A1 (24/7) para Docker Compose (Nextcloud + MariaDB, correo interno, automatizaciones) y el asistente de IA local de ofimática (qwen3:14b-q4_K_M) para los 4 puestos administrativos.",
+      "reasoning": "GPU RTX 4060 Ti 16 GB (TDP 165 W, 199 mm): aloja íntegro qwen3:14b-q4_K_M (9,3 GB pesos + 2,5 GB KV Cache a 32K + 1,5 GB margen = 13,3 GB VRAM) sin offloading. Plataforma LGA1700 DDR4 (i5-14400 10c/16h + ASUS TUF B760-PLUS WIFI D4) elegida por eficiencia económica frente a DDR5. 32 GB RAM en doble canal (2×16 GB LPX 34 mm) con 2 ranuras DIMM libres para ampliar a 64 GB. Disipador Arctic Freezer 36 (159 mm ≤ 180 mm de la Lancool 216; altura libre RAM 42 mm ≥ 34 mm LPX). SSD NVMe 1 TB (SO, Docker y modelos) + 2× WD Red Plus 2 TB en RAID 1 (2 bahías 3,5\" en Lancool 216). Fuente Seasonic Focus GX-650 80 PLUS Gold (>40 % de margen sobre 402 W de pico). Ethernet 2,5 Gbps integrado. Monitor Full HD conectado por HDMI a la GPU dedicada. Debian 13 (0 €) por máxima estabilidad en servidor.",
+      "correction": "Verificación inicial sin errores ni avisos. Se valoró mantener el disipador de serie Intel, pero se añade Arctic Freezer 36 para asegurar bajas temperaturas en servicio continuo 24/7."
+    },
+    "checks": [
+      {
+        "at": "2026-12-30T19:10:00Z",
+        "prediction": {
+          "verdict": "good",
+          "zones": [],
+          "why": "Sockets, RAM, bahías, fuentes, conectores y salidas de vídeo verificados."
+        },
+        "errors": 0,
+        "warnings": 0,
+        "aids": {
+          "zone": 0,
+          "hint": 0,
+          "explanation": 0
+        }
+      }
+    ]
+  }
+}

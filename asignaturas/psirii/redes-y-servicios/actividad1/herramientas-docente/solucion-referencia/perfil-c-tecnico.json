@@ -1,0 +1,65 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-30T19:50:14.034Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-4000d"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-14400"
+      },
+      {
+        "compId": "cool-freezer36"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ram-lpx16-3200"
+      },
+      {
+        "compId": "ssd-sn580-1t"
+      },
+      {
+        "compId": "psu-cx550"
+      },
+      {
+        "compId": "monitor-dp"
+      },
+      {
+        "compId": "os-ubuntu"
+      }
+    ],
+    "video": {
+      "source": "motherboard",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Puesto técnico (2 unidades). Entornos de desarrollo, Cisco Packet Tracer, Docker local, máquinas virtuales puntuales y acceso al servidor de IA técnica.",
+      "reasoning": "Intel Core i5-14400 (10c/16h) con iGPU UHD 730: buen rendimiento multitarea sin necesidad de GPU dedicada porque la inferencia pesada corre en el servidor. Disipador Arctic Freezer 36 para cargas sostenidas de compilación y VMs (159 mm ≤ 170 mm en 4000D Airflow). 32 GB DDR4 en doble canal (2×16 GB LPX) en ASUS TUF B760-PLUS WIFI D4 con 2 ranuras DIMM libres (hasta 64 GB) y 2 ranuras M.2 libres. SSD NVMe WD Blue SN580 1 TB para imágenes Docker y VMs. LAN 2,5 Gbps integrada para aprovechar la red del servidor. Caja Corsair 4000D Airflow (incluye 2 ventiladores 120 mm). Fuente Corsair CX550 80 PLUS Bronze (holgada sobre 216 W de pico). Monitor QHD 27\" conectado por DisplayPort a la placa base (única entrada del monitor). Ubuntu 26.04 LTS (0 €) para Docker nativo sin sobrecapa WSL2.",
+      "correction": "Se verificó que el monitor QHD de 27\" solo admite entrada DisplayPort, por lo que se conectó directamente a la salida DisplayPort de la placa base sin adaptadores."
+    },
+    "checks": [
+      {
+        "at": "2026-12-30T19:40:00Z",
+        "prediction": {
+          "verdict": "good",
+          "zones": [],
+          "why": "Sockets, RAM, bahías, fuentes, conectores y salidas de vídeo verificados."
+        },
+        "errors": 0,
+        "warnings": 0,
+        "aids": {
+          "zone": 0,
+          "hint": 0,
+          "explanation": 0
+        }
+      }
+    ]
+  }
+}

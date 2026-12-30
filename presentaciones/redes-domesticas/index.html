@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redes domésticas, dispositivos móviles e IoT</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --slide-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #157878;
+    --accent-dark: #0e5a5a;
+    --accent-soft: #e6f4f3;
+    --warn-bg: #fff7ed;
+    --warn-border: #ea580c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --err-bg: #fef2f2;
+    --err-border: #dc2626;
+    --border: #dbe3ec;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 720px;
+    background: var(--slide-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 34px 44px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f2d38 0%, #157878 65%, #1d9a8c 100%);
+    color: #ffffff;
+    justify-content: center;
+    gap: 22px;
+    padding: 56px 64px;
+  }
+  .cover .kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    line-height: 1.12;
+    max-width: 19ch;
+  }
+  .cover p.subtitle {
+    font-size: clamp(1.05rem, 1.65vw, 1.32rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cover-tags span {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Header inside slides */
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+  .slide-head h2 {
+    font-size: clamp(1.3rem, 2.15vw, 1.88rem);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-head .tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 26px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-2.wide-right {
+    grid-template-columns: 0.92fr 1.15fr;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+  }
+  .row-grid {
+    flex: 0 0 auto;
+    align-content: stretch;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+    min-height: 0;
+  }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .svg-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Content typography */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .points.compact {
+    gap: 8px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(0.92rem, 1.22vw, 1.04rem);
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .points li::before {
+    content: "▸";
+    position: absolute;
+    left: 3px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .points strong { color: var(--ink); }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f1f5f9;
+    border: 1px solid #dbe3ec;
+    border-radius: 6px;
+    padding: 1px 5px;
+    color: #0e5a5a;
+  }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.91rem;
+    line-height: 1.42;
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+  }
+  .callout.ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+  }
+  .callout.err {
+    background: var(--err-bg);
+    border-left-color: var(--err-border);
+  }
+
+  /* Cards */
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+  }
+  .card.featured {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.06rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  .card ul li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.clean th, table.clean td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.36;
+  }
+  table.clean th {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  table.clean tr:nth-child(even) td { background: #f8fafc; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+
+  /* Terminal preview */
+  .terminal {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  }
+  .terminal .t-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .terminal .t-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .terminal .t-cmd { color: #2dd4bf; font-weight: 700; }
+  .terminal .t-muted { color: #94a3b8; }
+  .terminal .t-hi { color: #fde68a; }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 9px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom navigation bar */
+  .controls {
+    height: 58px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #2dd4bf;
+    transition: width 0.25s ease;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: #334155; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 64px;
+    text-align: center;
+  }
+  .kbd-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .ov-item:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .ov-item.current { border-color: var(--accent); }
+  .ov-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .deck { padding: 10px; }
+    .slide { padding: 20px 22px; overflow-y: auto; }
+    .grid-2, .grid-2.wide-right, .grid-3 { grid-template-columns: 1fr; }
+    .kbd-hint { display: none; }
+  }
+
+  /* Clean PDF / Print mode */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .overview { display: none !important; }
+    .deck { height: auto; display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+      max-width: none;
+      max-height: none;
+      height: 185mm;
+      margin-bottom: 8mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ========================================================= SLIDE 1 -->
+  <section class="slide cover active" data-title="Redes domésticas, dispositivos móviles e IoT">
+    <span class="kicker">Conectividad y comunicaciones</span>
+    <h1>Redes domésticas, dispositivos móviles e IoT</h1>
+    <p class="subtitle">
+      Cómo funciona la red de una vivienda por dentro: dispositivos, cable y Wi-Fi,
+      direccionamiento IP, seguridad básica, domótica conectada, móviles y diagnóstico de incidencias.
+    </p>
+    <div class="cover-tags">
+      <span>🌐 LAN, WLAN y WAN</span>
+      <span>📡 Ethernet y Wi-Fi</span>
+      <span>🔢 IP, DHCP, DNS y Gateway</span>
+      <span>🔒 Seguridad y red IoT</span>
+      <span>📱 Dispositivos móviles</span>
+      <span>🛠️ Diagnóstico en 4 pasos</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= SLIDE 2 -->
+  <section class="slide" data-title="1. ¿Qué es una red doméstica?">
+    <div class="slide-head">
+      <h2>1. ¿Qué es una red doméstica?</h2>
+      <span class="tag">Visión global</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <ul class="points">
+          <li><strong>LAN (red local cableada):</strong> equipos de la vivienda unidos con cables Ethernet al router o a un switch.</li>
+          <li><strong>WLAN (red local inalámbrica):</strong> red Wi-Fi que conecta portátiles, móviles, tabletas y dispositivos IoT sin cables.</li>
+          <li><strong>WAN (red de área extensa):</strong> el enlace exterior hacia tu operadora e Internet (fibra óptica, cable o 4G/5G).</li>
+          <li><strong>ONT (<em>Optical Network Terminal</em>):</strong> convierte la señal de luz de la fibra óptica en señal eléctrica/digital para el router (a menudo viene integrada en el propio router de la operadora).</li>
+          <li><strong>¿Qué hace posible?</strong> compartir conexión a Internet, impresoras, archivos y controlar dispositivos del hogar.</li>
+        </ul>
+        <div class="callout">
+          El <strong>router doméstico</strong> actúa como frontera: separa tu <strong>red privada interna</strong> de Internet (red pública externa).
+        </div>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 540 315" aria-label="Diagrama de una red doméstica desde Internet hasta los dispositivos de casa">
+          <!-- Internet / WAN -->
+          <ellipse cx="86" cy="76" rx="64" ry="38" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="86" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">Internet</text>
+          <text x="86" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#0c4a6e">WAN (pública)</text>
+
+          <!-- Fiber line -->
+          <line x1="150" y1="76" x2="206" y2="76" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="178" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Fibra</text>
+
+          <!-- ONT / Modem -->
+          <rect x="206" y="47" width="110" height="58" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <text x="261" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">ONT</text>
+          <text x="261" y="83" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Terminal óptico</text>
+          <text x="261" y="96" text-anchor="middle" font-size="9" fill="#475569">luz → datos</text>
+
+          <!-- Cable ONT -> Router -->
+          <line x1="316" y1="76" x2="365" y2="76" stroke="#0f172a" stroke-width="2.8"/>
+
+          <!-- Home boundary -->
+          <rect x="20" y="130" width="500" height="172" rx="16" fill="#e6f4f3" fill-opacity="0.65" stroke="#157878" stroke-width="2" stroke-dasharray="8 5"/>
+          <text x="36" y="151" font-size="11" font-weight="800" fill="#0e5a5a">RED DOMÉSTICA PRIVADA (LAN + WLAN)</text>
+
+          <!-- Router (integrated inside border top) -->
+          <rect x="365" y="42" width="138" height="68" rx="12" fill="#157878" stroke="#0e5a5a" stroke-width="2.4"/>
+          <text x="434" y="71" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">Router doméstico</text>
+          <text x="434" y="89" text-anchor="middle" font-size="10" fill="#ccfbf1">Gateway + DHCP + Wi-Fi</text>
+
+          <!-- Connections down from Router (orthogonal, zero text overlap) -->
+          <path d="M392 110 L392 175 L108 175 L108 202" fill="none" stroke="#0e5a5a" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="255" y1="175" x2="255" y2="202" stroke="#0e5a5a" stroke-width="2.6"/>
+          <rect x="128" y="164" width="114" height="19" rx="6" fill="#e6f4f3"/>
+          <text x="185" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e5a5a">Cable Ethernet (LAN)</text>
+
+          <line x1="452" y1="110" x2="452" y2="202" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <rect x="404" y="158" width="96" height="18" rx="6" fill="#e6f4f3" fill-opacity="0.9"/>
+          <text x="452" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">Wi-Fi (WLAN)</text>
+
+          <!-- Device boxes -->
+          <rect x="44" y="202" width="128" height="72" rx="11" fill="#ffffff" stroke="#157878" stroke-width="2"/>
+          <text x="108" y="230" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">PC / Consola</text>
+          <text x="108" y="248" text-anchor="middle" font-size="10" fill="#475569">Cable Ethernet</text>
+          <text x="108" y="262" text-anchor="middle" font-size="9.5" font-weight="600" fill="#059669">Máxima estabilidad</text>
+
+          <rect x="196" y="202" width="118" height="72" rx="11" fill="#ffffff" stroke="#157878" stroke-width="2"/>
+          <text x="255" y="230" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Smart TV</text>
+          <text x="255" y="248" text-anchor="middle" font-size="10" fill="#475569">Cable o Wi-Fi</text>
+          <text x="255" y="262" text-anchor="middle" font-size="9.5" font-weight="600" fill="#059669">Vídeo sin cortes</text>
+
+          <rect x="338" y="202" width="160" height="72" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="418" y="228" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a3412">Móviles, portátil e IoT</text>
+          <text x="418" y="246" text-anchor="middle" font-size="10" fill="#475569">Conexión inalámbrica</text>
+          <text x="418" y="261" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c2410c">Movilidad y domótica</text>
+        </svg>
+        <span class="caption">En la mayoría de hogares el router de la operadora integra ONT, switch de 4 puertos y punto de acceso Wi-Fi en una sola caja.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Visión global</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 3 -->
+  <section class="slide" data-title="2. Dispositivos principales de una red doméstica">
+    <div class="slide-head">
+      <h2>2. Dispositivos principales de una red doméstica</h2>
+      <span class="tag">Hardware de red</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <img class="card-img" src="./img/router-domestico.jpg" alt="Router Wi-Fi doméstico moderno">
+        <h3>🧭 Router doméstico</h3>
+        <ul>
+          <li>Une tu red privada (LAN) con Internet (WAN).</li>
+          <li>Reparte direcciones IP automáticas mediante <strong>DHCP</strong>.</li>
+          <li>Suele integrar Wi-Fi y 4 puertos Ethernet en una caja.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img class="card-img" src="./img/switch-red.jpg" alt="Switch Ethernet compacto de 8 puertos">
+        <h3>🔀 Switch (conmutador)</h3>
+        <ul>
+          <li>Amplía puertos <strong>Ethernet (RJ-45)</strong> por cable.</li>
+          <li>Envía los datos solo al equipo destino, sin saturar la red.</li>
+          <li>No enruta hacia Internet por sí solo.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img class="card-img" src="./img/punto-acceso.jpg" alt="Punto de acceso Wi-Fi de techo o pared">
+        <h3>📶 Punto de acceso (AP)</h3>
+        <ul>
+          <li>Se conecta por <strong>cable Ethernet</strong> al router y emite Wi-Fi.</li>
+          <li>Amplía cobertura manteniendo buena velocidad.</li>
+          <li>Ideal para crear una red dedicada para <strong>IoT</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Dispositivos principales</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4 -->
+  <section class="slide" data-title="3. Cómo llevar Internet a toda la casa">
+    <div class="slide-head">
+      <h2>3. Cómo llevar Internet a toda la casa</h2>
+      <span class="tag">Ampliar cobertura</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <img class="card-img" src="./img/repetidor-wifi.jpg" alt="Repetidor Wi-Fi de enchufe con antenas">
+        <h3>🔁 Repetidor Wi-Fi</h3>
+        <ul>
+          <li>Capta la señal Wi-Fi del router y la vuelve a emitir.</li>
+          <li>Solución económica y fácil de enchufar.</li>
+          <li>Suele reducir la velocidad y obligar a cambiar de señal.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img class="card-img" src="./img/sistema-mesh.jpg" alt="Pareja de nodos Wi-Fi Mesh domésticos">
+        <h3>🕸️ Sistema Mesh (malla)</h3>
+        <ul>
+          <li>Varios nodos coordinados bajo un <strong>único nombre Wi-Fi</strong>.</li>
+          <li>El móvil cambia solo al nodo con mejor señal.</li>
+          <li>Mejor velocidad y cobertura en casas grandes o de varias plantas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img class="card-img" src="./img/adaptadores-plc.jpg" alt="Pareja de adaptadores PLC para red eléctrica">
+        <h3>⚡ Adaptadores PLC</h3>
+        <ul>
+          <li>Transmiten datos por el <strong>cableado eléctrico</strong> con dos enchufes.</li>
+          <li>Útiles cuando no llega el Wi-Fi ni se puede pasar cable.</li>
+          <li>Conviene enchufarlos directos a la pared (evitar regletas con filtro).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Ampliar cobertura</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5 -->
+  <section class="slide" data-title="4. Cable Ethernet frente a Wi-Fi (2,4 GHz y 5 GHz)">
+    <div class="slide-head">
+      <h2>4. Cable Ethernet frente a Wi-Fi (2,4 GHz y 5 GHz)</h2>
+      <span class="tag">Medios de transmisión</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <table class="clean">
+          <thead>
+            <tr><th>Conexión</th><th>Velocidad típica</th><th>Alcance / obstáculos</th><th>Mejor uso</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ethernet (Cat 5e / Cat 6)</strong></td>
+              <td>1 Gbps (hasta 10 Gbps en Cat 6A)</td>
+              <td>Hasta 100 m; inmune a paredes e interferencias</td>
+              <td>PC fijo, consola, TV, NAS, puntos de acceso</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi 2,4 GHz</strong></td>
+              <td>Media-baja (más saturada)</td>
+              <td><strong>Mayor alcance</strong>; atraviesa mejor muros</td>
+              <td>Sensores IoT y zonas lejanas al router</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi 5 GHz</strong></td>
+              <td>Alta (menos interferencias)</td>
+              <td>Alcance medio; pierde señal antes tras muros</td>
+              <td>Móviles, portátiles, vídeo 4K y descargas</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout ok">
+          <strong>Regla práctica de diseño:</strong> todo lo que no se mueve (PC, Smart TV, punto de acceso) va <strong>por cable</strong>; lo portátil va por <strong>Wi-Fi 5 GHz</strong>; los sensores lejanos o sencillos, por <strong>2,4 GHz</strong>.
+        </div>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 490 285" aria-label="Comparativa visual de velocidad, estabilidad y alcance entre Ethernet, Wi-Fi 5 GHz y Wi-Fi 2,4 GHz">
+          <text x="245" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Comparativa rápida: velocidad frente a alcance</text>
+
+          <!-- Metric 1: Ethernet -->
+          <text x="22" y="64" font-size="12" font-weight="800" fill="#0e5a5a">Cable Ethernet (Cat 6)</text>
+          <text x="22" y="84" font-size="10" fill="#475569">Velocidad / estabilidad</text>
+          <rect x="155" y="72" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="72" width="295" height="16" rx="8" fill="#0e5a5a"/>
+          <text x="444" y="84" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">Muy alta</text>
+          <text x="22" y="106" font-size="10" fill="#475569">Libertad / movilidad</text>
+          <rect x="155" y="94" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="94" width="60" height="16" rx="8" fill="#94a3b8"/>
+          <text x="224" y="106" font-size="9.5" font-weight="600" fill="#475569">Baja (fijo por cable)</text>
+
+          <line x1="22" y1="126" x2="465" y2="126" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <!-- Metric 2: Wi-Fi 5 GHz -->
+          <text x="22" y="150" font-size="12" font-weight="800" fill="#0284c7">Wi-Fi 5 GHz</text>
+          <text x="22" y="170" font-size="10" fill="#475569">Velocidad / estabilidad</text>
+          <rect x="155" y="158" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="158" width="225" height="16" rx="8" fill="#0284c7"/>
+          <text x="372" y="170" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">Alta</text>
+          <text x="22" y="192" font-size="10" fill="#475569">Alcance tras muros</text>
+          <rect x="155" y="180" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="180" width="145" height="16" rx="8" fill="#38bdf8"/>
+          <text x="308" y="192" font-size="9.5" font-weight="600" fill="#0369a1">Medio</text>
+
+          <line x1="22" y1="212" x2="465" y2="212" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <!-- Metric 3: Wi-Fi 2.4 GHz -->
+          <text x="22" y="236" font-size="12" font-weight="800" fill="#c2410c">Wi-Fi 2,4 GHz</text>
+          <text x="22" y="254" font-size="10" fill="#475569">Velocidad / estabilidad</text>
+          <rect x="155" y="242" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="242" width="120" height="16" rx="8" fill="#ea580c"/>
+          <text x="283" y="254" font-size="9.5" font-weight="600" fill="#9a3412">Moderada</text>
+          <text x="22" y="276" font-size="10" fill="#475569">Alcance tras muros</text>
+          <rect x="155" y="264" width="305" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="155" y="264" width="260" height="16" rx="8" fill="#fb923c"/>
+          <text x="407" y="276" text-anchor="end" font-size="9.5" font-weight="700" fill="#7c2d12">Mayor alcance</text>
+        </svg>
+        <span class="caption">En <strong>Wi-Fi 6</strong> (802.11ax) mejora la eficiencia cuando hay muchos dispositivos conectados a la vez.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Cable y Wi-Fi</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6 -->
+  <section class="slide" data-title="5. Direcciones de red: IP, máscara y MAC">
+    <div class="slide-head">
+      <h2>5. Direcciones de red: IP privada, máscara y MAC</h2>
+      <span class="tag">Direccionamiento</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Dirección IPv4:</strong> identifica a cada dispositivo dentro de la red mediante 4 números entre 0 y 255 separados por puntos (ejemplo: <code>192.168.1.25</code>).</li>
+          <li><strong>Máscara de subred:</strong> indica qué parte de la IP identifica la <em>red</em> y qué parte al <em>equipo</em>. En casa casi siempre es <code>255.255.255.0</code> (<code>/24</code>).</li>
+          <li><strong>IP privada vs. IP pública:</strong> tu red doméstica usa rangos privados (<code>192.168.x.x</code>, <code>10.x.x.x</code>); hacia Internet todos salen con la IP pública del router.</li>
+          <li><strong>Dirección MAC:</strong> identificador físico de fábrica de cada tarjeta de red (6 pares hexadecimales, ej. <code>A4:5E:60:12:34:AB</code>). No cambia al moverte de red Wi-Fi.</li>
+        </ul>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 460 278" aria-label="Anatomía de una dirección IPv4 con máscara 255.255.255.0">
+          <text x="230" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Ejemplo en red doméstica: 192.168.25.0 / 24</text>
+
+          <!-- Network part -->
+          <rect x="28" y="48" width="290" height="72" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2.2"/>
+          <text x="173" y="84" text-anchor="middle" font-size="25" font-weight="800" fill="#0e5a5a" font-family="ui-monospace, monospace">192 . 168 . 25</text>
+          <text x="173" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a5a">Parte de RED (igual para toda la casa)</text>
+
+          <text x="328" y="86" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">.</text>
+
+          <!-- Host part -->
+          <rect x="338" y="48" width="94" height="72" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="385" y="84" text-anchor="middle" font-size="25" font-weight="800" fill="#c2410c" font-family="ui-monospace, monospace">14</text>
+          <text x="385" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">EQUIPO</text>
+
+          <!-- Mask row -->
+          <rect x="28" y="138" width="290" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+          <text x="173" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">255 . 255 . 255</text>
+          <rect x="338" y="138" width="94" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+          <text x="385" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">0</text>
+          <text x="230" y="198" text-anchor="middle" font-size="10.2" fill="#475569">Máscara de subred: 255 = fijo de la red · 0 = variable por equipo</text>
+
+          <!-- Allowed values box -->
+          <rect x="28" y="212" width="404" height="52" rx="10" fill="#ffffff" stroke="#dbe3ec" stroke-width="1.6"/>
+          <text x="230" y="233" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">Equipos válidos en esta red: 254 direcciones (.1 hasta .254)</text>
+          <text x="230" y="250" text-anchor="middle" font-size="10" fill="#dc2626">✗ .0 (identifica la red) y .255 (difusión) no se asignan a equipos</text>
+        </svg>
+        <span class="caption">Si dos equipos tienen la <strong>misma IP</strong> se produce un conflicto y fallan; si tienen distinta parte de red no se ven directamente.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>IP, máscara y MAC</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 7 -->
+  <section class="slide" data-title="6. Puerta de enlace, DNS y DHCP">
+    <div class="slide-head">
+      <h2>6. Puerta de enlace (Gateway), DNS y DHCP</h2>
+      <span class="tag">Servicios básicos</span>
+    </div>
+    <div class="col-stack">
+      <div class="svg-box" style="padding:12px 16px;">
+        <svg viewBox="0 0 820 142" aria-label="Flujo de DHCP, Puerta de enlace y DNS en una red doméstica">
+          <!-- Step 1: PC / Movil -->
+          <rect x="16" y="28" width="160" height="86" rx="12" fill="#ffffff" stroke="#157878" stroke-width="2.2"/>
+          <text x="96" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">PC o Móvil</text>
+          <text x="96" y="78" text-anchor="middle" font-size="10.5" fill="#475569">Se conecta a la red</text>
+          <text x="96" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#0e5a5a">IP: 192.168.25.100</text>
+
+          <!-- Arrow 1 -->
+          <line x1="178" y1="58" x2="232" y2="58" stroke="#157878" stroke-width="2.6"/>
+          <polygon points="232,53 242,58 232,63" fill="#157878"/>
+          <text x="208" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e5a5a">1. Pide IP</text>
+          <line x1="242" y1="86" x2="188" y2="86" stroke="#059669" stroke-width="2.6"/>
+          <polygon points="188,81 178,86 188,91" fill="#059669"/>
+          <text x="208" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">DHCP asigna</text>
+
+          <!-- Step 2: Router (DHCP + Gateway) -->
+          <rect x="244" y="18" width="192" height="106" rx="12" fill="#157878" stroke="#0e5a5a" stroke-width="2.2"/>
+          <text x="340" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Router (Gateway)</text>
+          <text x="340" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ccfbf1">192.168.25.1</text>
+          <text x="340" y="90" text-anchor="middle" font-size="9.8" fill="#e6f4f3">• Servidor DHCP automático</text>
+          <text x="340" y="106" text-anchor="middle" font-size="9.8" fill="#e6f4f3">• Puerta de salida a Internet</text>
+
+          <!-- Arrow 2 -->
+          <line x1="438" y1="71" x2="496" y2="71" stroke="#ea580c" stroke-width="2.6"/>
+          <polygon points="496,66 506,71 496,76" fill="#ea580c"/>
+          <text x="472" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">2. ¿IP de</text>
+          <text x="472" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">wikipedia.org?</text>
+
+          <!-- Step 3: DNS -->
+          <rect x="508" y="28" width="136" height="86" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="576" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9a3412">Servidor DNS</text>
+          <text x="576" y="78" text-anchor="middle" font-size="10.2" fill="#7c2d12">«Agenda telefónica»</text>
+          <text x="576" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">nombre ↔ IP</text>
+
+          <!-- Arrow 3 -->
+          <line x1="646" y1="71" x2="688" y2="71" stroke="#0284c7" stroke-width="2.6"/>
+          <polygon points="688,66 698,71 688,76" fill="#0284c7"/>
+          <text x="670" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">3. Sale</text>
+
+          <!-- Step 4: Web -->
+          <rect x="700" y="28" width="104" height="86" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="752" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Web</text>
+          <text x="752" y="82" text-anchor="middle" font-size="10" fill="#0c4a6e">Carga página</text>
+          <text x="752" y="98" text-anchor="middle" font-size="9.5" fill="#0369a1">remota</text>
+        </svg>
+      </div>
+      <div class="grid-3 row-grid">
+        <div class="card">
+          <h3>🚪 Puerta de enlace (Gateway)</h3>
+          <ul>
+            <li>Es la <strong>IP interna del router</strong> (ej. <code>192.168.1.1</code> o <code>192.168.25.1</code>).</li>
+            <li>Todo tráfico destinado fuera de tu casa pasa por ella.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📒 DNS (nombres de dominio)</h3>
+          <ul>
+            <li>Traduce nombres legibles (<code>wikipedia.org</code>) a su dirección IP numérica.</li>
+            <li>Si falla, puedes hacer <code>ping</code> a una IP pero no abrir webs por nombre.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🤖 DHCP vs. IP estática (fija)</h3>
+          <ul>
+            <li><strong>DHCP:</strong> ideal para móviles, portátiles y visitas (cero conflictos manuales).</li>
+            <li><strong>IP fija:</strong> útil en impresoras, NAS, servidores o el propio router.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Gateway, DNS y DHCP</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 8 -->
+  <section class="slide" data-title="7. Seguridad básica en el router doméstico">
+    <div class="slide-head">
+      <h2>7. Seguridad básica en el router doméstico</h2>
+      <span class="tag">Protección esencial</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Cambia la clave de administración:</strong> nunca dejes <code>admin / admin</code> ni la etiqueta de fábrica en el panel de gestión del router.</li>
+          <li><strong>Cifrado Wi-Fi robusto:</strong> utiliza <strong>WPA2-PSK (AES)</strong> o <strong>WPA3</strong> con una contraseña larga y única (12+ caracteres mezclados).</li>
+          <li><strong>Desactiva WPS:</strong> el emparejamiento rápido por botón o PIN de 8 dígitos facilita ataques de fuerza bruta en routers antiguos.</li>
+          <li><strong>Mantén el firmware actualizado:</strong> corrige vulnerabilidades conocidas del fabricante del router o punto de acceso.</li>
+          <li><strong>Oculta el acceso remoto innecesario:</strong> el panel de configuración del router solo debe abrirse desde dentro de casa.</li>
+        </ul>
+      </div>
+      <div class="col-stack" style="gap:12px;">
+        <table class="clean">
+          <thead>
+            <tr><th>Cifrado Wi-Fi</th><th>Nivel de seguridad</th><th>Recomendación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Abierta (sin clave)</strong></td>
+              <td style="color:#b91c1c; font-weight:700;">✗ Nula</td>
+              <td>Evitar en redes domésticas</td>
+            </tr>
+            <tr>
+              <td><strong>WEP / WPA</strong></td>
+              <td style="color:#b91c1c; font-weight:700;">✗ Obsoleta</td>
+              <td>Se rompe en minutos; no usar</td>
+            </tr>
+            <tr>
+              <td><strong>WPA2-PSK (AES)</strong></td>
+              <td style="color:#047857; font-weight:700;">✓ Buena</td>
+              <td>Estándar compatible con IoT y PC</td>
+            </tr>
+            <tr>
+              <td><strong>WPA3</strong></td>
+              <td style="color:#0e5a5a; font-weight:700;">✓ Excelente</td>
+              <td>Ideal si tus equipos lo soportan</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout err" style="margin-top:0;">
+          <strong>Error habitual:</strong> cambiar el nombre de la red (SSID) o poner una clave en el Wi-Fi pero dejar intacto el acceso <code>admin/admin</code> al panel del router.
+        </div>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>Buena práctica:</strong> desactiva también las redes que no necesites y usa contraseñas distintas para la red principal y la red de dispositivos IoT.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Seguridad del router</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 9 -->
+  <section class="slide" data-title="8. Internet de las cosas (IoT) y red Wi-Fi dedicada">
+    <div class="slide-head">
+      <h2>8. Internet de las cosas (IoT) y red Wi-Fi dedicada</h2>
+      <span class="tag">Domótica y segmentación</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <ul class="points">
+          <li><strong>¿Qué es IoT?</strong> objetos cotidianos conectados a la red: lámparas inteligentes, termostatos, enchufes, cámaras, detectores de humo o ventiladores.</li>
+          <li><strong>¿Por qué son un riesgo?</strong> suelen llevar software sencillo que rara vez se actualiza y a menudo usan contraseñas débiles de fábrica.</li>
+          <li><strong>Idea clave — red Wi-Fi dedicada (<code>Casa_IoT</code>):</strong> separar los dispositivos IoT en un punto de acceso o red distinta a la de tus PC y móviles personales.</li>
+          <li><strong>Beneficios reales:</strong> clave independiente, mejor control de banda (2,4 GHz para sensores) y menor impacto si un aparato domótico falla o se compromete.</li>
+        </ul>
+        <div class="callout warn">
+          Si decides cambiar la clave de la red IoT o desconectarla por una incidencia, tus ordenadores y móviles de la <strong>red principal</strong> seguirán funcionando con normalidad.
+        </div>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 510 310" aria-label="Separación de red Wi-Fi principal y red Wi-Fi dedicada para dispositivos IoT">
+          <!-- Router / Home Gateway -->
+          <rect x="175" y="18" width="160" height="62" rx="12" fill="#157878" stroke="#0e5a5a" stroke-width="2.4"/>
+          <text x="255" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Router / Home Gateway</text>
+          <text x="255" y="64" text-anchor="middle" font-size="10.2" fill="#ccfbf1">192.168.25.1 · DHCP activo</text>
+
+          <!-- Zone 1: Principal -->
+          <rect x="18" y="114" width="222" height="178" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="129" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">SSID: Casa_Principal (WPA2)</text>
+          <text x="129" y="155" text-anchor="middle" font-size="9.5" fill="#065f46">Equipos personales + cable LAN</text>
+
+          <rect x="34" y="172" width="88" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+          <text x="78" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">PC / Portátil</text>
+
+          <rect x="136" y="172" width="88" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+          <text x="180" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Smartphone</text>
+
+          <rect x="52" y="232" width="154" height="42" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+          <text x="129" y="251" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065f46">Clave propia y robusta</text>
+          <text x="129" y="265" text-anchor="middle" font-size="9" fill="#065f46">Control domótico local</text>
+
+          <!-- Zone 2: IoT -->
+          <rect x="270" y="114" width="222" height="178" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="381" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">AP-IoT · SSID: Casa_IoT (WPA2)</text>
+          <text x="381" y="155" text-anchor="middle" font-size="9.5" fill="#9a3412">Solo sensores y domótica</text>
+
+          <rect x="286" y="172" width="60" height="44" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+          <text x="316" y="198" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">Lámpara</text>
+
+          <rect x="352" y="172" width="60" height="44" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+          <text x="382" y="198" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">Puerta</text>
+
+          <rect x="418" y="172" width="60" height="44" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+          <text x="448" y="198" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">Sensor</text>
+
+          <rect x="304" y="232" width="154" height="42" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+          <text x="381" y="251" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9a3412">Clave distinta · 2,4 GHz</text>
+          <text x="381" y="265" text-anchor="middle" font-size="9" fill="#9a3412">Separada de los PC</text>
+
+          <!-- Links from router -->
+          <line x1="215" y1="80" x2="129" y2="114" stroke="#059669" stroke-width="2.6"/>
+          <line x1="295" y1="80" x2="381" y2="114" stroke="#ea580c" stroke-width="2.6"/>
+          <text x="357" y="96" font-size="9.5" font-weight="700" fill="#9a3412">Cable al AP</text>
+        </svg>
+        <span class="caption">En entornos avanzados o profesionales también se añaden <strong>VLAN</strong> y reglas de cortafuegos para aislar aún más el tráfico IoT.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>IoT y red dedicada</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 10 -->
+  <section class="slide" data-title="9. Dispositivos móviles: características y conectividad">
+    <div class="slide-head">
+      <h2>9. Dispositivos móviles: características y conectividad</h2>
+      <span class="tag">Dispositivos móviles</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Sistema en un chip (SoC):</strong> integra CPU, GPU, módem y memoria en un único chip muy eficiente para ahorrar batería y calor.</li>
+          <li><strong>Memoria y almacenamiento:</strong> RAM (multitarea), almacenamiento interno flash (apps, fotos) y en algunos modelos ranura microSD.</li>
+          <li><strong>Batería y carga:</strong> se mide en <code>mAh</code>; el puerto estándar actual en la UE es <strong>USB-C</strong> (carga y transferencia de datos).</li>
+          <li><strong>Sensores integrados:</strong> cámara, GPS/GNSS, acelerómetro, giroscopio, huella dactilar o reconocimiento facial.</li>
+        </ul>
+      </div>
+      <div class="card" style="justify-content:center;">
+        <h3>📡 Tecnologías de conectividad de un móvil</h3>
+        <table class="clean">
+          <thead>
+            <tr><th>Tecnología</th><th>Alcance</th><th>Uso habitual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Wi-Fi (5 / 6)</strong></td><td>Casa / aula</td><td>Navegar rápido sin gastar datos móviles</td></tr>
+            <tr><td><strong>4G / 5G (móvil)</strong></td><td>Exterior</td><td>Conexión mediante tarjeta SIM / eSIM</td></tr>
+            <tr><td><strong>Bluetooth</strong></td><td>~10 metros</td><td>Auriculares, altavoces, reloj inteligente</td></tr>
+            <tr><td><strong>NFC</strong></td><td>&lt; 4 cm</td><td>Pagos sin contacto, transporte y tarjetas</td></tr>
+            <tr><td><strong>USB-C</strong></td><td>Cable físico</td><td>Carga rápida, datos y periféricos</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Características móviles</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 11 -->
+  <section class="slide" data-title="10. Administración segura y sostenible del móvil">
+    <div class="slide-head">
+      <h2>10. Administración segura y sostenible del móvil</h2>
+      <span class="tag">Seguridad y sostenibilidad</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🔒 Protección del equipo</h3>
+        <ul>
+          <li><strong>Bloqueo de pantalla:</strong> PIN largo, contraseña o biometría (nunca patrones triviales).</li>
+          <li><strong>Actualizaciones:</strong> instala parches del SO y aplicaciones solo desde tiendas oficiales.</li>
+          <li><strong>Localización y copia:</strong> activa «Encontrar dispositivo» y copias automáticas cifradas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛡️ Privacidad y redes</h3>
+        <ul>
+          <li><strong>Permisos mínimos:</strong> revisa qué apps acceden a cámara, micrófono, ubicación o contactos.</li>
+          <li><strong>Wi-Fi públicas:</strong> desactiva la autoconexión y evita trámites sensibles o bancarios en redes abiertas.</li>
+          <li><strong>Bluetooth / NFC:</strong> apágalos si no los utilizas; controla la conexión a tu red IoT doméstica.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>♻️ Vida útil y RAEE</h3>
+        <ul>
+          <li><strong>Alargar la vida útil:</strong> funda/protector, evitar calor extremo y cargas continuas innecesarias.</li>
+          <li><strong>Reparar y reutilizar:</strong> cambiar batería o pantalla suele compensar más que sustituir todo el terminal.</li>
+          <li><strong>RAEE:</strong> antes de reciclar, realiza <strong>restablecimiento de fábrica</strong> y llévalo a un <strong>punto limpio</strong> o tienda.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Uso seguro y sostenible</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 12 -->
+  <section class="slide" data-title="11. Explorar tu red real desde la terminal">
+    <div class="slide-head">
+      <h2>11. Explorar tu red real desde la terminal (Linux)</h2>
+      <span class="tag">Práctica con comandos</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div>
+        <table class="clean">
+          <thead>
+            <tr><th>Comando</th><th>¿Qué te muestra?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ip a</code></td><td>Interfaces de red (ej. <code>enp3s0</code>), tu <strong>IP</strong>, máscara (<code>/24</code>) y <strong>MAC</strong>.</td></tr>
+            <tr><td><code>ip route</code></td><td>La <strong>puerta de enlace</strong> predeterminada (<code>default via ...</code>).</td></tr>
+            <tr><td><code>ping -c 4 IP</code></td><td>Si hay conectividad hacia el router o Internet y su latencia (<code>ms</code>).</td></tr>
+            <tr><td><code>nslookup dominio</code></td><td>Si el <strong>DNS</strong> traduce correctamente un nombre a IP.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>Ojo a las unidades de velocidad:</strong> los enlaces se miden en <strong>megabits/s (<code>Mbps</code>)</strong> y los archivos en <strong>megabytes (<code>MB</code>)</strong>.<br>
+          Como 1 byte = 8 bits → <code>100 Mbps ÷ 8 = 12,5 MB/s</code> teóricos máximos.
+        </div>
+      </div>
+      <div class="terminal" aria-label="Ejemplo de salida de comandos de red en terminal Linux">
+        <div class="t-dots">
+          <span style="background:#ef4444;"></span>
+          <span style="background:#f59e0b;"></span>
+          <span style="background:#10b981;"></span>
+        </div>
+        <div><span class="t-cmd">$ ip a</span></div>
+        <div class="t-muted">2: enp3s0: &lt;BROADCAST,MULTICAST,UP&gt; state UP</div>
+        <div class="t-muted">&nbsp;&nbsp;&nbsp;link/ether <span class="t-hi">a4:5e:60:12:34:ab</span></div>
+        <div class="t-muted">&nbsp;&nbsp;&nbsp;inet <span class="t-hi">192.168.1.42/24</span> scope global enp3s0</div>
+        <div style="margin-top:9px;"><span class="t-cmd">$ ip route</span></div>
+        <div class="t-muted">default via <span class="t-hi">192.168.1.1</span> dev enp3s0</div>
+        <div style="margin-top:9px;"><span class="t-cmd">$ ping -c 4 192.168.1.1</span></div>
+        <div class="t-muted">64 bytes from 192.168.1.1: ttl=64 time=0.6 ms</div>
+        <div class="t-muted">4 packets transmitted, <span style="color:#6ee7b7;">4 received, 0% packet loss</span></div>
+        <div style="margin-top:9px;"><span class="t-cmd">$ nslookup wikipedia.org</span></div>
+        <div class="t-muted">Address: <span class="t-hi">185.15.59.224</span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Comandos de red</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 13 -->
+  <section class="slide" data-title="12. ¿Sin conexión? Comprueba en orden (4 pasos)">
+    <div class="slide-head">
+      <h2>12. ¿Sin conexión? Comprueba en orden (4 pasos)</h2>
+      <span class="tag">Resolver problemas</span>
+    </div>
+    <div class="col-stack">
+      <div class="svg-box" style="padding:14px 16px;">
+        <svg viewBox="0 0 820 116" aria-label="Flujo sencillo de 4 pasos para resolver problemas de conexión">
+          <rect x="12" y="14" width="180" height="86" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2.2"/>
+          <text x="102" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e5a5a">1. ¿Está conectado?</text>
+          <text x="102" y="64" text-anchor="middle" font-size="10.5" fill="#1e293b">Cable puesto (verde) o</text>
+          <text x="102" y="80" text-anchor="middle" font-size="10.5" fill="#1e293b">Wi-Fi con su clave</text>
+
+          <line x1="194" y1="57" x2="214" y2="57" stroke="#157878" stroke-width="2.6"/>
+          <polygon points="214,52 222,57 214,62" fill="#157878"/>
+
+          <rect x="224" y="14" width="180" height="86" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2.2"/>
+          <text x="314" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e5a5a">2. ¿Tiene IP de casa?</text>
+          <text x="314" y="64" text-anchor="middle" font-size="10.5" fill="#1e293b">Revisar IP válida</text>
+          <text x="314" y="80" text-anchor="middle" font-size="10.5" fill="#1e293b">(192.168.x.x) y DHCP</text>
+
+          <line x1="406" y1="57" x2="426" y2="57" stroke="#157878" stroke-width="2.6"/>
+          <polygon points="426,52 434,57 426,62" fill="#157878"/>
+
+          <rect x="436" y="14" width="180" height="86" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="526" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">3. ¿Llega al router?</text>
+          <text x="526" y="64" text-anchor="middle" font-size="10.5" fill="#1e293b">Probar ping a la IP</text>
+          <text x="526" y="80" text-anchor="middle" font-size="10.5" fill="#1e293b">del router de casa</text>
+
+          <line x1="618" y1="57" x2="638" y2="57" stroke="#059669" stroke-width="2.6"/>
+          <polygon points="638,52 646,57 638,62" fill="#059669"/>
+
+          <rect x="648" y="14" width="160" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+          <text x="728" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">4. ¿Falla un aparato?</text>
+          <text x="728" y="64" text-anchor="middle" font-size="10.5" fill="#1e293b">Revisar app, navegador</text>
+          <text x="728" y="80" text-anchor="middle" font-size="10.5" fill="#1e293b">o ajuste del móvil / IoT</text>
+        </svg>
+      </div>
+      <table class="clean">
+        <thead>
+          <tr><th>Qué ves</th><th>Causa probable</th><th>Qué comprobar primero</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>No hay señal o enlace en rojo</td><td>Cable suelto o clave Wi-Fi incorrecta</td><td>Revisar el cable o volver a escribir el nombre y la clave Wi-Fi</td></tr>
+          <tr><td>Tiene una IP rara o de otra red</td><td>IP escrita a mano o DHCP desactivado</td><td>Activar obtención automática (DHCP) o corregir la IP</td></tr>
+          <tr><td>Tiene IP pero no responde el router</td><td>Puerta de enlace mal configurada</td><td>Comprobar que la puerta de enlace coincide con la IP del router y repetir <code>ping</code></td></tr>
+          <tr><td>Un aparato IoT o el móvil no responde</td><td>Red equivocada o sin vincular al router</td><td>Confirmar la red Wi-Fi dedicada y que está vinculado al router</td></tr>
+        </tbody>
+      </table>
+      <div class="callout ok" style="margin-top:0;">
+        <strong>Truco práctico:</strong> cambia <strong>solo una cosa cada vez</strong> y vuelve a probar; así sabrás con seguridad qué ha solucionado el fallo.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Redes domésticas, dispositivos móviles e IoT</span><span>Resolver problemas</span></div>
+  </section>
+
+</main>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Bottom Control Bar -->
+<footer class="controls">
+  <div class="progress" id="progress"></div>
+  <div class="ctrl-group">
+    <a class="ctrl-btn" id="btn-back" href="../">🏠 Volver</a>
+    <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
+    <span class="counter" id="counter">1 / 13</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="kbd-hint">← → Espacio · G índice · F pantalla completa</span>
+    <button class="ctrl-btn" id="btn-print" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+    <button class="ctrl-btn" id="btn-full" title="Pantalla completa (tecla F)">⛶</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('overview-grid');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    history.replaceState(null, '', '#slide-' + (idx + 1));
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-item' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Diapositiva ' + (i + 1) + '</div><div class="ov-title">' + (s.dataset.title || '') + '</div>';
+      card.addEventListener('click', () => { toggleOverview(false); show(i); });
+      ovGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = force !== undefined ? force : !overview.classList.contains('open');
+    overview.classList.toggle('open', open);
+    overview.setAttribute('aria-hidden', String(!open));
+  }
+
+  prevBtn.addEventListener('click', () => show(idx - 1));
+  nextBtn.addEventListener('click', () => show(idx + 1));
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'Escape') { toggleOverview(false); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Botón Volver inteligente: respeta ?volver= relativo seguro o usa history.back() en el mismo origen
+  const backBtn = document.getElementById('btn-back');
+  if (backBtn) {
+    const params = new URLSearchParams(location.search);
+    const volver = params.get('volver');
+    const safeRelative = volver && /^[a-zA-Z0-9_./-]+$/.test(volver) && !volver.includes('//');
+    if (safeRelative) {
+      backBtn.href = volver;
+    } else {
+      backBtn.addEventListener('click', (e) => {
+        if (!document.referrer) return;
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch { /* usar href="../" por defecto */ }
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

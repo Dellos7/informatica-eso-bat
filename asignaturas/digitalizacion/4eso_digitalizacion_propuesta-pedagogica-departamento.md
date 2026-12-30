@@ -57,7 +57,7 @@ Se trabajan de forma transversal la comprensión lectora (instrucciones técnica
 - **SA 1.** Sistemas operativos: LliureX, virtualización, terminal y scripts · sept.-nov. 2026 · 30 sesiones · impartida.
 - **SA 2.** Documentos digitales: creación, cálculo y automatización · nov. 2026-ene. 2027 · 18 sesiones · en curso.
 - **SA 3.** Equipos informáticos y representación digital · ene.-feb. 2027 · 9 sesiones · prevista (materiales preparados).
-- **SA 4.** Redes domésticas, dispositivos móviles e incidencias · feb. 2027 · 6 sesiones · prevista.
+- **SA 4.** Redes domésticas, dispositivos móviles e incidencias · feb. 2027 · 6 sesiones · prevista (materiales preparados).
 - **SA 5.** Escudo digital: seguridad, privacidad y bienestar · mar. 2027 · 12 sesiones · prevista.
 - **SA 6.** Creamos y publicamos en la web · abr.-may. 2027 · 14 sesiones · prevista.
 - **SA 7.** Ciudadanía digital crítica · may.-jun. 2027 · 12 sesiones · prevista.
@@ -68,7 +68,7 @@ Los 27 criterios de evaluación quedan cubiertos (matriz en la programación de 
 #### Recursos
 
 
-Aula de informática con LliureX, VirtualBox, terminal bash y OpenSSH, LibreOffice, presentación visual interactiva de hardware, simulador 3D de montaje (`pcbuildsimulator3d`, modos Aprendizaje y Retos) y simulador de redes, editor de código y navegador, gestores de contraseñas, escape room y simuladores de phishing, herramientas de diseño; web de la materia y Aules.
+Aula de informática con LliureX, VirtualBox, terminal bash y OpenSSH, LibreOffice, presentación visual interactiva de hardware, presentación visual interactiva de redes domésticas, simulador 3D de montaje (`pcbuildsimulator3d`, modos Aprendizaje y Retos) y Cisco Packet Tracer, editor de código y navegador, gestores de contraseñas, escape room y simuladores de phishing, herramientas de diseño; web de la materia y Aules.
 
 ## 1.1 Elementos curriculares del nivel: 4.º ESO
 

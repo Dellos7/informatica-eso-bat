@@ -8,9 +8,10 @@ description: Diseño hardware eficiente, binario e IPv4, subnetting, simulación
 
 ## Apuntes y presentaciones
 
+- [📊 Presentación visual: Inteligencia Artificial local](../../../presentaciones/ia-local/)
+- [🛠️ Guía práctica: Instalar y probar IA local con Ollama y Open WebUI en Docker](./guia-ia-local-docker)
 - [📊 Presentación visual: Arquitectura y diseño de hardware](../../../presentaciones/hardware/)
-- [📊 Presentación visual: Fundamentos de redes, binario, IPv4 y subnetting](./presentacion-redes/)
-- [📊 Presentación visual: Inteligencia Artificial local](./presentacion-ia-local/)
+- [📊 Presentación visual: Fundamentos de redes, binario, IPv4 y subnetting](../../../presentaciones/redes/)
 
 <!--
 - [1. Arquitectura y diseño de sistemas informáticos](./apuntes-hardware)

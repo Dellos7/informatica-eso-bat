@@ -849,7 +849,7 @@
     <div class="grid-2 wide-right">
       <div>
         <ul class="points">
-          <li><strong>¿Para qué sirve una LAN?</strong> Permite que PCs, servidores (Nextcloud, correo), impresoras y móviles compartan recursos y salgan a Internet de forma organizada.</li>
+          <li><strong>¿Para qué sirve una LAN?</strong> Permite que PCs, servidores (archivos, web, correo), impresoras y móviles compartan recursos y salgan a Internet de forma organizada.</li>
           <li><strong>Topología en estrella:</strong> es el estándar actual en oficinas y aulas; todos los equipos cuelgan de un <strong>nodo central</strong> (switch o punto de acceso Wi-Fi).</li>
           <li><strong>Fácil diagnóstico:</strong> si un cable se rompe, solo cae ese puesto y el resto de la oficina sigue trabajando.</li>
           <li><strong>Escalabilidad:</strong> añadir un equipo nuevo es tan sencillo como conectarlo a un puerto libre del switch.</li>
@@ -859,7 +859,7 @@
         </div>
       </div>
       <div class="card" style="padding:14px 16px; align-items:center;">
-        <svg viewBox="0 0 560 355" width="100%" aria-label="Topología en estrella de la oficina con tres subredes">
+        <svg viewBox="0 0 560 355" width="100%" aria-label="Topología en estrella de una oficina con tres subredes">
           <!-- Internet -->
           <rect x="200" y="10" width="160" height="44" rx="22" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
           <text x="280" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">☁️ Internet / ISP</text>
@@ -1093,7 +1093,7 @@
           <li><strong>TCP vs UDP:</strong> <code>TCP</code> es fiable y confirma la entrega (web, correo, SSH); <code>UDP</code> es rápido y sin conexión previa (DNS, vídeo, DHCP).</li>
           <li><strong>ICMP:</strong> protocolo de control usado por el comando <code>ping</code> para comprobar si otro equipo responde.</li>
           <li><strong>ARP:</strong> traduce una dirección IP conocida en la dirección física <code>MAC</code> dentro de la red local.</li>
-          <li><strong>Servicios clave de oficina:</strong> <code>DHCP</code> reparte IPs automáticas; <code>DNS</code> traduce nombres a IP; <code>SMTP/IMAP</code> mueven el correo.</li>
+          <li><strong>Servicios clave en red:</strong> <code>DHCP</code> reparte IPs automáticas; <code>DNS</code> traduce nombres a IP; <code>SMTP/IMAP</code> mueven el correo.</li>
         </ul>
         <div class="callout warn">
           <strong>Dependencia en cadena:</strong> si falla una capa inferior (un cable suelto o una IP errónea), <strong>ninguna aplicación superior funcionará</strong>.
@@ -1121,7 +1121,7 @@
             <li><strong>Equivalente cotidiano:</strong> es como el <strong>DNI</strong> de la tarjeta; identifica al equipo pero no dice en qué ciudad está.</li>
           </ul>
         </div>
-        <div class="card featured fill">
+        <div class="card fill">
           <h3>📍 Dirección IPv4 · Capa 3 (Lógica)</h3>
           <ul>
             <li><strong>Tamaño y formato:</strong> <strong>32 bits</strong> divididos en 4 octetos decimales (0–255).</li>
@@ -1207,7 +1207,7 @@
           <div style="font-size:0.9rem; text-align:right;"><code>128 + 32 + 8 = <strong>168</strong></code></div>
         </div>
 
-        <div class="card featured fill">
+        <div class="card fill">
           <h3>Decimal → Binario (restas sucesivas)</h3>
           <p style="font-size:0.89rem; color:#334155;">Recorre de <code>128</code> a <code>1</code>: si cabe, pon <strong>1</strong> y resta; si no, pon <strong>0</strong>.</p>
           <div style="font-size:0.86rem; font-weight:700; color:var(--accent-dark); margin-top:2px;">Ejemplo: pasar <code>205</code> a binario</div>
@@ -1636,7 +1636,7 @@
 <footer class="controls">
   <div class="progress" id="progress"></div>
   <div class="ctrl-group">
-    <a class="ctrl-btn" href="../">🏠 Volver</a>
+    <a class="ctrl-btn" id="btn-back" href="../">🏠 Volver</a>
     <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
   </div>
   <div class="ctrl-group">
@@ -1777,6 +1777,28 @@
 
   const m = location.hash.match(/^#slide-(\d+)$/);
   show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Botón Volver inteligente: respeta ?volver= relativo seguro o usa history.back() en el mismo origen
+  const backBtn = document.getElementById('btn-back');
+  if (backBtn) {
+    const params = new URLSearchParams(location.search);
+    const volver = params.get('volver');
+    const safeRelative = volver && /^[a-zA-Z0-9_./-]+$/.test(volver) && !volver.includes('//');
+    if (safeRelative) {
+      backBtn.href = volver;
+    } else {
+      backBtn.addEventListener('click', (e) => {
+        if (!document.referrer) return;
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch { /* usar href="../" por defecto */ }
+      });
+    }
+  }
 })();
 </script>
 </body>

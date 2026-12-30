@@ -9,3 +9,6 @@ description: Presentaciones interactivas reutilizables para las asignaturas de I
 Presentaciones web interactivas diseñadas para proyectar en clase y repasar los conceptos clave de distintas asignaturas.
 
 - [📊 Arquitectura y diseño de hardware](./hardware/)
+- [📊 Fundamentos de redes, binario, IPv4 y subnetting](./redes/)
+- [📊 Redes domésticas, dispositivos móviles e IoT](./redes-domesticas/)
+- [📊 Inteligencia Artificial local](./ia-local/)

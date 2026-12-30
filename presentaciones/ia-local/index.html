@@ -767,7 +767,7 @@
       <span>🔒 Privacidad total</span>
       <span>🧠 Modelos abiertos</span>
       <span>🎮 VRAM y hardware</span>
-      <span>🐳 Despliegue en red</span>
+      <span>🌐 Despliegue en red</span>
     </div>
   </section>
 
@@ -859,7 +859,7 @@
         <ul class="points">
           <li><strong>1. Modelo (<code>.GGUF</code>):</strong> es el «cerebro» ya entrenado, descargado como un archivo grande que contiene millones de pesos numéricos.</li>
           <li><strong>2. Motor de inferencia:</strong> programa que carga el modelo en la GPU y genera respuestas token a token. Ejemplos: <code>Ollama</code>, <code>LM Studio</code>, <code>llama.cpp</code> o <code>vLLM</code>.</li>
-          <li><strong>3. Interfaz web:</strong> chat amigable accesible desde el navegador (como <code>Open WebUI</code> en Docker) para que cualquiera lo use sin tocar la terminal.</li>
+          <li><strong>3. Interfaz web:</strong> chat amigable accesible desde el navegador (como <code>Open WebUI</code>, desplegable p. ej. en Docker) para que cualquiera lo use sin tocar la terminal.</li>
         </ul>
         <div class="callout">
           <strong>Analogía rápida:</strong> el <strong>modelo</strong> es la película, el <strong>motor</strong> es el reproductor y la <strong>interfaz web</strong> es la pantalla donde la ves.
@@ -873,7 +873,7 @@
             <rect x="56" y="36" width="50" height="46" rx="10" fill="#157878"/>
             <text x="81" y="65" font-size="22" text-anchor="middle" fill="#ffffff">💬</text>
             <text x="122" y="51" font-size="14.5" font-weight="800" fill="#0e5a5a">3. Interfaz web (Usuario)</text>
-            <text x="122" y="72" font-size="12" fill="#1e293b">Open WebUI en Docker · acceso por navegador</text>
+            <text x="122" y="72" font-size="12" fill="#1e293b">Open WebUI (local o en Docker) · acceso por navegador</text>
 
             <!-- Arrow 3 <-> 2 -->
             <line x1="245" y1="100" x2="245" y2="128" stroke="#157878" stroke-width="2.5"/>
@@ -1514,7 +1514,7 @@
         <ul>
           <li><a href="https://ollama.com/library" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Ollama Library</a> <strong>(pestaña <em>Tags</em>):</strong> muestra el peso exacto en GB, nivel de cuantización y ventana de contexto de cada versión.</li>
           <li><a href="https://huggingface.co/models" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Hugging Face (<em>Models</em>)</a><strong>:</strong> filtra por <code>Text Generation</code> + <code>GGUF</code> y lee la <em>Model Card</em> (licencia, idioma y variantes).</li>
-          <li><strong>Leaderboards objetivos:</strong> <a href="https://artificialanalysis.ai/models/open-weights" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Artificial Analysis</a> y <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Open LLM Leaderboard</a> comparan calidad y velocidad entre candidatos parecidos.</li>
+          <li><strong>Leaderboards objetivos:</strong> <a href="https://artificialanalysis.ai/models/open-source" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Artificial Analysis</a> y <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Open LLM Leaderboard</a> comparan calidad y velocidad entre candidatos parecidos.</li>
           <li><a href="https://huggingface.co/spaces/NyxKrage/LLM-Model-VRAM-Calculator" target="_blank" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;font-weight:700;">Calculadoras de VRAM</a><strong>:</strong> validan tu cálculo manual antes de decidir qué tarjeta gráfica necesitas.</li>
         </ul>
       </div>
@@ -1649,7 +1649,7 @@
             <li><strong>Ideal para:</strong> ofimática, redacción fluida en español, resúmenes y análisis de imágenes con hardware moderado.</li>
           </ul>
         </div>
-        <div class="card featured" style="height:auto;padding:15px 18px;gap:8px;">
+        <div class="card" style="height:auto;padding:15px 18px;gap:8px;">
           <h3>🔵 Qwen 2.5 Coder 32B</h3>
           <code class="model-tag">qwen2.5-coder:32b · Qwen</code>
           <ul style="gap:6px;font-size:0.89rem;">
@@ -1688,7 +1688,7 @@
     <div class="grid-2">
       <div>
         <ul class="points">
-          <li><strong>Un servidor, varios usuarios:</strong> en vez de comprar una GPU cara para cada ordenador, se instala en <strong>un único servidor local</strong> con Docker (<code>Ollama</code> + <code>Open WebUI</code>).</li>
+          <li><strong>Un servidor, varios usuarios:</strong> en vez de comprar una GPU cara para cada ordenador, se instala en <strong>un único servidor local</strong> (p. ej. con Docker: <code>Ollama</code> + <code>Open WebUI</code>).</li>
           <li><strong>Puestos ligeros:</strong> el resto de equipos se conecta desde el navegador por <strong>Ethernet (1 / 2,5 Gbps)</strong> sin necesitar gráfica dedicada.</li>
           <li><strong>Servicios compartidos:</strong> el mismo servidor suele alojar otros contenedores (nube privada, correo interno o automatizaciones).</li>
           <li><strong>Eficiencia energética:</strong> descargar el modelo de la VRAM tras un tiempo sin uso (p. ej. <code>keep_alive</code> en Ollama) baja el consumo en reposo fuera de horario.</li>
@@ -1710,23 +1710,109 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Infraestructura</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 15: ESCALAS DE HARDWARE -->
+  <!-- ========================================================= SLIDE 15: OLLAMA + OPEN WEBUI EN DOCKER -->
+  <section class="slide" data-title="Cómo funcionan Ollama y Open WebUI con Docker">
+    <div class="slide-head">
+      <h2>14. Cómo funcionan Ollama y Open WebUI con Docker</h2>
+      <span class="tag">Despliegue Docker</span>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="media-box">
+        <div class="svg-box" style="padding:12px 14px;">
+          <svg viewBox="0 0 540 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura Docker Compose con Open WebUI y Ollama conectados por red interna">
+            <!-- Browser clients -->
+            <rect x="130" y="10" width="280" height="48" rx="12" fill="#edf5fc" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="270" y="32" font-size="13.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">💻 Navegador (PCs de la red local)</text>
+            <text x="270" y="48" font-size="11" fill="#334155" text-anchor="middle">Acceso web desde cualquier equipo sin GPU</text>
+
+            <!-- Arrow Browser -> Open WebUI -->
+            <line x1="270" y1="60" x2="270" y2="108" stroke="#157878" stroke-width="2.6"/>
+            <polygon points="263,102 270,114 277,102" fill="#157878"/>
+            <rect x="282" y="68" width="112" height="22" rx="6" fill="#0f2d38"/>
+            <text x="338" y="83" font-size="10.8" font-weight="800" fill="#2dd4bf" text-anchor="middle">HTTP :3000</text>
+
+            <!-- Outer Docker Compose box -->
+            <rect x="14" y="96" width="512" height="264" rx="16" fill="#e6f4f3" stroke="#157878" stroke-width="2.2" stroke-dasharray="8,5"/>
+            <rect x="28" y="84" width="222" height="24" rx="8" fill="#157878"/>
+            <text x="139" y="100" font-size="11.2" font-weight="800" fill="#ffffff" text-anchor="middle">🐳 Docker Compose (Servidor)</text>
+
+            <!-- Container 1: Open WebUI -->
+            <rect x="34" y="118" width="326" height="84" rx="12" fill="#ffffff" stroke="#157878" stroke-width="2"/>
+            <rect x="48" y="132" width="44" height="44" rx="10" fill="#157878"/>
+            <text x="70" y="160" font-size="20" text-anchor="middle" fill="#ffffff">💬</text>
+            <text x="106" y="148" font-size="14" font-weight="800" fill="#0e5a5a">Contenedor 1: Open WebUI</text>
+            <text x="106" y="166" font-size="11.2" fill="#1e293b">Interfaz de chat, usuarios, historial y RAG</text>
+            <rect x="106" y="174" width="108" height="19" rx="5" fill="#e6f4f3" stroke="#99d5d0" stroke-width="1"/>
+            <text x="160" y="187" font-size="10.2" font-weight="700" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">Puerto :3000</text>
+
+            <!-- Volume 1 -->
+            <line x1="360" y1="160" x2="386" y2="160" stroke="#64748b" stroke-width="2"/>
+            <polygon points="380,154 390,160 380,166" fill="#64748b"/>
+            <rect x="392" y="128" width="114" height="64" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="449" y="150" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">💾 Volumen</text>
+            <text x="449" y="167" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">open-webui</text>
+            <text x="449" y="182" font-size="9.5" fill="#64748b" text-anchor="middle">cuentas y chats</text>
+
+            <!-- Internal Docker network arrow -->
+            <line x1="197" y1="204" x2="197" y2="250" stroke="#0f2d38" stroke-width="2.6"/>
+            <polygon points="191,244 197,254 203,244" fill="#0f2d38"/>
+            <polygon points="191,212 197,202 203,212" fill="#0f2d38"/>
+            <rect x="212" y="213" width="290" height="28" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+            <text x="357" y="231" font-size="10.6" font-weight="800" fill="#9a3412" text-anchor="middle">🔒 Red interna Docker · API :11434 (sin exponer)</text>
+
+            <!-- Container 2: Ollama -->
+            <rect x="34" y="256" width="326" height="84" rx="12" fill="#0f2d38" stroke="#0f2d38" stroke-width="2"/>
+            <rect x="48" y="270" width="44" height="44" rx="10" fill="#1d9a8c"/>
+            <text x="70" y="298" font-size="20" text-anchor="middle" fill="#ffffff">⚙</text>
+            <text x="106" y="286" font-size="14" font-weight="800" fill="#ffffff">Contenedor 2: Ollama</text>
+            <text x="106" y="304" font-size="11.2" fill="#cbd5e1">Motor de inferencia · modelos .GGUF</text>
+            <rect x="106" y="312" width="150" height="19" rx="5" fill="#1e4452" stroke="#2dd4bf" stroke-width="1"/>
+            <text x="181" y="325" font-size="10.2" font-weight="700" fill="#2dd4bf" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">GPU (prod.) / CPU (test)</text>
+
+            <!-- Volume 2 -->
+            <line x1="360" y1="298" x2="386" y2="298" stroke="#64748b" stroke-width="2"/>
+            <polygon points="380,292 390,298 380,304" fill="#64748b"/>
+            <rect x="392" y="266" width="114" height="64" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="449" y="288" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">💾 Volumen</text>
+            <text x="449" y="305" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">ollama</text>
+            <text x="449" y="320" font-size="9.5" fill="#64748b" text-anchor="middle">modelos .GGUF</text>
+          </svg>
+        </div>
+        <span class="caption">Open WebUI es la «cara visible» en el navegador; Ollama es el motor que carga y ejecuta el modelo.</span>
+      </div>
+
+      <div>
+        <ul class="points">
+          <li><strong>Dos piezas, dos contenedores:</strong> <code>Ollama</code> es el <strong>motor</strong> que piensa (API interna en el puerto <code>11434</code>); <code>Open WebUI</code> es la <strong>web de chat</strong> estilo ChatGPT (puerto <code>3000</code>).</li>
+          <li><strong>Red interna segura:</strong> <code>Open WebUI</code> envía las preguntas a <code>Ollama</code> por el nombre del servicio (<code>http://ollama:11434</code>) dentro de Docker, sin exponer el motor al exterior.</li>
+          <li><strong>Datos persistentes:</strong> dos volúmenes conservan aparte los archivos <code>.GGUF</code> descargados y las cuentas y conversaciones de los usuarios.</li>
+          <li><strong>También ejecutable sin GPU para pruebas:</strong> en producción (<code>8B–32B</code>) hace falta GPU, pero el mismo despliegue funciona en <strong>solo CPU (16 GB RAM)</strong> con modelos compactos (<code>1B–4B</code>) para aprender y probar.</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Patrón habitual en Docker Compose:</strong> igual que una web se conecta a su base de datos en red privada, <code>Open WebUI</code> actúa como frontend web y <code>Ollama</code> como motor de inferencia.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Despliegue Docker</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 16: ESCALAS DE HARDWARE -->
   <section class="slide" data-title="Escalas de hardware para IA local">
     <div class="slide-head">
-      <h2>14. Escalas de hardware para IA local</h2>
+      <h2>15. Escalas de hardware para IA local</h2>
       <span class="tag">Hardware</span>
     </div>
     <div class="grid-3">
       <div class="card">
-        <h3>🟢 Nivel 1: Ofimática</h3>
+        <h3>🟢 Nivel 1: Uso general y ofimática</h3>
         <ul>
-          <li><strong>GPU:</strong> 12–16 GB de VRAM.</li>
+          <li><strong>GPU:</strong> 8–16 GB de VRAM (12–16 GB en servidor).</li>
           <li><strong>Modelos:</strong> <code>7B–14B</code> (<code>Q4_K_M</code> o <code>Q5_K_M</code>).</li>
-          <li><strong>Equipo base:</strong> 32 GB RAM, CPU de 6–10 núcleos y SSD NVMe.</li>
+          <li><strong>Equipo base:</strong> 16–32 GB RAM, CPU de 6–10 núcleos y SSD NVMe.</li>
           <li><strong>Uso ideal:</strong> redacción de correos, resúmenes, atención y respuestas muy rápidas.</li>
         </ul>
       </div>
-      <div class="card featured">
+      <div class="card">
         <h3>🔵 Nivel 2: Técnico y RAG</h3>
         <ul>
           <li><strong>GPU:</strong> 24–32 GB de VRAM.</li>
@@ -1747,20 +1833,20 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Hardware</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 16: RESUMEN -->
+  <!-- ========================================================= SLIDE 17: RESUMEN -->
   <section class="slide" data-title="Resumen, buenas prácticas y errores a evitar">
     <div class="slide-head">
-      <h2>15. Resumen, buenas prácticas y errores a evitar</h2>
+      <h2>16. Resumen, buenas prácticas y errores a evitar</h2>
       <span class="tag">Síntesis</span>
     </div>
     <div class="grid-2">
       <div style="display:flex;flex-direction:column;justify-content:center;">
         <ul class="points">
           <li><strong>Privacidad y control:</strong> la IA local mantiene datos, documentos y código dentro de tu propia red.</li>
-          <li><strong>Tres capas claras:</strong> archivo de modelo (<code>GGUF</code>) + motor de inferencia + interfaz web en Docker.</li>
+          <li><strong>Tres capas claras:</strong> archivo de modelo (<code>GGUF</code>) + motor de inferencia + interfaz web (local o en Docker).</li>
           <li><strong>Cálculo de VRAM:</strong> suma siempre <em>pesos + KV Cache + margen</em> antes de elegir la gráfica.</li>
           <li><strong>RAG para documentos largos:</strong> evita saturar el contexto y aprovecha RAM y SSD NVMe rápidos.</li>
-          <li><strong>Servidor centralizado:</strong> una GPU bien elegida da servicio eficiente y privado a todo el equipo.</li>
+          <li><strong>Uso individual o en red:</strong> desde un PC con GPU propia hasta un servidor centralizado para todo un equipo.</li>
         </ul>
       </div>
       <div class="card featured" style="justify-content:center;height:auto;padding:24px 24px;">
@@ -1772,7 +1858,7 @@
           <li><strong>No olvides la <em>KV Cache</em></strong> ni los parámetros <strong>totales</strong> de un modelo MoE.</li>
         </ul>
         <div class="callout ok" style="margin-top:8px;">
-          <strong>Regla de oro:</strong> primero define el uso y el modelo; calcula su VRAM real; solo entonces diseña el servidor.
+          <strong>Regla de oro:</strong> primero define el uso y el modelo; calcula su VRAM real; solo entonces elige el equipo o servidor.
         </div>
       </div>
     </div>
@@ -1790,12 +1876,12 @@
 <footer class="controls">
   <div class="progress" id="progress"></div>
   <div class="ctrl-group">
-    <a class="ctrl-btn" href="../">🏠 Volver</a>
+    <a class="ctrl-btn" id="btn-back" href="../">🏠 Volver</a>
     <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
   </div>
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
-    <span class="counter" id="counter">1 / 16</span>
+    <span class="counter" id="counter">1 / 17</span>
     <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
   </div>
   <div class="ctrl-group">
@@ -1968,6 +2054,28 @@
 
   const m = location.hash.match(/^#slide-(\d+)$/);
   show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Botón Volver inteligente: respeta ?volver= relativo seguro o usa history.back() en el mismo origen
+  const backBtn = document.getElementById('btn-back');
+  if (backBtn) {
+    const params = new URLSearchParams(location.search);
+    const volver = params.get('volver');
+    const safeRelative = volver && /^[a-zA-Z0-9_./-]+$/.test(volver) && !volver.includes('//');
+    if (safeRelative) {
+      backBtn.href = volver;
+    } else {
+      backBtn.addEventListener('click', (e) => {
+        if (!document.referrer) return;
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch { /* usar href="../" por defecto */ }
+      });
+    }
+  }
 })();
 </script>
 </body>

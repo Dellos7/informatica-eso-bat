@@ -1,0 +1,74 @@
+{
+  "format": "pcsim3d",
+  "version": 1,
+  "exportedAt": "2026-12-30T19:50:14.030Z",
+  "build": {
+    "items": [
+      {
+        "compId": "case-lancool216"
+      },
+      {
+        "compId": "mb-b760-plus-d4"
+      },
+      {
+        "compId": "cpu-14500"
+      },
+      {
+        "compId": "cool-pa120se"
+      },
+      {
+        "compId": "ram-lpx32-3200"
+      },
+      {
+        "compId": "ram-lpx32-3200"
+      },
+      {
+        "compId": "gpu-a5000"
+      },
+      {
+        "compId": "ssd-kc3000-2t"
+      },
+      {
+        "compId": "hdd-ironwolf-4t"
+      },
+      {
+        "compId": "hdd-ironwolf-4t"
+      },
+      {
+        "compId": "psu-rm750e"
+      },
+      {
+        "compId": "monitor-multi"
+      },
+      {
+        "compId": "os-debian"
+      }
+    ],
+    "video": {
+      "source": "gpu",
+      "port": "DisplayPort"
+    },
+    "notes": {
+      "purpose": "Servidor local A2 (24/7) para Docker Compose, base de datos vectorial RAG y asistente técnico de programación y análisis de datos (qwen3-coder:30b MoE) para los 2 puestos técnicos.",
+      "reasoning": "GPU RTX A5000 24 GB de estación de trabajo (TDP 230 W, 267 mm, 2 ranuras): aloja qwen3-coder:30b Q4_K_M (19,0 GB pesos + 2,8 GB KV Cache GQA a 32K + 1,5 GB margen = 23,3 GB VRAM) con consumo mucho más contenido que GPUs de 350–450 W. CPU i5-14500 (14c/20h) con Thermalright Peerless Assassin 120 SE (155 mm ≤ 180 mm; clearance RAM 35 mm ≥ 34 mm LPX). 64 GB DDR4 en doble canal (2×32 GB) con 2 ranuras DIMM libres (hasta 128 GB), ahorrando sustancialmente frente a DDR5. SSD NVMe rápido KC3000 2 TB (7000 MB/s) para varios modelos e índices RAG + 2× Seagate IronWolf 4 TB NAS en RAID 1 (2 bahías 3,5\" en Lancool 216). Fuente Corsair RM750e 80 PLUS Gold ATX 3.1 (750 W sobre 473 W de pico, >55 % de margen). Ethernet 2,5 Gbps integrado. Monitor 24\" multi-entrada conectado por DisplayPort (única salida de la RTX A5000). Debian 13 (0 €).",
+      "correction": "Se descartó un monitor solo HDMI porque la RTX A5000 únicamente ofrece salida DisplayPort; se eligió el monitor multi-entrada con cable DisplayPort directo sin adaptadores."
+    },
+    "checks": [
+      {
+        "at": "2026-12-30T19:20:00Z",
+        "prediction": {
+          "verdict": "good",
+          "zones": [],
+          "why": "Sockets, RAM, bahías, fuentes, conectores y salidas de vídeo verificados."
+        },
+        "errors": 0,
+        "warnings": 0,
+        "aids": {
+          "zone": 0,
+          "hint": 0,
+          "explanation": 0
+        }
+      }
+    ]
+  }
+}

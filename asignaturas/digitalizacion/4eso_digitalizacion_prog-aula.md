@@ -1,6 +1,6 @@
 # Programación de aula · Digitalización · 4.º ESO · 2026-2027
 
-> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **29/12/2026**: SA 1 impartida; SA 2 en curso (Actividad 1 de Writer terminada, comenzando la Actividad 2 de Calc); SA 3 prevista (materiales preparados); SA 4 a 7 previstas.
+> Documento sincronizado con [4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx](4eso_digitalizacion_propuesta-pedagogica-y-programacion-aula.docx). Situación del curso a fecha **29/12/2026**: SA 1 impartida; SA 2 en curso (Actividad 1 de Writer terminada, comenzando la Actividad 2 de Calc); SA 3 y SA 4 previstas (materiales preparados); SA 5 a 7 previstas.
 {: .alert-info}
 
 **Materia:** Digitalización · **Nivel:** 4.º ESO · **Grupo:** Grupos de 4.º ESO con la materia de opción · **Propuesta pedagógica:** [4eso_digitalizacion_propuesta-pedagogica-departamento.md](4eso_digitalizacion_propuesta-pedagogica-departamento.md)
@@ -12,7 +12,7 @@
 | 1 | Sistemas operativos: de LliureX y la virtualización a la terminal y los scripts | 30 | Septiembre - noviembre 2026 | Impartida (1.er trimestre) |
 | 2 | Documentos digitales: creación, cálculo y automatización | 18 | Noviembre 2026 - enero 2027 | En curso: comenzando la Actividad 2 (diciembre 2026) |
 | 3 | Equipos informáticos y representación digital | 9 | Enero - febrero 2027 | Prevista (materiales preparados) |
-| 4 | Redes domésticas, dispositivos móviles e incidencias | 6 | Febrero 2027 | Prevista |
+| 4 | Redes domésticas, dispositivos móviles e incidencias | 6 | Febrero 2027 | Prevista (materiales preparados) |
 | 5 | Escudo digital: seguridad, privacidad y bienestar | 12 | Marzo 2027 | Prevista |
 | 6 | Creamos y publicamos en la web: HTML, CSS y programación | 14 | Abril - mayo 2027 | Prevista (material HTML disponible) |
 | 7 | Ciudadanía digital crítica: administración, comercio, IA y activismo | 12 | Mayo - junio 2027 | Prevista |
@@ -190,27 +190,27 @@ Reto del s. XXI: consumo tecnológico consciente y alfabetización digital aplic
 
 ## Situación de aprendizaje 4: Redes domésticas, dispositivos móviles e incidencias
 
-**Estado:** Prevista · **Periodo:** Febrero 2027 · **Sesiones:** 6
+**Estado:** Prevista (materiales preparados) · **Periodo:** Febrero 2027 · **Sesiones:** 6
 
 **Contexto:**
 
 | Personal | Educativo | Social | Profesional |
 | :--- | :--- | :--- | :--- |
-| Sabe configurar con seguridad la red doméstica y sus dispositivos móviles. | Comprende cómo se conectan e identifican los dispositivos en una red local. | Valora la conectividad responsable, la privacidad y la sostenibilidad en dispositivos móviles e IoT. | Simula tareas de técnico de redes: diseño, configuración DHCP/Wi-Fi y resolución de incidencias. |
+| Sabe configurar con seguridad la red doméstica y sus dispositivos móviles. | Comprende cómo se conectan e identifican los dispositivos en una red local y real (terminal). | Valora la conectividad responsable, la privacidad y la sostenibilidad en dispositivos móviles e IoT. | Simula tareas de técnico de redes: diseño, configuración DHCP/Wi-Fi, domótica y resolución de incidencias. |
 
 **Descripción / Justificación:**
 
-En parejas, el alumnado diseña una red doméstica cableada e inalámbrica integrando router, punto de acceso, equipos fijos, dispositivos IoT y dispositivos móviles (características básicas y administración segura y sostenible), la configura en un simulador de redes (direccionamiento, DHCP, Wi-Fi seguro) y resuelve fallos preparados en red con una hoja de diagnóstico.
+De forma individual, el alumnado explora primero los parámetros reales de su red del aula desde la terminal de LliureX (`ip a`, `ip route`, `ping`, cálculo `Mbps → MB/s`), diseña y configura una red doméstica en Cisco Packet Tracer con `Home-Gateway-PT`, red Wi-Fi principal (`Casa_Principal`) y red Wi-Fi dedicada para dispositivos IoT (`Casa_IoT` mediante `AP-PT`, sin filtrado MAC), responde a un bloque breve sobre uso seguro y sostenible de dispositivos móviles y resuelve 4 incidencias preparadas siguiendo un método de diagnóstico en 4 pasos. Al finalizar cada práctica se realiza una breve puesta en común en gran grupo para contrastar diseños y soluciones.
 
-Producto: esquema y simulación de red doméstica con informe de decisiones, hoja de diagnóstico de incidencias de red y coevaluación.
+Producto: simulación `.pkt` operativa con control domótico desde el smartphone, informe PDF de exploración/diseño/móviles, archivo `.pkt` reparado y fichas PDF de diagnóstico.
 
 **Relación con los retos del s. XXI y los ODS:**
 
 ODS 9: infraestructuras digitales y conectividad.
 
-ODS 12: uso y administración sostenible de dispositivos móviles e IoT.
+ODS 12: uso y administración sostenible de dispositivos móviles e IoT (vida útil y reciclaje RAEE).
 
-Reto del s. XXI: brecha digital de acceso y seguridad en redes domésticas.
+Reto del s. XXI: brecha digital de acceso y seguridad en redes domésticas e IoT.
 
 **Competencias específicas y criterios de evaluación vinculados:**
 
@@ -220,7 +220,6 @@ Reto del s. XXI: brecha digital de acceso y seguridad en redes domésticas.
   - **1.3** Conectar componentes de sistemas informáticos y redes domésticas, utilizando dispositivos físicos o simuladores.
   - **1.5** Administrar dispositivos móviles y redes domésticas de manera segura y sostenible, según el uso al que están destinados.
   - **1.6** Participar en equipos de trabajo para diseñar, administrar y utilizar equipos y redes de comunicación, respetando los roles asignados y las aportaciones del resto de integrantes del grupo.
-  - **5.3** Asumir proactivamente responsabilidades en el marco de un grupo de trabajo para abordar desafíos concretos propios de una sociedad digitalizada y conseguir metas conjuntas.
   - **5.4** Resolver problemas técnicos sencillos analizando componentes y funciones de los dispositivos digitales, evaluando las soluciones de manera crítica y reformulando el procedimiento utilizado en caso necesario.
 
 **Saberes básicos:**
@@ -233,15 +232,15 @@ Reto del s. XXI: brecha digital de acceso y seguridad en redes domésticas.
 
 | Secuenciación de actividades | Organización de los espacios | Distribución del tiempo | Recursos y materiales | Medidas de respuesta educativa para la inclusión |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actividad 1. Diseña y configura la red doméstica y los dispositivos móviles.** En parejas: esquema de la red doméstica (router, punto de acceso, PC, dispositivos IoT y móviles), configuración simulada de direcciones, DHCP y Wi-Fi seguro, pautas de administración segura y sostenible de móviles y comprobación de conectividad. | Aula de informática (parejas) | 4 sesiones | Simulador de redes (Packet Tracer o similar), plantilla de esquema. | **Nivel II · Convivencia:** roles rotativos de diseñador y configurador.<br>**Nivel III · Refuerzo:** Imprescindible: esquema con router, punto de acceso, móvil y dispositivos y tabla de direcciones con plantilla.<br>**Nivel III · Ampliación:** Red de invitados y segmentación/medidas de seguridad para dispositivos IoT. |
-| **Actividad 2. Técnicos de guardia: diagnóstico de incidencias de red.** Resolución de fallos preparados en simulación de red (cable, IP, máscara, puerta de enlace, DNS o Wi-Fi) con hoja de diagnóstico paso a paso y cuestionario de cierre. | Aula de informática (puesto individual) | 2 sesiones | Simulador de redes, Aules. | **Nivel III · Refuerzo:** Imprescindible: resolver dos incidencias siguiendo la hoja de diagnóstico guiada.<br>**Nivel III · Ampliación:** Diseñar una incidencia de red con su solución para otro equipo. |
+| **Actividad 1. Diseña y configura tu red doméstica e IoT.** Trabajo individual: exploración de la red real del aula en LliureX (`ip a`, `ip route`, `ping`, cálculo `Mbps → MB/s`), planificación y montaje en Cisco Packet Tracer con `Home-Gateway-PT`, 2 PC cableados, `AP-IoT` dedicado (`Casa_IoT`), portátil, móvil (`Casa_Principal`) y 3 dispositivos IoT controlados desde `http://192.168.25.1`, más 4 preguntas guiadas sobre dispositivos móviles (conectividad, seguridad, Wi-Fi/IoT y sostenibilidad/RAEE). Puesta en común breve al finalizar. | Aula de informática (puesto individual) | 4 sesiones | Presentación visual interactiva de redes domésticas, terminal LliureX, Cisco Packet Tracer, LibreOffice Writer, Aules. | **Nivel II · Representación:** presentación visual con esquemas SVG y tabla guía de datos.<br>**Nivel III · Refuerzo:** Imprescindible: exploración guiada en LliureX, topología con `Home-Gateway-PT`, PC, portátil, móvil e IoT en `Casa_IoT` y 4 preguntas breves.<br>**Nivel III · Ampliación:** documentar medidas de seguridad avanzadas en router doméstico y comparativa de bandas Wi-Fi y protocolos IoT. |
+| **Actividad 2. Técnicos de guardia: diagnóstico de incidencias de red.** Trabajo individual: detección y reparación de 4 incidencias preparadas en `.pkt` (cable/enlace físico, IP/máscara/DHCP, puerta de enlace y Wi-Fi IoT o smartphone) aplicando el método en 4 pasos y 4 fichas de diagnóstico en PDF con medidas preventivas. Puesta en común breve de soluciones al finalizar. | Aula de informática (puesto individual) | 2 sesiones | Cisco Packet Tracer, archivo `.pkt` con incidencias, LibreOffice Writer, Aules. | **Nivel II · Acción y expresión:** lista ordenada de diagnóstico en 4 pasos y plantilla de ficha de 6 campos.<br>**Nivel III · Refuerzo:** Imprescindible: resolver al menos 2–3 incidencias siguiendo la guía del lienzo (`ipconfig` y `ping`) y completar sus fichas.<br>**Nivel III · Ampliación:** Variante B (detectar y corregir red abierta sin WPA2-PSK o conflicto de IP duplicada). |
 
 **Instrumentos de recogida de información para la valoración del progreso del alumnado:**
 
 - Rúbrica de cada actividad (vinculada a los criterios de la SA) aplicada a los productos entregados en Aules.
-- Registro de observación del desempeño durante las prácticas y comprobación individual.
-- Hoja de diagnóstico de incidencias de red y cuestionario de Aules.
-- Coevaluación del trabajo en parejas.
+- Registro de observación del desempeño durante las prácticas y comprobación en vivo del archivo `.pkt` cuando proceda.
+- Informe PDF (exploración LliureX, diseño, capturas y bloque de dispositivos móviles) y fichas PDF de diagnóstico de incidencias.
+- Participación respetuosa en la puesta en común en clase de diseños y soluciones (CE 1.6).
 
 ## Situación de aprendizaje 5: Escudo digital: seguridad, privacidad y bienestar
 
@@ -441,5 +440,5 @@ ODS 12: obsolescencia y digitalización sostenible.
 | 4.5 |  |  |  |  |  |  | ✓ |
 | 5.1 | ✓ |  | ✓ |  |  |  |  |
 | 5.2 |  | ✓ |  |  |  | ✓ | ✓ |
-| 5.3 |  |  |  | ✓ |  | ✓ |  |
+| 5.3 |  |  |  |  |  | ✓ |  |
 | 5.4 | ✓ |  | ✓ | ✓ |  |  |  |
