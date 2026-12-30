@@ -48,6 +48,9 @@ En esta actividad trabajarás como técnico informático en tres fases:
 
 Cada estudiante recibe un **reto único de montaje** y un **reto de avería** para la Fase 3. Descarga tus dos archivos `.json` con tu NIA:
 
+> ⚠️ **¡Muy importante!** Asegúrate de introducir correctamente **tu propio NIA** y de realizar **exactamente el reto de montaje y la avería que te corresponden**. Si entregas un reto o una avería distintos a los asignados (o modificados), **la puntuación será de 0** aunque hayas completado correctamente otro reto u otra avería.
+{: .alert-error}
+
 <div id="selector-retos-box" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0;">
   <label for="nia-input" style="display:block;font-weight:700;margin-bottom:8px;color:#0f172a;">🔑 Introduce tu NIA para descargar tus retos asignados:</label>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -205,7 +208,7 @@ Cada estudiante recibe un **reto único de montaje** y un **reto de avería** pa
 
 ---
 
-### Fase 4. Completar el informe en LibreOffice Writer y entregar en Aules
+### Fase 4. Completar el informe en LibreOffice Writer
 
 1. Abre en **LibreOffice Writer** el `.odt` descargado del simulador en la Fase 2 y guárdalo como `informe_hardware.odt`.
 2. Aplicando los estilos aprendidos en el Tema 2 (títulos, índice o secciones limpias, encabezados/pies), añade estos apartados breves:
@@ -221,14 +224,6 @@ Cada estudiante recibe un **reto único de montaje** y un **reto de avería** pa
    - **Fase 3 (Avería reparada):** síntoma observado al encender, 2 hipótesis iniciales, causa real, corrección aplicada, por qué se conservan las demás piezas y captura del antes/después.
    - **Declaración de ayudas:** indica si usaste ayudas de compañeros, webs o IA, para qué y qué comprobaste personalmente.
 3. Exporta también el documento a **`informe_hardware.pdf`**.
-4. Entrega en **Aules** estos **4 archivos** (sueltos o dentro de `hardware_tuapellido_tunombre.zip`):
-   - `montaje_final.json`
-   - `averia_reparada.json`
-   - `informe_hardware.odt`
-   - `informe_hardware.pdf`
-
-> **Comprobación en aula:** los archivos JSON y el informe pueden ser contrastados por el profesor mediante una breve pregunta o modificación en directo sobre tu montaje o avería.
-{: .alert-info}
 
 #### Ejemplo visual del informe final
 
@@ -238,12 +233,29 @@ Así podría verse tu informe una vez completado en **LibreOffice Writer** a par
 
 ---
 
+## 📤 Entrega en Aules
+
+Sube a la tarea de **Aules** estos **4 archivos obligatorios** (sueltos o comprimidos dentro de `hardware_tuapellido_tunombre.zip`):
+
+1. **`montaje_final.json`** — exportación de tu reto de montaje (`RETO-XX` asignado a tu NIA), con 0 errores, `¡Arranca!`, **✍ Mis decisiones** completo e historial de comprobación (pulsa **Comprobar** antes de exportar).
+2. **`averia_reparada.json`** — exportación de tu reto de avería (`AVERIA-YY` asignado a tu NIA), reparado con 0 errores, `¡Arranca!`, **✍ Mis decisiones** completo e historial de comprobación.
+3. **`informe_hardware.odt`** — informe editable en LibreOffice Writer con portada/cabecera, Fase 1, Fase 2, Fase 3, capturas propias y declaración de ayudas.
+4. **`informe_hardware.pdf`** — exportación en PDF del mismo informe.
+
+> ⚠️ **Revisa antes de entregar:** asegúrate de que los nombres de archivo coinciden exactamente, de que ambos `.json` se pueden volver a importar en el simulador y de que corresponden al **reto y la avería asignados a tu NIA** (si entregas otro distinto o modificado, la puntuación de ese criterio será **0**).
+{: .alert-warning}
+
+> **Comprobación en aula:** los archivos JSON y el informe pueden ser contrastados por el profesor mediante una breve pregunta o modificación en directo sobre tu montaje o avería.
+{: .alert-info}
+
+---
+
 ## 📊 Rúbrica de evaluación (máx. 10 puntos)
 
 | Criterio | Insuficiente | Básico | Adecuado | Excelente |
 | :--- | :--- | :--- | :--- | :--- |
-| **Reto de montaje personalizado** (máx. 4 puntos) | **0 puntos:** No entrega `montaje_final.json` válido o el archivo no corresponde a un reto evaluable. | **1 punto:** Entrega un montaje importable, pero presenta incompatibilidades, no arranca, incumple varios requisitos o se ha modificado el reto asignado. | **3 puntos:** El montaje es compatible y arranca con su SO, aunque incumple 1 requisito menor del reto o mantiene algún aviso pendiente. | **4 puntos:** Reto íntegro asignado, 0 errores, arranca correctamente con su SO y cumple el 100 % de los requisitos del cliente (incluido presupuesto). |
-| **Diagnóstico y reparación de avería** (máx. 2 puntos) | **0 puntos:** No entrega `averia_reparada.json` válido. | **0,5 puntos:** Entrega el archivo de avería, pero sigue con incompatibilidades, no arranca o se ha modificado el reto asignado. | **1 punto:** Consigue que el equipo arranque sin errores, pero supera el límite de cambios o gasto o deja avisos pendientes. | **2 puntos:** Reto de avería íntegro, diagnostica y aplica la corrección mínima cumpliendo el 100 % de requisitos (cambios, gasto, 0 errores y arranque). |
+| **Reto de montaje personalizado** (máx. 4 puntos) | **0 puntos:** No entrega `montaje_final.json` válido, realiza un reto distinto al asignado o modifica el reto asignado. | **1 punto:** Entrega un montaje del reto asignado, pero presenta incompatibilidades, no arranca o incumple varios requisitos. | **3 puntos:** El montaje es compatible y arranca con su SO, aunque incumple 1 requisito menor del reto o mantiene algún aviso pendiente. | **4 puntos:** Reto íntegro asignado, 0 errores, arranca correctamente con su SO y cumple el 100 % de los requisitos del cliente (incluido presupuesto). |
+| **Diagnóstico y reparación de avería** (máx. 2 puntos) | **0 puntos:** No entrega `averia_reparada.json` válido, realiza una avería distinta a la asignada o modifica la avería asignada. | **0,5 puntos:** Entrega el archivo de la avería asignada, pero sigue con incompatibilidades o no arranca. | **1 punto:** Consigue que el equipo arranque sin errores, pero supera el límite de cambios o gasto o deja avisos pendientes. | **2 puntos:** Reto de avería íntegro, diagnostica y aplica la corrección mínima cumpliendo el 100 % de requisitos (cambios, gasto, 0 errores y arranque). |
 | **Justificación técnica, sostenibilidad y licencias** (máx. 2 puntos) | **0 puntos:** No redacta explicaciones en «Mis decisiones» ni en el informe. | **0,5 puntos:** Explicaciones muy breves o copiadas literalmente de los avisos sin relacionar características ni citar licencias o sostenibilidad. | **1 punto:** Justifica la mayoría de decisiones y la reparación, aunque falta profundidad en la alternativa descartada, las licencias o la sostenibilidad. | **2 puntos:** Explica con sus palabras las relaciones clave, la causa de la avería, la alternativa descartada, la licencia del SO y criterios de eficiencia y sostenibilidad. |
 | **Documentación, informe y proceso de trabajo** (máx. 2 puntos) | **0 puntos:** Falta la mayoría de archivos o no son utilizables. | **0,5 puntos:** Entrega incompleta (faltan varios archivos o capturas esenciales). | **1 punto:** Entrega los 2 JSON e informe, pero falta el PDF, alguna captura o el historial de comprobaciones del simulador. | **2 puntos:** Entrega completa y ordenada (`montaje_final.json`, `averia_reparada.json`, `.odt` y `.pdf`), capturas claras, historial de comprobaciones y declaración de ayudas. |
 | **Entrega en plazo** (máx. 0 puntos) | **-2 puntos:** No entrega o entrega con retraso grave injustificado. | **-1,5 puntos:** Entrega con retraso importante. | **-1 punto:** Entrega con pequeño retraso. | **0 puntos:** Entrega dentro del plazo establecido. |

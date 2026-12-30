@@ -324,9 +324,9 @@ for (const sd of studentDirs) {
   // --- Cálculo de criterios según rúbrica oficial (máx. 10 = 4+2+2+2) ---
   // C1: Reto de montaje personalizado (0 / 1 / 3 / 4)
   let c1 = 0;
-  if (evM.found) {
+  if (evM.found && evM.integrityOk) {
     if (evM.compat.errors === 0 && evM.pwr.id === 'ok' && evM.totalReqs > 0 && evM.failedReqs.length === 0) {
-      c1 = evM.integrityOk ? 4 : 1;
+      c1 = 4;
     } else if (evM.compat.errors === 0 && evM.pwr.id === 'ok' && evM.failedReqs.length <= 1) {
       c1 = 3;
     } else {
@@ -336,9 +336,9 @@ for (const sd of studentDirs) {
 
   // C2: Diagnóstico y reparación de avería (0 / 0,5 / 1 / 2)
   let c2 = 0;
-  if (evA.found) {
+  if (evA.found && evA.integrityOk) {
     if (evA.compat.errors === 0 && evA.pwr.id === 'ok' && evA.totalReqs > 0 && evA.failedReqs.length === 0) {
-      c2 = evA.integrityOk ? 2 : 0.5;
+      c2 = 2;
     } else if (evA.compat.errors === 0 && evA.pwr.id === 'ok') {
       c2 = 1;
     } else {
@@ -378,13 +378,15 @@ for (const sd of studentDirs) {
   // Retroalimentación personalizada en segunda persona para Aules
   const fb = [];
   if (evM.found) {
-    if (c1 === 4) fb.push(`Montaje (${evM.code}): ¡perfecto! Compatible, arranca y cumple todos los requisitos (${evM.metCount}/${evM.totalReqs}, ${evM.price} €).`);
+    if (!evM.integrityOk) fb.push(`Montaje (${evM.code}): puntuación 0 puntos porque el archivo no corresponde exactamente al reto asignado o ha sido modificado (${evM.alerts.join(' ')}).`);
+    else if (c1 === 4) fb.push(`Montaje (${evM.code}): ¡perfecto! Compatible, arranca y cumple todos los requisitos (${evM.metCount}/${evM.totalReqs}, ${evM.price} €).`);
     else if (evM.failedReqs.length) fb.push(`Montaje (${evM.code}): cumples ${evM.metCount}/${evM.totalReqs} requisitos (${evM.price} €). Revisa: ${evM.failedReqs.map(r => `${r.text} (actual: ${r.now})`).join(' | ')}.`);
-    else fb.push(`Montaje (${evM.code}): revisa la integridad del archivo o las incompatibilidades detectadas.`);
+    else fb.push(`Montaje (${evM.code}): revisa las incompatibilidades detectadas.`);
   } else fb.push('Falta el archivo JSON del reto de montaje (montaje_final.json).');
 
   if (evA.found) {
-    if (c2 === 2) fb.push(`Avería (${evA.code}): ¡reparación superada! Compatible, arranca y cumple todos los requisitos (${evA.metCount}/${evA.totalReqs}).`);
+    if (!evA.integrityOk) fb.push(`Avería (${evA.code}): puntuación 0 puntos porque el archivo no corresponde exactamente a la avería asignada o ha sido modificada (${evA.alerts.join(' ')}).`);
+    else if (c2 === 2) fb.push(`Avería (${evA.code}): ¡reparación superada! Compatible, arranca y cumple todos los requisitos (${evA.metCount}/${evA.totalReqs}).`);
     else if (evA.failedReqs.length) fb.push(`Avería (${evA.code}): cumples ${evA.metCount}/${evA.totalReqs} requisitos. Revisa: ${evA.failedReqs.map(r => `${r.text} (actual: ${r.now})`).join(' | ')}.`);
     else fb.push(`Avería (${evA.code}): revisa el archivo entregado, sigue sin superar la reparación.`);
   } else fb.push('Falta el archivo JSON de la avería reparada (averia_reparada.json).');

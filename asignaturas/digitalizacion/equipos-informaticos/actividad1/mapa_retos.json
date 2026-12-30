@@ -1,14 +1,197 @@
 {
   "actividad": "4eso-equipos-informaticos-act1-2026-27",
-  "salt": "demo-4eso-2026-27",
-  "generado": "2026-12-29",
-  "modo_demo": true,
+  "salt": "4eso-2026-27",
+  "generado": "2026-12-30",
   "total_retos_montaje": 30,
   "total_retos_averia": 10,
   "hashes": {
-    "b9cb4812b1d6": {
+    "08b757a7cb7c": {
+      "montaje": "RETO-10",
+      "averia": "AVERIA-05"
+    },
+    "7dd993136d58": {
+      "montaje": "RETO-22",
+      "averia": "AVERIA-07"
+    },
+    "e5be0578c984": {
       "montaje": "RETO-04",
       "averia": "AVERIA-03"
+    },
+    "a99d2347418f": {
+      "montaje": "RETO-19",
+      "averia": "AVERIA-04"
+    },
+    "ec4681a1eed5": {
+      "montaje": "RETO-09",
+      "averia": "AVERIA-06"
+    },
+    "81b5651f3da3": {
+      "montaje": "RETO-26",
+      "averia": "AVERIA-08"
+    },
+    "bafe54879490": {
+      "montaje": "RETO-15",
+      "averia": "AVERIA-05"
+    },
+    "8fb52268111b": {
+      "montaje": "RETO-06",
+      "averia": "AVERIA-07"
+    },
+    "93cfb06adc4c": {
+      "montaje": "RETO-08",
+      "averia": "AVERIA-03"
+    },
+    "8d2113ec8941": {
+      "montaje": "RETO-07",
+      "averia": "AVERIA-04"
+    },
+    "ecc6bb1fc8b4": {
+      "montaje": "RETO-18",
+      "averia": "AVERIA-06"
+    },
+    "9023d221a553": {
+      "montaje": "RETO-11",
+      "averia": "AVERIA-08"
+    },
+    "35673bc0a568": {
+      "montaje": "RETO-27",
+      "averia": "AVERIA-05"
+    },
+    "91be1b08f895": {
+      "montaje": "RETO-25",
+      "averia": "AVERIA-07"
+    },
+    "d384039f74e2": {
+      "montaje": "RETO-12",
+      "averia": "AVERIA-03"
+    },
+    "f1c3ac37b9b9": {
+      "montaje": "RETO-14",
+      "averia": "AVERIA-04"
+    },
+    "c3b7a83a55f7": {
+      "montaje": "RETO-23",
+      "averia": "AVERIA-06"
+    },
+    "5db27d930bf9": {
+      "montaje": "RETO-05",
+      "averia": "AVERIA-08"
+    },
+    "ad3da9f356e6": {
+      "montaje": "RETO-13",
+      "averia": "AVERIA-05"
+    },
+    "9810bb31ef33": {
+      "montaje": "RETO-24",
+      "averia": "AVERIA-07"
+    },
+    "0a4b1466d0d1": {
+      "montaje": "RETO-17",
+      "averia": "AVERIA-03"
+    },
+    "68522ff6511d": {
+      "montaje": "RETO-21",
+      "averia": "AVERIA-04"
+    },
+    "b8abee6fcdef": {
+      "montaje": "RETO-16",
+      "averia": "AVERIA-06"
+    },
+    "8c30950e0ba7": {
+      "montaje": "RETO-20",
+      "averia": "AVERIA-08"
+    },
+    "64da04ab0f4e": {
+      "montaje": "RETO-01",
+      "averia": "AVERIA-05"
+    },
+    "264338270bc4": {
+      "montaje": "RETO-06",
+      "averia": "AVERIA-06"
+    },
+    "67a686443efa": {
+      "montaje": "RETO-18",
+      "averia": "AVERIA-08"
+    },
+    "aa00bff630a4": {
+      "montaje": "RETO-11",
+      "averia": "AVERIA-07"
+    },
+    "28fd3035b516": {
+      "montaje": "RETO-14",
+      "averia": "AVERIA-04"
+    },
+    "d42cc959f27d": {
+      "montaje": "RETO-08",
+      "averia": "AVERIA-05"
+    },
+    "a14a20630a5b": {
+      "montaje": "RETO-27",
+      "averia": "AVERIA-03"
+    },
+    "764c0221e70b": {
+      "montaje": "RETO-26",
+      "averia": "AVERIA-06"
+    },
+    "e2b405257147": {
+      "montaje": "RETO-17",
+      "averia": "AVERIA-08"
+    },
+    "8e41b2faf2cc": {
+      "montaje": "RETO-19",
+      "averia": "AVERIA-07"
+    },
+    "2d48545d8322": {
+      "montaje": "RETO-16",
+      "averia": "AVERIA-04"
+    },
+    "81a82dc6df09": {
+      "montaje": "RETO-25",
+      "averia": "AVERIA-05"
+    },
+    "3ecbcbb22e1e": {
+      "montaje": "RETO-24",
+      "averia": "AVERIA-03"
+    },
+    "66d24df027e9": {
+      "montaje": "RETO-15",
+      "averia": "AVERIA-06"
+    },
+    "b74848867f38": {
+      "montaje": "RETO-23",
+      "averia": "AVERIA-08"
+    },
+    "045d91b57130": {
+      "montaje": "RETO-09",
+      "averia": "AVERIA-07"
+    },
+    "ef81cff10846": {
+      "montaje": "RETO-22",
+      "averia": "AVERIA-04"
+    },
+    "23a014e18bc3": {
+      "montaje": "RETO-21",
+      "averia": "AVERIA-05"
+    },
+    "c4dbb9fb1beb": {
+      "montaje": "RETO-04",
+      "averia": "AVERIA-03"
+    },
+    "cbd0243214f3": {
+      "montaje": "RETO-12",
+      "averia": "AVERIA-06"
+    },
+    "6754b9fabc10": {
+      "montaje": "RETO-13",
+      "averia": "AVERIA-08"
+    },
+    "94d0d723ee4e": {
+      "montaje": "RETO-10",
+      "averia": "AVERIA-07"
+    },
+    "98ff68fd0a51": {
+      "montaje": "RETO-07",
+      "averia": "AVERIA-04"
     }
   }
 }
