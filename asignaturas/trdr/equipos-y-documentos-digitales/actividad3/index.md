@@ -27,9 +27,54 @@ En la Actividad 2 demostraste tu dominio individual de **LibreOffice Writer** en
 
 ---
 
+## 🗺️ Mapa visual del informe (página a página)
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0;">
+  <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:12px;padding:12px;">
+    <div style="font-size:0.75rem;font-weight:800;color:#1d4ed8;text-transform:uppercase;">Página 1 · ⭐ Imprescindible</div>
+    <div style="font-size:1rem;font-weight:700;color:#0f172a;margin:4px 0;">🪪 Portada y roles</div>
+    <div style="font-size:0.86rem;color:#334155;line-height:1.38;">Título, nombres del equipo y tabla indicando quién hace cada parte.</div>
+  </div>
+  <div style="background:#f0fdfa;border:2px solid #157878;border-radius:12px;padding:12px;">
+    <div style="font-size:0.75rem;font-weight:800;color:#0e5a5a;text-transform:uppercase;">Página 2 · ⭐ Imprescindible</div>
+    <div style="font-size:1rem;font-weight:700;color:#0f172a;margin:4px 0;">🖥️ Equipos y 3 clientes</div>
+    <div style="font-size:0.86rem;color:#334155;line-height:1.38;">Tabla comparativa (Sobremesa, Portátil, Tablet) + dictamen de 3 casos reales.</div>
+  </div>
+  <div style="background:#ecfdf5;border:2px solid #059669;border-radius:12px;padding:12px;">
+    <div style="font-size:0.75rem;font-weight:800;color:#047857;text-transform:uppercase;">Página 3 · ⭐ Imprescindible</div>
+    <div style="font-size:1rem;font-weight:700;color:#0f172a;margin:4px 0;">♻️ Sostenibilidad y CC</div>
+    <div style="font-size:0.86rem;color:#334155;line-height:1.38;">Obsolescencia, salud 20-20-20, 5 Reglas de Oro y 2 fotos Creative Commons.</div>
+  </div>
+  <div style="background:#fff7ed;border:2px solid #ea580c;border-radius:12px;padding:12px;">
+    <div style="font-size:0.75rem;font-weight:800;color:#c2410c;text-transform:uppercase;">Página 4 · 🚀 Extra (3) + Evidencia</div>
+    <div style="font-size:1rem;font-weight:700;color:#0f172a;margin:4px 0;">➕ Plan Renove y captura</div>
+    <div style="font-size:0.86rem;color:#334155;line-height:1.38;">Obligatorio grupos de 3 (SSD+RAM y tabla CC) + captura de comentarios de todos.</div>
+  </div>
+</div>
+
+<div id="chk-act3" style="background:#f8fafc;border:2px solid #157878;border-radius:12px;padding:14px 16px;margin:14px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0e5a5a;font-size:1rem;">✅ Progreso del equipo en la Actividad 3</strong>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="chk-count" style="background:#e6f4f3;color:#0e5a5a;padding:3px 10px;border-radius:999px;font-weight:700;font-size:0.85rem;">0 / 6 hechos</span>
+      <button type="button" class="chk-reset" style="background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;border-radius:6px;padding:3px 9px;font-size:0.8rem;font-weight:600;cursor:pointer;">Reiniciar</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;font-size:0.9rem;color:#1e293b;">
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c1"> <span><strong>Paso 1:</strong> Crear, compartir y roles ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c2"> <span><strong>Paso 2:</strong> Tablas y 3 clientes ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c3"> <span><strong>Paso 3:</strong> Reportaje + 5 Reglas ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c4"> <span><strong>Paso 3:</strong> 2 fotos CC + enlace ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c5"> <span><strong>Paso 4/5:</strong> Extra (si 3) + comentarios 🚀</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="c6"> <span><strong>Entrega:</strong> .docx + .pdf en Aules ⭐</span></label>
+  </div>
+</div>
+
+---
+
 ## 🛠️ Pasos de la actividad en Microsoft Word Online (OneDrive)
 
-### Paso 1. Crear el documento compartido en OneDrive y configurar la Portada y Roles
+### Paso 1. Crear el documento compartido en OneDrive, Portada y Reparto de Roles
 
 ![](../images/interfaz_word_online_anotada.png)
 {: .img .img-650}
@@ -37,68 +82,158 @@ En la Actividad 2 demostraste tu dominio individual de **LibreOffice Writer** en
 **Interfaz real de Microsoft Word Online: cómo renombrar el archivo, compartirlo, insertar elementos y revisar con comentarios**
 {: .centrado}
 
-1. **Solo UNA persona del grupo (el/la coordinador/a)** entra en su cuenta de **[OneDrive (`@edu.gva.es`)](https://portal.office.com){:target="_blank"}** -> carpeta **`1ESO/TRDR/Tema_3`** -> pulsa **`+ Agregar nuevo` -> `Documento de Word`**.
-2. Cambia el nombre del archivo (arriba a la izquierda) por:
-   **`actividad3_consultoria_equipo_apellidos`** *(por ejemplo, `actividad3_consultoria_lopez_garcia`)*.
-3. **Compartir con permisos de edición:**
-   * Pulsa el botón azul **`Compartir`** (arriba a la derecha).
-   * Escribe las direcciones de correo **`@edu.gva.es`** de tus compañeros/as de equipo.
-   * Comprueba que el icono del lápiz indica **`Puede editar`** y pulsa **`Enviar`**.
-4. **Entrada del resto del grupo:** Los demás compañeros/as entran en su propio OneDrive -> menú lateral **`Compartido`** -> abren el documento. ¡Comprobad que veis los cursores de colores de todo el equipo en directo!
-5. **Maquetación de la Portada (Página 1) y Encabezado/Pie:**
-   * Diseñad una **Portada** limpia con el título **`INFORME DE CONSULTORÍA TECNOLÓGICA Y SOSTENIBILIDAD DIGITAL`**, subtítulo, nombres de todos los integrantes, grupo (`1º ESO`) y una pequeña **Tabla de Reparto de Roles** indicando de qué apartado es responsable cada persona del equipo.
-   * Insertad un salto de página (`Ctrl + Enter`) para empezar el informe en la **Página 2**.
-   * En **`Insertar` -> `Encabezado y pie de página`**, activad **`Primera página diferente`** para que la portada no lleve numeración, poned el nombre del equipo en el encabezado y el **Número de página** automático en el pie.
+<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #2563eb;border-radius:12px;padding:12px 15px;margin:12px 0;">
+  <div style="font-weight:700;color:#1e3a8a;margin-bottom:8px;">👥 Ejemplo visual de reparto de roles (elige tareas concretas para cada miembro)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:0.88rem;">
+    <div style="background:#ffffff;border:1px solid #bfdbfe;border-radius:8px;padding:9px 11px;"><strong>🔵 Rol 1 · Asesoría Hardware</strong><br>Completa la Tabla 1 (equipos) y el dictamen de los 3 clientes.</div>
+    <div style="background:#ffffff;border:1px solid #a7f3d0;border-radius:8px;padding:9px 11px;"><strong>🟢 Rol 2 · Sostenibilidad y CC</strong><br>Reportaje, cuadro verde de las 5 Reglas de Oro y 2 fotos libres CC con enlace.</div>
+    <div style="background:#ffffff;border:1px solid #fed7aa;border-radius:8px;padding:9px 11px;"><strong>🟠 Rol 3 · Solo grupos de 3</strong><br>Tabla Plan Renove (SSD+RAM vs PC nuevo) y tabla de las 5 siglas CC.</div>
+  </div>
+</div>
+
+<details style="margin:10px 0 14px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:9px 13px;" open>
+  <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.92rem;">📋 Pasos para crear, compartir y maquetar la Portada (Página 1)</summary>
+  <ol style="margin:10px 0 4px 20px;font-size:0.91rem;line-height:1.5;color:#1e293b;">
+    <li><strong>Solo UNA persona del grupo (el/la coordinador/a)</strong> entra en <a href="https://portal.office.com" target="_blank" rel="noopener">OneDrive (<code>@edu.gva.es</code>)</a> → carpeta <strong><code>1ESO/TRDR/Tema_3</code></strong> → pulsa <strong><code>+ Agregar nuevo</code> → <code>Documento de Word</code></strong>.</li>
+    <li>Renombra el archivo arriba a la izquierda a: <strong><code>actividad3_consultoria_equipo_apellidos</code></strong> <em>(ej.: <code>actividad3_consultoria_lopez_garcia</code>)</em>.</li>
+    <li><strong>Compartir con permisos de edición:</strong> pulsa <strong><code>Compartir</code></strong> → escribe los correos <strong><code>@edu.gva.es</code></strong> del equipo → comprueba <strong><code>Puede editar</code></strong> → <strong><code>Enviar</code></strong>.</li>
+    <li><strong>Resto del grupo:</strong> entrad en OneDrive → menú lateral <strong><code>Compartido</code></strong> → abrid el documento. Comprobad que veis los cursores de colores en directo.</li>
+    <li><strong>Portada (Página 1) y numeración:</strong> título <strong><code>INFORME DE CONSULTORÍA TECNOLÓGICA Y SOSTENIBILIDAD DIGITAL</code></strong>, subtítulo, nombres, <code>1º ESO</code> y <strong>Tabla de Reparto de Roles</strong>. Insertad salto de página (<kbd>Ctrl</kbd> + <kbd>Enter</kbd>) y en <strong><code>Insertar</code> → <code>Encabezado y pie de página</code></strong> activad <strong><code>Primera página diferente</code></strong>, poniendo el nombre del equipo arriba y el <strong>Número de página</strong> abajo.</li>
+  </ol>
+</details>
 
 ---
 
 ### Paso 2. Bloque A · Asesoría de Equipos y Conexión a Internet (CE 1.2)
 
-En la Página 2 cread el título **`1. Comparativa de dispositivos y asesoramiento a clientes`**:
+En la Página 2 cread el título **`1. Comparativa de dispositivos y asesoramiento a clientes`**. Aquí tenéis los **3 casos reales** de un vistazo para rellenar vuestro dictamen:
 
-1. **Tabla 1 · Comparativa de Equipos (en Word Online):**
-   * Insertad una tabla de **5 columnas y 6 filas** (`Insertar -> Tabla`).
-   * **Combinad las 5 celdas de la Fila 1** (pestaña `Tabla -> Combinar celdas`) para escribir el supertítulo **`COMPARATIVA DE DISPOSITIVOS DIGITALES (2026)`** con sombreado de celda **Azul oscuro** y letra blanca centrada.
-   * Comparad **PC de Sobremesa**, **Ordenador Portátil** y **Tablet / Smartphone** según: *Potencia y comodidad de teclado*, *Movilidad y batería*, *Facilidad para reparar o ampliar (RAM/SSD)* y *Uso ideal*.
-2. **Tabla 2 · Dictamen de Asesoramiento para 3 Casos Reales:**
-   * Cread una tabla de **4 columnas y 4 filas** con cabecera sombreada y **centrado vertical** recomendando el **dispositivo ideal**, la **tecnología de conexión a Internet** (**Fibra óptica + cable Ethernet RJ-45**, **Wi-Fi 6/7** o **Red móvil 5G**) y la **justificación técnica** para estos tres perfiles:
-     * **Caso A · Estudio fijo de arquitectura y edición de vídeo 4K:** Trabaja 8 horas al día en el mismo despacho y sube proyectos gigantes a la nube sin cortes.
-     * **Caso B · Estudiante de ESO/Bachillerato:** Redacta trabajos largos en Writer/Word en clase, en la biblioteca y en casa.
-     * **Caso C · Técnica de emergencias / repartidora en ruta:** Trabaja todo el día en la calle y carreteras usando GPS, cámara de fotos y mensajería urgente.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0;">
+  <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:12px;overflow:hidden;">
+    <div style="background:#2563eb;color:#ffffff;padding:8px 12px;font-weight:700;font-size:0.92rem;">🏗️ Caso A · Arquitectura y 4K</div>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:0.87rem;color:#0f172a;">
+      <div><strong>Dónde trabaja:</strong> 8 h al día en el mismo despacho fijo.</div>
+      <div><strong>Qué necesita:</strong> Máxima potencia y subir proyectos gigantes sin cortes.</div>
+      <div style="background:#ffffff;border:1px dashed #60a5fa;border-radius:6px;padding:6px 8px;"><strong>🎯 Decide:</strong> ¿Equipo? + ¿Ethernet / Wi-Fi / 5G?</div>
+    </div>
+  </div>
+  <div style="background:#ecfdf5;border:2px solid #059669;border-radius:12px;overflow:hidden;">
+    <div style="background:#059669;color:#ffffff;padding:8px 12px;font-weight:700;font-size:0.92rem;">🎒 Caso B · Estudiante ESO/BAT</div>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:0.87rem;color:#0f172a;">
+      <div><strong>Dónde trabaja:</strong> En clase, en la biblioteca y en casa.</div>
+      <div><strong>Qué necesita:</strong> Escribir trabajos largos con teclado físico y batería.</div>
+      <div style="background:#ffffff;border:1px dashed #34d399;border-radius:6px;padding:6px 8px;"><strong>🎯 Decide:</strong> ¿Equipo? + ¿Ethernet / Wi-Fi / 5G?</div>
+    </div>
+  </div>
+  <div style="background:#fff7ed;border:2px solid #ea580c;border-radius:12px;overflow:hidden;">
+    <div style="background:#ea580c;color:#ffffff;padding:8px 12px;font-weight:700;font-size:0.92rem;">🚑 Caso C · Técnica en ruta</div>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:0.87rem;color:#0f172a;">
+      <div><strong>Dónde trabaja:</strong> Todo el día en la calle y carreteras.</div>
+      <div><strong>Qué necesita:</strong> GPS, cámara de fotos y mensajería urgente sin router.</div>
+      <div style="background:#ffffff;border:1px dashed #fb923c;border-radius:6px;padding:6px 8px;"><strong>🎯 Decide:</strong> ¿Equipo? + ¿Ethernet / Wi-Fi / 5G?</div>
+    </div>
+  </div>
+</div>
+
+<details style="margin:10px 0 14px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:9px 13px;">
+  <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.92rem;">📋 Ver requisitos exactos de las 2 tablas en Word Online</summary>
+  <ol style="margin:10px 0 4px 20px;font-size:0.91rem;line-height:1.5;color:#1e293b;">
+    <li><strong>Tabla 1 · Comparativa de Equipos (<code>5 columnas × 6 filas</code>):</strong>
+      <ul>
+        <li>Combinad las 5 celdas de la <strong>Fila 1</strong> (pestaña <code>Tabla → Combinar celdas</code>) para poner <strong><code>COMPARATIVA DE DISPOSITIVOS DIGITALES (2026)</code></strong> en azul oscuro con letra blanca centrada.</li>
+        <li>Comparad <strong>PC de Sobremesa</strong>, <strong>Ordenador Portátil</strong> y <strong>Tablet / Smartphone</strong> según: <em>Potencia y comodidad de teclado</em>, <em>Movilidad y batería</em>, <em>Facilidad para reparar o ampliar (RAM/SSD)</em> y <em>Uso ideal</em>.</li>
+      </ul>
+    </li>
+    <li><strong>Tabla 2 · Dictamen para los 3 Casos Reales (<code>4 columnas × 4 filas</code>):</strong>
+      <ul>
+        <li>Cabecera sombreada y <strong>centrado vertical</strong> recomendando el <strong>dispositivo ideal</strong>, la <strong>conexión a Internet</strong> (<strong>Fibra óptica + cable Ethernet RJ-45</strong>, <strong>Wi-Fi 6/7</strong> o <strong>Red móvil 5G</strong>) y la <strong>justificación técnica</strong> para los Casos A, B y C.</li>
+      </ul>
+    </li>
+  </ol>
+</details>
 
 ---
 
-### Paso 3. Bloque B · Sostenibilidad, Obsolescencia, Salud y Decálogo con Imágenes Creative Commons (CE 1.4 y 2.6)
+### Paso 3. Bloque B · Sostenibilidad, Obsolescencia, Salud y Fotos Creative Commons (CE 1.4 y 2.6)
 
-Insertad un salto de página (`Ctrl + Enter`) y cread el título **`2. Tecnología sostenible: Obsolescencia, basura electrónica y salud`**:
+Insertad un salto de página (`Ctrl + Enter`) y cread el título **`2. Tecnología sostenible: Obsolescencia, basura electrónica y salud`**. Completad estos **3 bloques**:
 
-1. **Reportaje redactado con vuestras propias palabras** (texto justificado, interlineado `1,5` y títulos claros) explicando:
-   * **Obsolescencia programada vs. obsolescencia percibida** (con un ejemplo concreto de cada una).
-   * **Basura electrónica (*e-waste*) y Punto Limpio / Ecoparque:** qué materiales valiosos y qué metales contaminantes contienen los dispositivos y por qué nunca deben tirarse al cubo gris ni amarillo.
-   * **Salud postural y Regla 20-20-20:** distancia al monitor (`50-70 cm`), altura de los ojos y cómo aplicar el descanso visual `20-20-20`.
-2. **Cuadro Destacado del Decálogo Sostenible (5 Reglas de Oro):**
-   * Insertad una **tabla de 1 sola columna y 1 fila** (como cuadro destacado), ponedle un **color de fondo verde pastel suave** y un **borde izquierdo verde oscuro grueso** con las **5 Reglas de Oro para alargar la vida de nuestros dispositivos**.
-3. **2 Imágenes con Licencia Creative Commons e Hiperenlace activo (`Ctrl + K`):**
-   * Buscad en **[Wikimedia Commons](https://commons.wikimedia.org/){:target="_blank"}**, **[Openverse](https://openverse.org/){:target="_blank"}** o **[Pixabay](https://pixabay.com/es/){:target="_blank"}** **2 fotografías libres de derechos** (una sobre equipos/redes para el Bloque A y otra sobre reciclaje electrónico/*e-waste* para el Bloque B).
-   * Debajo de cada foto escribid su pie de foto numerado indicando la licencia exacta —por ejemplo, *`Ilustración 1: Reciclaje de placas electrónicas (Fuente: Wikimedia Commons · Licencia CC BY-SA 4.0)`*— y añadid un **hiperenlace clicable (`Insertar -> Vínculo` o `Ctrl + K`)** hacia la URL original de la imagen.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0;">
+  <div style="background:#f8fafc;border:2px solid #64748b;border-radius:12px;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <strong style="color:#0f172a;">📝 1. Reportaje breve</strong>
+      <span style="background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:999px;">⭐ Imprescindible</span>
+    </div>
+    <ul style="margin:0 0 0 17px;font-size:0.86rem;line-height:1.42;color:#1e293b;">
+      <li>Obsolescencia <strong>programada</strong> vs <strong>percibida</strong> (1 ejemplo de cada).</li>
+      <li>Basura electrónica (<em>e-waste</em>) y <strong>Punto Limpio / Ecoparque</strong>.</li>
+      <li>Ergonomía (<code>50-70 cm</code>) y regla visual <strong><code>20-20-20</code></strong>.</li>
+    </ul>
+  </div>
+  <div style="background:#ecfdf5;border:2px solid #059669;border-left:6px solid #047857;border-radius:12px;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <strong style="color:#065f46;">🌿 2. Cuadro destacado</strong>
+      <span style="background:#e0e7ff;color:#3730a3;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:999px;">🚀 Completo</span>
+    </div>
+    <p style="margin:0;font-size:0.86rem;line-height:1.42;color:#064e3b;">Tabla de <strong>1 columna × 1 fila</strong> con fondo verde pastel y borde izquierdo verde oscuro grueso con las <strong>5 Reglas de Oro</strong> para alargar la vida de los dispositivos.</p>
+  </div>
+  <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:12px;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <strong style="color:#1e3a8a;">🖼️ 3. 2 Fotos libres CC</strong>
+      <span style="background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:999px;">⭐ Imprescindible</span>
+    </div>
+    <p style="margin:0;font-size:0.86rem;line-height:1.42;color:#1e293b;"><strong>1 foto</strong> de equipos/redes (Bloque A) y <strong>1 foto</strong> de reciclaje <em>e-waste</em> (Bloque B) con su pie de foto, licencia <strong>Creative Commons</strong> y enlace clicable (<kbd>Ctrl+K</kbd>).</p>
+  </div>
+</div>
+
+<details style="margin:10px 0 14px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:9px 13px;">
+  <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.92rem;">📋 Ver bancos recomendados, formato del reportaje y ejemplo de pie de foto CC</summary>
+  <ul style="margin:10px 0 4px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+    <li><strong>Formato del reportaje:</strong> texto justificado, interlineado <code>1,5</code> y títulos claros. Recordad explicar qué materiales valiosos y tóxicos llevan los equipos y por qué nunca van al cubo gris ni amarillo.</li>
+    <li><strong>Bancos gratuitos seguros:</strong> <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://openverse.org/" target="_blank" rel="noopener">Openverse</a> y <a href="https://pixabay.com/es/" target="_blank" rel="noopener">Pixabay</a>.</li>
+    <li><strong>Ejemplo de pie de foto con enlace activo:</strong> <em><code>Ilustración 1: Reciclaje de placas electrónicas (Fuente: Wikimedia Commons · Licencia CC BY-SA 4.0)</code></em> — selecciona la fuente y pulsa <strong><code>Insertar → Vínculo</code></strong> (<kbd>Ctrl</kbd> + <kbd>K</kbd>) para pegar la URL original.</li>
+  </ul>
+</details>
 
 ---
 
 ### Paso 4. ➕ BLOQUE EXTRA OBLIGATORIO (SOLO PARA GRUPOS DE 3 PERSONAS)
 
 > ⚠️ **¡ATENCIÓN EQUIPOS DE 3 INTEGRANTES!**  
-> Si vuestro grupo está formado por **3 personas**, debéis añadir obligatoriamente este **Apartado 3 extra** en una hoja nueva para equilibrar la carga de trabajo del equipo. *(Los grupos de 2 personas pueden hacerlo opcionalmente para subir nota o reforzar su trabajo).*
+> Si sois **3 personas**, añadid obligatoriamente este **Apartado 3 extra** en una hoja nueva para equilibrar el trabajo del equipo. *(Los grupos de 2 pueden hacerlo de forma opcional).*
 {: .alert-warning}
 
 **`3. Plan Renove Sostenible del Instituto y Guía de Licencias Creative Commons`**
 
-1. **Estudio económico y ecológico · "Plan Renove Sostenible" (Tabla comparativa):**
-   * Un PC de sobremesa antiguo del aula (con disco mecánico **HDD** y solo **4 GB de RAM**) tarda 4 minutos en arrancar. Investigad en una tienda de informática real cuánto cuesta hoy comprar:
-     * Una **unidad SSD de 500 GB** (~35-45 €) + un módulo de **8 GB de RAM** (~20-25 €).
-     * Frente a tirar ese ordenador y comprar un **PC nuevo de gama media** (~650 €).
-   * Presentad una **tabla de presupuesto comparativo** calculando el **ahorro exacto en euros** y explicando en un párrafo por qué actualizar hardware es la mejor arma contra la obsolescencia y la basura electrónica (*Derecho a Reparar*).
-2. **Guía rápida de Licencias Creative Commons:**
-   * Cread una tabla propia resumiendo los **5 iconos/siglas (`BY`, `NC`, `SA`, `ND`, `CC0`)**, explicando qué permite y qué prohíbe cada uno, e incluid **1 imagen libre adicional verificada** con su pie de foto y su enlace activo.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0;">
+  <div style="background:#fff7ed;border:2px solid #ea580c;border-radius:12px;padding:12px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <strong style="color:#9a3412;">💶 1. Presupuesto «Plan Renove»</strong>
+      <span style="background:#ffedd5;color:#9a3412;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:999px;">➕ Grupos de 3</span>
+    </div>
+    <p style="margin:0 0 6px;font-size:0.87rem;line-height:1.42;color:#431407;">Un PC antiguo del aula (<strong>HDD + 4 GB RAM</strong>) tarda 4 min en arrancar. Comparad en una tabla de presupuesto:</p>
+    <ul style="margin:0 0 0 17px;font-size:0.86rem;line-height:1.4;color:#431407;">
+      <li><strong>Actualizar:</strong> SSD 500 GB (~35–45 €) + 8 GB RAM (~20–25 €).</li>
+      <li><strong>Sustituir:</strong> PC nuevo de gama media (~650 €).</li>
+      <li>Calculad el <strong>ahorro en euros</strong> y justificad por qué reduce basura electrónica (<em>Derecho a Reparar</em>).</li>
+    </ul>
+  </div>
+  <div style="background:#faf5ff;border:2px solid #9333ea;border-radius:12px;padding:12px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+      <strong style="color:#6b21a8;">©️ 2. Guía rápida Creative Commons</strong>
+      <span style="background:#f3e8ff;color:#6b21a8;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:999px;">➕ Grupos de 3</span>
+    </div>
+    <p style="margin:0 0 6px;font-size:0.87rem;line-height:1.42;color:#3b0764;">Cread una tabla propia resumiendo qué permite y qué prohíbe cada una de las <strong>5 siglas</strong>:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+      <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:700;font-size:0.78rem;">BY</span>
+      <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:700;font-size:0.78rem;">NC</span>
+      <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:700;font-size:0.78rem;">SA</span>
+      <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:700;font-size:0.78rem;">ND</span>
+      <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:700;font-size:0.78rem;">CC0</span>
+    </div>
+    <p style="margin:0;font-size:0.84rem;color:#3b0764;">Añadid <strong>1 imagen libre extra verificada</strong> con su pie y enlace clicable.</p>
+  </div>
+</div>
 
 ---
 
@@ -115,7 +250,49 @@ Antes de dar por terminado el informe, demostrad que habéis trabajado como un v
 1. **Comentarios cruzados (`Revisar -> Nuevo comentario`):** Cada integrante del grupo debe revisar la parte redactada por otro compañero/a y dejar **al menos 2 comentarios constructivos** en Word Online (por ejemplo: corregir una falta, proponer mejorar un color de tabla o confirmar que el enlace Creative Commons funciona).
 2. **Captura de prueba de colaboración:** Al final del documento (en un último apartado **`Evidencia de trabajo colaborativo en OneDrive`**), pegad **una captura de pantalla** donde se vea vuestra ventana de **Word Online** con el panel lateral de **Comentarios** abierto (mostrando los nombres de todos los integrantes) o la ventana de **Compartir / Historial de versiones**.
 
+<script>
+(function() {
+  var box = document.getElementById('chk-act3');
+  if (!box) return;
+  var storeKey = 'trdr_t3_act3_v1';
+  var checks = box.querySelectorAll('input[type="checkbox"]');
+  var counter = box.querySelector('.chk-count');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (e) {}
+  function update() {
+    var done = 0;
+    checks.forEach(function(c) { if (c.checked) done++; });
+    counter.textContent = done + ' / ' + checks.length + ' hechos';
+  }
+  checks.forEach(function(c) {
+    if (saved[c.dataset.key]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[c.dataset.key] = c.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  box.querySelector('.chk-reset').addEventListener('click', function() {
+    checks.forEach(function(c) { c.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(storeKey); } catch (e) {}
+    update();
+  });
+  update();
+})();
+</script>
+
 ---
+
+## 🚦 Semáforo antes de entregar en Aules
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0;">
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Portada + roles</strong><br>Sin número en la página 1 y reparto claro.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 3 casos + tablas</strong><br>Fila 1 combinada y recomendación de red.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 2 fotos CC</strong><br>Con licencia exacta y enlace clicable.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Comentarios</strong><br>Mín. 2 por persona + captura final.</div>
+  <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#92400e;"><strong>🟡 Doble entrega</strong><br>Subid <code>.docx</code> y <code>.pdf</code> (y Bloque Extra si sois 3).</div>
+</div>
 
 ## 📤 Descarga desde Word Online y Entregas en Aules
 

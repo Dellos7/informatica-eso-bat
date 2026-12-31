@@ -65,6 +65,12 @@ Esta guía es tu **manual técnico de consulta rápida** durante todo el Tema 3.
 
 En la **Actividad 2** vas a dominar **LibreOffice Writer** (extensión `.odt`) de principio a fin, combinando formato de página, campos dinámicos, textos, listas multinivel, tablas avanzadas y secciones en columnas.
 
+![](images/interfaz_writer_anotada.png)
+{: .img .img-650}
+
+**Interfaz anotada de LibreOffice Writer: dónde encontrar guardar/PDF, menús, clonar formato, resaltado, listas y estilos de página**
+{: .centrado}
+
 ### 1. Portada limpia con Estilo *Primera página* y Salto Manual
 1. Abre el panel lateral derecho **Estilos** (`F11` o icono de la `A` con pincel) -> cuarto icono superior (**Estilos de página**) -> doble clic en **`Primera página`**.
 2. Ve a **Formato -> Estilo de página...**:

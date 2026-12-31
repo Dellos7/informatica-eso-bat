@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipos informáticos, conectividad y sostenibilidad digital</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --slide-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #157878;
+    --accent-dark: #0e5a5a;
+    --accent-soft: #e6f4f3;
+    --warn-bg: #fff7ed;
+    --warn-border: #ea580c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #059669;
+    --err-bg: #fef2f2;
+    --err-border: #dc2626;
+    --border: #dbe3ec;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 720px;
+    background: var(--slide-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 34px 44px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f2d38 0%, #157878 65%, #1d9a8c 100%);
+    color: #ffffff;
+    justify-content: center;
+    gap: 22px;
+    padding: 56px 64px;
+  }
+  .cover .kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    line-height: 1.12;
+    max-width: 20ch;
+  }
+  .cover p.subtitle {
+    font-size: clamp(1.05rem, 1.7vw, 1.32rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 60ch;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cover-tags span {
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Header inside slides */
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+  .slide-head h2 {
+    font-size: clamp(1.35rem, 2.3vw, 1.92rem);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-head .tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 26px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .slide-body-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+  }
+
+  .media-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+    min-height: 0;
+  }
+  .media-box img {
+    width: 100%;
+    max-height: 410px;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+    background: #ffffff;
+  }
+  .caption {
+    font-size: 0.84rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  /* Content typography */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(0.93rem, 1.24vw, 1.05rem);
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .points li::before {
+    content: "▸";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .points strong { color: var(--ink); }
+  .points.compact { gap: 8px; }
+  .points.compact li { font-size: 0.91rem; line-height: 1.36; }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.92rem;
+    line-height: 1.42;
+  }
+  .callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+  .callout.ok   { background: var(--ok-bg);   border-left-color: var(--ok-border); }
+  .callout.err  { background: var(--err-bg);  border-left-color: var(--err-border); }
+
+  /* Cards */
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .card.featured {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.08rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p {
+    font-size: 0.91rem;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.92rem;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  .card ul li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .card-sub {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    margin-top: 4px;
+  }
+  table.clean th, table.clean td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.36;
+  }
+  table.clean th {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+  table.clean tr:nth-child(even) td { background: #f8fafc; }
+  table.clean.compact th, table.clean.compact td {
+    padding: 6.5px 9px;
+    font-size: 0.85rem;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pill {
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: #99d6d3;
+    color: var(--accent-dark);
+  }
+  .pill.warn {
+    background: var(--warn-bg);
+    border-color: #fdba74;
+    color: #9a3412;
+  }
+
+  /* Badges for CC table */
+  .cc-badge {
+    display: inline-block;
+    min-width: 44px;
+    text-align: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Interactive profile selector widget */
+  .advisor-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .adv-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 0.89rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .adv-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .adv-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .adv-panel {
+    background: #f8fafc;
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .adv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .adv-metric {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .adv-metric .lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .adv-metric .val {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+  }
+  .adv-why {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  /* Annotated photo with interactive pins (NO object-fit: cover!) */
+  .annotated-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    background: #1e293b;
+  }
+  .annotated-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    max-height: none;
+    object-fit: initial;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    z-index: 2;
+  }
+  .pin.hi, .pin:hover {
+    background: #ea580c;
+    transform: translate(-50%, -50%) scale(1.22);
+    z-index: 4;
+  }
+  .parts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .parts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    line-height: 1.32;
+    color: #1e293b;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .parts-list li.hi, .parts-list li:hover {
+    background: var(--accent-soft);
+  }
+  .parts-list .num {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .parts-list li.hi .num, .parts-list li:hover .num {
+    background: #ea580c;
+  }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom navigation bar */
+  .controls {
+    height: 58px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+  }
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #2dd4bf;
+    transition: width 0.25s ease;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: #334155; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 64px;
+    text-align: center;
+  }
+  .kbd-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .overview-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .ov-item:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .ov-item.current { border-color: var(--accent); }
+  .ov-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .deck { padding: 10px; }
+    .slide { padding: 20px 22px; overflow-y: auto; }
+    .grid-2, .grid-3, .adv-row { grid-template-columns: 1fr; }
+    .kbd-hint { display: none; }
+  }
+
+  /* Clean PDF / Print mode */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .overview { display: none !important; }
+    .deck { height: auto; display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+      max-width: none;
+      max-height: none;
+      height: 185mm;
+      margin-bottom: 8mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ========================================================= SLIDE 1: PORTADA -->
+  <section class="slide cover active" data-title="Equipos informáticos, conectividad y sostenibilidad">
+    <span class="kicker">Fundamentos digitales · Hardware y sostenibilidad</span>
+    <h1>Equipos informáticos, conectividad y sostenibilidad digital</h1>
+    <p class="subtitle">
+      Cómo funciona un ordenador por dentro y por fuera, qué dispositivo y conexión elegir,
+      cómo cuidar la salud y el planeta, y cómo crear documentos respetando la autoría.
+    </p>
+    <div class="cover-tags">
+      <span>🖥️ Hardware y software</span>
+      <span>🧩 Placa base y piezas</span>
+      <span>🔌 Puertos y redes</span>
+      <span>♻️ Sostenibilidad y salud</span>
+      <span>©️ Creative Commons y nube</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= SLIDE 2: HARDWARE VS SOFTWARE Y 4 BLOQUES -->
+  <section class="slide" data-title="1. Hardware, software y los 4 bloques">
+    <div class="slide-head">
+      <h2>1. Hardware, software y los 4 bloques del ordenador</h2>
+      <span class="tag">Visión global</span>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Qué es</th>
+              <th>Ejemplos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hardware</strong><br><span style="color:var(--muted);font-size:0.82rem;">Parte física</span></td>
+              <td>Todo lo tangible que se puede ver y tocar.</td>
+              <td>Placa base, CPU, RAM, SSD, monitor, teclado, cables.</td>
+            </tr>
+            <tr>
+              <td><strong>Software</strong><br><span style="color:var(--muted);font-size:0.82rem;">Parte lógica</span></td>
+              <td>Programas e instrucciones que dicen al hardware qué hacer.</td>
+              <td>Sistemas operativos (Linux, Windows, Android) y apps.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <svg viewBox="0 0 540 155" width="100%" aria-label="Diagrama de los 4 bloques del hardware: Entrada, Procesamiento, Almacenamiento y Salida">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,1 L9,5 L0,9 z" fill="#157878"/>
+            </marker>
+          </defs>
+          <!-- 1. Entrada -->
+          <rect x="6" y="14" width="128" height="62" rx="10" fill="#e6f4f3" stroke="#157878" stroke-width="2"/>
+          <text x="70" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#0e5a5a">1. ENTRADA</text>
+          <text x="70" y="57" text-anchor="middle" font-size="10.5" fill="#1e293b">Introducen datos</text>
+          <!-- Arrow 1->2 -->
+          <line x1="136" y1="45" x2="174" y2="45" stroke="#157878" stroke-width="2.5" marker-end="url(#arr)"/>
+          <!-- 2. Procesamiento -->
+          <rect x="178" y="10" width="184" height="70" rx="10" fill="#0f2d38" stroke="#157878" stroke-width="2"/>
+          <text x="270" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#5eead4">2. PROCESAMIENTO</text>
+          <text x="270" y="52" text-anchor="middle" font-size="10.5" fill="#f8fafc">Placa Base + CPU + RAM</text>
+          <text x="270" y="68" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Calcula y ejecuta órdenes</text>
+          <!-- Arrow 2->4 -->
+          <line x1="364" y1="45" x2="402" y2="45" stroke="#157878" stroke-width="2.5" marker-end="url(#arr)"/>
+          <!-- 4. Salida -->
+          <rect x="406" y="14" width="128" height="62" rx="10" fill="#e6f4f3" stroke="#157878" stroke-width="2"/>
+          <text x="470" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#0e5a5a">4. SALIDA</text>
+          <text x="470" y="57" text-anchor="middle" font-size="10.5" fill="#1e293b">Muestran resultados</text>
+          <!-- Bidirectional arrow 2<->3 -->
+          <line x1="270" y1="84" x2="270" y2="104" stroke="#157878" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <!-- 3. Almacenamiento -->
+          <rect x="160" y="108" width="220" height="42" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="270" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">3. ALMACENAMIENTO</text>
+          <text x="270" y="141" text-anchor="middle" font-size="10" fill="#431407">SSD / HDD / USB (datos permanentes)</text>
+        </svg>
+
+        <div class="callout" style="margin-top:0;">
+          <strong>Regla fácil:</strong> el hardware es el <strong>cuerpo</strong> del equipo; el software son las <strong>instrucciones</strong> que le dicen cómo trabajar.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/hardware-vs-software.jpg" alt="Comparativa visual entre hardware físico y software en ventanas de aplicaciones">
+        <span class="caption">Hardware físico (torre, portátil, monitor, teclado, ratón) frente a software (sistema operativo y aplicaciones).</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Visión global</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 3: PERIFÉRICOS -->
+  <section class="slide" data-title="2. Periféricos: Entrada, Salida y Mixtos (E/S)">
+    <div class="slide-head">
+      <h2>2. Periféricos: Entrada, Salida y Mixtos (E/S)</h2>
+      <span class="tag">Clasificación</span>
+    </div>
+    <div class="slide-body-col">
+      <div class="grid-3">
+        <div class="card">
+          <h3>📥 Entrada (E)</h3>
+          <span class="card-sub">Exterior ➔ Ordenador</span>
+          <p>Solo introducen datos, órdenes, sonido o imagen hacia el PC.</p>
+          <ul>
+            <li><strong>Teclado</strong> y <strong>ratón / touchpad</strong></li>
+            <li><strong>Micrófono</strong> (voz y audio)</li>
+            <li><strong>Webcam</strong> / cámara digital</li>
+            <li><strong>Escáner</strong> y lector QR</li>
+            <li><strong>Tableta gráfica</strong> sin pantalla</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📤 Salida (S)</h3>
+          <span class="card-sub">Ordenador ➔ Exterior</span>
+          <p>Solo muestran o sacan información procesada hacia el usuario.</p>
+          <ul>
+            <li><strong>Monitor normal</strong> (no táctil)</li>
+            <li><strong>Proyector</strong> multimedia</li>
+            <li><strong>Altavoces</strong></li>
+            <li><strong>Auriculares simples</strong> (sin micro)</li>
+            <li><strong>Impresora básica</strong> (solo imprime)</li>
+          </ul>
+        </div>
+        <div class="card featured">
+          <h3>🔄 Mixtos (E/S)</h3>
+          <span class="card-sub">Exterior ⇄ Ordenador</span>
+          <p>Envían y reciben información al mismo tiempo.</p>
+          <ul>
+            <li><strong>Pantalla táctil</strong> (móvil, tablet, pizarra)</li>
+            <li><strong>Impresora multifunción</strong></li>
+            <li><strong>Auriculares con micro</strong> (<em>headset</em>)</li>
+            <li><strong>Gafas VR</strong> (vídeo + movimiento)</li>
+            <li><strong>Pendrive USB / disco externo</strong> y <strong>router</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:0;">
+        <strong>⚠️ Trampa clásica:</strong> un <strong>monitor normal</strong> y unos <strong>auriculares sin micro</strong> son de <strong>Salida</strong>; en cambio, una <strong>pantalla táctil</strong> o unos <strong>auriculares con micrófono</strong> son <strong>Mixtos (E/S)</strong>.
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Periféricos</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 4: PLACA BASE ANOTADA -->
+  <section class="slide" data-title="3. La placa base al detalle">
+    <div class="slide-head">
+      <h2>3. La placa base al detalle</h2>
+      <span class="tag">Interactivo</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <div class="annotated-wrap">
+          <img src="./img/placa-base.jpg" alt="Placa base ATX con los 8 componentes principales numerados">
+          <span class="pin" data-part="1" style="left: 50.8%; top: 36%;" title="Zócalo de la CPU">1</span>
+          <span class="pin" data-part="2" style="left: 63.5%; top: 34%;" title="Ranuras de Memoria RAM">2</span>
+          <span class="pin" data-part="3" style="left: 46%; top: 56%;" title="Ranura M.2 (NVMe)">3</span>
+          <span class="pin" data-part="4" style="left: 44%; top: 65%;" title="Ranura PCIe x16 (GPU)">4</span>
+          <span class="pin" data-part="5" style="left: 69.8%; top: 76%;" title="Conectores SATA">5</span>
+          <span class="pin" data-part="6" style="left: 69.4%; top: 33.5%;" title="Conector ATX 24 pines">6</span>
+          <span class="pin" data-part="7" style="left: 62.5%; top: 72%;" title="Chipset y pila CMOS">7</span>
+          <span class="pin" data-part="8" style="left: 32%; top: 31%;" title="Panel trasero de puertos (E/S)">8</span>
+        </div>
+        <span class="caption">Pasa el cursor o haz clic en un número o componente para localizarlo.</span>
+      </div>
+      <div>
+        <ol class="parts-list">
+          <li data-part="1"><span class="num">1</span><div><strong>Zócalo de la CPU (<em>Socket</em>):</strong> encaje físico donde se coloca el procesador.</div></li>
+          <li data-part="2"><span class="num">2</span><div><strong>Ranuras de Memoria RAM:</strong> alojan los módulos DDR4 o DDR5.</div></li>
+          <li data-part="3"><span class="num">3</span><div><strong>Ranura M.2 (NVMe):</strong> SSD ultrarrápido atornillado directo, sin cables.</div></li>
+          <li data-part="4"><span class="num">4</span><div><strong>Ranura PCIe x16:</strong> expansión principal para tarjeta gráfica dedicada (GPU).</div></li>
+          <li data-part="5"><span class="num">5</span><div><strong>Conectores SATA:</strong> enlazan discos HDD y SSD de 2,5" mediante cable.</div></li>
+          <li data-part="6"><span class="num">6</span><div><strong>Conector ATX 24 pines:</strong> recibe la energía desde la fuente (PSU).</div></li>
+          <li data-part="7"><span class="num">7</span><div><strong>Chipset y pila CMOS (CR2032):</strong> coordina el tráfico y guarda fecha, hora y BIOS.</div></li>
+          <li data-part="8"><span class="num">8</span><div><strong>Panel trasero de puertos (E/S):</strong> USB, vídeo, red Ethernet y audio.</div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Placa base</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5: CPU Y REFRIGERACIÓN -->
+  <section class="slide" data-title="4. Procesador (CPU) y refrigeración">
+    <div class="slide-head">
+      <h2>4. Procesador (CPU) y refrigeración</h2>
+      <span class="tag">Procesamiento</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>El cerebro del PC:</strong> interpreta las instrucciones de los programas y realiza miles de millones de cálculos por segundo.</li>
+          <li><strong>Núcleos (<em>cores</em>):</strong> pequeños cerebros independientes dentro del chip (hoy suelen ser de <strong>4 a 16</strong>) para hacer varias tareas a la vez.</li>
+          <li><strong>Frecuencia (GHz):</strong> velocidad de reloj (por ejemplo, <code>4,5 GHz</code> = 4.500 millones de ciclos/s).</li>
+          <li><strong>Principales gamas:</strong> <strong>AMD Ryzen</strong> e <strong>Intel Core</strong>, cada una compatible solo con su <em>socket</em>.</li>
+          <li><strong>Refrigeración obligatoria:</strong> siempre lleva <strong>pasta térmica</strong> y un <strong>disipador metálico con ventilador</strong> (o líquida) encima.</li>
+        </ul>
+        <div class="callout">
+          <strong>¿Por qué se calienta tanto?</strong> Al conmutar millones de transistores por segundo genera mucho calor. Sin pasta térmica ni ventilador, el equipo se apaga para no dañarse.
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/cpu-disipador.jpg" alt="Procesador CPU junto a un disipador metálico con ventilador y jeringa de pasta térmica">
+        <span class="caption">Procesador (CPU), disipador metálico con ventilador y jeringa de pasta térmica.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Procesador (CPU)</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6: MEMORIA RAM -->
+  <section class="slide" data-title="5. Memoria RAM: rápida pero volátil">
+    <div class="slide-head">
+      <h2>5. Memoria RAM: rápida pero volátil</h2>
+      <span class="tag">Memoria temporal</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/memoria-ram.jpg" alt="Dos módulos modernos de memoria RAM DDR5 con disipador">
+        <span class="caption">Módulos de memoria RAM (DDR4 / DDR5) listos para insertarse en las ranuras junto a la CPU.</span>
+      </div>
+      <div>
+        <ul class="points">
+          <li><strong>Memoria de trabajo a corto plazo:</strong> mantiene cargados el sistema operativo y los programas abiertos <em>en este momento</em>.</li>
+          <li><strong>Estándares actuales:</strong> módulos <strong>DDR4</strong> y <strong>DDR5</strong>, mucho más rápidos que cualquier disco.</li>
+          <li><strong>La analogía del pupitre:</strong> es la mesa donde abres los libros para estudiar rápido; el disco SSD es la estantería donde los guardas.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>⚠️ Es VOLÁTIL:</strong> si apagas el ordenador o se va la luz sin guardar, la memoria RAM se vacía por completo y pierdes el trabajo no guardado.
+        </div>
+        <div class="pill-row">
+          <span class="pill"><strong>8 GB</strong> · Básico (ofimática)</span>
+          <span class="pill accent"><strong>16 GB</strong> · Ideal multitarea</span>
+          <span class="pill"><strong>32+ GB</strong> · Vídeo 4K / IA</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Memoria RAM</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 7: ALMACENAMIENTO -->
+  <section class="slide" data-title="6. Almacenamiento: HDD vs SSD SATA vs NVMe">
+    <div class="slide-head">
+      <h2>6. Almacenamiento: HDD vs SSD SATA vs NVMe</h2>
+      <span class="tag">Almacenamiento</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box" style="gap:10px;">
+        <img src="./img/almacenamiento.jpg" style="max-height:220px;" alt="Comparativa de tamaño entre disco duro HDD, SSD SATA de 2,5 pulgadas y SSD NVMe M.2">
+        <svg viewBox="0 0 480 124" width="100%" aria-label="Comparativa de velocidades de lectura entre HDD, SSD SATA y SSD NVMe M.2">
+          <text x="8" y="18" font-size="11.5" font-weight="800" fill="#0f172a">Velocidad aproximada de lectura (MB/s)</text>
+          <!-- HDD -->
+          <text x="8" y="47" font-size="11" font-weight="700" fill="#475569">HDD 3,5"</text>
+          <rect x="108" y="34" width="22" height="18" rx="4" fill="#ea580c"/>
+          <text x="138" y="47" font-size="11" font-weight="700" fill="#9a3412">~150 MB/s</text>
+          <!-- SSD SATA -->
+          <text x="8" y="77" font-size="11" font-weight="700" fill="#475569">SSD SATA</text>
+          <rect x="108" y="64" width="54" height="18" rx="4" fill="#0284c7"/>
+          <text x="170" y="77" font-size="11" font-weight="700" fill="#075985">~550 MB/s (≈ 4×)</text>
+          <!-- SSD NVMe -->
+          <text x="8" y="107" font-size="11" font-weight="700" fill="#0e5a5a">SSD NVMe</text>
+          <rect x="108" y="94" width="352" height="18" rx="4" fill="#157878"/>
+          <text x="284" y="107" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">3.500 – 7.000 MB/s (hasta 35×)</text>
+        </svg>
+        <span class="caption">Izquierda a derecha: HDD mecánico, SSD SATA (2,5") y SSD NVMe M.2.</span>
+      </div>
+      <div class="stack">
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Conexión</th>
+              <th>Clave técnica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HDD</strong><br>Mecánico</td>
+              <td>Cable SATA</td>
+              <td>Platos giratorios; lento, ruidoso y frágil ante golpes.</td>
+            </tr>
+            <tr>
+              <td><strong>SSD SATA</strong><br>2,5 pulgadas</td>
+              <td>Cable SATA</td>
+              <td>Chips flash sin piezas móviles; silencioso y revive PCs antiguos.</td>
+            </tr>
+            <tr>
+              <td><strong>SSD NVMe</strong><br>Formato M.2</td>
+              <td>Ranura M.2 directa</td>
+              <td>Tamaño de chicle; estándar ultrarrápido en equipos actuales.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>Truco sostenible:</strong> si un ordenador antiguo tarda minutos en arrancar, cambiar su disco <strong>HDD</strong> por un <strong>SSD</strong> lo deja rápido en segundos por poco dinero.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Almacenamiento permanente</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 8: GPU, PSU Y CHIPSET -->
+  <section class="slide" data-title="7. Tarjeta gráfica (GPU), Fuente (PSU) y Chipset">
+    <div class="slide-head">
+      <h2>7. Tarjeta gráfica (GPU), Fuente (PSU) y Chipset</h2>
+      <span class="tag">Energía y gráficos</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>GPU integrada (iGPU):</strong> viene dentro de la CPU. Bajo consumo; ideal para estudio, ofimática y vídeo HD.</li>
+          <li><strong>GPU dedicada (PCIe x16):</strong> tarjeta independiente con ventiladores y memoria propia (VRAM) para 3D, diseño pesado o IA.</li>
+          <li><strong>Fuente de alimentación (PSU):</strong> transforma la corriente del enchufe (<code>230 V AC</code>) en corriente continua segura (<code>12 V</code>, <code>5 V</code>, <code>3,3 V DC</code>).</li>
+          <li><strong>Chipset:</strong> «guardia de tráfico» que coordina discos, USB, red y procesador en la placa.</li>
+          <li><strong>Pila CMOS (<code>CR2032</code>):</strong> mantiene la fecha, hora y ajustes de BIOS/UEFI aunque el equipo esté desenchufado.</li>
+        </ul>
+      </div>
+      <div class="media-box">
+        <img src="./img/gpu-fuente.jpg" alt="Tarjeta gráfica dedicada con doble ventilador y fuente de alimentación con cables">
+        <span class="caption">Tarjeta gráfica dedicada (izquierda) y fuente de alimentación con mazo de cables (derecha).</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Gráficos y energía</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 9: PUERTOS PANEL TRASERO -->
+  <section class="slide" data-title="8. Puertos del panel trasero y evolución">
+    <div class="slide-head">
+      <h2>8. Puertos del panel trasero y evolución</h2>
+      <span class="tag">Conectividad física</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <table class="clean compact">
+          <thead>
+            <tr>
+              <th>Puerto</th>
+              <th>Qué transmite / evolución</th>
+              <th>Se conecta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>USB-A 2.0 / 3.2</strong></td>
+              <td>Negro (480 Mbps), azul/rojo (5–10 Gbps). Jubiló al redondo <strong>PS/2</strong>.</td>
+              <td>Teclado, ratón, pendrive, webcam.</td>
+            </tr>
+            <tr>
+              <td><strong>HDMI</strong></td>
+              <td>Vídeo digital (Full HD, 4K, 8K) y audio en un solo cable.</td>
+              <td>Monitor, TV, proyector.</td>
+            </tr>
+            <tr>
+              <td><strong>DisplayPort</strong></td>
+              <td>Vídeo digital + audio a altos Hz. Junto a HDMI jubiló al <strong>VGA</strong> azul.</td>
+              <td>Monitores de PC y diseño.</td>
+            </tr>
+            <tr>
+              <td><strong>USB-C</strong></td>
+              <td>Ovalado, <strong>reversible</strong>: datos rápidos, carga y vídeo.</td>
+              <td>Móvil, tablet, SSD externo, monitor.</td>
+            </tr>
+            <tr>
+              <td><strong>RJ-45 y Wi-Fi/BT</strong></td>
+              <td>Ethernet por cable (pestaña + LEDs) y antenas inalámbricas doradas.</td>
+              <td>Router / red local y antenas Wi-Fi.</td>
+            </tr>
+            <tr>
+              <td><strong>Jack 3,5 mm</strong></td>
+              <td>Audio analógico: <strong>verde</strong> (salida), <strong>rosa</strong> (micro), <strong>azul</strong> (entrada).</td>
+              <td>Altavoces, cascos, micrófono.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="media-box">
+        <img src="./img/cables-puertos.jpg" style="max-height:290px;" alt="Cuatro conectores modernos: USB-C, HDMI, DisplayPort y Ethernet RJ-45">
+        <span class="caption">Izquierda a derecha: USB-C reversible, HDMI, DisplayPort y red Ethernet RJ-45.</span>
+        <div class="callout" style="margin-top:4px;">
+          <strong>Estándar europeo USB-C:</strong> un único cable para cargar y transferir datos en móviles, tablets y portátiles evita duplicar cargadores y reduce basura electrónica.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Puertos y conectores</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 10: ASESOR DE EQUIPO Y CONEXIÓN (INTERACTIVO) -->
+  <section class="slide" data-title="9. Elegir equipo y conexión a Internet">
+    <div class="slide-head">
+      <h2>9. Elegir equipo y conexión a Internet</h2>
+      <span class="tag">Interactivo</span>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <p style="font-size:0.9rem;color:var(--muted);font-weight:600;">Pulsa un perfil para ver la recomendación equilibrada:</p>
+        <div class="advisor-tabs" role="tablist" aria-label="Perfiles de usuario">
+          <button type="button" class="adv-btn active" data-profile="fijo">🖥️ Estudio fijo</button>
+          <button type="button" class="adv-btn" data-profile="estudiante">💻 Estudiante</button>
+          <button type="button" class="adv-btn" data-profile="ruta">🚐 Trabajo en ruta</button>
+        </div>
+        <div class="adv-panel" id="adv-panel" aria-live="polite">
+          <div class="adv-row">
+            <div class="adv-metric">
+              <div class="lbl">Equipo ideal</div>
+              <div class="val" id="adv-device">PC de sobremesa (Torre + Monitor)</div>
+            </div>
+            <div class="adv-metric">
+              <div class="lbl">Conexión recomendada</div>
+              <div class="val" id="adv-conn">Fibra óptica + Ethernet (RJ-45)</div>
+            </div>
+          </div>
+          <p class="adv-why" id="adv-why">
+            Máxima potencia por euro, pantalla ergonómica y muy fácil de reparar o ampliar (RAM/SSD).
+            El cable Ethernet aporta velocidad constante, mínima latencia y cero cortes.
+          </p>
+        </div>
+        <div class="pill-row" style="margin-top:4px;">
+          <span class="pill accent"><strong>Fibra + Ethernet:</strong> fijo y estable</span>
+          <span class="pill accent"><strong>Wi-Fi 6/7:</strong> movilidad interior</span>
+          <span class="pill accent"><strong>4G / 5G:</strong> movilidad exterior</span>
+          <span class="pill warn"><strong>Bluetooth (PAN):</strong> ≠ Internet</span>
+        </div>
+      </div>
+      <div class="media-box">
+        <img src="./img/redes-conexion.jpg" style="max-height:295px;" alt="Ilustración de PC con cable Ethernet, portátil por Wi-Fi y móvil por antena 5G">
+        <span class="caption">Tres formas de acceder a Internet: cable Ethernet, red inalámbrica Wi-Fi y datos móviles 5G.</span>
+        <div class="callout warn" style="margin-top:4px;">
+          <strong>¡Ojo con Bluetooth!</strong> Solo enlaza periféricos cercanos (menos de 10 m) como auriculares, ratón o altavoz. <strong>No proporciona acceso a Internet.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Dispositivos y redes</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 11: OBSOLESCENCIA Y E-WASTE -->
+  <section class="slide" data-title="10. Obsolescencia y basura electrónica">
+    <div class="slide-head">
+      <h2>10. Obsolescencia y basura electrónica (<em>e-waste</em>)</h2>
+      <span class="tag">Sostenibilidad</span>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <h3>🔧 Obsolescencia programada (técnica)</h3>
+          <p>El fabricante acorta artificialmente la vida útil: baterías pegadas, piezas imposibles de sustituir o fin de actualizaciones de seguridad.</p>
+        </div>
+        <div class="card">
+          <h3>✨ Obsolescencia percibida (por moda)</h3>
+          <p>El equipo <strong>sigue funcionando bien</strong>, pero la publicidad y los nuevos modelos anuales nos hacen sentir que está «viejo».</p>
+        </div>
+        <div class="callout err" style="margin-top:0;">
+          <strong>Más de 60 millones de toneladas/año de RAEE:</strong> contienen minerales escasos (litio, cobalto, oro) y tóxicos (plomo, mercurio, cadmio). <strong>Nunca</strong> van al cubo gris ni amarillo.
+        </div>
+      </div>
+      <div class="media-box">
+        <svg viewBox="0 0 460 355" width="100%" aria-label="Ciclo responsable de un dispositivo electrónico frente a desecharlo en la basura común">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+            </marker>
+            <marker id="arrOk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+            </marker>
+            <marker id="arrErr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <!-- Fabricación -->
+          <rect x="110" y="14" width="240" height="58" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="230" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1. Fabricación</text>
+          <text x="230" y="57" text-anchor="middle" font-size="10.8" fill="#475569">Agua, energía y minerales críticos</text>
+          <line x1="230" y1="74" x2="230" y2="104" stroke="#475569" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <!-- Uso y Derecho a Reparar -->
+          <rect x="90" y="108" width="280" height="68" rx="12" fill="#e6f4f3" stroke="#157878" stroke-width="2.4"/>
+          <text x="230" y="133" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a5a">2. Uso y Derecho a Reparar</text>
+          <text x="230" y="152" text-anchor="middle" font-size="10.8" fill="#1e293b">Reparar · Ampliar (SSD/RAM) · Reutilizar</text>
+          <text x="230" y="167" text-anchor="middle" font-size="9.8" font-weight="700" fill="#157878">Duplica la vida útil del dispositivo</text>
+          <!-- Bifurcación -->
+          <path d="M165 178 L112 222" stroke="#dc2626" stroke-width="2.5" fill="none" marker-end="url(#arrErr)"/>
+          <path d="M295 178 L348 222" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrOk)"/>
+          <!-- Opción mala -->
+          <rect x="14" y="228" width="198" height="108" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="113" y="253" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">❌ Basura común</text>
+          <text x="113" y="274" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Contenedor gris o amarillo</text>
+          <text x="113" y="294" text-anchor="middle" font-size="10.3" fill="#450a0a">Libera plomo y mercurio</text>
+          <text x="113" y="311" text-anchor="middle" font-size="10.3" fill="#450a0a">y contamina suelo y agua</text>
+          <!-- Opción buena -->
+          <rect x="248" y="228" width="198" height="108" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.4"/>
+          <text x="347" y="253" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">✅ Punto Limpio</text>
+          <text x="347" y="274" text-anchor="middle" font-size="10.5" fill="#065f46">Ecoparque o tienda autorizada</text>
+          <text x="347" y="294" text-anchor="middle" font-size="10.3" fill="#064e3b">Recupera hasta el 90 %</text>
+          <text x="347" y="311" text-anchor="middle" font-size="10.3" fill="#064e3b">de metales y plásticos</text>
+        </svg>
+        <span class="caption">Antes de reciclar un equipo funcional, valora repararlo, ampliarlo o donarlo.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Obsolescencia y RAEE</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 12: HÁBITOS SOSTENIBLES Y SALUD DIGITAL -->
+  <section class="slide" data-title="11. Hábitos sostenibles y salud digital">
+    <div class="slide-head">
+      <h2>11. Hábitos sostenibles y salud digital</h2>
+      <span class="tag">Bienestar</span>
+    </div>
+    <div class="grid-2">
+      <div class="media-box">
+        <img src="./img/ergonomia-reciclaje.jpg" alt="Postura ergonómica frente al monitor a 60 centímetros y reciclaje de residuos electrónicos">
+        <span class="caption">Ergonomía y descanso visual (izquierda) junto al reciclaje responsable de dispositivos (derecha).</span>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>♻️ 5 hábitos para alargar la vida del equipo</h3>
+          <ul>
+            <li><strong>Actualizar en lugar de tirar:</strong> cambiar HDD por SSD o ampliar RAM.</li>
+            <li><strong>Cuidar la batería y ventilación:</strong> evitar llegar al <code>0 %</code> y no tapar rejillas.</li>
+            <li><strong>Limpiar el polvo:</strong> evita sobrecalentamiento de CPU y gráfica.</li>
+            <li><strong>Proteger el hardware:</strong> funda, protector y extracción segura de USB.</li>
+            <li><strong>Reutilizar y donar:</strong> dar una segunda vida antes de llevar al ecoparque.</li>
+          </ul>
+        </div>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>👁️ Ergonomía y Regla 20-20-20:</strong> monitor a <strong>50–70 cm</strong> con el borde superior a la altura de tus ojos. Cada <strong>20 min</strong>, mira durante <strong>20 s</strong> a un punto lejano (<strong>6 m</strong>) y parpadea.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Salud y sostenibilidad</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 13: CREATIVE COMMONS Y NUBE -->
+  <section class="slide" data-title="12. Licencias Creative Commons y nube colaborativa">
+    <div class="slide-head">
+      <h2>12. Licencias Creative Commons y nube colaborativa</h2>
+      <span class="tag">Autoría y equipo</span>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <table class="clean compact">
+          <thead>
+            <tr>
+              <th>Sigla</th>
+              <th>Condición</th>
+              <th>Qué significa al usar la obra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="cc-badge">BY</span></td>
+              <td><strong>Atribución</strong></td>
+              <td>Siempre obligatoria: cita autoría, fuente y licencia.</td>
+            </tr>
+            <tr>
+              <td><span class="cc-badge">NC</span></td>
+              <td><strong>No Comercial</strong></td>
+              <td>Uso escolar o personal, nunca con fines económicos.</td>
+            </tr>
+            <tr>
+              <td><span class="cc-badge">SA</span></td>
+              <td><strong>Compartir Igual</strong></td>
+              <td>Si la modificas, comparte con la misma licencia.</td>
+            </tr>
+            <tr>
+              <td><span class="cc-badge">ND</span></td>
+              <td><strong>Sin Derivadas</strong></td>
+              <td>Úsala tal cual: no recortes ni alteres la obra.</td>
+            </tr>
+            <tr>
+              <td><span class="cc-badge">CC0</span></td>
+              <td><strong>Dominio Público</strong></td>
+              <td>Libre uso total (conviene seguir citando la fuente).</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pill-row" style="margin-top:2px;">
+          <span class="pill accent">Wikimedia Commons</span>
+          <span class="pill accent">Openverse</span>
+          <span class="pill accent">Pixabay</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="media-box" style="height:auto;">
+          <img src="./img/colaboracion-nube.jpg" style="max-height:215px;" alt="Tres personas colaborando en tiempo real sobre un mismo documento en la nube">
+          <span class="caption">Coedición simultánea en la nube: un único archivo vivo, sin versiones duplicadas.</span>
+        </div>
+        <ul class="points compact">
+          <li><strong>Un solo archivo compartido:</strong> adiós a <code>trabajo_final_v2_def.docx</code>.</li>
+          <li><strong>Permisos de edición:</strong> todos escriben en directo con cursores identificados.</li>
+          <li><strong>Comentarios de revisión:</strong> mejoras y sugerencias sin borrar el texto ajeno.</li>
+          <li><strong>Historial de versiones:</strong> registro automático de qué aporta cada persona.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Autoría y colaboración</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 14: RESUMEN -->
+  <section class="slide" data-title="13. Resumen e ideas clave">
+    <div class="slide-head">
+      <h2>13. Resumen e ideas clave</h2>
+      <span class="tag">Síntesis</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="points">
+          <li><strong>Hardware + Software:</strong> 4 bloques (Entrada, Procesamiento, Almacenamiento y Salida) y periféricos E, S o Mixtos (E/S).</li>
+          <li><strong>RAM vs SSD:</strong> la RAM es la mesa temporal (volátil); el SSD NVMe guarda los archivos de forma permanente y ultrarrápida.</li>
+          <li><strong>Puertos y red:</strong> USB-C, HDMI, DisplayPort y RJ-45 lideran; elige equipo y acceso (Ethernet, Wi-Fi o 5G) según el uso.</li>
+          <li><strong>Sostenibilidad y salud:</strong> repara y amplía antes de tirar, recicla en Punto Limpio y aplica la regla visual <strong>20-20-20</strong>.</li>
+          <li><strong>Autoría y equipo:</strong> usa imágenes libres citando su licencia <strong>Creative Commons</strong> y coedita con comentarios en la nube.</li>
+        </ul>
+      </div>
+      <div class="card featured" style="justify-content:center;gap:14px;">
+        <h3>✅ Para recordar</h3>
+        <ul>
+          <li><strong>Buena práctica:</strong> actualizar un disco HDD antiguo a SSD y verificar siempre las fuentes con licencia <code>CC BY</code> antes de publicar.</li>
+          <li><strong>Error habitual a evitar:</strong> confundir la RAM con el almacenamiento, creer que Bluetooth da Internet o tirar aparatos viejos a la basura común.</li>
+        </ul>
+        <div class="callout ok" style="margin-top:4px;">
+          <strong>Regla de oro:</strong> entiende tu equipo, elige solo lo que necesitas, alarga su vida útil y respeta siempre la autoría de los demás.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Resumen</span></div>
+  </section>
+
+</main>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Bottom Control Bar -->
+<footer class="controls">
+  <div class="progress" id="progress"></div>
+  <div class="ctrl-group">
+    <a class="ctrl-btn" id="btn-back" href="../">🏠 Volver</a>
+    <button class="ctrl-btn" id="btn-overview" title="Vista general (tecla G)">🗂️ Índice</button>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
+    <span class="counter" id="counter">1 / 14</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="kbd-hint">← → Espacio · G índice · F pantalla completa</span>
+    <button class="ctrl-btn" id="btn-print" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+    <button class="ctrl-btn" id="btn-full" title="Pantalla completa (tecla F)">⛶</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('overview-grid');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    history.replaceState(null, '', '#slide-' + (idx + 1));
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-item' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Diapositiva ' + (i + 1) + '</div><div class="ov-title">' + (s.dataset.title || '') + '</div>';
+      card.addEventListener('click', () => { toggleOverview(false); show(i); });
+      ovGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = force !== undefined ? force : !overview.classList.contains('open');
+    overview.classList.toggle('open', open);
+    overview.setAttribute('aria-hidden', String(!open));
+  }
+
+  prevBtn.addEventListener('click', () => show(idx - 1));
+  nextBtn.addEventListener('click', () => show(idx + 1));
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'Escape') { toggleOverview(false); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  // Bidirectional highlight for annotated photo pins and legends
+  const partItems = [...document.querySelectorAll('[data-part]')];
+  let lockedPart = null;
+  function setHighlight(part) {
+    partItems.forEach(el => el.classList.toggle('hi', part !== null && el.dataset.part === part));
+  }
+  partItems.forEach(el => {
+    el.addEventListener('mouseenter', () => { if (!lockedPart) setHighlight(el.dataset.part); });
+    el.addEventListener('mouseleave', () => { if (!lockedPart) setHighlight(null); });
+    el.addEventListener('click', () => {
+      lockedPart = lockedPart === el.dataset.part ? null : el.dataset.part;
+      setHighlight(lockedPart);
+    });
+  });
+
+  // Interactive profile & connectivity advisor (Slide 10)
+  const profiles = {
+    fijo: {
+      device: 'PC de sobremesa (Torre + Monitor)',
+      conn: 'Fibra óptica + Ethernet (RJ-45)',
+      why: 'Máxima potencia por euro, pantalla ergonómica y muy fácil de reparar o ampliar (RAM/SSD). El cable Ethernet aporta velocidad constante, mínima latencia y cero cortes.'
+    },
+    estudiante: {
+      device: 'Ordenador portátil (Laptop)',
+      conn: 'Wi-Fi 6 / Wi-Fi 7 protegida',
+      why: 'Equilibrio entre teclado físico, pantalla y batería (6–12 h) en unos 1,5 kg. Permite redactar trabajos en casa, biblioteca o aula sin depender de cables de red.'
+    },
+    ruta: {
+      device: 'Smartphone o tablet resistente',
+      conn: 'Datos móviles 4G / 5G (SIM/eSIM)',
+      why: 'Ultraligero, encendido instantáneo, GPS y cámara siempre disponibles en exteriores, lejos de cualquier router. Para mapas y mensajes en movimiento no hace falta un portátil.'
+    }
+  };
+  const advBtns = [...document.querySelectorAll('.adv-btn')];
+  const advDevice = document.getElementById('adv-device');
+  const advConn = document.getElementById('adv-conn');
+  const advWhy = document.getElementById('adv-why');
+  advBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = profiles[btn.dataset.profile];
+      if (!data) return;
+      advBtns.forEach(b => b.classList.toggle('active', b === btn));
+      advDevice.textContent = data.device;
+      advConn.textContent = data.conn;
+      advWhy.textContent = data.why;
+      btn.blur();
+    });
+  });
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  show(m ? parseInt(m[1], 10) - 1 : 0);
+
+  // Botón Volver inteligente: respeta ?volver= relativo seguro o usa history.back() en el mismo origen
+  const backBtn = document.getElementById('btn-back');
+  if (backBtn) {
+    const params = new URLSearchParams(location.search);
+    const volver = params.get('volver');
+    const safeRelative = volver && /^[a-zA-Z0-9_./-]+$/.test(volver) && !volver.includes('//');
+    if (safeRelative) {
+      backBtn.href = volver;
+    } else {
+      backBtn.addEventListener('click', (e) => {
+        if (!document.referrer) return;
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch { /* usar href="../" por defecto */ }
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

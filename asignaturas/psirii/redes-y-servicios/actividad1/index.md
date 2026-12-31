@@ -6,237 +6,616 @@ description: Selección de modelos abiertos de IA local, diseño en simulador 3D
 
 # Actividad 1. Diseño hardware de la oficina y servidores de IA local en simulador 3D
 
-> [📊 **Presentación visual de hardware**](../../../../presentaciones/hardware/) · [🤖 **Presentación visual de IA local**](../../../../presentaciones/ia-local/) · [🛠️ **Guía práctica: IA local en Docker**](../guia-ia-local-docker) · [🖥️ **Simulador 3D de montaje**](https://dlopezcastellote.dev/pcbuildsimulator3d/){: target="_blank" rel="noopener"} · [🏠 **Volver al Tema 3**](../)
+> [📊 **Presentación de hardware**](../../../../presentaciones/hardware/) · [🤖 **Presentación de IA local**](../../../../presentaciones/ia-local/) · [🧮 **Estimador de VRAM**](../../../../presentaciones/ia-local/#slide-11) · [🛠️ **Guía IA local en Docker**](../guia-ia-local-docker) · [🖥️ **Simulador 3D**](https://dlopezcastellote.dev/pcbuildsimulator3d/){: target="_blank" rel="noopener"} · [🏠 **Tema 3**](../)
 {: .alert-info}
 
-La pequeña empresa/tienda del proyecto de los Temas 1 y 2 va a abrir una oficina con **6 puestos de trabajo** (**4 de administración/ofimática** y **2 técnicos**) y **1 servidor local encendido las 24 horas** para alojar sus contenedores Docker (Nextcloud, automatizaciones y correo interno) **además de asistentes de IA local**.
-
-La empresa tiene **estrictamente prohibido enviar información confidencial** (datos de clientes, presupuestos, contabilidad o código fuente) a servidores externos en la nube (como ChatGPT, Claude o Gemini). Por ello, trabajarás como responsable de IT en **cuatro fases**:
-
-1. **Fase 1 · Selección de 2 modelos abiertos de IA local y cálculo de VRAM** para dos escenarios reales de la oficina.
-2. **Fase 2 · Diseño de los 2 servidores locales (`Servidor A1` y `Servidor A2`)** en el simulador 3D (Docker + IA 24/7).
-3. **Fase 3 · Diseño de los 2 perfiles de puestos de trabajo (`Perfil B` y `Perfil C`)** en el simulador 3D.
-4. **Fase 4 · Informe técnico en LibreOffice Writer (`.odt` y `.pdf`)** con comparativas, presupuestos totales, análisis de licencias, consumo eléctrico anual y medidas de sostenibilidad.
+Una pequeña empresa abre una oficina con **6 puestos de trabajo** (**4 de administración/ofimática** y **2 técnicos**) y **1 servidor local 24/7** (Docker + asistentes de IA local). Tiene **prohibido enviar datos confidenciales** (clientes, contabilidad o código fuente) a la nube, así que diseñarás su infraestructura completa en **4 fases** usando las pestañas de abajo.
 
 ![Resumen visual de los 6 puestos de trabajo y el servidor local de la oficina](./resumen-oficina.png)
 
-> **Trabajo individual y uso de la IA:** actividad individual. La inteligencia artificial externa está **prohibida** para redactar tu informe o hacer tus cálculos salvo autorización expresa del profesor para consultas puntuales. Todas las decisiones técnicas, búsquedas de modelos, montajes y estimaciones deben ser propias.
+> **Trabajo individual y uso de la IA:** actividad individual. La inteligencia artificial externa está **prohibida** para redactar el informe o hacer tus cálculos salvo autorización expresa del profesor.
 {: .alert-info}
 
 ---
 
-## 🎯 Objetivos
+## 🧭 Desarrollo paso a paso
 
-1. Seleccionar y justificar modelos abiertos de **IA local** adaptados a distintos escenarios de empresa, calculando con precisión la **VRAM necesaria** (pesos, *KV Cache* y margen).
-2. Diseñar, verificar y arrancar en el simulador 3D **dos alternativas de servidor local (Docker + IA)** y **dos perfiles de puestos de trabajo** con su sistema operativo, sin incompatibilidades ni cuellos de botella.
-3. Contrastar la **compatibilidad física y lógica completa**, la conectividad de vídeo y red, la eficiencia económica y el impacto de las **licencias de sistema operativo** (Linux vs. Windows *Retail*/*OEM*).
-4. Estimar de forma realista el **gasto eléctrico anual** de la oficina en ambos escenarios, proponer medidas concretas de eficiencia, ampliabilidad y **RAEE**, y documentarlo en un informe técnico **`.odt` y `.pdf`**.
+<style>
+.act-tabs-wrap {
+  margin: 1.2rem 0 1.8rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+.act-tab-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  background: #0f2d38;
+  border-bottom: 3px solid #157878;
+  scrollbar-width: thin;
+}
+.act-tab-btn {
+  flex: 1 0 auto;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.15s, color 0.15s;
+}
+.act-tab-btn:last-child { border-right: none; }
+.act-tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.act-tab-btn.active {
+  background: #157878;
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 #2dd4bf;
+}
+.act-tab-btn:focus-visible { outline: 2px solid #2dd4bf; outline-offset: -2px; }
+.act-tab-panel {
+  display: none;
+  padding: 1.4rem 1.6rem 1.5rem;
+  animation: actFade 0.2s ease-out;
+}
+.act-tab-panel.active { display: block; }
+@keyframes actFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.act-tab-panel h4 {
+  margin: 0 0 0.7rem;
+  font-size: 1.25rem;
+  color: #0f2d38;
+  border-bottom: 2px solid #e6f4f3;
+  padding-bottom: 0.4rem;
+}
+.act-tab-panel h5 {
+  margin: 1.15rem 0 0.45rem;
+  font-size: 1.02rem;
+  color: #0e5a5a;
+}
+.act-tab-panel p { margin: 0.5rem 0; line-height: 1.55; color: #1e293b; }
+.act-tab-panel ul, .act-tab-panel ol { margin: 0.45rem 0 0.85rem; padding-left: 1.35rem; color: #1e293b; }
+.act-tab-panel li { margin-bottom: 0.35rem; line-height: 1.5; }
+.act-tab-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.65rem 0 1rem;
+  font-size: 0.9rem;
+  display: table;
+}
+.act-tab-panel th, .act-tab-panel td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #dbe3ec;
+  text-align: left;
+  vertical-align: top;
+}
+.act-tab-panel th { background: #e6f4f3; color: #0e5a5a; font-weight: 700; }
+.act-tab-panel tr:nth-child(even) td { background: #f8fafc; }
+.act-table-scroll { overflow-x: auto; }
+.act-alert {
+  border-left: 5px solid #0ea5e9;
+  background: #e0f2fe;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.9rem 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+.act-alert.warn { border-left-color: #eab308; background: #fef9c3; }
+.act-alert.done { border-left-color: #16a34a; background: #dcfce7; color: #14532d; }
+.act-alert.done strong { color: #14532d; }
+.act-alert.tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-left-color: #157878;
+  background: #e6f4f3;
+}
+.act-alert.tool > div { flex: 1 1 280px; min-width: 0; }
+.act-cta {
+  display: inline-block;
+  background: #157878;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.act-cta:hover { background: #0e5a5a; }
+.act-figure {
+  margin: 1rem 0 0.6rem;
+  text-align: center;
+}
+.act-figure img {
+  max-width: min(100%, 720px);
+  width: 100%;
+  height: auto;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+.act-figure figcaption {
+  font-size: 0.84rem;
+  color: #475569;
+  margin-top: 0.35rem;
+}
+.act-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+.act-nav-btn {
+  appearance: none;
+  border: 1.5px solid #157878;
+  background: #ffffff;
+  color: #0e5a5a;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+.act-nav-btn:hover { background: #e6f4f3; }
+.act-nav-btn.primary { background: #157878; color: #ffffff !important; }
+.act-nav-btn.primary:hover { background: #0e5a5a; border-color: #0e5a5a; }
+.act-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0.7rem 0;
+}
+.act-grid-2 > * { min-width: 0; }
+.act-mini-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  min-width: 0;
+}
+.act-mini-card td:first-child a { white-space: nowrap; }
+.act-mini-card h5 { margin: 0 0 0.45rem; }
+@media (max-width: 760px) {
+  .act-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .act-tab-panel { padding: 1rem 1rem 1.2rem; }
+  .act-tab-btn { font-size: 0.84rem; padding: 0.7rem 0.8rem; }
+}
+@media print {
+  .act-tab-bar, .act-nav { display: none !important; }
+  .act-tab-panel { display: block !important; page-break-inside: avoid; border-bottom: 2px solid #cbd5e1; }
+}
+</style>
 
----
+<div class="act-tabs-wrap" id="act-tabs">
+<div class="act-tab-bar" role="tablist" aria-label="Fases de la actividad">
+<button type="button" class="act-tab-btn active" role="tab" aria-selected="true" aria-controls="panel-inicio" id="tab-inicio" data-tab="inicio">📋 Inicio y requisitos</button>
+<button type="button" class="act-tab-btn" role="tab" aria-selected="false" aria-controls="panel-fase-1" id="tab-fase-1" data-tab="fase-1">1 · Modelos IA y VRAM</button>
+<button type="button" class="act-tab-btn" role="tab" aria-selected="false" aria-controls="panel-fase-2" id="tab-fase-2" data-tab="fase-2">2 · Servidores A1 y A2</button>
+<button type="button" class="act-tab-btn" role="tab" aria-selected="false" aria-controls="panel-fase-3" id="tab-fase-3" data-tab="fase-3">3 · Puestos B y C</button>
+<button type="button" class="act-tab-btn" role="tab" aria-selected="false" aria-controls="panel-fase-4" id="tab-fase-4" data-tab="fase-4">4 · Informe (.odt / .pdf)</button>
+</div>
 
-## 🛠️ Cómo trabajar con el Simulador 3D
+<!-- ==================== PESTAÑA 0: INICIO Y REQUISITOS ==================== -->
+<div class="act-tab-panel active" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio">
+<h4>🎯 Objetivos y mapa de la actividad</h4>
+<ol>
+<li>Elegir <strong>2 modelos abiertos de IA local</strong> a partir de un catálogo guiado y calcular su <strong>VRAM</strong> con el estimador de la presentación.</li>
+<li>Diseñar en el Simulador 3D <strong>2 servidores locales (A1 y A2)</strong> con Docker, RAID 1 e IA, y <strong>2 perfiles de puestos (B y C)</strong> con su sistema operativo.</li>
+<li>Justificar compatibilidad, conectividad de vídeo/red, <strong>licencias de SO</strong> (Linux vs. Windows <em>Retail</em>/<em>OEM</em>) y presupuestos totales.</li>
+<li>Estimar el <strong>consumo eléctrico anual</strong>, proponer medidas de eficiencia/<strong>RAEE</strong> y entregar un informe en <code>.odt</code> y <code>.pdf</code>.</li>
+</ol>
 
-Antes de montar los 4 equipos en el [Simulador 3D de montaje de PC](https://dlopezcastellote.dev/pcbuildsimulator3d/){: target="_blank" rel="noopener"}, repasa la [**Presentación visual de hardware**](../../../../presentaciones/hardware/) y ten en cuenta estas claves:
+<h5>📋 Qué equipo debes diseñar (requisitos y presupuestos máximos)</h5>
+<div class="act-table-scroll">
+<table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Carga de trabajo</th>
+<th>Requisitos clave</th>
+<th>SO y presupuesto máximo</th>
+<th>Archivo JSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Servidor A1</strong><br>(×1 · 24/7)</td>
+<td>Docker + <strong>IA Escenario 1</strong> (ofimática) íntegra en VRAM</td>
+<td>Eficiente 24/7, <strong>RAID 1</strong> en datos, NVMe rápido, buena ventilación, Ethernet cableada y monitor de mantenimiento</td>
+<td>Linux servidor (0 €)<br><strong>Máx. 2.600 €</strong></td>
+<td><code>servidor-a1-ia-ofimatica.json</code></td>
+</tr>
+<tr>
+<td><strong>Servidor A2</strong><br>(×1 · 24/7)</td>
+<td>Docker + <strong>IA Escenario 2</strong> (código, contexto largo y <strong>RAG</strong>)</td>
+<td>Más VRAM, RAM y NVMe rápido, <strong>RAID 1</strong>, refrigeración robusta, <strong>red de alta velocidad</strong> y monitor de mantenimiento</td>
+<td>Linux servidor (0 €)<br><strong>Máx. 5.500 €</strong></td>
+<td><code>servidor-a2-ia-tecnica.json</code></td>
+</tr>
+<tr>
+<td><strong>Perfil B</strong><br>(×4 puestos)</td>
+<td>Ofimática, facturación, correo, Nextcloud y acceso web a la IA</td>
+<td>Equilibrado y <strong>sin hardware innecesario</strong>, pantalla digital de oficina y red cableada</td>
+<td>Linux o Windows<br><strong>Máx. 950 €</strong> (+lic.; máx. 1.100 €)</td>
+<td><code>perfil-b-ofimatica.json</code></td>
+</tr>
+<tr>
+<td><strong>Perfil C</strong><br>(×2 puestos)</td>
+<td>Desarrollo, Packet Tracer, Docker local, VMs y acceso a IA técnica</td>
+<td>Buen rendimiento multitarea, RAM y NVMe holgados, pantalla cómoda digital y red cableada</td>
+<td>Linux o Windows<br><strong>Máx. 1.500 €</strong> (+lic.; máx. 1.750 €)</td>
+<td><code>perfil-c-tecnico.json</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:0.84rem;color:#475569;margin-top:-0.5rem;"><em><strong>Debes ajustarte a estos presupuestos máximos</strong> (precios del simulador, diciembre de 2026; <code>≈</code> indica estimado). El tope de cada servidor limita qué tarjeta gráfica puedes montar y, por tanto, es un requisito clave al elegir tus modelos de IA en la Fase 1.</em></p>
 
-- **🎓 Modo Aprendizaje vs. 🔧 Modo Libre:** si es la primera vez que lo usas, puedes empezar montando el **`Perfil B`** con la guía de 13 pasos del **🎓 Modo Aprendizaje** y cambiar después a **🔧 Modo Libre** para el resto de equipos.
-- **Catálogo y precios (`diciembre de 2026`):** usa el buscador (`AM5`, `DDR4`, `2,5 Gbps`, `NAS`, `DisplayPort`…), el **filtro «VRAM mínima»** en *Tarjeta gráfica* y los **Kits de RAM** (colocan dos módulos iguales en doble canal de un clic). El símbolo **`≈`** indica precio estimado.
-- **Inspección 3D, predicción y ayudas:** el simulador **no avisa mientras montas** (una pieza levantada, sobre la mesa o un cable suelto indican error). Usa la **Vista despiezada**, el botón **👁** y varias fichas abiertas a la vez (**▾ Ver características** / **⤢ Ampliar**). Al pulsar **✔️ Comprobar compatibilidad** tendrás que **predecir** el resultado; fallar o pedir ayuda (*zona → pista → explicación*) **NO resta nota**: el historial viaja en el JSON para reflejar tu proceso de diagnóstico.
-- **Sistema operativo y prueba de encendido (`⏻ Encender`):** instala un **Sistema operativo** en los 4 equipos y pulsa **⏻ Encender** para comprobar que llegan a **`¡Arranca!`** mostrando el logotipo del SO en pantalla.
-- **Reutiliza `📄 Informe y presupuesto` (`.odt`):** al acabar cada equipo, descarga su `.odt` del simulador para aprovechar sus tablas de componentes, precios y consumos en LibreOffice Writer sin copiarlas a mano.
+<h5>🛠️ Claves rápidas del Simulador 3D</h5>
+<ul>
+<li><strong>Modos:</strong> si es tu primera vez, puedes empezar el <strong>Perfil B</strong> con la guía <strong>🎓 Modo Aprendizaje</strong> y usar <strong>🔧 Modo Libre</strong> en los demás.</li>
+<li><strong>Atajos del catálogo:</strong> usa el buscador (<code>AM5</code>, <code>DDR4</code>, <code>2,5 Gbps</code>, <code>NAS</code>, <code>DisplayPort</code>…), el filtro <strong>«VRAM mínima»</strong> en <em>Tarjeta gráfica</em> y los <strong>Kits de RAM</strong> (doble canal de un clic).</li>
+<li><strong>No avisa mientras montas:</strong> revisa el 3D (<strong>👁</strong>, <strong>Vista despiezada</strong>) y abre varias fichas a la vez. Al pulsar <strong>✔️ Comprobar compatibilidad</strong> predices el resultado; pedir pistas <strong>NO resta nota</strong> y el historial viaja en el JSON.</li>
+<li><strong>Prueba de encendido y exportación:</strong> instala SO en los 4 equipos, pulsa <strong>⏻ Encender</strong> (debe llegar a <strong><code>¡Arranca!</code></strong>) y descarga también <strong>📄 Informe y presupuesto</strong> (<code>.odt</code>) para no copiar tablas a mano en LibreOffice Writer.</li>
+</ul>
 
-> ⚠️ **Exporta cada montaje antes de reiniciar o cerrar:** **💾 Guardar** solo persiste en el navegador de este ordenador y **🗑️ Reiniciar** borra las piezas, **✍ Mis decisiones** y las comprobaciones (no los montajes guardados con nombre). Al terminar cada uno de los **4 equipos**, rellena **✍ Mis decisiones**, pulsa **⬇ Exportar** (renombrando el JSON al nombre exacto pedido), descarga **📄 Informe y presupuesto** (`.odt`) y haz las capturas **antes** de reiniciar.
-{: .alert-warning}
+<div class="act-alert warn">
+<strong>⚠️ Exporta cada montaje antes de reiniciar o cerrar:</strong> <strong>💾 Guardar</strong> solo persiste en este navegador y <strong>🗑️ Reiniciar</strong> borra piezas, <strong>✍ Mis decisiones</strong> y comprobaciones. Al acabar cada equipo, guarda su <code>.json</code> renombrado, su <code>.odt</code> y sus capturas.
+</div>
 
----
+<div class="act-nav">
+<span></span>
+<button type="button" class="act-nav-btn primary" data-goto="fase-1">Empezar Fase 1: Modelos IA y VRAM ▶</button>
+</div>
+</div>
 
-## Paso a paso de la actividad
+<!-- ==================== PESTAÑA 1: FASE 1 ==================== -->
+<div class="act-tab-panel" role="tabpanel" id="panel-fase-1" aria-labelledby="tab-fase-1">
+<h4>1 · Selección de 2 modelos abiertos de IA local y cálculo de VRAM</h4>
+<p>Los dos grandes catálogos públicos de modelos abiertos son <a href="https://ollama.com/library" target="_blank" rel="noopener"><strong>Ollama Library</strong> ↗</a> y <a href="https://huggingface.co/models" target="_blank" rel="noopener"><strong>Hugging Face — Models</strong> ↗</a>. Para que no te pierdas filtrando entre miles de entradas, en esta actividad trabajarás directamente con los <strong>4 modelos preseleccionados de cada escenario</strong>: entra en <strong>todos ellos</strong>, contrasta sus datos técnicos y elige <strong>1 modelo por escenario</strong>.</p>
 
-### Fase 1. Selección de 2 modelos abiertos de IA local y cálculo de VRAM
+<div class="act-mini-card" style="margin:0.75rem 0;">
+<h5>🟢 Escenario 1 · Ofimática y atención (4 puestos · Servidor A1 máx. 2.600 €)</h5>
+<p style="font-size:0.86rem;color:#475569;margin-top:0;">Consultas rápidas, correos, resúmenes y atención diaria en español.</p>
+<div class="act-table-scroll">
+<table style="margin:0.4rem 0 0;font-size:0.86rem;">
+<thead><tr><th>Modelo (Ollama Tags)</th><th>Parám. y arq.</th><th>Peso aprox. (Q4)</th><th>Contexto máx.</th><th>Capacidades</th><th>Licencia</th></tr></thead>
+<tbody>
+<tr><td><a href="https://ollama.com/library/qwen3/tags" target="_blank" rel="noopener"><code>qwen3:8b</code> ↗</a></td><td>Denso <code>8B</code></td><td>~5,2 GB</td><td><code>40K</code></td><td><code>tools</code>, <code>thinking</code></td><td><strong>Apache 2.0</strong></td></tr>
+<tr><td><a href="https://ollama.com/library/llama3.1/tags" target="_blank" rel="noopener"><code>llama3.1:8b</code> ↗</a></td><td>Denso <code>8B</code></td><td>~4,9 GB</td><td><code>128K</code></td><td><code>tools</code></td><td>Llama 3.1</td></tr>
+<tr><td><a href="https://ollama.com/library/gemma3/tags" target="_blank" rel="noopener"><code>gemma3:12b</code> ↗</a></td><td>Denso <code>12B</code></td><td>~8,1 GB</td><td><code>128K</code></td><td><strong><code>vision</code></strong> <em>(sin <code>tools</code>)</em></td><td>Gemma Terms</td></tr>
+<tr><td><a href="https://ollama.com/library/qwen3/tags" target="_blank" rel="noopener"><code>qwen3:14b</code> ↗</a></td><td>Denso <code>14B</code></td><td>~9,3 GB</td><td><code>40K</code></td><td><code>tools</code>, <code>thinking</code></td><td><strong>Apache 2.0</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-Antes de empezar, repasa la [**Presentación visual de IA local**](../../../../presentaciones/ia-local/) (estimador de VRAM, RAG y lectura de fichas) y la [**Guía práctica: IA local en Docker**](../guia-ia-local-docker) (despliegue real con `Ollama` y `Open WebUI`).
+<div class="act-mini-card" style="margin:0.75rem 0;">
+<h5>🔵 Escenario 2 · Técnico, documentos largos y código (2 puestos · Servidor A2 máx. 5.500 €)</h5>
+<p style="font-size:0.86rem;color:#475569;margin-top:0;">Programación, análisis de PDFs/CSV extensos y trabajo con repositorio o RAG.</p>
+<div class="act-table-scroll">
+<table style="margin:0.4rem 0 0;font-size:0.86rem;">
+<thead><tr><th>Modelo (Ollama Tags)</th><th>Parám. y arq.</th><th>Peso aprox. (Q4)</th><th>Contexto máx.</th><th>Capacidades</th><th>Licencia</th></tr></thead>
+<tbody>
+<tr><td><a href="https://ollama.com/library/mistral-small/tags" target="_blank" rel="noopener"><code>mistral-small:24b</code> ↗</a></td><td>Denso <code>24B</code></td><td>~14 GB</td><td><code>32K</code></td><td><code>tools</code></td><td><strong>Apache 2.0</strong></td></tr>
+<tr><td><a href="https://ollama.com/library/gemma3/tags" target="_blank" rel="noopener"><code>gemma3:27b</code> ↗</a></td><td>Denso <code>27B</code></td><td>~17 GB</td><td><code>128K</code></td><td><strong><code>vision</code></strong> <em>(sin <code>tools</code>)</em></td><td>Gemma Terms</td></tr>
+<tr><td><a href="https://ollama.com/library/qwen3-coder/tags" target="_blank" rel="noopener"><code>qwen3-coder:30b</code> ↗</a></td><td><strong>MoE <code>30B</code> (<code>3B</code> act.)</strong></td><td>~19 GB</td><td><code>256K</code></td><td><strong><code>coder</code></strong>, <code>tools</code></td><td><strong>Apache 2.0</strong></td></tr>
+<tr><td><a href="https://ollama.com/library/qwen2.5-coder/tags" target="_blank" rel="noopener"><code>qwen2.5-coder:32b</code> ↗</a></td><td>Denso <code>32B</code></td><td>~20 GB</td><td><code>32K</code></td><td><strong><code>coder</code></strong>, <code>tools</code></td><td><strong>Apache 2.0</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-#### Fuentes de consulta
+<h5>🎯 Cómo decidir objetivamente entre los 4 modelos</h5>
+<ul>
+<li><strong>VRAM y presupuesto del servidor:</strong> comprueba en el simulador qué gráfica requiere cada modelo y valora si su precio permite respetar el presupuesto máximo del servidor junto al resto de componentes.</li>
+<li><strong>Ventana de contexto y documentos:</strong> un contexto mayor (<code>32K–256K</code>) permite pegar PDFs, CSV o código largos directamente sin que el modelo pierda el principio del documento, <strong>pero</strong> dispara la <em>KV Cache</em> en VRAM. Por eso en empresa suele compensar fijar un contexto moderado (<code>32K</code>) y apoyarse en <strong>RAG</strong> para carpetas con muchos archivos.</li>
+<li><strong>Velocidad en concurrencia (Denso vs. MoE):</strong> un modelo <strong>MoE</strong> como <code>qwen3-coder:30b</code> (<code>3B</code> activos) responde mucho más rápido con varios usuarios a la vez que un denso <code>32B</code>, aunque ambos necesiten VRAM para ~30B parámetros.</li>
+<li><strong>Capacidades reales (<code>tools</code>, <code>vision</code>, <code>coder</code>, <code>thinking</code>):</strong> <code>tools</code> evita errores al adjuntar archivos o usar agentes en Open WebUI; <code>vision</code> es imprescindible para interpretar capturas, facturas escaneadas o diagramas; <code>coder</code> especializa el modelo en programación.</li>
+<li><strong>Licencia comercial:</strong> <code>Apache 2.0</code> permite uso empresarial libre frente a licencias con condiciones como <em>Gemma Terms</em> o <em>Llama 3.1</em>.</li>
+</ul>
 
-- **[Ollama Library](https://ollama.com/library){: target="_blank" rel="noopener"}:** abre la pestaña **`Tags`** de cada modelo para ver versiones (`8b`, `14b`, `32b`…), cuantización, peso exacto en GB y ventana de contexto.
-- **[Hugging Face — Models](https://huggingface.co/models){: target="_blank" rel="noopener"}:** filtra por `Text Generation` + `GGUF` y lee la **`Model Card`** (licencia comercial, español, contexto y variantes).
-- **[Artificial Analysis (Open Weights)](https://artificialanalysis.ai/models/open-source){: target="_blank" rel="noopener"}** y **[Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard){: target="_blank" rel="noopener"}:** compara calidad (razonamiento, código) y velocidad entre modelos candidatos.
-- **[Calculadora de VRAM para LLMs](https://huggingface.co/spaces/NyxKrage/LLM-Model-VRAM-Calculator){: target="_blank" rel="noopener"}:** contrasta tu estimación manual indicando modelo, cuantización y contexto (*KV Cache*).
+<div class="act-alert tool">
+<div>
+<strong>🧮 Calcula la VRAM sin fórmulas complicadas:</strong> usa el <strong>Estimador rápido de VRAM</strong> de la presentación (admite <code>8B, 12B, 14B, 24B, 27B, 30B, 32B y 70B</code>) y contrasta el peso real en la pestaña <em>Tags</em> de Ollama.
+</div>
+<a class="act-cta" href="../../../../presentaciones/ia-local/#slide-11" target="_blank" rel="noopener">Abrir Estimador de VRAM ↗</a>
+</div>
 
-#### Escenarios de selección
+<h5>Qué hacer en 4 pasos</h5>
+<ol>
+<li>Entra en los enlaces de <strong>Tags</strong> de <strong>los 4 modelos de cada escenario</strong> y apunta su tamaño real de descarga (busca variantes <code>Q4_K_M</code> o <code>Q5_K_M</code>), contexto y capacidades.</li>
+<li>Prueba <strong>todos los modelos</strong> en el <strong>Estimador rápido de VRAM</strong> (selecciona sus parámetros, cuantización y contexto, p. ej. <code>32K</code>) para ver qué GPU real necesita cada uno y si entra dentro del <strong>presupuesto máximo del servidor</strong> (<code>2.600 €</code> en A1 y <code>5.500 €</code> en A2).</li>
+<li>Quédate con <strong>1 modelo viable por escenario</strong> y justifica por qué descartas el resto apoyándote en criterios objetivos: <strong>ajuste al presupuesto máximo / coste de GPU, VRAM, contexto vs. KV Cache, MoE vs. denso, capacidades y licencia</strong>.</li>
+<li>Haz <strong>captura del Estimador de VRAM</strong> (o de Ollama <em>Tags</em>) y rellena la siguiente ficha técnica para el informe:</li>
+</ol>
 
-1. **Escenario 1 — Asistente de ofimática y atención al cliente (Uso general):**
-   - **Perfil:** personal administrativo y comercial (4 puestos).
-   - **Tareas:** redacción de correos, elaboración de informes a partir de borradores, resumen de reuniones y tratamiento de datos sensibles de clientes o presupuestos.
-   - **Requisitos clave:** **rapidez de respuesta**, **excelente dominio del español** y **bajo consumo de recursos** para atender a varios empleados a la vez.
-   - *Rango orientativo:* modelos ligeros/medios (p. ej. **`7B–14B` en `Q4_K_M` o `Q5_K_M`**) para GPU de **12–16 GB de VRAM**.
+<div class="act-table-scroll">
+<table>
+<thead><tr><th>Campo</th><th>Escenario 1 (Ofimática)</th><th>Escenario 2 (Técnico)</th></tr></thead>
+<tbody>
+<tr><td><strong>Nombre y <code>tag</code> exacto</strong></td><td></td><td></td></tr>
+<tr><td><strong>Creador y licencia comercial</strong></td><td></td><td></td></tr>
+<tr><td><strong>Parámetros y arquitectura</strong> (denso o MoE: act./tot.)</td><td></td><td></td></tr>
+<tr><td><strong>Cuantización <code>GGUF</code> y contexto</strong> (tokens)</td><td></td><td></td></tr>
+<tr><td><strong>Motor de inferencia propuesto</strong></td><td></td><td></td></tr>
+<tr><td><strong>VRAM total</strong> (pesos + <em>KV Cache</em> + margen)</td><td></td><td></td></tr>
+<tr><td><strong>Alternativa descartada y motivo</strong></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
 
-2. **Escenario 2 — Análisis de datos y desarrollo de software (Uso técnico avanzado):**
-   - **Perfil:** analistas de datos y equipo de programación (2 puestos técnicos).
-   - **Tareas:** lectura, extracción y cruce de información en documentos extensos (PDFs, Excel/CSV), además de generación, depuración y documentación de código interno.
-   - **Requisitos clave:** **alta capacidad de razonamiento lógico**, **especialización en programación** y **ventana de contexto amplia** (`≥ 32K–128K` tokens).
-   - *Rango orientativo:* modelos avanzados (p. ej. **`24B–32B` densos o MoE equivalente en `Q4_K_M` o `Q5_K_M`**) para GPU de **24–32 GB de VRAM**.
+<div class="act-alert done">
+<strong>✅ Al terminar la Fase 1 debes tener:</strong>
+<ul style="margin-bottom:0;">
+<li>2 modelos abiertos elegidos (uno por escenario) y 2 alternativas descartadas razonadas.</li>
+<li>2 fichas técnicas completas con su VRAM calculada (pesos + <em>KV Cache</em> + margen).</li>
+<li>Capturas del <strong>Estimador de VRAM</strong> (y/o Ollama <em>Tags</em>) guardadas para el informe.</li>
+</ul>
+</div>
 
-#### Qué debes hacer en esta fase
+<div class="act-nav">
+<button type="button" class="act-nav-btn" data-goto="inicio">◀ Inicio y requisitos</button>
+<button type="button" class="act-nav-btn primary" data-goto="fase-2">Fase 2: Servidores A1 y A2 ▶</button>
+</div>
+</div>
 
-1. Busca al menos **dos modelos candidatos por escenario** en Ollama Library, Hugging Face y los *leaderboards* anteriores.
-2. Elige **un modelo específico para cada escenario** comprobando su **licencia comercial**, soporte en español y disponibilidad en `GGUF`.
-3. Calcula la **VRAM total desglosada** de cada modelo: **pesos + *KV Cache* + margen del motor** (para la ventana de contexto objetivo).
-4. **Haz una captura de verificación** en la pestaña **`Tags`** de Ollama o en la **Calculadora de VRAM** y guarda los datos en una ficha técnica siguiendo esta plantilla *(la incluirás en el informe de la Fase 4)*:
+<!-- ==================== PESTAÑA 2: FASE 2 ==================== -->
+<div class="act-tab-panel" role="tabpanel" id="panel-fase-2" aria-labelledby="tab-fase-2">
+<h4>2 · Diseño de los 2 servidores locales (<code>Servidor A1</code> y <code>Servidor A2</code>)</h4>
+<p>Ambos equipos ejecutan <strong>Linux + Docker Compose</strong> (Nextcloud, correo, automatizaciones y el stack de IA: <code>Ollama</code> + <code>Open WebUI</code>) las 24 horas. <strong>Debes ajustarte a los presupuestos máximos</strong> (<strong><code>≤ 2.600 €</code></strong> en A1 y <strong><code>≤ 5.500 €</code></strong> en A2) y verificar en las fichas del simulador cada medida y conector.</p>
 
-| Campo | Escenario 1 (Ofimática) | Escenario 2 (Técnico) |
-| :--- | :--- | :--- |
-| **Nombre y `tag` exacto** | | |
-| **Creador y licencia comercial** | | |
-| **Parámetros y arquitectura** (densa o MoE: activos/totales) | | |
-| **Cuantización `GGUF`** (`Q4_K_M`, `Q5_K_M`…) | | |
-| **Ventana de contexto objetivo** (tokens) | | |
-| **Soporte en español** | | |
-| **Motor de inferencia propuesto** (Ollama, vLLM, llama.cpp…) | | |
-| **Cálculo de VRAM** (pesos + *KV Cache* + margen = total GB) | | |
-| **Alternativa descartada y motivo** | | |
+<div class="act-grid-2">
+<div class="act-mini-card">
+<h5>🟢 1. Servidor A1 — Docker + IA Ofimática (máx. 2.600 €)</h5>
+<ol>
+<li>Elige una <strong>GPU</strong> donde quepa íntegro tu modelo del Escenario 1 (filtro <em>VRAM mínima</em>, sin <em>offloading</em>).</li>
+<li>Dimensiona <strong>CPU, placa, RAM en doble canal, disipador, caja y NVMe rápido</strong> para Docker 24/7 + margen de ampliación.</li>
+<li>Añade <strong>2 unidades idénticas</strong> para datos críticos (debe aparecer <code>ℹ️ Unidades iguales aptas para RAID 1</code>).</li>
+<li>Monta <strong>fuente 80 Plus</strong> (+40 % margen), <strong>flujo de aire</strong>, red Ethernet cableada, <strong>monitor de mantenimiento</strong> conectado a la GPU dedicada y <strong>Linux</strong> (0 €).</li>
+<li>Pulsa <strong>✔️ Comprobar compatibilidad</strong> (<code>0 errores, 0 avisos</code>) y <strong>⏻ Encender</strong> (<code>¡Arranca!</code>).</li>
+<li>Rellena <strong>✍ Mis decisiones</strong> (uso/presupuesto, compatibilidad física/lógica verificada y correcciones).</li>
+</ol>
+</div>
 
----
+<div class="act-mini-card">
+<h5>🔵 2. Servidor A2 — Docker + IA Técnica (máx. 5.500 €)</h5>
+<ol>
+<li>Pulsa <strong>🗑️ Reiniciar</strong> (tras exportar A1) y escala la <strong>GPU</strong> para alojar tu modelo del Escenario 2 con contexto amplio sin <em>offloading</em>.</li>
+<li>Escala <strong>RAM, CPU, refrigeración y NVMe rápido</strong> para índices <strong>RAG</strong> y varios modelos, manteniendo las <strong>2 unidades idénticas en RAID 1</strong>.</li>
+<li>Prioriza <strong>eficiencia energética</strong> (80 Plus Gold), buen <strong>flujo de aire</strong> y <strong>Ethernet de alta velocidad</strong>.</li>
+<li>Revisa longitudes, grosor en ranuras de la GPU, bahías y <strong>salidas de vídeo reales</strong> (ojo: algunas GPUs de estación de trabajo solo tienen <em>DisplayPort</em>). Instala <strong>Linux</strong> (0 €).</li>
+<li>Comprueba (<code>0 errores, 0 avisos</code> + aviso RAID 1), enciende (<strong><code>¡Arranca!</code></strong>) y haz tus capturas.</li>
+<li>Rellena <strong>✍ Mis decisiones</strong> justificando el escalado respecto a A1 y la compatibilidad exacta.</li>
+</ol>
+</div>
+</div>
 
-## 📋 Requisitos funcionales de los 4 equipos
+<div class="act-alert warn">
+<strong>⚠️ Antes de pulsar <code>🗑️ Reiniciar</code> en cada servidor:</strong> completa <strong>✍ Mis decisiones</strong>, exporta el <code>.json</code> con su nombre exacto, descarga su <strong>📄 Informe y presupuesto</strong> (<code>.odt</code>) y guarda las <strong>3 capturas</strong> (interior 3D/vista despiezada, comprobación y encendido con Linux).
+</div>
 
-Antes de abrir el simulador, revisa la carga de trabajo, los requisitos funcionales y los rangos de precio orientativos de cada equipo:
+<div class="act-alert done">
+<strong>✅ Al terminar la Fase 2 debes tener:</strong>
+<ul style="margin-bottom:0;">
+<li><code>servidor-a1-ia-ofimatica.json</code> y <code>servidor-a2-ia-tecnica.json</code> (0 errores, 0 avisos, RAID 1, <code>¡Arranca!</code> con Linux y <strong>✍ Mis decisiones</strong> completo).</li>
+<li>Los 2 archivos <code>.odt</code> descargados desde el simulador (para reutilizar sus tablas en la Fase 4).</li>
+<li><strong>6 capturas</strong>: interior 3D, modal de comprobación y pantalla de encendido de A1 y de A2.</li>
+</ul>
+</div>
 
-| Requisito | Servidor A1 (×1, 24/7) | Servidor A2 (×1, 24/7) | Perfil B (×4) | Perfil C (×2) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Carga de trabajo** | Docker 24/7 (Nextcloud + MariaDB, correo, automatizaciones) + **modelo IA del Escenario 1** íntegro en VRAM | Docker 24/7 + **modelo IA del Escenario 2** (razonamiento, código, contexto largo y **RAG**) íntegro en VRAM | Administración y ofimática (navegador, suite ofimática, facturación web, correo, Nextcloud y acceso web a la IA) | Entornos de desarrollo, Cisco Packet Tracer, Docker local, máquinas virtuales puntuales y acceso a la IA técnica |
-| **Requisitos clave de diseño** | Servicio continuo 24/7 eficiente, **tolerancia al fallo de un disco** (RAID 1) en datos de empresa, almacenamiento rápido para SO/contenedores/modelos, buena ventilación, red cableada y monitor de mantenimiento | Servicio 24/7 de alta eficiencia, **tolerancia al fallo de un disco** (RAID 1), mayor capacidad rápida para varios modelos e índices RAG, refrigeración robusta, **red local de alta velocidad** y monitor de mantenimiento | Equipo equilibrado, eficiente y **sin hardware innecesario** (la IA corre en el servidor), pantalla de oficina con conexión digital y red cableada | Buen rendimiento multitarea y memoria holgada para desarrollo/virtualización, almacenamiento rápido y amplio, pantalla cómoda para programar con conexión digital y red cableada |
-| **Sistema operativo** | Linux de servidor (0 €) | Linux de servidor (0 €) | A elegir y justificar (Linux o Windows) | A elegir y justificar (Linux o Windows) |
-| **Rango orientativo** *(con monitor y SO)* | **≈ 1.800 – 2.900 €** | **≈ 3.200 – 6.500 €** *(superior si eliges GPU de 32 GB)* | **≈ 650 – 950 €** *(+ licencia si eliges Windows)* | **≈ 900 – 1.600 €** *(según plataforma, pantalla y licencia)* |
-| **Archivo JSON** | `servidor-a1-ia-ofimatica.json` | `servidor-a2-ia-tecnica.json` | `perfil-b-ofimatica.json` | `perfil-c-tecnico.json` |
+<div class="act-nav">
+<button type="button" class="act-nav-btn" data-goto="fase-1">◀ Fase 1: Modelos IA</button>
+<button type="button" class="act-nav-btn primary" data-goto="fase-3">Fase 3: Puestos B y C ▶</button>
+</div>
+</div>
 
-> **Tú decides los componentes:** el dimensionamiento concreto de cada pieza (CPU, placa base, RAM, GPU, almacenamiento, refrigeración, fuente, caja, monitor y cableado) es **decisión técnica tuya** a partir de las fichas del simulador y de tu cálculo de VRAM de la Fase 1. Los rangos orientativos (`diciembre de 2026`) no son un tope rígido, pero se valorará la eficiencia económica y evitar sobredimensionamientos injustificados.
-{: .alert-info}
+<!-- ==================== PESTAÑA 3: FASE 3 ==================== -->
+<div class="act-tab-panel" role="tabpanel" id="panel-fase-3" aria-labelledby="tab-fase-3">
+<h4>3 · Diseño de los 2 perfiles de puestos de trabajo (<code>Perfil B</code> y <code>Perfil C</code>)</h4>
+<p>Ambos puestos acceden a Nextcloud y a la IA local del servidor <strong>desde el navegador</strong>. Al acabar cada uno, debe quedar con <strong>0 errores, 0 avisos</strong> y llegar a <strong><code>¡Arranca!</code></strong> con el logotipo del sistema operativo elegido.</p>
 
----
+<div class="act-grid-2">
+<div class="act-mini-card">
+<h5>💼 1. Perfil B — Ofimática (×4 · máx. 950 € + lic.)</h5>
+<ol>
+<li>Pulsa <strong>🗑️ Reiniciar</strong>. <em>(Si te estrenas en el simulador, puedes empezar este equipo con <strong>🎓 Modo Aprendizaje</strong>).</em></li>
+<li>Piensa que cada gasto innecesario aquí se <strong>multiplica por 4</strong>: evita GPU dedicada (usa iGPU) y dimensiona CPU, RAM en doble canal, SSD NVMe, caja compacta con ventilación, fuente 80 Plus y LAN cableada.</li>
+<li>Añade <strong>monitor de oficina 24"</strong> con cable digital compatible y elige y justifica tu <strong>SO</strong> (Linux o Windows).</li>
+<li>Comprueba (<code>0 errores, 0 avisos</code>), enciende (<strong><code>¡Arranca!</code></strong>) y guarda las <strong>3 capturas</strong>.</li>
+<li>Rellena <strong>✍ Mis decisiones</strong>, exporta <code>perfil-b-ofimatica.json</code> y descarga su <code>.odt</code>.</li>
+</ol>
+</div>
 
-### Fase 2. Diseño de los 2 servidores locales (`Servidor A1` y `Servidor A2`)
+<div class="act-mini-card">
+<h5>🛠️ 2. Perfil C — Técnico (×2 · máx. 1.500 € + lic.)</h5>
+<ol>
+<li>Pulsa <strong>🗑️ Reiniciar</strong> (tras exportar el Perfil B).</li>
+<li>Diseña un equipo pensado para <strong>desarrollo, Packet Tracer, Docker local y máquinas virtuales puntuales</strong> (la IA principal sigue corriendo en el servidor).</li>
+<li>Dimensiona más CPU y RAM en doble canal, SSD NVMe amplio, buena ventilación, fuente 80 Plus, LAN 1/2,5 Gbps y <strong>monitor 24" o 27"</strong> digital (<em>comprueba sus entradas: el de 27" solo admite DisplayPort</em>).</li>
+<li>Elige y justifica tu <strong>SO</strong>, comprueba (<code>0 errores, 0 avisos</code>), enciende (<strong><code>¡Arranca!</code></strong>) y guarda las <strong>3 capturas</strong>.</li>
+<li>Rellena <strong>✍ Mis decisiones</strong>, exporta <code>perfil-c-tecnico.json</code> y descarga su <code>.odt</code>.</li>
+</ol>
+</div>
+</div>
 
-Ambos servidores alojarán **Linux + Docker Compose** (Nextcloud + MariaDB, correo interno, automatizaciones e interfaz web de IA) y deben quedar con **0 errores, 0 avisos**, la nota informativa **`ℹ️ Unidades iguales aptas para RAID 1`** y **`¡Arranca!`** con Linux en **`⏻ Encender`**.
+<div class="act-alert warn">
+<strong>⚠️ Exporta antes de reiniciar:</strong> recuerda guardar <code>perfil-b-ofimatica.json</code> + su <code>.odt</code> + sus capturas antes de pasar al Perfil C, y repite el proceso al terminar el Perfil C.
+</div>
 
-#### 1. Servidor A1 — Docker + IA Ofimática (Escenario 1)
+<div class="act-alert done">
+<strong>✅ Al terminar la Fase 3 debes tener:</strong>
+<ul style="margin-bottom:0;">
+<li><code>perfil-b-ofimatica.json</code> y <code>perfil-c-tecnico.json</code> (0 errores, 0 avisos, <code>¡Arranca!</code> con su SO y <strong>✍ Mis decisiones</strong> completo).</li>
+<li>Los 2 archivos <code>.odt</code> base descargados desde el simulador.</li>
+<li><strong>6 capturas</strong>: interior 3D, modal de comprobación y pantalla de encendido de B y de C.</li>
+</ul>
+</div>
 
-1. Dimensiona la **GPU** a partir de tu cálculo de VRAM de la Fase 1 (Escenario 1) para alojar el modelo íntegro sin *offloading*.
-2. Elige **CPU, placa base, memoria RAM, refrigeración, caja y almacenamiento rápido** dimensionados para alojar Docker 24/7 junto con el asistente de ofimática, dejando margen razonable para futuras ampliaciones.
-3. Añade **redundancia frente al fallo de un disco** para los datos críticos de la empresa y comprueba que el simulador muestre la nota **`ℹ️ Unidades iguales aptas para RAID 1`**.
-4. Completa el diseño con **alimentación eficiente y dimensionada para operación 24/7**, **red Ethernet por cable**, **monitor de mantenimiento** con conexión digital compatible y un **sistema operativo Linux de servidor**.
-5. Pulsa **✔️ Comprobar compatibilidad** (`0 errores`, `0 avisos` y aviso de RAID 1) y **⏻ Encender** (`¡Arranca!`). Haz las **capturas** del interior 3D (o vista despiezada), del resultado de la comprobación y del arranque con Linux.
-6. Completa **✍ Mis decisiones** con:
-   - **Uso y presupuesto** del equipo.
-   - **Justificación del dimensionamiento y compatibilidad física/lógica verificada** en este montaje (socket, RAM, TDP/refrigeración, espacio en caja, bahías y discos, conectores y margen de la fuente, salida de vídeo y red).
-   - **Correcciones** aplicadas si hubo fallos al comprobar.
-7. Pulsa **⬇ Exportar** renombrando el archivo a **`servidor-a1-ia-ofimatica.json`** y descarga **📄 Informe y presupuesto** (`.odt`).
+<div class="act-nav">
+<button type="button" class="act-nav-btn" data-goto="fase-2">◀ Fase 2: Servidores</button>
+<button type="button" class="act-nav-btn primary" data-goto="fase-4">Fase 4: Informe (.odt / .pdf) ▶</button>
+</div>
+</div>
 
-#### 2. Servidor A2 — Docker + IA Técnica Avanzada (Escenario 2)
+<!-- ==================== PESTAÑA 4: FASE 4 ==================== -->
+<div class="act-tab-panel" role="tabpanel" id="panel-fase-4" aria-labelledby="tab-fase-4">
+<h4>4 · Informe técnico en LibreOffice Writer (<code>.odt</code> y <code>.pdf</code>)</h4>
+<ol>
+<li>Abre en <strong>LibreOffice Writer</strong> el <code>.odt</code> descargado del <strong>Servidor A1</strong> y guárdalo como <code>informe_hardware_ia.odt</code>.</li>
+<li>Pega dentro las tablas de componentes, precios y consumos de los otros tres <code>.odt</code> (A2, B y C) — <strong>no las copies a mano</strong>.</li>
+<li>Completa los <strong>6 apartados</strong> de abajo y exporta al final como <code>informe_hardware_ia.pdf</code>.</li>
+</ol>
 
-1. Pulsa **🗑️ Reiniciar** y escala el diseño para cubrir el **Escenario 2** (modelo técnico con ventana amplia sin *offloading* y base de datos vectorial **RAG**).
-2. Dimensiona la **GPU** según tu cálculo de VRAM de la Fase 1 y escala **memoria RAM, CPU, refrigeración y almacenamiento rápido** para soportar varios modelos descargados, índices RAG y carga concurrente, manteniendo la redundancia **RAID 1**.
-3. Prioriza **alta eficiencia energética**, un buen **flujo de aire** y **red Ethernet de alta velocidad**. Revisa cuidadosamente en las fichas la compatibilidad física (longitud/grosor de GPU, disipador y bahías) y de vídeo (salidas disponibles y monitor de mantenimiento) e instala un **SO Linux de servidor**.
-4. Comprueba (`0 errores`, `0 avisos` y aviso de RAID 1), enciende (**`¡Arranca!`** con Linux) y toma las **capturas**.
-5. Rellena **✍ Mis decisiones** con la justificación del escalado, la compatibilidad física/lógica concreta de este servidor y los errores corregidos.
-6. Exporta **`servidor-a2-ia-tecnica.json`** y descarga su **`.odt`** base.
+<div class="act-alert">
+<strong>Reparto sin duplicar trabajo:</strong> la justificación pieza a pieza y los fallos corregidos de cada equipo ya van en <strong>✍ Mis decisiones</strong> de su JSON. En este informe céntrate en la <strong>IA local, las evidencias visuales, las comparativas, los presupuestos y el análisis global</strong>.
+</div>
 
----
+<h5>Los 6 apartados del informe</h5>
+<ol>
+<li><strong>Portada e IA local aplicada:</strong> nombre, grupo y breve justificación de por qué conviene IA local centralizada (motor como <code>Ollama</code>/<code>vLLM</code> + interfaz <code>Open WebUI</code> en Docker; ver <a href="../guia-ia-local-docker">Guía práctica de IA local en Docker</a>) frente a la nube para proteger los datos de la empresa.</li>
+<li><strong>Modelos elegidos y VRAM (Fase 1):</strong> tus 2 fichas técnicas completas, alternativa descartada razonada y capturas del Estimador de VRAM / Ollama <em>Tags</em>.</li>
+<li><strong>Documentación de los 4 equipos (Fases 2 y 3):</strong> para A1, A2, B y C, incluye su <strong>tabla del <code>.odt</code></strong> (con monitor y SO; <code>≈</code> si es estimado) y las <strong>3 capturas</strong> (3D/despiezada, comprobación <code>0 errores / 0 avisos</code> + RAID 1 en servidores, y <code>¡Arranca!</code>).</li>
+<li><strong>Comparativa A1 vs. A2 y presupuestos totales:</strong> rellena la tabla comparativa, añade tu <strong>recomendación razonada</strong> y calcula la <strong>Opción 1</strong> (<code>1×A1 + 4×B + 2×C</code>) y la <strong>Opción 2</strong> (<code>1×A2 + 4×B + 2×C</code>).</li>
+<li><strong>Análisis global de ingeniería:</strong>
+  <ul>
+    <li><em>Vídeo y red:</em> origen de vídeo, cable digital sin adaptadores y Ethernet por equipo.</li>
+    <li><em>Sistema operativo y licencias (×6 puestos):</em> coste y condiciones entre <strong>Linux (0 €)</strong>, <strong>Windows 11 <em>OEM</em></strong> (ligado a placa) y <strong>Windows 11 <em>Retail</em></strong> (transferible) (ver <a href="../../../../presentaciones/hardware/" target="_blank" rel="noopener">Presentación de hardware</a>).</li>
+    <li><em>IA centralizada, Docker y escalado:</em> ahorro frente a 6 GPUs y servidores físicos separados, y cuándo elegir A1, A2 o <strong>multi-GPU / memoria unificada</strong>.</li>
+  </ul>
+</li>
+<li><strong>Consumo eléctrico anual (<code>0,18 €/kWh</code>) y sostenibilidad:</strong> calcula con <strong>potencia media realista</strong> (ver <a href="../../../../presentaciones/hardware/" target="_blank" rel="noopener">Presentación de hardware</a>) usando 2 tramos en servidores 24/7 (<code>2.000 h</code> inferencia activa ~150–250 W en A1 / ~250–400 W en A2 + <code>6.760 h</code> reposo Docker ~55–90 W) y <code>2.000 h/año</code> en puestos (torre + monitor del simulador). Añade <strong>3 medidas prácticas</strong> aplicadas a tus equipos:
+  <ul>
+    <li><strong>Eficiencia:</strong> certificación 80 Plus, descarga automática en Ollama (<code>keep_alive</code>) y suspensión/apagado en puestos (no en el servidor 24/7).</li>
+    <li><strong>Ampliabilidad:</strong> ranuras DIMM, M.2, PCIe, bahías y margen de fuente/caja libres en tus montajes.</li>
+    <li><strong>Reutilización y RAEE:</strong> aprovechamiento de periféricos funcionales y entrega en punto limpio <strong>RAEE</strong> tras el <strong>borrado seguro</strong> de discos.</li>
+  </ul>
+</li>
+</ol>
 
-### Fase 3. Diseño de los 2 perfiles de puestos de trabajo (`Perfil B` y `Perfil C`)
+<div class="act-grid-2">
+<div class="act-table-scroll">
+<table style="font-size:0.82rem;margin-top:0.3rem;">
+<thead><tr><th>Comparativa</th><th>Servidor A1</th><th>Servidor A2</th></tr></thead>
+<tbody>
+<tr><td><strong>Modelo IA</strong></td><td></td><td></td></tr>
+<tr><td><strong>GPU y VRAM</strong></td><td></td><td></td></tr>
+<tr><td><strong>CPU y disipador</strong></td><td></td><td></td></tr>
+<tr><td><strong>RAM / NVMe + RAID 1</strong></td><td></td><td></td></tr>
+<tr><td><strong>Red Ethernet</strong></td><td></td><td></td></tr>
+<tr><td><strong>Pico / Energía anual</strong></td><td></td><td></td></tr>
+<tr><td><strong>Precio total</strong></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div class="act-table-scroll">
+<table style="font-size:0.82rem;margin-top:0.3rem;">
+<thead><tr><th>Equipo / Tramo</th><th>W med.</th><th>h/año</th><th>kWh</th><th>€</th></tr></thead>
+<tbody>
+<tr><td>A1 · Activa / Reposo</td><td></td><td>2.000 / 6.760</td><td></td><td></td></tr>
+<tr><td><strong>Subtotal A1</strong></td><td>—</td><td><strong>8.760</strong></td><td></td><td></td></tr>
+<tr><td>A2 · Activa / Reposo</td><td></td><td>2.000 / 6.760</td><td></td><td></td></tr>
+<tr><td><strong>Subtotal A2</strong></td><td>—</td><td><strong>8.760</strong></td><td></td><td></td></tr>
+<tr><td>4×B (torre + mon.)</td><td></td><td>2.000×4</td><td></td><td></td></tr>
+<tr><td>2×C (torre + mon.)</td><td></td><td>2.000×2</td><td></td><td></td></tr>
+<tr><td><strong>TOTAL Opción 1 / 2</strong></td><td>—</td><td>—</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-Los puestos de trabajo acceden a Nextcloud y a la IA local del servidor **a través del navegador**. Ambos deben quedar con **0 errores, 0 avisos** y llegar a **`¡Arranca!`** con el logotipo de su sistema operativo.
+<div class="act-alert done">
+<strong>✅ Al terminar la Fase 4 debes tener:</strong>
+<ul style="margin-bottom:0;">
+<li><code>informe_hardware_ia.odt</code> (editable, con las 4 tablas importadas y los 6 apartados completos).</li>
+<li><code>informe_hardware_ia.pdf</code> (exportado desde LibreOffice Writer).</li>
+<li>Los <strong>4 JSON</strong> de las fases anteriores = <strong>6 archivos listos para subir a Aules</strong>.</li>
+</ul>
+</div>
 
-#### 1. Perfil B — Puesto de administración / ofimática (4 unidades)
+<figure class="act-figure">
+<img src="./ejemplos/fase4-ejemplo.png" alt="Ejemplo visual de la Fase 4: estructura del informe y 6 archivos finales para Aules">
+<figcaption>Flujo completo de la Fase 4: desde los 4 <code>.odt</code> del simulador hasta los 6 archivos finales en Aules.</figcaption>
+</figure>
 
-1. Pulsa **🗑️ Reiniciar** *(si es tu primera vez en el simulador, puedes empezar este equipo en **🎓 Modo Aprendizaje**)*.
-2. Ten presente que se adquirirán **4 unidades** (cualquier sobrecoste innecesario se multiplica por 4) y que las tareas pesadas de IA se ejecutan en el servidor. Dimensiona **CPU, memoria RAM, almacenamiento, caja, refrigeración, alimentación eficiente, red cableada, pantalla de oficina con conexión digital compatible** y el **sistema operativo elegido y justificado**, evitando hardware innecesario para ofimática.
-3. Comprueba (`0 errores`, `0 avisos`), enciende (**`¡Arranca!`**) y haz las **capturas**.
-4. Completa **✍ Mis decisiones** (uso, justificación del dimensionamiento, compatibilidad y SO de este puesto, y errores corregidos), exporta **`perfil-b-ofimatica.json`** y descarga su **`.odt`** base.
+<div class="act-nav">
+<button type="button" class="act-nav-btn" data-goto="fase-3">◀ Fase 3: Puestos B y C</button>
+<a class="act-nav-btn primary" href="#entrega-en-aules">Ir a Entrega en Aules ↓</a>
+</div>
+</div>
+</div>
 
-#### 2. Perfil C — Puesto técnico (2 unidades)
+<script>
+(function () {
+  const wrap = document.getElementById('act-tabs');
+  if (!wrap) return;
+  const buttons = Array.from(wrap.querySelectorAll('.act-tab-btn'));
+  const panels = Array.from(wrap.querySelectorAll('.act-tab-panel'));
 
-1. Pulsa **🗑️ Reiniciar** y diseña un equipo pensado para **entornos de desarrollo, Cisco Packet Tracer, Docker local y máquinas virtuales puntuales**, además de acceder al servidor de IA técnica.
-2. Dimensiona **CPU, memoria RAM, almacenamiento rápido, ventilación, alimentación eficiente, red cableada, pantalla adecuada para programar y analizar datos** (verificando puertos y cable digital en las fichas) y el **sistema operativo elegido y justificado**.
-3. Comprueba (`0 errores`, `0 avisos`), enciende (**`¡Arranca!`**) y haz las **capturas**.
-4. Completa **✍ Mis decisiones** (justificación técnica, compatibilidad específica y SO de este puesto, y errores corregidos), exporta **`perfil-c-tecnico.json`** y descarga su **`.odt`** base.
+  function activate(tabId, scrollToTop) {
+    if (!buttons.some(b => b.dataset.tab === tabId)) return;
+    buttons.forEach(btn => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + tabId);
+    if (scrollToTop) {
+      const y = wrap.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+  }
 
----
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => activate(btn.dataset.tab, false));
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = buttons[(i + 1) % buttons.length];
+        activate(next.dataset.tab, false);
+        next.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = buttons[(i - 1 + buttons.length) % buttons.length];
+        activate(prev.dataset.tab, false);
+        prev.focus();
+      }
+    });
+  });
 
-### Fase 4. Elaboración del informe técnico en LibreOffice Writer (`.odt` y `.pdf`)
+  wrap.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => activate(el.dataset.goto, true));
+  });
 
-1. Abre en **LibreOffice Writer** el `.odt` descargado del simulador para el **`Servidor A1`** y guárdalo como **`informe_hardware_ia.odt`**.
-2. Integra dentro de este documento las tablas de componentes, precios y consumos de los otros tres `.odt` (`A2`, `B` y `C`) para **evitar copiar tablas a mano**, y aplica estilos limpios (títulos, índice o secciones claras, encabezados y pies de página).
-
-> **Reparto de roles (sin repetir trabajo):** la justificación pieza a pieza, la compatibilidad física/lógica detallada y los fallos corregidos al montar **cada equipo** ya van en **`✍ Mis decisiones`** de su respectivo JSON. En este informe céntrate en la **IA local, las evidencias visuales, las comparativas, los presupuestos y el análisis global de ingeniería**.
-{: .alert-info}
-
-Incluye estos **6 apartados** en **`informe_hardware_ia.odt`**:
-
-1. **Portada / cabecera y justificación aplicada de IA local:**
-   - Tu nombre, grupo y título de la actividad.
-   - Breve justificación **aplicada a la empresa** explicando por qué conviene desplegar IA local centralizada (motor de inferencia como `Ollama` o `vLLM` + interfaz web `Open WebUI` en Docker; consulta la [Guía práctica de IA local en Docker](../guia-ia-local-docker)) frente a servicios en la nube para cumplir la política de confidencialidad *(no copies definiciones genéricas de la presentación)*.
-
-2. **Modelos abiertos seleccionados y cálculo de VRAM (Fase 1):**
-   - La tabla de **fichas técnicas** de tus 2 modelos (plantilla de la Fase 1) con su cálculo desglosado de VRAM y la alternativa descartada.
-   - Las **capturas de verificación** en la pestaña *Tags* de Ollama o en la Calculadora de VRAM.
-
-3. **Documentación de los 4 equipos (Fases 2 y 3):**
-   - Para cada equipo (`Servidor A1`, `Servidor A2`, `Perfil B` y `Perfil C`):
-     - **Tabla de componentes y precios unitarios** importada del `.odt` del simulador (incluyendo monitor y sistema operativo; marca con `≈` los estimados).
-     - **Captura del montaje 3D** (se valora usar **Vista despiezada** o **👁**) y de **`⏻ Encender`** confirmando **`¡Arranca!`** con el logotipo del sistema operativo.
-     - **Captura del modal «Resultado de la comprobación»** con **0 errores y 0 avisos** (`✅ ¡Montaje compatible!`), mostrando el aviso de **RAID 1** en los servidores y la tabla de consumo estimado.
-
-4. **Comparativa `Servidor A1` vs. `Servidor A2` y presupuestos totales de la oficina:**
-   - Completa esta **tabla comparativa** y añade una **recomendación razonada** (técnica y económica) para la empresa:
-
-| Característica | Servidor A1 (Ofimática) | Servidor A2 (Técnico) |
-| :--- | :--- | :--- |
-| **Modelo de IA local** | | |
-| **GPU y VRAM** | | |
-| **CPU y refrigeración** | | |
-| **RAM** | | |
-| **Almacenamiento (SO + RAID 1)** | | |
-| **Red Ethernet** | | |
-| **Consumo pico / medio anual** | | |
-| **Precio total (con mant. y SO)** | | |
-
-   - Calcula el **presupuesto total de toda la oficina** en las dos opciones:
-     - **Opción 1 (con Servidor A1):** `1×Servidor A1 + 4×Perfil B + 2×Perfil C`
-     - **Opción 2 (con Servidor A2):** `1×Servidor A2 + 4×Perfil B + 2×Perfil C`
-
-5. **Análisis global de ingeniería (conectividad, licencias, Docker y escalado):**
-   - **Conectividad de vídeo y red:** resume desde qué salida conectas el monitor en cada equipo, qué cable digital sin adaptadores utilizas en ambos extremos y qué velocidad Ethernet por cable ofrece cada configuración.
-   - **Sistema operativo y licencias (×6 puestos):** justifica el SO elegido en servidores y puestos, y compara coste y condiciones entre **Linux (0 €)**, **Windows 11 *OEM*** (ligado a placa base) y **Windows 11 *Retail*/completa** (transferible) multiplicadas por los **6 puestos** (consulta la [Presentación visual de hardware](../../../../presentaciones/hardware/)).
-   - **IA centralizada, Docker y escalado:** explica por qué centralizar la GPU en un servidor con `Ollama`/`Open WebUI` en Docker evita comprar 6 GPUs dedicadas, por qué Docker Compose ahorra costes frente a servidores físicos separados (Nextcloud, correo, automatizaciones, IA) y en qué caso real tendría sentido elegir **Servidor A1**, **Servidor A2** o una alternativa **multi-GPU / memoria unificada**.
-
-6. **Estimación de consumo eléctrico anual y medidas de sostenibilidad:**
-   - Repasa las fórmulas y la diferencia entre potencia nominal, pico estimado y potencia media real en la [Presentación visual de hardware](../../../../presentaciones/hardware/).
-   - Con un precio de referencia de **`0,18 €/kWh`**, utiliza **potencia media realista**:
-     - **Servidores 24/7 (`8.760 h/año`)** *(monitor de mantenimiento apagado habitualmente)*:
-       - **Inferencia activa (`2.000 h/año`):** orientativo **150–250 W** en A1 y **250–400 W** en A2 *(ajusta al alza de forma razonada si la GPU supera los 400 W de TDP)*.
-       - **Reposo con Docker activo (`6.760 h/año`):** GPU en *idle* (orientativo **55–90 W**).
-     - **Puestos de trabajo (`4×Perfil B + 2×Perfil C`):** **8 h/día × 250 días laborables = `2.000 h/año`** cada uno (**torre + consumo del monitor** que indica su ficha en el simulador).
-   - Completa esta **tabla de consumo eléctrico anual**:
-
-| Equipo / Tramo | Potencia media (W) | Horas/año | Energía (kWh/año) | Coste anual (€) |
-| :--- | :---: | :---: | :---: | :---: |
-| Servidor A1 — Inferencia activa | | 2.000 | | |
-| Servidor A1 — Reposo (Docker) | | 6.760 | | |
-| **Subtotal Servidor A1** | — | **8.760** | | |
-| Servidor A2 — Inferencia activa | | 2.000 | | |
-| Servidor A2 — Reposo (Docker) | | 6.760 | | |
-| **Subtotal Servidor A2** | — | **8.760** | | |
-| 4 × Perfil B (torre + monitor) | | 2.000 × 4 | | |
-| 2 × Perfil C (torre + monitor) | | 2.000 × 2 | | |
-| **TOTAL Oficina — Opción 1 (con A1)** | — | — | | |
-| **TOTAL Oficina — Opción 2 (con A2)** | — | — | | |
-
-   - Añade **3 medidas prácticas** aplicadas concretamente a tus diseños:
-     1. **Eficiencia energética:** certificación 80 Plus elegida, descarga automática de modelos de la VRAM tras un tiempo sin uso (p. ej. parámetro `keep_alive` en Ollama para reducir el consumo *idle* fuera de horario) y suspensión/apagado en los puestos (explicando por qué no se suspende el servidor 24/7).
-     2. **Ampliabilidad y vida útil:** qué ranuras de RAM, M.2, PCIe, bahías y margen de fuente/caja quedan libres en tus montajes para futuras ampliaciones.
-     3. **Gestión responsable (reutilización y RAEE):** reutilización de periféricos/monitores funcionales y retirada de equipos obsoletos en puntos limpios **RAEE** tras el **borrado seguro de los discos** (crítico por la confidencialidad de la empresa).
-
-3. Cuando esté terminado, exporta el documento desde LibreOffice Writer a **`informe_hardware_ia.pdf`**.
+  const initialHash = location.hash.replace('#', '');
+  if (buttons.some(b => b.dataset.tab === initialHash)) {
+    activate(initialHash, false);
+  }
+})();
+</script>
 
 ---
 
@@ -244,14 +623,14 @@ Incluye estos **6 apartados** en **`informe_hardware_ia.odt`**:
 
 Sube a la tarea de **Aules** estos **6 archivos obligatorios** (sueltos o comprimidos en `hardware_ia_tuapellido_tunombre.zip`):
 
-1. **`servidor-a1-ia-ofimatica.json`** — montaje del Servidor A1 (0 errores, 0 avisos, RAID 1, `¡Arranca!` con Linux, `✍ Mis decisiones` completo e historial).
-2. **`servidor-a2-ia-tecnica.json`** — montaje del Servidor A2 (0 errores, 0 avisos, RAID 1, `¡Arranca!` con Linux, `✍ Mis decisiones` completo e historial).
-3. **`perfil-b-ofimatica.json`** — montaje del Perfil B (0 errores, 0 avisos, equilibrado para ofimática, `¡Arranca!` con su SO, `✍ Mis decisiones` completo e historial).
-4. **`perfil-c-tecnico.json`** — montaje del Perfil C (0 errores, 0 avisos, `¡Arranca!` con su SO, `✍ Mis decisiones` completo e historial).
+1. **`servidor-a1-ia-ofimatica.json`** — Servidor A1 (0 errores, 0 avisos, RAID 1, `¡Arranca!` con Linux, `✍ Mis decisiones` completo e historial).
+2. **`servidor-a2-ia-tecnica.json`** — Servidor A2 (0 errores, 0 avisos, RAID 1, `¡Arranca!` con Linux, `✍ Mis decisiones` completo e historial).
+3. **`perfil-b-ofimatica.json`** — Perfil B (0 errores, 0 avisos, equilibrado para ofimática, `¡Arranca!` con su SO, `✍ Mis decisiones` completo e historial).
+4. **`perfil-c-tecnico.json`** — Perfil C (0 errores, 0 avisos, `¡Arranca!` con su SO, `✍ Mis decisiones` completo e historial).
 5. **`informe_hardware_ia.odt`** — informe editable en LibreOffice Writer elaborado a partir de los `.odt` del simulador.
 6. **`informe_hardware_ia.pdf`** — exportación en PDF del mismo informe.
 
-> ⚠️ **Revisa antes de entregar:** asegúrate de que los nombres de archivo coinciden exactamente, de que los 4 `.json` se pueden volver a importar en el simulador y de que pulsaste **✔️ Comprobar compatibilidad** antes de exportar cada uno.
+> ⚠️ **Revisa antes de entregar:** asegúrate de que los nombres coinciden exactamente, de que los 4 `.json` se vuelven a importar bien en el simulador y de que pulsaste **✔️ Comprobar compatibilidad** antes de exportar cada uno.
 {: .alert-warning}
 
 > **Comprobación en aula:** los archivos JSON y el informe pueden ser contrastados por el profesor mediante una breve explicación o modificación en directo sobre cualquiera de los 4 montajes.
@@ -263,9 +642,9 @@ Sube a la tarea de **Aules** estos **6 archivos obligatorios** (sueltos o compri
 
 | Criterio | Insuficiente | Básico | Adecuado | Excelente |
 | :--- | :--- | :--- | :--- | :--- |
-| **Selección de modelos de IA local y cálculo de VRAM** (máx. 2 puntos) | **0 puntos:** No justifica la IA local aplicada ni selecciona modelos adecuados o falta el cálculo de VRAM. | **0,5 puntos:** Justificación superficial o selección sin detallar parámetros, cuantización o contexto, o con errores graves de VRAM. | **1 punto:** Justificación correcta y dos modelos adecuados, aunque con carencias en fuentes, licencias, descarte o *KV Cache*. | **2 puntos:** Justificación aplicada clara de la IA local, fichas completas verificadas en Ollama/Hugging Face con captura, cálculo de VRAM preciso (pesos + *KV Cache* + margen) y alternativa descartada razonada. |
-| **Diseño de los dos servidores de IA local y Docker (A1 y A2)** (máx. 3 puntos) | **0 puntos:** No entrega ambos JSON o presentan incompatibilidades graves, no arrancan o tienen VRAM insuficiente. | **1 punto:** Solo diseña un servidor o mantiene desequilibrios importantes (sin RAID 1, poca RAM, fuente sin certificar, sin Linux o GPU mal dimensionada). | **2 puntos:** Ambos servidores son compatibles, arrancan y alojan los modelos elegidos, aunque con avisos o margen de mejora en refrigeración, ampliabilidad, eficiencia económica o comparativa A1 vs. A2. | **3 puntos:** Servidores A1 y A2 bien diferenciados, 0 errores y 0 avisos en los JSON, aviso de RAID 1, Linux arrancando en `Encender`, VRAM/RAM/red/80 Plus adecuados, «Mis decisiones» completo y comparativa A1 vs. A2 razonada. |
-| **Diseño de los puestos de trabajo (Perfiles B y C) y presupuestos totales** (máx. 2 puntos) | **0 puntos:** No diseña ambos perfiles, no entrega los JSON o presentan incompatibilidades graves. | **0,5 puntos:** Solo diseña un perfil o no diferencia ofimática de técnico, omite el SO o faltan los presupuestos totales. | **1 punto:** Ambos perfiles compatibles, con SO y presupuestos calculados, aunque con algún ajuste mejorable en equilibrio, monitor, eficiencia económica o tablas de piezas. | **2 puntos:** Perfiles B y C bien diferenciados, 0 errores y 0 avisos en los JSON, arrancando con su SO, ofimática bien dimensionada sin sobrecostes innecesarios, «Mis decisiones» completo, tablas de los 4 equipos y presupuestos exactos de Opción 1 y Opción 2. |
+| **Selección de modelos de IA local y cálculo de VRAM** (máx. 2 puntos) | **0 puntos:** No justifica la IA local aplicada ni selecciona modelos adecuados o falta el cálculo de VRAM. | **0,5 puntos:** Justificación superficial o selección sin detallar parámetros, cuantización o contexto, o con errores graves de VRAM. | **1 punto:** Justificación correcta y dos modelos adecuados, aunque con carencias en fuentes, licencias, descarte o *KV Cache*. | **2 puntos:** Justificación aplicada clara de la IA local, fichas completas verificadas en Ollama (Tags) y el Estimador de VRAM con captura, cálculo de VRAM preciso (pesos + *KV Cache* + margen), modelos viables dentro del presupuesto máximo de cada servidor y alternativa descartada razonada. |
+| **Diseño de los dos servidores de IA local y Docker (A1 y A2)** (máx. 3 puntos) | **0 puntos:** No entrega ambos JSON o presentan incompatibilidades graves, no arrancan o tienen VRAM insuficiente. | **1 punto:** Solo diseña un servidor o mantiene desequilibrios importantes (sin RAID 1, poca RAM, fuente sin certificar, sin Linux o GPU mal dimensionada). | **2 puntos:** Ambos servidores son compatibles, arrancan y alojan los modelos elegidos, aunque con avisos, superan el presupuesto máximo o tienen margen de mejora en refrigeración, ampliabilidad, eficiencia económica o comparativa A1 vs. A2. | **3 puntos:** Servidores A1 y A2 bien diferenciados, ajustados al presupuesto máximo (A1 ≤ 2.600 €, A2 ≤ 5.500 €), 0 errores y 0 avisos en los JSON, aviso de RAID 1, Linux arrancando en `Encender`, VRAM/RAM/red/80 Plus adecuados, «Mis decisiones» completo y comparativa A1 vs. A2 razonada. |
+| **Diseño de los puestos de trabajo (Perfiles B y C) y presupuestos totales** (máx. 2 puntos) | **0 puntos:** No diseña ambos perfiles, no entrega los JSON o presentan incompatibilidades graves. | **0,5 puntos:** Solo diseña un perfil o no diferencia ofimática de técnico, omite el SO o faltan los presupuestos totales. | **1 punto:** Ambos perfiles compatibles, con SO y presupuestos calculados, aunque con algún ajuste mejorable en equilibrio, monitor, presupuesto máximo o tablas de piezas. | **2 puntos:** Perfiles B y C bien diferenciados, ajustados al presupuesto máximo, 0 errores y 0 avisos en los JSON, arrancando con su SO, ofimática bien dimensionada sin sobrecostes innecesarios, «Mis decisiones» completo, tablas de los 4 equipos y presupuestos exactos de Opción 1 y Opción 2. |
 | **Consumo eléctrico anual, licencias de SO y sostenibilidad** (máx. 2 puntos) | **0 puntos:** No realiza el cálculo eléctrico ni analiza licencias ni propone medidas de eficiencia y sostenibilidad. | **0,5 puntos:** Omite el análisis de licencias, comete errores matemáticos graves en el consumo (p. ej. usa W máximos de la fuente) o propone medidas genéricas. | **1 punto:** Cálculos eléctricos correctos (kWh y €), aunque algún apartado de licencias ×6 puestos o de las 3 medidas prácticas (eficiencia, ampliabilidad, RAEE) es superficial. | **2 puntos:** Cálculos exactos en dos tramos horarios en servidores y 2.000 h/año en puestos con monitor, análisis preciso de licencias (Linux vs. Windows OEM/Retail ×6) y 3 medidas concretas aplicadas a sus diseños (`keep_alive`, ampliabilidad y borrado seguro/RAEE). |
 | **Informe técnico (.odt y .pdf), evidencias y visión de conjunto** (máx. 1 punto) | **0 puntos:** Faltan el `.odt` y el `.pdf` o la mayoría de capturas y apartados esenciales. | **0,25 puntos:** Entrega incompleta (falta `.odt` o `.pdf`, faltan capturas de varios equipos o no incluye historial de comprobaciones). | **0,5 puntos:** Entrega `.odt` y `.pdf` con capturas, aunque falta detalle en conectividad, IA centralizada, Docker o alternativas multi-GPU/memoria unificada. | **1 punto:** Entrega completa y bien maquetada (`informe_hardware_ia.odt` y `.pdf` desde el simulador + 4 JSON con historial), capturas claras de los 4 equipos y análisis sólido de conectividad, IA centralizada, Docker y escalado multi-GPU/memoria unificada. |
 | **Entrega en plazo** (máx. 0 puntos) | **-2 puntos:** No entrega la actividad o realiza una entrega vacía o con retraso grave injustificado. | **-1,5 puntos:** Entrega con retraso importante. | **-1 punto:** Entrega con un pequeño retraso. | **0 puntos:** Entrega dentro del plazo establecido. |

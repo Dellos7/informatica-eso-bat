@@ -6,9 +6,12 @@ description: Equipos informáticos, sostenibilidad y documentos digitales (1º E
 
 # ➡️ Actividad 2: Radiografía completa del PC · Manual técnico guiado paso a paso (LibreOffice Writer)
 
+> ⚠️ **RECORDATORIO DOCENTE (PENDIENTE DE REVISAR):** Sustituir la imagen de interfaz de LibreOffice Writer (`images/interfaz_writer_anotada.png`) y revisar las capturas de Writer (`resultado_paso*.png`) para reemplazarlas por **capturas reales del programa** antes de usar esta actividad con el alumnado.
+{: .alert-error}
+
 ## 🎯 Objetivo de la actividad
 
-Has completado los **Apartados 2 y 3** (Placa Base, componentes internos, Panel Trasero 2026, periféricos y redes) junto con sus **4 ejercicios interactivos de clase**. Ahora vas a crear de forma **individual** y **paso a paso** un **Manual Técnico Completo en LibreOffice Writer** que reunirá todas las herramientas fundamentales de maquetación profesional de un procesador de textos:
+Has completado los **Apartados 2 y 3** (Placa Base, componentes internos, Panel Trasero 2026, periféricos y redes) junto con sus **4 ejercicios interactivos de clase**. Ahora vas a crear de forma **individual** y **paso a paso** un **Manual Técnico Completo en LibreOffice Writer**:
 
 * ✅ **Portada limpia sin numerar** (estilo *Primera página*, borde decorativo, fondo pastel y subtítulo en **Versalitas**).
 * ✅ **Encabezados y pies de página con Campos Dinámicos** (*Fecha automática* y *`Página X de Y`*).
@@ -34,204 +37,381 @@ Asegúrate de tener ya guardados en tu carpeta `Documentos/1ESO/TRDR/Tema_3/`:
 
 ---
 
-## 🛠️ Guía detallada paso a paso en LibreOffice Writer
+## 🛠️ Guía visual paso a paso en LibreOffice Writer
 
-> ℹ️ **Idioma de los menús:** En los ordenadores del aula LibreOffice Writer suele aparecer en catalán. A lo largo de esta actividad verás cada opción en **castellano** seguida de su nombre en **catalán** entre paréntesis, por ejemplo: *Formato -> Estilo de página...* (*Format -> Estil de pàgina...*).
+> ℹ️ **Cómo leer esta guía:** Cada paso empieza con una **ficha corta** (*Qué haces · Dónde haces clic · Comprueba*) y la **imagen de resultado esperado**. Cuando necesites las medidas exactas o los menús en **catalán (LliureX)**, abre el desplegable **«📋 Ver paso a paso detallado»**. Las etiquetas indican qué pasos son **`⭐ Imprescindible`** y cuáles completan el **`🚀 Nivel completo`**.
 {: .alert-info}
 
-### Paso 1. Crear el archivo y maquetar la Portada con Estilo *Primera página* (*Primera pàgina*) (Hoja 1)
+<div id="chk-act2" style="background:#f8fafc;border:2px solid #157878;border-radius:12px;padding:14px 16px;margin:16px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0e5a5a;font-size:1rem;">✅ Mi progreso en la Actividad 2</strong>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="chk-count" style="background:#e6f4f3;color:#0e5a5a;padding:3px 10px;border-radius:999px;font-weight:700;font-size:0.85rem;">0 / 8 hechos</span>
+      <button type="button" class="chk-reset" style="background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;border-radius:6px;padding:3px 9px;font-size:0.8rem;font-weight:600;cursor:pointer;">Reiniciar</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;font-size:0.9rem;color:#1e293b;">
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p1"> <span><strong>Paso 1:</strong> Portada ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p2"> <span><strong>Paso 2:</strong> Encabezado y pie ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p3"> <span><strong>Paso 3:</strong> Texto y siglas 🚀</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p4"> <span><strong>Paso 4:</strong> Placa Base 1–8 ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p5"> <span><strong>Paso 5:</strong> Panel trasero 🚀</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p6"> <span><strong>Paso 6:</strong> Tabla 4×7 ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p7"> <span><strong>Paso 7:</strong> 2 columnas + capturas 🚀</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="p8"> <span><strong>Entrega:</strong> .odt + .pdf en Aules ⭐</span></label>
+  </div>
+</div>
 
-1. Abre **LibreOffice Writer** y guarda ya el documento en `Documentos/1ESO/TRDR/Tema_3/` con el nombre exacto:
-   **`actividad2_radiografia_pc_tuapellido_tunombre.odt`**
-2. **Aplica el estilo de página `Primera página` (*Primera pàgina*):**
-   * En el panel lateral derecho, haz clic en el icono **Estilos** (*Estils*, una `A` con un pincel, o pulsa `F11`).
-   * Arriba, haz clic en el **4º icono: Estilos de página** (*Estils de pàgina*).
-   * Haz **doble clic sobre `Primera página`** (*Primera pàgina*). *(Comprueba en la barra inferior de Writer que ahora pone "Primera página" / «Primera pàgina»).*
-3. **Configura los márgenes, el borde y el color de fondo de la portada:**
-   * Ve al menú superior: **`Formato` -> `Estilo de página...`** (*Format -> Estil de pàgina...*)
-   * Pestaña **`Página`** (*Pàgina*): pon los cuatro márgenes (izquierdo, derecho, superior e inferior) en **`2,00 cm`**.
-   * Pestaña **`Bordes`** (*Vores*): haz clic en el icono de **4 bordes exteriores**, elige grosor **`1,50 pt`**, color **Azul oscuro** y en *Separación* (*Separació*) escribe **`1,00 cm`** en los 4 lados.
-   * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un tono **azul o gris pastel muy claro** para que destaque la portada. Pulsa *Aceptar* (*D'acord*).
-4. **Escribe el texto de tu portada:**
-   * Pulsa `Enter` 4 veces para bajar un poco el título.
-   * Escribe centrado (*Centrat*), en fuente **Liberation Sans**, tamaño **`26 pt`**, **Negrita** (*Negreta*), color **Azul oscuro**:
-     **`RADIOGRAFÍA COMPLETA DEL PC`**
-   * Justo debajo, escribe el subtítulo:
-     **`Manual Técnico de Placa Base, Puertos Traseros y Conectividad (2026)`**
-     * Selecciónalo -> ve a **`Formato` -> `Carácter...` -> pestaña `Efectos tipográficos`** (*Format -> Caràcter... -> pestaña Efectes de font*) -> en *Efectos* (*Efectes* / *Majúscules/minúscules*) elige **`Versalitas`** (*Versaletes*), tamaño **`14 pt`**, centrado (*Centrat*), color gris oscuro.
-   * Baja hasta la zona inferior de la página y escribe **alineado a la derecha** (*Alinea a la dreta*, `12 pt`): tu **Nombre y Apellidos**, **`1º ESO`**, **`TRDR`** y **`Curso 2026-2027`**.
-5. **Inserta un Salto de Página Manual hacia la Hoja 2:**
-   * Ve a **`Insertar` -> `Más saltos` -> `Salto manual...`** (*Insereix -> Més salts -> Salt manual...*)
-   * Selecciona **Salto de página** (*Salt de pàgina*) y en el desplegable **Estilo** (*Estil de pàgina*) elige **`Estilo de página predeterminado`** (*Estil de pàgina per defecte*). Pulsa *Aceptar* (*D'acord*).
+![](../images/interfaz_writer_anotada.png)
+{: .img .img-650}
 
-> ✅ **Punto de control 1:** Tu Hoja 1 tiene marco azul y fondo suave, y tu cursor ya está en la Hoja 2 blanca. Pulsa <kbd>Ctrl</kbd> + <kbd>S</kbd> para guardar.
-{: .alert-success}
-
-**Ejemplo de resultado esperado (Paso 1 · Portada con estilo Primera página):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 1](./resultado_paso1_portada.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso1_portada.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso1_portada.png){:target="_blank" rel="noopener"}
+**Interfaz anotada de LibreOffice Writer: dónde encontrar guardar/PDF, menús, clonar formato, resaltado, listas y estilos de página**
 {: .centrado}
 
 ---
 
-### Paso 2. Configurar Encabezado y Pie de página con Campos Dinámicos (Hoja 2 en adelante)
+### Paso 1. Portada limpia con Estilo *Primera página* (Hoja 1)
 
-Ahora estás en la **Hoja 2** (que tiene el *Estilo de página predeterminado* / *Estil de pàgina per defecte*):
-
-1. **Añadir Encabezado con Fecha automática:**
-   * Haz clic en el margen superior de la Hoja 2 y pulsa el botón azul **`Cabecera (Estilo de página predeterminado) +`** (*Capçalera (Estil de pàgina per defecte) +*).
-   * Escribe a la izquierda (tamaño `10 pt`): **`Tema 3 · Radiografía Completa del PC`**
-   * Pulsa la tecla <kbd>Tab</kbd> dos veces para ir al extremo derecho y ve a **`Insertar` -> `Campo` -> `Fecha`** (*Insereix -> Camp -> Data*).
-   * Con el cursor en el encabezado, ve a **`Formato` -> `Párrafo...` -> pestaña `Bordes`** (*Format -> Paràgraf... -> pestaña Vores*) y añade únicamente un **borde inferior** de **`0,50 pt`** color azul.
-2. **Añadir Pie de página con numeración dinámica `Página X de Y`:**
-   * Haz clic en el margen inferior de la Hoja 2 y pulsa **`Pie de página (Estilo de página predeterminado) +`** (*Peu de pàgina (Estil de pàgina per defecte) +*).
-   * Escribe a la izquierda (tamaño `10 pt`) tu **Nombre y Apellidos**.
-   * Pulsa <kbd>Tab</kbd> dos veces para ir a la derecha y construye los campos dinámicos:
-     * Escribe `Página ` -> **`Insertar` -> `Campo` -> `Número de página`** (*Insereix -> Camp -> Número de pàgina*) -> escribe ` de ` -> **`Insertar` -> `Campo` -> `Total de páginas`** (*Insereix -> Camp -> Recompte de pàgines*).
-3. **Verificación obligatoria:** Sube la vista a la **Hoja 1 (Portada)** y comprueba que **NO tiene ni encabezado ni pie de página**, mientras que la Hoja 2 muestra correctamente `Página 2 de 2`.
-
-**Ejemplo de resultado esperado (Paso 2 · Encabezado con Fecha y Pie dinámico):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 2](./resultado_paso2_encabezado_pie.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso2_encabezado_pie.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso2_encabezado_pie.png){:target="_blank" rel="noopener"}
-{: .centrado}
-
----
-
-### Paso 3. Apartado 1 · Introducción al Hardware (Títulos con borde/sombreado y Formato de Párrafo)
-
-1. Haz clic en el cuerpo de la **Hoja 2** y escribe el título del primer apartado:
-   **`1. El corazón del ordenador: Placa Base, CPU, RAM y SSD`**
-   * Ponle fuente **Liberation Sans**, tamaño **`14 pt`**, **Negrita** (*Negreta*), color **Azul oscuro**.
-   * Ve a **`Formato` -> `Párrafo...`** (*Format -> Paràgraf...*):
-     * Pestaña **`Bordes`** (*Vores*): activa el **borde inferior** (`1,50 pt`, color azul oscuro).
-     * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un **azul pastel muy claro**.
-     * Pestaña **`Sangrías y espaciado`** (*Sagnats i espaiat*): `0,35 cm` encima del párrafo (*Sobre el paràgraf*) y `0,25 cm` debajo del párrafo (*Sota el paràgraf*).
-2. Debajo del título, **redacta con tus propias palabras dos párrafos** (4-5 líneas cada uno):
-   * **Párrafo 1:** Explica qué función cumple la **Placa Base** y por qué el procesador (**CPU**) necesita pasta térmica y un disipador con ventilador encima.
-   * **Párrafo 2:** Explica la diferencia entre la **Memoria RAM** (memoria temporal y volátil) y una unidad **SSD NVMe M.2** (almacenamiento permanente ultrarrápido frente a los antiguos discos mecánicos **HDD**).
-3. Selecciona ambos párrafos y aplica exactamente este formato:
-   * **`Formato` -> `Párrafo...`** (*Format -> Paràgraf...*): Alineación **`Justificado`** (*Alineació -> Justificat*), Sangría de **`Primera línea: 1,00 cm`** (*Primera línia*), **`Interlineado: 1,5 líneas`** (*Interlineat: 1,5 línies*) y espaciado **`Bajo el párrafo: 0,25 cm`** (*Sota el paràgraf*).
-   * **Formato de carácter:** Pon en **negrita** (*Negreta*) y **color azul** (*Color de la lletra*) al menos 4 palabras clave y aplica **resaltado amarillo suave** (*Color de realçament dels caràcters*) a las siglas **`CPU`**, **`RAM`**, **`SSD NVMe`** y **`HDD`**.
-
-**Ejemplo de resultado esperado (Paso 3 · Título sombreado y formato de párrafo/carácter):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 3](./resultado_paso3_formato_parrafo.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso3_formato_parrafo.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso3_formato_parrafo.png){:target="_blank" rel="noopener"}
-{: .centrado}
-
----
-
-### Paso 4. Apartado 2 · Lámina Muda de la Placa Base, Leyenda Automática y Lista Numerada (1 al 8)
-
-1. Escribe el título **`2. Radiografía interna: Los 8 puntos clave de la Placa Base`** con el **mismo formato de borde inferior y sombreado azul pastel** del Paso 3 *(puedes usar la herramienta **Clonar formato** / *Clona el format* —icono de la brocha— de la barra superior para copiar el formato en un segundo)*.
-2. **Inserta la Lámina Muda 1** (`placa_base_lamina_muda.png`):
-   * **`Insertar` -> `Imagen...`** (*Insereix -> Imatge...*) -> elige `placa_base_lamina_muda.png`.
-   * Redimensiónala desde una esquina a unos **`13,5 cm`** de ancho y céntrala horizontalmente.
-   * **Añade Leyenda Automática:** Haz clic derecho sobre la imagen -> **`Insertar leyenda...`** (*Insereix una llegenda...*) -> Categoría **`Ilustración`** (*Il·lustració*), Texto: **`Interior de una placa base moderna numerada del 1 al 8`** -> *Aceptar* (*D'acord*).
-3. Debajo de la lámina, activa una **Lista Numerada (`1` al `8`)** (*Llista numerada*, `F12`) e identifica los 8 componentes numerados con el nombre en negrita y una breve explicación clara de su función:
-   1. **Zócalo de la CPU (*Socket*):** ...
-   2. **Ranuras de Memoria RAM (DDR4 / DDR5):** ...
-   3. **Ranura M.2 para SSD NVMe:** ...
-   4. **Ranura PCI Express x16 (GPU):** ...
-   5. **Conectores SATA:** ...
-   6. **Conector ATX de alimentación (24 pines):** ...
-   7. **Chipset y Pila CMOS (`CR2032`):** ...
-   8. **Panel trasero de puertos integrados:** ...
-
-**Ejemplo de resultado esperado (Paso 4 · Lámina Muda 1 con Leyenda Automática y Lista 1..8):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 4](./resultado_paso4_placa_base_lista.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso4_placa_base_lista.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso4_placa_base_lista.png){:target="_blank" rel="noopener"}
-{: .centrado}
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #157878;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Hoja 1 · Crea tu archivo y diseña la portada</strong>
+    <span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">⭐ Imprescindible</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Creas el archivo <code>.odt</code>, pones marco y fondo suave a la portada y saltas a la Hoja 2.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> Panel <strong>Estilos (F11)</strong> → 4º icono → doble clic en <em>Primera página</em> · Luego <em>Insertar → Más saltos → Salto manual</em>.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> Hoja 1 con marco azul y fondo claro; cursor en Hoja 2 blanca.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 1</div>
+      <a href="./resultado_paso1_portada.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso1_portada.png" alt="Meta visual Paso 1: Portada" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso1_portada.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>Abre <strong>LibreOffice Writer</strong> y guarda ya el documento en <code>Documentos/1ESO/TRDR/Tema_3/</code> con el nombre exacto: <strong><code>actividad2_radiografia_pc_tuapellido_tunombre.odt</code></strong></li>
+      <li><strong>Aplica el estilo de página <code>Primera página</code> (<em>Primera pàgina</em>):</strong>
+        <ul>
+          <li>En el panel lateral derecho, haz clic en <strong>Estilos</strong> (<em>Estils</em>, una <code>A</code> con pincel, o pulsa <kbd>F11</kbd>).</li>
+          <li>Arriba, haz clic en el <strong>4º icono: Estilos de página</strong> (<em>Estils de pàgina</em>).</li>
+          <li>Haz <strong>doble clic sobre <code>Primera página</code></strong> (<em>Primera pàgina</em>). Comprueba abajo que pone «Primera página» / «Primera pàgina».</li>
+        </ul>
+      </li>
+      <li><strong>Configura márgenes, borde y fondo de la portada:</strong>
+        <ul>
+          <li>Menú superior: <strong>Formato → Estilo de página...</strong> (<em>Format → Estil de pàgina...</em>)</li>
+          <li>Pestaña <strong>Página</strong> (<em>Pàgina</em>): cuatro márgenes en <strong><code>2,00 cm</code></strong>.</li>
+          <li>Pestaña <strong>Bordes</strong> (<em>Vores</em>): icono de <strong>4 bordes exteriores</strong>, grosor <strong><code>1,50 pt</code></strong>, color <strong>Azul oscuro</strong>, <em>Separación</em> (<em>Separació</em>): <strong><code>1,00 cm</code></strong> en los 4 lados.</li>
+          <li>Pestaña <strong>Área → Color</strong> (<em>Àrea → Color</em>): tono <strong>azul o gris pastel muy claro</strong>. Pulsa <em>Aceptar</em> (<em>D'acord</em>).</li>
+        </ul>
+      </li>
+      <li><strong>Escribe el texto de tu portada:</strong>
+        <ul>
+          <li>Pulsa <kbd>Enter</kbd> 4 veces. Centrado (<em>Centrat</em>), fuente <strong>Liberation Sans</strong>, <strong><code>26 pt</code></strong>, <strong>Negrita</strong> (<em>Negreta</em>), <strong>Azul oscuro</strong>: <strong><code>RADIOGRAFÍA COMPLETA DEL PC</code></strong></li>
+          <li>Debajo, escribe: <strong><code>Manual Técnico de Placa Base, Puertos Traseros y Conectividad (2026)</code></strong></li>
+          <li>Selecciónalo → <strong>Formato → Carácter... → Efectos tipográficos</strong> (<em>Format → Caràcter... → Efectes de font</em>) → elige <strong>Versalitas</strong> (<em>Versaletes</em>), <strong><code>14 pt</code></strong>, centrado, gris oscuro.</li>
+          <li>Abajo, <strong>alineado a la derecha</strong> (<em>Alinea a la dreta</em>, <code>12 pt</code>): tu <strong>Nombre y Apellidos</strong>, <strong><code>1º ESO</code></strong>, <strong><code>TRDR</code></strong> y <strong><code>Curso 2026-2027</code></strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Salto de Página Manual hacia la Hoja 2:</strong> <strong>Insertar → Más saltos → Salto manual...</strong> (<em>Insereix → Més salts → Salt manual...</em>) → <strong>Salto de página</strong> (<em>Salt de pàgina</em>) → en <strong>Estilo</strong> elige <strong><code>Estilo de página predeterminado</code></strong> (<em>Estil de pàgina per defecte</em>) → <em>Aceptar</em> (<em>D'acord</em>).</li>
+    </ol>
+    <p style="margin:6px 0 2px;font-size:0.87rem;color:#065f46;"><strong>✅ Punto de control 1:</strong> Hoja 1 con marco azul y cursor en Hoja 2 blanca. Pulsa <kbd>Ctrl</kbd> + <kbd>S</kbd> para guardar.</p>
+  </details>
+</div>
 
 ---
 
-### Paso 5. Apartado 3 · Panel Trasero 2026 y Lista Multinivel con Viñetas Personalizadas
+### Paso 2. Encabezado y Pie de página con Campos Dinámicos (Hoja 2 en adelante)
 
-1. Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para pasar limpiamente a una hoja nueva y escribe el título (clonando el formato azul):
-   **`3. El panel trasero en 2026: Puertos y periféricos de Entrada, Salida y Mixtos`**
-2. Inserta la **Lámina Muda 2** (`panel_trasero_lamina_muda.png`), redimensiónala a **`15 cm`** centrada y añádele su **Leyenda Automática** (*Insereix una llegenda...*, categoría *Il·lustració*, `Ilustración 2: Panel trasero de puertos numerado del 1 al 8`).
-3. Crea una **Lista Numerada del `1` al `8`** (*Llista numerada*) identificando cada bloque de puertos y, **dentro de cada número**, pulsa `Enter` + <kbd>Tab</kbd> para abrir una **sublista con viñetas personalizadas** (*Formato -> Numeración y viñetas -> Viñetas* / *Format -> Pics i numeració... -> Pics*, eligiendo un símbolo como `➤` o `✔`) que detalle:
-   * Qué transmite ese puerto (comentando en los puertos `1` y `3` cómo sustituyeron a los históricos **PS/2** y **VGA**).
-   * Qué periféricos se conectan en él, indicando entre corchetes si son **`[ENTRADA]`**, **`[SALIDA]`** o **`[ENTRADA/SALIDA]`**.
-
-**Ejemplo de resultado esperado (Paso 5 · Lámina Muda 2 con Leyenda y Lista Multinivel):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 5](./resultado_paso5_panel_trasero_multinivel.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso5_panel_trasero_multinivel.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso5_panel_trasero_multinivel.png){:target="_blank" rel="noopener"}
-{: .centrado}
-
----
-
-### Paso 6. Apartado 4 · Tabla Resumen Avanzada de Hardware y Conectividad
-
-1. Escribe el título (clonando el estilo azul): **`4. Tabla resumen técnico de componentes y conectividad`**
-2. Ve a **`Tabla` -> `Insertar tabla...`** (*Taula -> Insereix una taula...*, `Ctrl + F12`) y crea una tabla de **`4 columnas` y `7 filas`**.
-3. **Combina las celdas de la Fila 1 (Supertítulo):**
-   * Selecciona las 4 celdas de la primera fila -> clic derecho -> **`Combinar celdas`** (*Fusiona les cel·les*).
-   * Escribe centrado (*Centrat*), en negrita (*Negreta*) y letra blanca: **`CUADRO RESUMEN DE HARDWARE Y RED DEL PC (2026)`** y pon un **Color de fondo de celda** (*Color de fons de la cel·la*) azul oscuro.
-4. En la **Fila 2 (Encabezados)**, pon fondo azul claro, texto en negrita centrado y escribe:
-   `Elemento / Tecnología` | `Categoría` | `Función principal` | `Ejemplo o dato clave en 2026`
-5. En las **Filas 3 a 7**, completa los datos técnicos de estos **5 elementos**:
-   * **Fila 3:** `Procesador (CPU)`
-   * **Fila 4:** `Memoria RAM`
-   * **Fila 5:** `Unidad SSD NVMe M.2`
-   * **Fila 6:** `Puerto USB-C`
-   * **Fila 7:** `Fibra óptica + Ethernet (RJ-45)`
-6. **Formato obligatorio de la tabla:** Selecciona toda la tabla -> clic derecho -> **`Propiedades de la tabla...`** (*Propietats de la taula...*):
-   * Pestaña **`Flujo del texto`** (*Flux del text*): marca **`Alineación vertical: Centrado`** (*Alineació vertical: Centrat*).
-   * Pestaña **`Bordes`** (*Vores*): borde exterior de **`1,50 pt`** (azul oscuro) e interiores de **`0,50 pt`** (gris claro).
-
-**Ejemplo de resultado esperado (Paso 6 · Tabla Avanzada con Fila 1 combinada):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 6](./resultado_paso6_tabla_avanzada.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso6_tabla_avanzada.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso6_tabla_avanzada.png){:target="_blank" rel="noopener"}
-{: .centrado}
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #157878;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Hoja 2+ · Fecha automática y numeración dinámica</strong>
+    <span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">⭐ Imprescindible</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Añades un encabezado con <em>Fecha automática</em> y un pie con <code>Página X de Y</code> solo desde la Hoja 2.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> Clic arriba/abajo de la Hoja 2 → <strong>Insertar → Campo</strong> (<em>Fecha</em>, <em>Número de página</em>, <em>Total de páginas</em>).</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> La Portada (Hoja 1) <strong>NO</strong> tiene cabecera ni número; la Hoja 2 muestra <code>Página 2 de 2</code>.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 2</div>
+      <a href="./resultado_paso2_encabezado_pie.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso2_encabezado_pie.png" alt="Meta visual Paso 2: Encabezado y pie" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso2_encabezado_pie.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li><strong>Encabezado con Fecha automática:</strong>
+        <ul>
+          <li>Haz clic en el margen superior de la Hoja 2 y pulsa <strong>Cabecera (Estilo de página predeterminado) +</strong> (<em>Capçalera (Estil de pàgina per defecte) +</em>).</li>
+          <li>A la izquierda (<code>10 pt</code>): <strong><code>Tema 3 · Radiografía Completa del PC</code></strong></li>
+          <li>Pulsa <kbd>Tab</kbd> dos veces e inserta <strong>Insertar → Campo → Fecha</strong> (<em>Insereix → Camp → Data</em>).</li>
+          <li>Con el cursor en el encabezado: <strong>Formato → Párrafo... → Bordes</strong> (<em>Format → Paràgraf... → Vores</em>) → añade solo un <strong>borde inferior</strong> de <strong><code>0,50 pt</code></strong> azul.</li>
+        </ul>
+      </li>
+      <li><strong>Pie de página con <code>Página X de Y</code>:</strong>
+        <ul>
+          <li>Haz clic en el margen inferior de la Hoja 2 y pulsa <strong>Pie de página (Estilo de página predeterminado) +</strong> (<em>Peu de pàgina (Estil de pàgina per defecte) +</em>).</li>
+          <li>A la izquierda (<code>10 pt</code>): tu <strong>Nombre y Apellidos</strong>.</li>
+          <li>Pulsa <kbd>Tab</kbd> dos veces y escribe <code>Página </code> + <strong>Insertar → Campo → Número de página</strong> (<em>Número de pàgina</em>) + <code> de </code> + <strong>Insertar → Campo → Total de páginas</strong> (<em>Recompte de pàgines</em>).</li>
+        </ul>
+      </li>
+      <li><strong>Verificación:</strong> Sube a la Hoja 1 (Portada) y confirma que sigue limpia sin cabecera ni pie.</li>
+    </ol>
+  </details>
+</div>
 
 ---
 
-### Paso 7. Apartado 5 · Sección a 2 Columnas con las 4 Capturas de los Ejercicios Interactivos
+### Paso 3. Apartado 1 · Introducción al Hardware (Títulos y Párrafos)
 
-1. Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para abrir la última página y escribe el título (clonando el estilo azul):
-   **`5. Evidencias de práctica en clase: Ejercicios interactivos resueltos`**
-2. **Inserta una Sección a 2 Columnas:**
-   * Ve a **`Insertar` -> `Sección...`** (*Insereix -> Secció...*)
-   * Pestaña **`Columnas`** (*Columnes*): selecciona **`2 columnas`**, pon **Espaciado** (*Espaiat*): **`0,60 cm`** y activa la **Línea de separación** (*Línia de separació*, **`Sólido`** / *Sòlid*, `0,50 pt`).
-   * Pestaña **`Área` -> `Color`** (*Àrea -> Color*): elige un color gris o verde muy suave. Pulsa *Insertar* (*Insereix*).
-3. Dentro de esta sección a **2 columnas**, inserta tus **4 capturas de pantalla** de los ejercicios interactivos resueltos al 100 % en verde:
-   * **Columna izquierda:** `ej2_1_placa_base.png` y `ej2_2_memorias.png` (con un pequeño título encima de cada captura).
-   * **Columna derecha:** `ej3_1_puertos.png` y `ej3_2_redes.png` (con su pequeño título encima).
-
-**Ejemplo de resultado esperado (Paso 7 · Sección a 2 Columnas con las 4 capturas):**
-{: .centrado}
-
-[![Ejemplo de resultado esperado Paso 7](./resultado_paso7_seccion_2_columnas.png){: style="width: 440px; max-width: 100%; height: auto;"}](./resultado_paso7_seccion_2_columnas.png){: target="_blank" rel="noopener" title="Haz clic para ampliar la imagen"}
-{: .no-border .img}
-
-🔍 [Ampliar imagen en nueva pestaña](./resultado_paso7_seccion_2_columnas.png){:target="_blank" rel="noopener"}
-{: .centrado}
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #2563eb;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Hoja 2 · Título azul con fondo y 2 párrafos con siglas resaltadas</strong>
+    <span style="background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">🚀 Nivel completo</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Escribes el título 1 (borde y fondo azul suave) y 2 párrafos cortos explicando Placa Base/CPU y RAM/SSD/HDD.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> <strong>Formato → Párrafo...</strong> (justificado, sangría 1 cm, interlineado 1,5) · Icono <strong>🖍️ Resaltado amarillo</strong> para las siglas.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> Título sombreado, párrafos alineados por ambos lados y siglas <code>CPU</code>, <code>RAM</code>, <code>SSD NVMe</code> y <code>HDD</code> en amarillo.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 3</div>
+      <a href="./resultado_paso3_formato_parrafo.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso3_formato_parrafo.png" alt="Meta visual Paso 3: Formato de párrafo" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso3_formato_parrafo.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>En el cuerpo de la Hoja 2, escribe: <strong><code>1. El corazón del ordenador: Placa Base, CPU, RAM y SSD</code></strong> (<strong>Liberation Sans</strong>, <code>14 pt</code>, <strong>Negrita</strong>, azul oscuro).</li>
+      <li>Ve a <strong>Formato → Párrafo...</strong> (<em>Format → Paràgraf...</em>):
+        <ul>
+          <li><strong>Bordes</strong> (<em>Vores</em>): borde inferior (<code>1,50 pt</code>, azul oscuro).</li>
+          <li><strong>Área → Color</strong> (<em>Àrea → Color</em>): azul pastel muy claro.</li>
+          <li><strong>Sangrías y espaciado</strong> (<em>Sagnats i espaiat</em>): <code>0,35 cm</code> encima (<em>Sobre el paràgraf</em>) y <code>0,25 cm</code> debajo (<em>Sota el paràgraf</em>).</li>
+        </ul>
+      </li>
+      <li><strong>Redacta 2 párrafos con tus palabras</strong> (4–5 líneas cada uno):
+        <ul>
+          <li><strong>Párrafo 1:</strong> qué hace la <strong>Placa Base</strong> y por qué la <strong>CPU</strong> necesita pasta térmica y disipador con ventilador.</li>
+          <li><strong>Párrafo 2:</strong> diferencia entre <strong>Memoria RAM</strong> (temporal y volátil) y <strong>SSD NVMe M.2</strong> (permanente y ultrarrápido frente a <strong>HDD</strong>).</li>
+        </ul>
+      </li>
+      <li>Selecciona ambos párrafos → <strong>Formato → Párrafo...</strong>: <strong>Justificado</strong> (<em>Justificat</em>), <strong>Primera línea: <code>1,00 cm</code></strong> (<em>Primera línia</em>), <strong>Interlineado: <code>1,5 líneas</code></strong> (<em>Interlineat: 1,5 línies</em>) y <strong>Bajo el párrafo: <code>0,25 cm</code></strong> (<em>Sota el paràgraf</em>).</li>
+      <li>Pon en <strong>negrita y color azul</strong> al menos 4 palabras clave y aplica <strong>resaltado amarillo</strong> (<em>Color de realçament dels caràcters</em>) a <strong><code>CPU</code></strong>, <strong><code>RAM</code></strong>, <strong><code>SSD NVMe</code></strong> y <strong><code>HDD</code></strong>.</li>
+    </ol>
+  </details>
+</div>
 
 ---
+
+### Paso 4. Apartado 2 · Lámina Muda 1 (Placa Base) y Lista Numerada 1–8
+
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #157878;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Placa Base · Imagen con leyenda + lista de 8 componentes</strong>
+    <span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">⭐ Imprescindible</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Insertas la Lámina Muda 1 con leyenda automática y nombras los puntos del <strong>1 al 8</strong> en lista numerada.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> <strong>Insertar → Imagen...</strong> → clic derecho → <strong>Insertar leyenda...</strong> · Botón <strong>Lista numerada (F12)</strong>.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> Aparece <code>Ilustración 1</code> debajo de la imagen y los 8 componentes explicados debajo.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 4</div>
+      <a href="./resultado_paso4_placa_base_lista.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso4_placa_base_lista.png" alt="Meta visual Paso 4: Placa Base y lista 1-8" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso4_placa_base_lista.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>Escribe el título <strong><code>2. Radiografía interna: Los 8 puntos clave de la Placa Base</code></strong> usando la brocha <strong>Clonar formato</strong> (<em>Clona el format</em>) para copiar el estilo azul del Paso 3.</li>
+      <li><strong>Insertar → Imagen...</strong> (<em>Insereix → Imatge...</em>) → elige <code>placa_base_lamina_muda.png</code>, ajústala a <strong><code>13,5 cm</code></strong> de ancho y céntrala.</li>
+      <li><strong>Leyenda automática:</strong> clic derecho en la imagen → <strong>Insertar leyenda...</strong> (<em>Insereix una llegenda...</em>) → Categoría <strong><code>Ilustración</code></strong> (<em>Il·lustració</em>), Texto: <code>Interior de una placa base moderna numerada del 1 al 8</code>.</li>
+      <li>Debajo, activa <strong>Lista Numerada</strong> (<em>Llista numerada</em>, <kbd>F12</kbd>) y completa los 8 puntos con el nombre en negrita y una frase clara:
+        <ol style="margin:6px 0 0 18px;">
+          <li><strong>Zócalo de la CPU (<em>Socket</em>):</strong> ...</li>
+          <li><strong>Ranuras de Memoria RAM (DDR4 / DDR5):</strong> ...</li>
+          <li><strong>Ranura M.2 para SSD NVMe:</strong> ...</li>
+          <li><strong>Ranura PCI Express x16 (GPU):</strong> ...</li>
+          <li><strong>Conectores SATA:</strong> ...</li>
+          <li><strong>Conector ATX de alimentación (24 pines):</strong> ...</li>
+          <li><strong>Chipset y Pila CMOS (<code>CR2032</code>):</strong> ...</li>
+          <li><strong>Panel trasero de puertos integrados:</strong> ...</li>
+        </ol>
+      </li>
+    </ol>
+  </details>
+</div>
+
+---
+
+### Paso 5. Apartado 3 · Panel Trasero 2026 y Lista Multinivel
+
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #2563eb;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Hoja nueva · Lámina Muda 2 y sublistas [E] / [S] / [E/S]</strong>
+    <span style="background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">🚀 Nivel completo</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Insertas la Lámina Muda 2 y explicas los 8 puertos indicando si sus periféricos son <code>[ENTRADA]</code>, <code>[SALIDA]</code> o <code>[ENTRADA/SALIDA]</code>.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> <kbd>Ctrl+Enter</kbd> (nueva hoja) · <strong>Lista numerada</strong> + <kbd>Enter</kbd> y <kbd>Tab</kbd> para crear sublista con viñetas.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> Se ve <code>Ilustración 2</code>, los números <code>1–8</code> y sublistas con viñeta (➤ o ✔) nombrando <strong>PS/2</strong> y <strong>VGA</strong>.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 5</div>
+      <a href="./resultado_paso5_panel_trasero_multinivel.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso5_panel_trasero_multinivel.png" alt="Meta visual Paso 5: Panel trasero y lista multinivel" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso5_panel_trasero_multinivel.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> y escribe el título (clonando estilo azul): <strong><code>3. El panel trasero en 2026: Puertos y periféricos de Entrada, Salida y Mixtos</code></strong></li>
+      <li>Inserta <code>panel_trasero_lamina_muda.png</code> a <strong><code>15 cm</code></strong> centrada y añade su <strong>Leyenda Automática</strong> (<em>Insereix una llegenda...</em>, categoría <em>Il·lustració</em>: <code>Ilustración 2: Panel trasero de puertos numerado del 1 al 8</code>).</li>
+      <li>Crea una <strong>Lista Numerada del 1 al 8</strong> (<em>Llista numerada</em>). Dentro de cada número pulsa <kbd>Enter</kbd> + <kbd>Tab</kbd> para abrir una <strong>sublista con viñetas personalizadas</strong> (<strong>Formato → Numeración y viñetas → Viñetas</strong> / <em>Format → Pics i numeració... → Pics</em>, p. ej. <code>➤</code> o <code>✔</code>):
+        <ul>
+          <li>Qué transmite cada puerto (mencionando en el <strong>1</strong> y el <strong>3</strong> cómo sustituyeron a los antiguos <strong>PS/2</strong> y <strong>VGA</strong>).</li>
+          <li>Qué periféricos se conectan indicando <strong><code>[ENTRADA]</code></strong>, <strong><code>[SALIDA]</code></strong> o <strong><code>[ENTRADA/SALIDA]</code></strong>.</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+</div>
+
+---
+
+### Paso 6. Apartado 4 · Tabla Resumen Avanzada (4 columnas × 7 filas)
+
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #157878;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Tabla técnica · Fila 1 combinada y texto centrado verticalmente</strong>
+    <span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">⭐ Imprescindible</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Creas una tabla <code>4×7</code> con los 5 elementos clave (CPU, RAM, SSD NVMe, USB-C y Fibra+Ethernet).</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> <strong>Tabla → Insertar tabla...</strong> (<kbd>Ctrl+F12</kbd>) · Clic derecho en Fila 1 → <strong>Combinar celdas</strong>.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> Fila 1 unida en azul oscuro con letra blanca, Fila 2 azul claro y las 5 filas rellenas.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 6</div>
+      <a href="./resultado_paso6_tabla_avanzada.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso6_tabla_avanzada.png" alt="Meta visual Paso 6: Tabla avanzada" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso6_tabla_avanzada.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>Escribe el título (estilo azul): <strong><code>4. Tabla resumen técnico de componentes y conectividad</code></strong></li>
+      <li><strong>Tabla → Insertar tabla...</strong> (<em>Taula → Insereix una taula...</em>, <kbd>Ctrl</kbd> + <kbd>F12</kbd>): <strong><code>4 columnas</code> y <code>7 filas</code></strong>.</li>
+      <li><strong>Combina la Fila 1:</strong> selecciona las 4 celdas → clic derecho → <strong>Combinar celdas</strong> (<em>Fusiona les cel·les</em>). Escribe centrado, negrita y letra blanca: <strong><code>CUADRO RESUMEN DE HARDWARE Y RED DEL PC (2026)</code></strong> con fondo de celda azul oscuro.</li>
+      <li><strong>Fila 2 (cabeceras, azul claro, negrita centrada):</strong> <code>Elemento / Tecnología</code> | <code>Categoría</code> | <code>Función principal</code> | <code>Ejemplo o dato clave en 2026</code></li>
+      <li><strong>Filas 3 a 7:</strong> completa estos 5 elementos: <code>Procesador (CPU)</code> · <code>Memoria RAM</code> · <code>Unidad SSD NVMe M.2</code> · <code>Puerto USB-C</code> · <code>Fibra óptica + Ethernet (RJ-45)</code>.</li>
+      <li><strong>Formato obligatorio:</strong> selecciona toda la tabla → clic derecho → <strong>Propiedades de la tabla...</strong> (<em>Propietats de la taula...</em>):
+        <ul>
+          <li><strong>Flujo del texto</strong> (<em>Flux del text</em>): <strong>Alineación vertical: Centrado</strong> (<em>Alineació vertical: Centrat</em>).</li>
+          <li><strong>Bordes</strong> (<em>Vores</em>): exterior <strong><code>1,50 pt</code></strong> (azul oscuro) e interiores <strong><code>0,50 pt</code></strong> (gris claro).</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+</div>
+
+---
+
+### Paso 7. Apartado 5 · Sección a 2 Columnas con las 4 Capturas
+
+<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #2563eb;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0f172a;font-size:1rem;">Última hoja · Tus 4 ejercicios interactivos en 2 columnas</strong>
+    <span style="background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;padding:2px 9px;border-radius:999px;font-size:0.78rem;font-weight:700;">🚀 Nivel completo</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:#1e293b;">
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🎯 Qué haces:</strong> Creas un bloque a 2 columnas con línea divisoria y pegas tus 4 capturas resueltas al 100 % en verde.</div>
+      <div style="background:#f8fafc;border-radius:8px;padding:8px 10px;"><strong>🧭 Dónde haces clic:</strong> <kbd>Ctrl+Enter</kbd> · <strong>Insertar → Sección...</strong> → <em>2 columnas</em> + línea vertical + fondo suave.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;"><strong>✅ Comprueba:</strong> 2 capturas a la izquierda (<code>2.1</code> y <code>2.2</code>) y 2 a la derecha (<code>3.1</code> y <code>3.2</code>) bien visibles.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:5px;">👀 Meta visual del Paso 7</div>
+      <a href="./resultado_paso7_seccion_2_columnas.png" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="./resultado_paso7_seccion_2_columnas.png" alt="Meta visual Paso 7: Sección a 2 columnas" style="width:100%;max-width:340px;height:auto;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 3px 10px rgba(15,23,42,0.08);"></a>
+      <div style="font-size:0.8rem;margin-top:4px;"><a href="./resultado_paso7_seccion_2_columnas.png" target="_blank" rel="noopener">🔍 Ampliar imagen en nueva pestaña</a></div>
+    </div>
+  </div>
+  <details style="margin-top:12px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:8px 12px;">
+    <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.9rem;">📋 Ver paso a paso detallado y nombres en catalán (LliureX)</summary>
+    <ol style="margin:10px 0 6px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+      <li>Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> y escribe el título (estilo azul): <strong><code>5. Evidencias de práctica en clase: Ejercicios interactivos resueltos</code></strong></li>
+      <li><strong>Insertar → Sección...</strong> (<em>Insereix → Secció...</em>):
+        <ul>
+          <li>Pestaña <strong>Columnas</strong> (<em>Columnes</em>): <strong><code>2 columnas</code></strong>, <strong>Espaciado</strong> (<em>Espaiat</em>): <strong><code>0,60 cm</code></strong>, activa <strong>Línea de separación</strong> (<em>Línia de separació</em>, <strong>Sólido</strong> / <em>Sòlid</em>, <code>0,50 pt</code>).</li>
+          <li>Pestaña <strong>Área → Color</strong> (<em>Àrea → Color</em>): gris o verde muy suave → <em>Insertar</em> (<em>Insereix</em>).</li>
+        </ul>
+      </li>
+      <li>Inserta tus 4 capturas al 100 % en verde con un pequeño título encima de cada una:
+        <ul>
+          <li><strong>Columna izquierda:</strong> <code>ej2_1_placa_base.png</code> y <code>ej2_2_memorias.png</code>.</li>
+          <li><strong>Columna derecha:</strong> <code>ej3_1_puertos.png</code> y <code>ej3_2_redes.png</code>.</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+</div>
+
+<script>
+(function() {
+  var box = document.getElementById('chk-act2');
+  if (!box) return;
+  var storeKey = 'trdr_t3_act2_v1';
+  var checks = box.querySelectorAll('input[type="checkbox"]');
+  var counter = box.querySelector('.chk-count');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (e) {}
+  function update() {
+    var done = 0;
+    checks.forEach(function(c) { if (c.checked) done++; });
+    counter.textContent = done + ' / ' + checks.length + ' hechos';
+  }
+  checks.forEach(function(c) {
+    if (saved[c.dataset.key]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[c.dataset.key] = c.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  box.querySelector('.chk-reset').addEventListener('click', function() {
+    checks.forEach(function(c) { c.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(storeKey); } catch (e) {}
+    update();
+  });
+  update();
+})();
+</script>
+
+---
+
+## 🚦 Semáforo antes de entregar en Aules
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0;">
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Portada limpia</strong><br>Sin cabecera ni número en la Hoja 1.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 2 Láminas mudas</strong><br>Con <code>Ilustración 1</code> y <code>2</code> y listas 1–8.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Tabla 4×7</strong><br>Fila 1 combinada y 5 elementos completos.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 4 capturas verdes</strong><br>En 2 columnas y archivos bien nombrados.</div>
+  <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#92400e;"><strong>🟡 Doble entrega</strong><br>Subes <code>.odt</code> y <code>.pdf</code> (y copia en OneDrive).</div>
+</div>
 
 ## 📤 Guardado en OneDrive y Entregas en Aules
 

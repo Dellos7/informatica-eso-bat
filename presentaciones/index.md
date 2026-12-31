@@ -12,3 +12,4 @@ Presentaciones web interactivas diseñadas para proyectar en clase y repasar los
 - [📊 Fundamentos de redes, binario, IPv4 y subnetting](./redes/)
 - [📊 Redes domésticas, dispositivos móviles e IoT](./redes-domesticas/)
 - [📊 Inteligencia Artificial local](./ia-local/)
+- [📊 Equipos informáticos, conectividad y sostenibilidad digital](./equipos-y-sostenibilidad/)

@@ -21,6 +21,24 @@ En la Actividad 3 elaborasteis en equipo un completo informe técnico en **Word 
 > 💡 **¿Dudas sobre cómo compartir una presentación, aplicar temas o poner transiciones en PowerPoint Online?** Consulta el **[Bloque D de la Guía Práctica de Herramientas](../guia_practica_writer)**.
 {: .alert-info}
 
+<div id="chk-act4" style="background:#f8fafc;border:2px solid #157878;border-radius:12px;padding:14px 16px;margin:16px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#0e5a5a;font-size:1rem;">✅ Progreso del equipo en la Actividad 4</strong>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="chk-count" style="background:#e6f4f3;color:#0e5a5a;padding:3px 10px;border-radius:999px;font-weight:700;font-size:0.85rem;">0 / 6 hechos</span>
+      <button type="button" class="chk-reset" style="background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;border-radius:6px;padding:3px 9px;font-size:0.8rem;font-weight:600;cursor:pointer;">Reiniciar</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;font-size:0.9rem;color:#1e293b;">
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d1"> <span><strong>Paso 1:</strong> Crear, compartir y tema ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d2"> <span><strong>Paso 3:</strong> Diapositivas 1–5 listas ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d3"> <span><strong>Paso 3:</strong> 2 fotos CC + enlace ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d4"> <span><strong>Paso 4/5:</strong> Extra (3), transiciones y comentarios 🚀</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d5"> <span><strong>Paso 6:</strong> Ensayo oral en equipo ⭐</span></label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" data-key="d6"> <span><strong>Entrega:</strong> .pptx + .pdf en Aules ⭐</span></label>
+  </div>
+</div>
+
 ---
 
 ## 🛠️ Pasos de la actividad en Microsoft PowerPoint Online (OneDrive)
@@ -33,64 +51,132 @@ En la Actividad 3 elaborasteis en equipo un completo informe técnico en **Word 
 **Interfaz real de Microsoft PowerPoint Online: renombrar, diseñar con temas, animar, comentar y compartir en grupo**
 {: .centrado}
 
-1. **Solo UNA persona del grupo (el/la coordinador/a)** entra en su cuenta de **[OneDrive (`@edu.gva.es`)](https://portal.office.com){:target="_blank"}** -> carpeta **`1ESO/TRDR/Tema_3`** -> pulsa **`+ Agregar nuevo` -> `Presentación de PowerPoint`**.
-2. Cambia el nombre del archivo (arriba a la izquierda) por:
-   **`actividad4_presentacion_equipo_apellidos`** *(por ejemplo, `actividad4_presentacion_lopez_garcia`)*.
-3. **Compartir con permisos de edición:**
-   * Pulsa el botón azul **`Compartir`** (arriba a la derecha).
-   * Escribe las direcciones de correo **`@edu.gva.es`** de tus compañeros/as de equipo.
-   * Comprueba que el icono del lápiz indica **`Puede editar`** y pulsa **`Enviar`**.
-4. **Entrada del resto del grupo:** Los demás integrantes entran en su propio OneDrive -> menú lateral **`Compartido`** -> abren la presentación para coeditarla en tiempo real.
-5. **Elegir un Tema visual coherente:** En la pestaña **`Diseño` -> `Temas`** (o usando las sugerencias automáticas del panel **`Diseñador`**), escoged un estilo moderno y limpio que mantendréis en toda la presentación.
-6. **Diapositiva 1 · Portada y Reparto de Roles:**
-   * Título: **`CONSULTORÍA TECNOLÓGICA Y SOSTENIBILIDAD DIGITAL`**.
-   * Subtítulo: nombre de vuestro equipo, curso (`1º ESO`) e integrantes.
-   * Un cuadro o lista breve de **Reparto de Roles** indicando claramente qué diapositivas diseña y expone cada persona.
+<details style="margin:10px 0 14px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:9px 13px;" open>
+  <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.92rem;">📋 Pasos rápidos para crear y compartir la presentación</summary>
+  <ol style="margin:10px 0 4px 20px;font-size:0.91rem;line-height:1.5;color:#1e293b;">
+    <li><strong>Solo UNA persona del grupo</strong> entra en <a href="https://portal.office.com" target="_blank" rel="noopener">OneDrive (<code>@edu.gva.es</code>)</a> → carpeta <strong><code>1ESO/TRDR/Tema_3</code></strong> → <strong><code>+ Agregar nuevo</code> → <code>Presentación de PowerPoint</code></strong>.</li>
+    <li>Renombra el archivo a: <strong><code>actividad4_presentacion_equipo_apellidos</code></strong>.</li>
+    <li>Pulsa <strong><code>Compartir</code></strong> → correos <strong><code>@edu.gva.es</code></strong> del equipo → comprueba <strong><code>Puede editar</code></strong> → <strong><code>Enviar</code></strong>. El resto entra desde <strong><code>Compartido</code></strong>.</li>
+    <li>Elige un <strong>Tema visual uniforme</strong> en <strong><code>Diseño → Temas</code></strong> (o ayúdate del panel <strong><code>Diseñador</code></strong>).</li>
+  </ol>
+</details>
 
 ---
 
-### Paso 2. Reglas de oro de diseño visual (¡prohibido copiar y pegar del Word!)
+### Paso 2. Tres reglas de oro de diseño visual (¡prohibido copiar del Word!)
 
-> ⚠️ **¡ATENCIÓN! Una presentación NO es un documento de Word pegado en diapositivas:**  
-> * **Sin muros de texto:** máximo **4 o 5 puntos breves o frases cortas** por diapositiva (solo ideas clave que luego explicaréis de palabra).
-> * **Letra siempre legible:** títulos grandes y texto de cuerpo con tamaño mínimo de **`18-20 pt`**, evitando párrafos largos.
-> * **Buen contraste y orden:** texto oscuro sobre fondo claro (o texto claro sobre fondo oscuro), alineado y con espacio libre alrededor.
-{: .alert-warning}
-
----
-
-### Paso 3. Contenido de las diapositivas (síntesis de vuestra Actividad 3)
-
-Cread al menos las siguientes diapositivas resumiendo los apartados de vuestro informe anterior:
-
-1. **Diapositiva 2 · Comparativa de dispositivos (Bloque A):**
-   * Un esquema visual o mini-tabla comparando en ideas clave **PC de Sobremesa**, **Ordenador Portátil** y **Tablet / Smartphone** (potencia, movilidad y facilidad de reparación/ampliación).
-2. **Diapositiva 3 · Dictamen para los 3 clientes (Bloque A · CE 1.2):**
-   * Resumid los **3 casos de la Actividad 3** (*Caso A · Arquitectura y vídeo 4K*, *Caso B · Estudiante de ESO/Bachillerato*, *Caso C · Técnica en ruta*) mostrando de un vistazo el **equipo recomendado**, la **conexión a Internet** (**Fibra/Ethernet**, **Wi-Fi 6/7** o **5G**) y **1 frase corta** de justificación para cada uno.
-3. **Diapositiva 4 · Obsolescencia y basura electrónica (*e-waste*) (Bloque B · CE 1.4):**
-   * Diferencia visual entre **obsolescencia programada** y **obsolescencia percibida** (con vuestros ejemplos en pocas palabras).
-   * Por qué los residuos electrónicos deben llevarse al **Punto Limpio / Ecoparque** y nunca al cubo gris ni amarillo.
-   * **Imagen Creative Commons nº 1:** podéis reutilizar la imagen libre que verificasteis en la Actividad 3 (de *Wikimedia Commons*, *Openverse* o *Pixabay*), con su pie de atribución (`Autor/Fuente · Licencia CC`) e **hiperenlace clicable (`Ctrl + K`)**.
-4. **Diapositiva 5 · Salud Digital y 5 Reglas de Oro (Bloque B · CE 1.4):**
-   * Pautas de **ergonomía** (`50-70 cm`, monitor a la altura de los ojos) y la **Regla `20-20-20`**.
-   * Vuestras **5 Reglas de Oro sostenibles** en formato de tarjetas, iconos o esquema visual.
-   * **Imagen Creative Commons nº 2:** segunda imagen libre (aquí o en la Diapositiva 2/3, para repartir bien las 2 imágenes en la presentación) con su pie de atribución e **hiperenlace clicable (`Ctrl + K`)**.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
+  <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;font-size:0.89rem;color:#9a3412;"><strong>✂️ Máx. 4–5 ideas cortas</strong><br>Cero párrafos largos: la pantalla apoya, vosotros explicáis.</div>
+  <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px 12px;font-size:0.89rem;color:#1e3a8a;"><strong>🔠 Letra ≥ 18–20 pt</strong><br>Que se lea sin esfuerzo desde el fondo del aula.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.89rem;color:#065f46;"><strong>🎨 Buen contraste y aire</strong><br>Texto oscuro sobre claro (o al revés) y espacio libre.</div>
+</div>
 
 ---
 
-### Paso 4. ➕ DIAPOSITIVA EXTRA OBLIGATORIA (SOLO PARA GRUPOS DE 3 PERSONAS)
+### Paso 3 y Paso 4. Storyboard visual de vuestras diapositivas
 
-> ⚠️ **¡ATENCIÓN EQUIPOS DE 3 INTEGRANTES!**  
-> Si vuestro grupo está formado por **3 personas**, debéis añadir obligatoriamente esta **Diapositiva 6 extra** para equilibrar tanto el diseño como el tiempo de exposición oral. *(Los grupos de 2 personas pueden incluirla de forma opcional).*
-{: .alert-warning}
+Aquí tienes un **mapa en miniatura** de cada diapositiva (16:9). Solo hay que resumir vuestro informe de la Actividad 3:
 
-**Diapositiva 6 · Plan Renove Sostenible y Licencias Creative Commons:**
-1. **Resumen visual del ahorro:** comparativa gráfica o en dos tarjetas grandes de actualizar el PC antiguo del aula (**SSD + RAM**) frente a comprar un **PC nuevo**, destacando el **ahorro en euros** y la reducción de basura electrónica (*Derecho a Reparar*).
-2. **Esquema rápido de Creative Commons:** resumen visual muy claro de las **5 siglas (`BY`, `NC`, `SA`, `ND`, `CC0`)**.
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0;">
+  <!-- Diap 1 -->
+  <div style="border:2px solid #0f2d38;border-radius:12px;overflow:hidden;background:#0f2d38;color:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#157878;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 1 · PORTADA</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1;">
+      <div style="font-size:0.95rem;font-weight:800;">CONSULTORÍA TECNOLÓGICA Y SOSTENIBILIDAD</div>
+      <div style="font-size:0.8rem;opacity:0.88;">Equipo · 1º ESO · Integrantes</div>
+      <div style="margin-top:4px;background:rgba(255,255,255,0.14);border-radius:6px;padding:5px 8px;font-size:0.78rem;">👥 <strong>Roles:</strong> qué diapositivas diseña y expone cada persona.</div>
+    </div>
+  </div>
+
+  <!-- Diap 2 -->
+  <div style="border:2px solid #157878;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#e6f4f3;color:#0e5a5a;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 2 · 3 EQUIPOS</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:11px 12px;display:flex;flex-direction:column;gap:6px;flex:1;font-size:0.82rem;color:#1e293b;">
+      <div style="font-weight:800;color:#0f172a;">🖥️ 💻 📱 Comparativa visual</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:center;font-size:0.74rem;">
+        <div style="background:#f1f5f9;border-radius:6px;padding:6px 4px;"><strong>Sobremesa</strong><br>Potencia / reparar</div>
+        <div style="background:#f1f5f9;border-radius:6px;padding:6px 4px;"><strong>Portátil</strong><br>Equilibrio</div>
+        <div style="background:#f1f5f9;border-radius:6px;padding:6px 4px;"><strong>Tablet/Móvil</strong><br>Movilidad</div>
+      </div>
+      <div style="font-size:0.75rem;color:#475569;margin-top:auto;">Mini-tabla o 3 tarjetas con ideas clave.</div>
+    </div>
+  </div>
+
+  <!-- Diap 3 -->
+  <div style="border:2px solid #2563eb;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#eff6ff;color:#1e3a8a;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 3 · 3 CLIENTES (CE 1.2)</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:11px 12px;display:flex;flex-direction:column;gap:5px;flex:1;font-size:0.8rem;color:#1e293b;">
+      <div>🏗️ <strong>Caso A (4K):</strong> equipo + red + 1 frase.</div>
+      <div>🎒 <strong>Caso B (ESO):</strong> equipo + red + 1 frase.</div>
+      <div>🚑 <strong>Caso C (ruta):</strong> equipo + red + 1 frase.</div>
+      <div style="margin-top:auto;font-size:0.74rem;color:#1d4ed8;background:#eff6ff;border-radius:5px;padding:3px 7px;">💡 Ideal para animar 1 a 1 con <em>Aparecer</em>.</div>
+    </div>
+  </div>
+
+  <!-- Diap 4 -->
+  <div style="border:2px solid #059669;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#ecfdf5;color:#065f46;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 4 · OBSOLESCENCIA Y E-WASTE</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:10px 12px;display:grid;grid-template-columns:1.2fr 0.9fr;gap:8px;flex:1;align-items:center;">
+      <ul style="margin:0 0 0 14px;font-size:0.78rem;line-height:1.38;color:#1e293b;">
+        <li><strong>Programada</strong> vs <strong>percibida</strong>.</li>
+        <li>1 ejemplo breve de cada.</li>
+        <li><strong>Punto Limpio</strong> (nunca cubo gris/amarillo).</li>
+      </ul>
+      <div style="border:2px dashed #34d399;background:#f0fdf4;border-radius:8px;padding:8px 5px;text-align:center;font-size:0.72rem;color:#065f46;"><strong>🖼️ Foto CC nº 1</strong><br>Autor · Licencia<br>+ enlace <kbd>Ctrl+K</kbd></div>
+    </div>
+  </div>
+
+  <!-- Diap 5 -->
+  <div style="border:2px solid #059669;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#ecfdf5;color:#065f46;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 5 · SALUD Y 5 REGLAS</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:10px 12px;display:grid;grid-template-columns:1.2fr 0.9fr;gap:8px;flex:1;align-items:center;">
+      <ul style="margin:0 0 0 14px;font-size:0.78rem;line-height:1.38;color:#1e293b;">
+        <li><strong>Ergonomía:</strong> <code>50–70 cm</code> y altura de ojos.</li>
+        <li><strong>Regla 20-20-20.</strong></li>
+        <li><strong>5 Reglas de Oro</strong> en tarjetas/iconos.</li>
+      </ul>
+      <div style="border:2px dashed #34d399;background:#f0fdf4;border-radius:8px;padding:8px 5px;text-align:center;font-size:0.72rem;color:#065f46;"><strong>🖼️ Foto CC nº 2</strong><br>Autor · Licencia<br>+ enlace <kbd>Ctrl+K</kbd></div>
+    </div>
+  </div>
+
+  <!-- Diap 6 EXTRA -->
+  <div style="border:2px dashed #ea580c;border-radius:12px;overflow:hidden;background:#fffaf5;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#ffedd5;color:#9a3412;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>DIAP. 6 · PLAN RENOVE + CC</span><span>➕ Solo grupos de 3</span></div>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;flex:1;font-size:0.78rem;color:#431407;">
+      <div style="background:#ffffff;border:1px solid #fed7aa;border-radius:6px;padding:5px 8px;"><strong>💶 Ahorro:</strong> SSD+RAM vs PC nuevo (€ ahorrados + menos <em>e-waste</em>).</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.72rem;">BY</span>
+        <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.72rem;">NC</span>
+        <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.72rem;">SA</span>
+        <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.72rem;">ND</span>
+        <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.72rem;">CC0</span>
+      </div>
+      <div style="font-size:0.73rem;color:#9a3412;">Obligatoria si sois 3 (opcional si sois 2).</div>
+    </div>
+  </div>
+
+  <!-- Última Diap -->
+  <div style="border:2px solid #7c3aed;border-radius:12px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;min-height:175px;">
+    <div style="background:#f3e8ff;color:#6b21a8;padding:6px 10px;font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>ÚLTIMA DIAP. · CIERRE</span><span>⭐ Imprescindible</span></div>
+    <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;flex:1;font-size:0.79rem;color:#1e293b;">
+      <div><strong>💬 Conclusión:</strong> 1 o 2 frases con lo más importante que habéis aprendido.</div>
+      <div style="border:2px dashed #a78bfa;background:#f5f3ff;border-radius:8px;padding:8px;text-align:center;font-size:0.73rem;color:#5b21b6;margin-top:auto;"><strong>📸 Captura de colaboración</strong><br>Panel de Comentarios o Compartir con todo el equipo.</div>
+    </div>
+  </div>
+</div>
+
+<details style="margin:10px 0 14px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:9px 13px;">
+  <summary style="cursor:pointer;font-weight:700;color:#1e3a8a;font-size:0.92rem;">📋 Ver detalles ampliados de cada diapositiva e imágenes Creative Commons</summary>
+  <ul style="margin:10px 0 4px 20px;font-size:0.9rem;line-height:1.5;color:#1e293b;">
+    <li>Podéis reutilizar las <strong>2 imágenes Creative Commons</strong> verificadas en vuestra Actividad 3 (<em>Wikimedia Commons</em>, <em>Openverse</em> o <em>Pixabay</em>) e incluso colocar la 2ª foto en la Diapositiva 2 o 3 si queda más equilibrado.</li>
+    <li>Debajo de cada imagen añadid su atribución exacta (<code>Autor/Fuente · Licencia CC</code>) y un <strong>hiperenlace clicable</strong> (<kbd>Ctrl</kbd> + <kbd>K</kbd>) a la URL original.</li>
+    <li>En la <strong>Diapositiva 6 (obligatoria para grupos de 3)</strong>, destacad con dos tarjetas grandes el coste de actualizar (<strong>SSD + RAM</strong>) frente a comprar un <strong>PC nuevo</strong> y resumid en esquema las 5 siglas <code>BY</code>, <code>NC</code>, <code>SA</code>, <code>ND</code>, <code>CC0</code>.</li>
+  </ul>
+</details>
 
 ---
 
-### Paso 5. Transiciones, Animaciones, Revisión con Comentarios y Cierre
+### Paso 5. Transiciones, Animaciones y Revisión con Comentarios
 
 ![](../images/zoom_colaboracion_powerpoint_online.png)
 {: .img .img-650}
@@ -98,23 +184,72 @@ Cread al menos las siguientes diapositivas resumiendo los apartados de vuestro i
 **Detalle de las pestañas de Diseño, Transiciones, Animaciones, Comentarios y Compartir en PowerPoint Online**
 {: .centrado}
 
-1. **Transiciones suaves:** En la pestaña **`Transiciones`**, elegid una transición limpia y discreta (por ejemplo, *Desvanecer* o *Empuje*) y pulsad **`Aplicar a todo`** para que toda la presentación mantenga el mismo estilo.
-2. **Animaciones con sentido:** En la pestaña **`Animaciones`**, añadid **1 o 2 animaciones discretas** (como *Aparecer* o *Desvanecer*) que ayuden a explicar mejor algún punto —por ejemplo, mostrar uno a uno los **3 casos de clientes** en la Diapositiva 3 al ir comentándolos— sin abusar de giros ni rebotes que distraigan.
-3. **Comentarios cruzados (`Revisar -> Nuevo comentario`):** Cada integrante del grupo debe revisar las diapositivas diseñadas por otro compañero/a y dejar **al menos 2 comentarios constructivos** en PowerPoint Online (por ejemplo, sugerir acortar una frase, aumentar el tamaño de letra o comprobar un enlace Creative Commons).
-4. **Última diapositiva · Conclusión y Evidencia colaborativa:**
-   * Escribid una **conclusión final** en 1 o 2 frases sobre qué habéis aprendido como consultores tecnológicos sostenibles.
-   * Pegad en esta diapositiva **una captura de pantalla** de **PowerPoint Online** donde se vea el panel lateral de **Comentarios** abierto (con los nombres de todos los integrantes) o la ventana de **Compartir**.
+1. **Transiciones suaves:** En **`Transiciones`**, elegid una transición discreta (*Desvanecer* o *Empuje*) y pulsad **`Aplicar a todo`**.
+2. **Animaciones con sentido:** En **`Animaciones`**, añadid **1 o 2 efectos sencillos** (*Aparecer* o *Desvanecer*), por ejemplo para mostrar uno a uno los 3 casos de clientes en la Diapositiva 3.
+3. **Comentarios cruzados (`Revisar -> Nuevo comentario`):** Cada integrante deja **al menos 2 comentarios constructivos** en diapositivas de otro compañero/a (p. ej., acortar una frase, subir el tamaño de letra o verificar un enlace CC).
+4. **Captura en la última diapositiva:** Pegad la captura donde se vea el panel lateral de **Comentarios** abierto con los nombres de todos o la ventana de **Compartir**.
 
 ---
 
-### Paso 6. Exposición oral en clase (3-4 minutos por grupo)
+### Paso 6. Exposición oral en clase (3–4 minutos por grupo)
 
-Cuando la presentación esté terminada, cada equipo mostrará y explicará su trabajo ante la clase:
-* **Duración:** entre **3 y 4 minutos** por grupo (aproximadamente **1 a 1,5 minutos por persona**), siguiendo el reparto acordado en la Diapositiva 1.
-* **Cómo exponer bien:** explicad con vuestras propias palabras **mirando a la clase**; **no leáis literalmente las diapositivas** (la pantalla es solo un apoyo visual para el público).
-* **Coordinación:** hablad con voz clara y coordinad el paso de las diapositivas entre los miembros del equipo.
+<div style="background:#f0fdfa;border:2px solid #157878;border-radius:12px;padding:14px 16px;margin:12px 0;">
+  <div style="font-weight:800;color:#0e5a5a;font-size:0.98rem;margin-bottom:10px;">🎤 Guion visual de 3 frases para tu turno</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:0.88rem;color:#0f172a;">
+    <div style="background:#ffffff;border-left:4px solid #157878;border-radius:8px;padding:9px 11px;"><strong>1. Empiezo:</strong><br><em>«En esta diapositiva os explico…»</em></div>
+    <div style="background:#ffffff;border-left:4px solid #059669;border-radius:8px;padding:9px 11px;"><strong>2. Idea clave:</strong><br><em>«Lo más importante que recomendamos es… porque…»</em></div>
+    <div style="background:#ffffff;border-left:4px solid #2563eb;border-radius:8px;padding:9px 11px;"><strong>3. Paso turno:</strong><br><em>«Ahora mi compañero/a os contará…»</em></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#0e5a5a;">
+    <span style="background:#e6f4f3;padding:4px 10px;border-radius:999px;">⏱️ 1–1,5 min por persona (3–4 min total)</span>
+    <span style="background:#e6f4f3;padding:4px 10px;border-radius:999px;">👀 Mira a la clase</span>
+    <span style="background:#fff7ed;color:#9a3412;padding:4px 10px;border-radius:999px;">🚫 No leas toda la pantalla</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  var box = document.getElementById('chk-act4');
+  if (!box) return;
+  var storeKey = 'trdr_t3_act4_v1';
+  var checks = box.querySelectorAll('input[type="checkbox"]');
+  var counter = box.querySelector('.chk-count');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (e) {}
+  function update() {
+    var done = 0;
+    checks.forEach(function(c) { if (c.checked) done++; });
+    counter.textContent = done + ' / ' + checks.length + ' hechos';
+  }
+  checks.forEach(function(c) {
+    if (saved[c.dataset.key]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[c.dataset.key] = c.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  box.querySelector('.chk-reset').addEventListener('click', function() {
+    checks.forEach(function(c) { c.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(storeKey); } catch (e) {}
+    update();
+  });
+  update();
+})();
+</script>
 
 ---
+
+## 🚦 Semáforo antes de entregar en Aules
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0;">
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Sin muros de texto</strong><br>Máx. 4–5 ideas cortas y letra ≥ 18 pt.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 2 fotos CC</strong><br>Con atribución y enlace clicable.</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Transición y animación</strong><br>Suaves y discretas (no distraen).</div>
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#065f46;"><strong>🟢 Comentarios + captura</strong><br>Mín. 2 por persona en la última diap.</div>
+  <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;font-size:0.88rem;color:#92400e;"><strong>🟡 Doble entrega</strong><br>Subid <code>.pptx</code> y <code>.pdf</code> (y Diap. 6 si sois 3).</div>
+</div>
 
 ## 📤 Descarga desde PowerPoint Online y Entregas en Aules
 

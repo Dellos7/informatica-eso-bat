@@ -529,8 +529,8 @@
   }
   .seg-btn {
     flex: 1;
-    min-width: 58px;
-    padding: 6px 10px;
+    min-width: 44px;
+    padding: 6px 6px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #ffffff;
@@ -726,6 +726,173 @@
     color: var(--ink);
   }
 
+  /* Token probability simulator (Slide 5) */
+  .tok-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 13px;
+    min-height: 48px;
+    font-size: 0.96rem;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .tok-gen {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 0 5px;
+    margin-left: 3px;
+  }
+  .tok-gen.tok-new {
+    background: #d1fae5;
+    color: #065f46;
+    outline: 1.5px solid #059669;
+  }
+  .tok-cursor {
+    display: inline-block;
+    width: 14px;
+    height: 1.05em;
+    vertical-align: text-bottom;
+    margin-left: 4px;
+    border-bottom: 2.5px solid var(--accent);
+    animation: tokBlink 1s steps(2, start) infinite;
+  }
+  @keyframes tokBlink {
+    to { opacity: 0.15; }
+  }
+  .tok-slider-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tok-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tok-slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+  .tok-temp-val {
+    min-width: 34px;
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+  }
+  .tok-temp-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .tok-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tok-row {
+    display: grid;
+    grid-template-columns: 152px 1fr 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1.5px solid transparent;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: inherit;
+    text-align: left;
+  }
+  .tok-row:hover {
+    border-color: var(--accent);
+    background: #f8fafc;
+  }
+  .tok-row.picked {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+  }
+  .tok-word {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tok-track {
+    display: block;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .tok-fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .tok-row.picked .tok-fill {
+    background: var(--ok-border);
+  }
+  .tok-pct {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #334155;
+    text-align: right;
+  }
+  .tok-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .tok-btn {
+    appearance: none;
+    border: 1.5px solid var(--accent);
+    background: #ffffff;
+    color: var(--accent-dark);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+  }
+  .tok-btn:hover:not(:disabled) {
+    background: var(--accent-soft);
+  }
+  .tok-btn.primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .tok-btn.primary:hover:not(:disabled) {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .tok-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .tok-step-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   @media (max-width: 900px) {
     .deck { padding: 10px; }
     .slide { padding: 20px 22px; overflow-y: auto; }
@@ -908,10 +1075,170 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Arquitectura</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 4: PESOS NUMERICOS -->
+  <!-- ========================================================= SLIDE 4: COMO FUNCIONA UN LLM -->
+  <section class="slide" data-title="¿Cómo funciona un modelo de lenguaje (LLM)?">
+    <div class="slide-head">
+      <h2>3. ¿Cómo funciona un modelo de lenguaje (LLM)?</h2>
+      <span class="tag">Por dentro</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+        <table class="clean" style="margin:0;font-size:0.84rem;">
+          <thead>
+            <tr>
+              <th>Fase</th>
+              <th>Qué ocurre y dónde se ejecuta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Entrenamiento</strong></td>
+              <td>Lee cantidades masivas de texto durante meses en miles de GPUs para ajustar los pesos numéricos.</td>
+            </tr>
+            <tr>
+              <td><strong>Inferencia</strong><br><span style="font-size:0.76rem;color:#0e5a5a;font-weight:700;">(en local)</span></td>
+              <td>Usa esos pesos ya «congelados» para calcular respuestas en tu propio equipo o servidor.</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="points" style="font-size:0.93rem;gap:7px;">
+          <li><strong>Tokens:</strong> divide el texto en trozos numéricos (1 token ≈ ¾ de palabra).</li>
+          <li><strong>Atención (<em>Transformer</em>):</strong> relaciona cada token con el resto de la frase para captar el contexto (p. ej. <em>banco</em> de sentarse vs. entidad financiera).</li>
+          <li><strong>Bucle token a token:</strong> predice un único token por probabilidad, lo añade al texto y repite el ciclo hasta cerrar la respuesta.</li>
+        </ul>
+        <div class="callout warn" style="margin-top:0;font-size:0.86rem;padding:9px 12px;">
+          <strong>¿Por qué puede «alucinar»?</strong> Porque siempre predice la continuación más probable, no consulta una base de datos verificada (de ahí la importancia de <strong>RAG</strong>).
+        </div>
+      </div>
+
+      <div class="media-box">
+        <div class="svg-box" style="padding:12px 14px;">
+          <svg viewBox="0 0 516 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de generación de un modelo de lenguaje paso a paso">
+            <!-- Step 1: Input text -->
+            <rect x="20" y="14" width="388" height="54" rx="10" fill="#f8fafc" stroke="#157878" stroke-width="1.8"/>
+            <text x="36" y="34" font-size="10" font-weight="800" fill="#157878">1. TEXTO DE ENTRADA</text>
+            <text x="36" y="54" font-size="14" font-weight="700" fill="#0f172a">«Un switch conecta <tspan fill="#059669">___</tspan>»</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="214" y1="68" x2="214" y2="87" stroke="#157878" stroke-width="2.4"/>
+            <polygon points="208,82 214,92 220,82" fill="#157878"/>
+
+            <!-- Step 2: Tokenization -->
+            <rect x="20" y="92" width="388" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+            <text x="36" y="111" font-size="10" font-weight="800" fill="#64748b">2. TOKENIZACIÓN (texto → números)</text>
+            <rect x="36" y="120" width="96" height="24" rx="6" fill="#e6f4f3" stroke="#99d5d0" stroke-width="1.2"/>
+            <text x="84" y="136" font-size="11.2" font-weight="700" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">Un → 184</text>
+            <rect x="142" y="120" width="124" height="24" rx="6" fill="#e6f4f3" stroke="#99d5d0" stroke-width="1.2"/>
+            <text x="204" y="136" font-size="11.2" font-weight="700" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">switch → 9421</text>
+            <rect x="276" y="120" width="118" height="24" rx="6" fill="#e6f4f3" stroke="#99d5d0" stroke-width="1.2"/>
+            <text x="335" y="136" font-size="11.2" font-weight="700" fill="#0e5a5a" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">conecta → 3105</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="214" y1="154" x2="214" y2="173" stroke="#157878" stroke-width="2.4"/>
+            <polygon points="208,168 214,178 220,168" fill="#157878"/>
+
+            <!-- Step 3: Transformer -->
+            <rect x="20" y="178" width="388" height="66" rx="10" fill="#0f2d38"/>
+            <text x="214" y="200" font-size="10.2" font-weight="800" fill="#2dd4bf" text-anchor="middle">3. RED NEURONAL (TRANSFORMER)</text>
+            <text x="214" y="220" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Atención (contexto) + Capas de pesos numéricos</text>
+            <text x="214" y="236" font-size="10.5" fill="#cbd5e1" text-anchor="middle">Cálculo paralelo optimizado para la GPU / VRAM</text>
+
+            <!-- Arrow 3 -> 4 -->
+            <line x1="214" y1="244" x2="214" y2="263" stroke="#157878" stroke-width="2.4"/>
+            <polygon points="208,258 214,268 220,258" fill="#157878"/>
+
+            <!-- Step 4: Probability distribution -->
+            <rect x="20" y="268" width="388" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+            <text x="36" y="287" font-size="10" font-weight="800" fill="#64748b">4. PROBABILIDAD DEL SIGUIENTE TOKEN</text>
+
+            <rect x="36" y="296" width="124" height="42" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="98" y="315" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">equipos ✓</text>
+            <text x="98" y="331" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">78 % (elegido)</text>
+
+            <rect x="170" y="296" width="106" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+            <text x="223" y="315" font-size="12.5" font-weight="700" fill="#475569" text-anchor="middle">cables</text>
+            <text x="223" y="331" font-size="11" fill="#64748b" text-anchor="middle">14 %</text>
+
+            <rect x="286" y="296" width="106" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+            <text x="339" y="315" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">mesas</text>
+            <text x="339" y="331" font-size="11" fill="#94a3b8" text-anchor="middle">0,1 %</text>
+
+            <!-- Feedback loop arrow -->
+            <path d="M 408 317 L 456 317 Q 466 317 466 307 L 466 51 Q 466 41 456 41 L 418 41" fill="none" stroke="#059669" stroke-width="2.6"/>
+            <polygon points="421,34 409,41 421,48" fill="#059669"/>
+            <rect x="476" y="72" width="26" height="218" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+            <text x="493" y="181" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle" transform="rotate(-90 493 181)">Se añade al texto y repite el bucle</text>
+          </svg>
+        </div>
+        <span class="caption">La IA genera la respuesta palabra a palabra repitiendo este ciclo en milisegundos.</span>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cómo funciona por dentro</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 5: SIMULADOR DE PROBABILIDAD Y TEMPERATURA -->
+  <section class="slide" data-title="Simulador: probabilidad del siguiente token y temperatura">
+    <div class="slide-head">
+      <h2>4. En vivo: probabilidad del siguiente token y temperatura</h2>
+      <span class="tag">Interactivo</span>
+    </div>
+    <div class="grid-2 wide-right">
+      <div style="display:flex;flex-direction:column;gap:12px;justify-content:center;">
+        <ul class="points" style="font-size:0.94rem;gap:10px;">
+          <li><strong>Probabilidades en cada paso:</strong> el modelo asigna un <code>%</code> a cada continuación posible y elige <strong>un único token</strong> para seguir.</li>
+          <li><strong>Temperatura (<code>0,0</code> – <code>1,5</code>):</strong> a <code>0,0</code> elige siempre el más probable (determinista, ideal para código y datos); al subirla aplana las barras y da paso a opciones menos frecuentes.</li>
+          <li><strong>Efecto dominó (contexto):</strong> cambiar un solo token altera todas las probabilidades de los pasos siguientes (puedes <strong>hacer clic en cualquier barra</strong> para forzarlo).</li>
+        </ul>
+        <div class="callout warn" style="margin-top:0;font-size:0.86rem;padding:10px 13px;">
+          <strong>Prueba en clase:</strong> fija <code>T = 0,0</code> y pulsa <em>Completar frase</em> varias veces (siempre sale igual). Sube a <code>T = 1,4</code> en <em>Geografía</em> o <em>IA local</em>: verás respuestas creativas… o <strong>alucinaciones</strong> con total fluidez.
+        </div>
+      </div>
+
+      <div class="vram-widget" id="token-widget" style="padding:14px 18px;gap:9px;">
+        <div class="vram-title">
+          <span>🎲 Simulador de siguiente token</span>
+          <span class="badge">En vivo</span>
+        </div>
+
+        <div class="seg-row" id="tok-prompts">
+          <button type="button" class="seg-btn active" data-prompt="0">Redes</button>
+          <button type="button" class="seg-btn" data-prompt="1">Geografía</button>
+          <button type="button" class="seg-btn" data-prompt="2">IA local</button>
+          <button type="button" class="seg-btn" data-prompt="3">Cotidiano</button>
+        </div>
+
+        <div class="tok-box" id="tok-sentence"></div>
+
+        <div class="tok-slider-wrap">
+          <div class="tok-slider-row">
+            <span class="vram-label" style="margin:0;white-space:nowrap;">🌡️ Temperatura</span>
+            <input type="range" id="tok-temp" min="0" max="150" step="10" value="70" aria-label="Temperatura del modelo">
+            <span class="tok-temp-val" id="tok-temp-val">0,7</span>
+          </div>
+          <div class="tok-temp-desc" id="tok-temp-desc"></div>
+        </div>
+
+        <div class="tok-step-hint">
+          <span id="tok-step-label">Paso 1 / 3 · Haz clic en una barra para forzar ese token</span>
+          <span id="tok-context-hint"></span>
+        </div>
+
+        <div class="tok-bars" id="tok-bars"></div>
+
+        <div class="tok-actions">
+          <button type="button" class="tok-btn primary" id="tok-step">▶ Siguiente token</button>
+          <button type="button" class="tok-btn" id="tok-auto">⚡ Completar frase</button>
+          <button type="button" class="tok-btn" id="tok-reset">🔄 Reiniciar</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cómo funciona por dentro</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 6: PESOS NUMERICOS -->
   <section class="slide" data-title="¿Qué son en realidad los pesos numéricos?">
     <div class="slide-head">
-      <h2>3. ¿Qué son en realidad los «pesos numéricos»?</h2>
+      <h2>5. ¿Qué son en realidad los «pesos numéricos»?</h2>
       <span class="tag">Por dentro</span>
     </div>
     <div class="grid-2">
@@ -993,21 +1320,42 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cómo funciona por dentro</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 5: DENSO VS MOE -->
+  <!-- ========================================================= SLIDE 7: DENSO VS MOE -->
   <section class="slide" data-title="Parámetros y arquitecturas: Denso vs. MoE">
     <div class="slide-head">
-      <h2>4. Parámetros y arquitecturas: Denso vs. MoE</h2>
+      <h2>6. Parámetros y arquitecturas: Denso vs. MoE</h2>
       <span class="tag">Modelos</span>
     </div>
     <div class="grid-2">
       <div>
-        <ul class="points">
-          <li><strong>Parámetros (<code>7B</code>, <code>14B</code>, <code>32B</code>, <code>70B</code>…):</strong> miles de millones (<em>billions</em>) de pesos numéricos. Más parámetros suelen dar mejor razonamiento, pero exigen más memoria.</li>
-          <li><strong>Modelo denso:</strong> activa <strong>todos</strong> sus parámetros para generar cada palabra. Sencillo y predecible en consumo y velocidad.</li>
-          <li><strong>Modelo MoE (<em>Mixture of Experts</em>):</strong> divide la red en «especialistas» y un enrutador activa solo una pequeña fracción en cada paso (p. ej. <code>30B</code> totales con <code>3B</code> activos) → <strong>responde mucho más rápido</strong>.</li>
+        <ul class="points" style="font-size:0.95rem;gap:7px;">
+          <li><strong>Parámetros (<code>7B</code>, <code>14B</code>, <code>32B</code>…):</strong> miles de millones de pesos. Más parámetros suelen dar mejor razonamiento, pero exigen más memoria.</li>
+          <li><strong>Modelo denso:</strong> activa <strong>todos</strong> sus parámetros en cada palabra.</li>
+          <li><strong>Modelo MoE (<em>Mixture of Experts</em>):</strong> un enrutador activa solo una fracción de «especialistas» por token (p. ej. <code>30B</code> totales con <code>3B</code> activos).</li>
         </ul>
-        <div class="callout warn">
-          <strong>Cuidado con la memoria en MoE:</strong> la velocidad depende de los parámetros <strong>activos</strong> (3B), pero la <strong>VRAM necesaria depende de los totales</strong> (30B), porque todo el modelo debe residir en memoria.
+        <table class="clean" style="margin-top:10px;font-size:0.84rem;">
+          <thead>
+            <tr>
+              <th>Arq.</th>
+              <th>Ventajas</th>
+              <th>Desventajas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Denso</strong></td>
+              <td>Comportamiento uniforme, menos VRAM total para igual capacidad activa y despliegue simple.</td>
+              <td>Más lento y mayor cómputo por token al crecer (<code>32B+</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>MoE</strong></td>
+              <td>Muy rápido (tokens/s de modelo pequeño) y eficiente con varios usuarios simultáneos.</td>
+              <td>Exige VRAM para <strong>todos</strong> los parámetros totales y mayor complejidad de enrutado.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout warn" style="margin-top:10px;font-size:0.88rem;padding:10px 13px;">
+          <strong>Regla clave en MoE:</strong> la velocidad depende de los parámetros <strong>activos</strong> (<code>3B</code>), pero la <strong>VRAM necesaria depende de los totales</strong> (<code>30B</code>).
         </div>
       </div>
       <div class="media-box">
@@ -1060,10 +1408,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Modelos</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 6: CUANTIZACION Y GGUF -->
+  <!-- ========================================================= SLIDE 8: CUANTIZACION Y GGUF -->
   <section class="slide" data-title="Cuantización y formato GGUF">
     <div class="slide-head">
-      <h2>5. Cuantización y formato <code>GGUF</code></h2>
+      <h2>7. Cuantización y formato <code>GGUF</code></h2>
       <span class="tag">Optimización</span>
     </div>
     <div class="grid-2">
@@ -1181,10 +1529,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Optimización</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 7: TOKENS, CONTEXTO Y KV CACHE -->
+  <!-- ========================================================= SLIDE 9: TOKENS, CONTEXTO Y KV CACHE -->
   <section class="slide" data-title="Tokens, ventana de contexto y KV Cache">
     <div class="slide-head">
-      <h2>6. Tokens, ventana de contexto y <em>KV Cache</em></h2>
+      <h2>8. Tokens, ventana de contexto y <em>KV Cache</em></h2>
       <span class="tag">Memoria</span>
     </div>
     <div class="grid-2">
@@ -1252,10 +1600,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Memoria</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 8: VRAM VS RAM -->
+  <!-- ========================================================= SLIDE 10: VRAM VS RAM -->
   <section class="slide" data-title="VRAM vs. RAM: por qué manda la tarjeta gráfica">
     <div class="slide-head">
-      <h2>7. VRAM vs. RAM: por qué manda la tarjeta gráfica</h2>
+      <h2>9. VRAM vs. RAM: por qué manda la tarjeta gráfica</h2>
       <span class="tag">Hardware</span>
     </div>
     <div class="grid-2">
@@ -1290,10 +1638,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Hardware</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 9: CALCULAR VRAM (WIDGET) -->
+  <!-- ========================================================= SLIDE 11: CALCULAR VRAM (WIDGET) -->
   <section class="slide" data-title="Cómo calcular la VRAM necesaria">
     <div class="slide-head">
-      <h2>8. Cómo calcular la VRAM necesaria</h2>
+      <h2>10. Cómo calcular la VRAM necesaria</h2>
       <span class="tag">Interactivo</span>
     </div>
     <div class="grid-2 wide-right">
@@ -1351,8 +1699,11 @@
           <span class="vram-label">Parámetros del modelo</span>
           <div class="seg-row" data-group="params">
             <button type="button" class="seg-btn" data-val="8">8B</button>
+            <button type="button" class="seg-btn" data-val="12">12B</button>
             <button type="button" class="seg-btn active" data-val="14">14B</button>
+            <button type="button" class="seg-btn" data-val="24">24B</button>
             <button type="button" class="seg-btn" data-val="27">27B</button>
+            <button type="button" class="seg-btn" data-val="30">30B</button>
             <button type="button" class="seg-btn" data-val="32">32B</button>
             <button type="button" class="seg-btn" data-val="70">70B</button>
           </div>
@@ -1402,10 +1753,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Cálculo de memoria</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 10: RAG -->
+  <!-- ========================================================= SLIDE 12: RAG -->
   <section class="slide" data-title="RAG: consultar tus propios documentos">
     <div class="slide-head">
-      <h2>9. RAG: consultar tus propios documentos</h2>
+      <h2>11. RAG: consultar tus propios documentos</h2>
       <span class="tag">Datos propios</span>
     </div>
     <div class="col-stack">
@@ -1473,10 +1824,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Datos propios</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 11: ELEGIR Y BUSCAR MODELOS -->
+  <!-- ========================================================= SLIDE 13: ELEGIR Y BUSCAR MODELOS -->
   <section class="slide" data-title="Cómo elegir y dónde buscar modelos abiertos">
     <div class="slide-head">
-      <h2>10. Cómo elegir y dónde buscar modelos abiertos</h2>
+      <h2>12. Cómo elegir y dónde buscar modelos abiertos</h2>
       <span class="tag">Selección</span>
     </div>
     <div class="grid-2">
@@ -1522,10 +1873,74 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Selección</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 12: ANALIZAR FICHA REAL -->
+  <!-- ========================================================= SLIDE 14: VARIANTES Y TIPOS DE MODELOS -->
+  <section class="slide" data-title="Variantes y tipos de modelos: -it, Base y especialidades">
+    <div class="slide-head">
+      <h2>13. Variantes y tipos de modelos: <code>-it</code>, <code>Base</code> y especialidades</h2>
+      <span class="tag">Variantes</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;justify-content:center;">
+        <div class="card" style="height:auto;padding:14px 18px;gap:6px;">
+          <h3 style="font-size:1.05rem;">🧱 Modelo <code>Base</code> / <code>PT</code> (<em>Pretrained</em>)</h3>
+          <p style="font-size:0.9rem;color:#334155;margin:0;line-height:1.42;">Entrenado solo para <strong>predecir la siguiente palabra</strong> a partir de texto bruto. Útil para autocompletar o reentrenar (<em>fine-tuning</em>) desde cero, pero <strong>no sigue órdenes como asistente</strong>.</p>
+        </div>
+        <div class="card featured" style="height:auto;padding:14px 18px;gap:6px;">
+          <h3 style="font-size:1.05rem;">💬 Modelo <code>-it</code> (<em>Instruction Tuned</em>)</h3>
+          <p style="font-size:0.9rem;color:#1e293b;margin:0;line-height:1.42;">Pasa por una fase extra con pares de <strong>instrucción-respuesta</strong> y alineación para conversar, resumir, programar y respetar formatos. <strong>Es la variante que debes elegir</strong> para chat local o agentes.</p>
+          <div class="pill-row" style="margin-top:4px;gap:6px;">
+            <span class="pill" style="padding:3px 8px;font-size:0.78rem;">Equivalentes:</span>
+            <span class="pill" style="padding:3px 8px;font-size:0.78rem;"><code>Instruct</code></span>
+            <span class="pill" style="padding:3px 8px;font-size:0.78rem;"><code>Chat</code></span>
+            <span class="pill" style="padding:3px 8px;font-size:0.78rem;"><code>Assistant</code></span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:0;font-size:0.84rem;padding:9px 12px;">
+          <strong>Nota sobre las siglas:</strong> fuera del nombre de un modelo, <em>IT</em> suele significar <em>Information Technology</em> (TI / informática), no <em>Instruction Tuned</em>.
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <p class="lead-mini" style="margin-bottom:2px;font-size:0.96rem;">Otras etiquetas habituales en <strong>Ollama</strong> y <strong>Hugging Face</strong>:</p>
+        <table class="clean" style="font-size:0.88rem;margin:0;">
+          <thead>
+            <tr>
+              <th>Etiqueta</th>
+              <th>Para qué sirve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>Coder</code></strong></td>
+              <td>Especializado en generar, depurar y documentar código (ej. <code>qwen2.5-coder</code>, <code>qwen3-coder</code>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>Thinking</code> / <code>Reasoning</code></strong></td>
+              <td>Razona paso a paso antes de responder (lógica y matemáticas; usa más tokens y tiempo).</td>
+            </tr>
+            <tr>
+              <td><strong><code>Vision</code> / <code>VL</code></strong></td>
+              <td>Multimodal: procesa texto e <strong>imágenes</strong> (capturas, esquemas o facturas escaneadas).</td>
+            </tr>
+            <tr>
+              <td><strong><code>Tools</code></strong></td>
+              <td>Llama a herramientas externas, gestiona archivos adjuntos en interfaces web y actúa como agente.</td>
+            </tr>
+            <tr>
+              <td><strong><code>Embed</code></strong></td>
+              <td>No conversa: genera vectores numéricos (<em>embeddings</em>) para búsquedas en bases <strong>RAG</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Variantes</span></div>
+  </section>
+
+  <!-- ========================================================= SLIDE 15: ANALIZAR FICHA REAL -->
   <section class="slide" data-title="Cómo analizar la ficha de un modelo real">
     <div class="slide-head">
-      <h2>11. Cómo analizar la ficha de un modelo real</h2>
+      <h2>14. Cómo analizar la ficha de un modelo real</h2>
       <span class="tag">Análisis</span>
     </div>
     <div class="grid-2 wide-left">
@@ -1617,7 +2032,7 @@
       <div>
         <ol class="parts-list">
           <li data-part="1"><span class="num">1</span><div><strong>Parámetros y arquitectura:</strong> distingue densos (<code>12B</code>) de MoE (<code>30B-A3B</code>: 30B totales, 3B activos).</div></li>
-          <li data-part="2"><span class="num">2</span><div><strong>Variante <code>instruct</code> / <code>it</code>:</strong> elige versiones entrenadas para chat y órdenes; evita los modelos <code>Base</code>.</div></li>
+          <li data-part="2"><span class="num">2</span><div><strong>Variante <code>-it</code> / <code>instruct</code>:</strong> elige versiones <em>Instruction Tuned</em> para chat y órdenes; evita los modelos <code>Base</code> / <code>PT</code>.</div></li>
           <li data-part="3"><span class="num">3</span><div><strong>Cuantización (y <code>GGUF</code>):</strong> busca <code>Q4_K_M</code> (equilibrio) o <code>Q5_K_M</code> (más fidelidad); Ollama usa <code>GGUF</code> internamente y en Hugging Face se descarga como archivo <code>.gguf</code>.</div></li>
           <li data-part="4"><span class="num">4</span><div><strong>Peso real y contexto:</strong> parte de los GB reales en <em>Tags</em> y suma siempre margen para <em>KV Cache</em> + motor.</div></li>
           <li data-part="5"><span class="num">5</span><div><strong>Licencia y español (<em>Model Card</em>):</strong> confirma uso comercial (<code>Apache 2.0</code>, <code>MIT</code>, <em>Gemma</em>…) y buen soporte en español.</div></li>
@@ -1630,10 +2045,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Análisis práctico</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 13: TRES MODELOS REALES -->
+  <!-- ========================================================= SLIDE 16: TRES MODELOS REALES -->
   <section class="slide" data-title="Tres modelos reales analizados">
     <div class="slide-head">
-      <h2>12. Tres modelos reales analizados</h2>
+      <h2>15. Tres modelos reales analizados</h2>
       <span class="tag">Ejemplos reales</span>
     </div>
     <div class="col-stack" style="gap:14px;justify-content:center;">
@@ -1679,10 +2094,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Modelos reales</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 14: IA CENTRALIZADA EN RED -->
+  <!-- ========================================================= SLIDE 17: IA CENTRALIZADA EN RED -->
   <section class="slide" data-title="IA local centralizada en red">
     <div class="slide-head">
-      <h2>13. IA local centralizada en red</h2>
+      <h2>16. IA local centralizada en red</h2>
       <span class="tag">Infraestructura</span>
     </div>
     <div class="grid-2">
@@ -1710,10 +2125,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Infraestructura</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 15: OLLAMA + OPEN WEBUI EN DOCKER -->
+  <!-- ========================================================= SLIDE 18: OLLAMA + OPEN WEBUI EN DOCKER -->
   <section class="slide" data-title="Cómo funcionan Ollama y Open WebUI con Docker">
     <div class="slide-head">
-      <h2>14. Cómo funcionan Ollama y Open WebUI con Docker</h2>
+      <h2>17. Cómo funcionan Ollama y Open WebUI con Docker</h2>
       <span class="tag">Despliegue Docker</span>
     </div>
     <div class="grid-2 wide-left">
@@ -1796,10 +2211,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Despliegue Docker</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 16: ESCALAS DE HARDWARE -->
+  <!-- ========================================================= SLIDE 19: ESCALAS DE HARDWARE -->
   <section class="slide" data-title="Escalas de hardware para IA local">
     <div class="slide-head">
-      <h2>15. Escalas de hardware para IA local</h2>
+      <h2>18. Escalas de hardware para IA local</h2>
       <span class="tag">Hardware</span>
     </div>
     <div class="grid-3">
@@ -1833,10 +2248,10 @@
     <div class="slide-foot"><span>Inteligencia Artificial local</span><span>Hardware</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 17: RESUMEN -->
+  <!-- ========================================================= SLIDE 20: RESUMEN -->
   <section class="slide" data-title="Resumen, buenas prácticas y errores a evitar">
     <div class="slide-head">
-      <h2>16. Resumen, buenas prácticas y errores a evitar</h2>
+      <h2>19. Resumen, buenas prácticas y errores a evitar</h2>
       <span class="tag">Síntesis</span>
     </div>
     <div class="grid-2">
@@ -1881,7 +2296,7 @@
   </div>
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior">◀ Anterior</button>
-    <span class="counter" id="counter">1 / 17</span>
+    <span class="counter" id="counter">1 / 20</span>
     <button class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente">Siguiente ▶</button>
   </div>
   <div class="ctrl-group">
@@ -1962,7 +2377,541 @@
     touchX = null;
   }, { passive: true });
 
-  // Interactive VRAM Estimator (Slide 8)
+  // Interactive Next-Token & Temperature Simulator (Slide 5)
+  const tokScenarios = [
+    {
+      label: 'Redes',
+      inicio: 'Un switch conecta',
+      steps: {
+        root: [
+          { t: 'varios equipos', p: 52 },
+          { t: 'dispositivos', p: 24 },
+          { t: 'dos redes', p: 13 },
+          { t: 'cables sueltos', p: 7 },
+          { t: 'tostadoras', p: 4 }
+        ],
+        s1: {
+          'varios equipos': [
+            { t: 'en una red local', p: 55 },
+            { t: 'por Ethernet', p: 22 },
+            { t: 'en la oficina', p: 13 },
+            { t: 'sin usar cables', p: 6 },
+            { t: 'con magia', p: 4 }
+          ],
+          'dispositivos': [
+            { t: 'dentro de la LAN', p: 50 },
+            { t: 'mediante cableado', p: 25 },
+            { t: 'en capa 2', p: 14 },
+            { t: 'a Internet directo', p: 7 },
+            { t: 'del frigorífico', p: 4 }
+          ],
+          'dos redes': [
+            { t: 'con un router', p: 42 },
+            { t: 'mediante VLANs', p: 32 },
+            { t: 'por fibra óptica', p: 15 },
+            { t: 'sin dirección IP', p: 7 },
+            { t: 'en Marte', p: 4 }
+          ],
+          'cables sueltos': [
+            { t: 'sin ningún orden', p: 48 },
+            { t: 'en el rack', p: 24 },
+            { t: 'que dan error', p: 14 },
+            { t: 'al proyector', p: 9 },
+            { t: 'a la cafetera', p: 5 }
+          ],
+          'tostadoras': [
+            { t: 'por cable RJ45', p: 44 },
+            { t: 'en una cocina LAN', p: 24 },
+            { t: 'con dirección MAC', p: 16 },
+            { t: 'muy crujientes', p: 10 },
+            { t: 'al servidor DNS', p: 6 }
+          ]
+        },
+        s2: {
+          'en una red local': [
+            { t: 'mediante direcciones MAC.', p: 56 },
+            { t: 'a 1 o 2,5 Gbps.', p: 22 },
+            { t: 'compartiendo archivos.', p: 12 },
+            { t: 'usando direcciones IP.', p: 6 },
+            { t: 'y hace café.', p: 4 }
+          ],
+          'por Ethernet': [
+            { t: 'con baja latencia.', p: 54 },
+            { t: 'evitando el Wi-Fi.', p: 24 },
+            { t: 'usando cable Cat6.', p: 13 },
+            { t: 'sin energía eléctrica.', p: 5 },
+            { t: 'vía satélite.', p: 4 }
+          ],
+          'en la oficina': [
+            { t: 'hacia un servidor central.', p: 48 },
+            { t: 'con tráfico ordenado.', p: 24 },
+            { t: 'de forma segura.', p: 16 },
+            { t: 'aunque nadie trabaje.', p: 7 },
+            { t: 'sobre una nube rosa.', p: 5 }
+          ],
+          'sin usar cables': [
+            { t: '(sería un punto Wi-Fi).', p: 52 },
+            { t: 'por ondas de radio.', p: 22 },
+            { t: 'a mucha distancia.', p: 13 },
+            { t: 'por telepatía digital.', p: 8 },
+            { t: 'usando cuerdas.', p: 5 }
+          ],
+          'con magia': [
+            { t: '(alucinación detectada).', p: 46 },
+            { t: 'y trucos de TCP.', p: 22 },
+            { t: 'sin tarjetas de red.', p: 16 },
+            { t: 'en el año 3000.', p: 10 },
+            { t: 'pero no compila.', p: 6 }
+          ],
+          default: [
+            { t: 'intercambiando tramas.', p: 48 },
+            { t: 'en la misma subred.', p: 26 },
+            { t: 'de manera eficiente.', p: 14 },
+            { t: 'sin consultar al router.', p: 7 },
+            { t: 'como por arte de magia.', p: 5 }
+          ]
+        }
+      }
+    },
+    {
+      label: 'Geografía',
+      inicio: 'La capital de Australia es',
+      steps: {
+        root: [
+          { t: 'Canberra', p: 54 },
+          { t: 'Sídney', p: 28 },
+          { t: 'Melbourne', p: 11 },
+          { t: 'Perth', p: 4 },
+          { t: 'París', p: 3 }
+        ],
+        s1: {
+          'Canberra': [
+            { t: 'y está situada', p: 54 },
+            { t: 'desde el año', p: 22 },
+            { t: 'aunque muchos creen', p: 14 },
+            { t: 'en mitad del', p: 6 },
+            { t: 'junto a los', p: 4 }
+          ],
+          'Sídney': [
+            { t: '(ojo: es error', p: 44 },
+            { t: 'y tiene la', p: 30 },
+            { t: 'la ciudad más', p: 16 },
+            { t: 'donde viven todos', p: 6 },
+            { t: 'capital de Europa', p: 4 }
+          ],
+          'Melbourne': [
+            { t: '(¡alucinación!', p: 46 },
+            { t: 'famosa por su', p: 26 },
+            { t: 'donde se juega', p: 16 },
+            { t: 'a orillas del', p: 7 },
+            { t: 'capital del mundo', p: 5 }
+          ],
+          'Perth': [
+            { t: '(dato inventado', p: 50 },
+            { t: 'en la costa', p: 26 },
+            { t: 'muy cerca de', p: 12 },
+            { t: 'una pequeña aldea', p: 7 },
+            { t: 'en otro planeta', p: 5 }
+          ],
+          'París': [
+            { t: '(alucinación total:', p: 54 },
+            { t: 'con su famosa', p: 24 },
+            { t: 'donde hay canguros', p: 12 },
+            { t: 'según mi mapa', p: 6 },
+            { t: 'y también Roma', p: 4 }
+          ]
+        },
+        s2: {
+          'y está situada': [
+            { t: 'entre Sídney y Melbourne.', p: 58 },
+            { t: 'en el sureste del país.', p: 24 },
+            { t: 'lejos de la costa.', p: 11 },
+            { t: 'en una isla volcánica.', p: 4 },
+            { t: 'en el polo sur.', p: 3 }
+          ],
+          'desde el año': [
+            { t: '1927 oficialmente.', p: 56 },
+            { t: '1913 tras su fundación.', p: 22 },
+            { t: '1999 por votación.', p: 12 },
+            { t: '1492 aproximadamente.', p: 6 },
+            { t: 'ayer por la tarde.', p: 4 }
+          ],
+          'aunque muchos creen': [
+            { t: 'que es Sídney.', p: 62 },
+            { t: 'que es Melbourne.', p: 20 },
+            { t: 'que no tiene capital.', p: 10 },
+            { t: 'que es Tokio.', p: 5 },
+            { t: 'que es un secreto.', p: 3 }
+          ],
+          default: [
+            { t: 'comprueba siempre con RAG).', p: 46 },
+            { t: 'sona muy convincente).', p: 20 },
+            { t: 'pero la frase fluye bien.', p: 16 },
+            { t: 'famosa Ópera junto al mar.', p: 12 },
+            { t: 'y Torre Eiffel con koalas.', p: 6 }
+          ]
+        }
+      }
+    },
+    {
+      label: 'IA local',
+      inicio: 'Si el modelo no cabe en VRAM',
+      steps: {
+        root: [
+          { t: 'pasa parte a la RAM', p: 50 },
+          { t: 'baja su velocidad', p: 24 },
+          { t: 'conviene cuantizarlo', p: 15 },
+          { t: 'reduce el contexto', p: 7 },
+          { t: 'se imprime en papel', p: 4 }
+        ],
+        s1: {
+          'pasa parte a la RAM': [
+            { t: 'y va mucho más lento', p: 58 },
+            { t: 'mediante offloading', p: 22 },
+            { t: 'usando la CPU', p: 12 },
+            { t: 'y ahorra dinero', p: 5 },
+            { t: 'y duplica los FPS', p: 3 }
+          ],
+          'baja su velocidad': [
+            { t: 'a pocos tokens/s', p: 52 },
+            { t: 'por el ancho de banda', p: 24 },
+            { t: 'al leer la RAM', p: 14 },
+            { t: 'hasta reiniciarse', p: 6 },
+            { t: 'porque hace calor', p: 4 }
+          ],
+          'conviene cuantizarlo': [
+            { t: 'a formato Q4_K_M', p: 56 },
+            { t: 'usando 4 o 5 bits', p: 24 },
+            { t: 'en un archivo GGUF', p: 12 },
+            { t: 'a 1 bit extremo', p: 5 },
+            { t: 'con un martillo', p: 3 }
+          ],
+          'reduce el contexto': [
+            { t: 'para bajar KV Cache', p: 56 },
+            { t: 'de 128K a 32K', p: 24 },
+            { t: 'y apóyate en RAG', p: 12 },
+            { t: 'a una sola palabra', p: 5 },
+            { t: 'quitando vocales', p: 3 }
+          ],
+          'se imprime en papel': [
+            { t: 'y se calcula a mano', p: 48 },
+            { t: 'con 8.000 millones de hojas', p: 24 },
+            { t: 'en tinta negra', p: 14 },
+            { t: 'pero pierde la garantía', p: 9 },
+            { t: 'y responde en un mes', p: 5 }
+          ]
+        },
+        s2: {
+          'y va mucho más lento': [
+            { t: '(~3–5 tokens/s).', p: 56 },
+            { t: 'por usar DDR4/DDR5.', p: 24 },
+            { t: 'que en GPU dedicada.', p: 12 },
+            { t: 'si hay varios usuarios.', p: 5 },
+            { t: 'como un módem de 56K.', p: 3 }
+          ],
+          'a formato Q4_K_M': [
+            { t: 'conservando la calidad.', p: 54 },
+            { t: 'y ahorrar 4× memoria.', p: 24 },
+            { t: 'para que quepa entero.', p: 13 },
+            { t: 'antes de subir de GPU.', p: 6 },
+            { t: 'en un disquete.', p: 3 }
+          ],
+          'para bajar KV Cache': [
+            { t: 'y evitar el offloading.', p: 58 },
+            { t: 'en GPUs de 16–24 GB.', p: 24 },
+            { t: 'sin cambiar de tarjeta.', p: 11 },
+            { t: 'cuando usas RAG.', p: 4 },
+            { t: 'para siempre.', p: 3 }
+          ],
+          default: [
+            { t: 'de forma muy notable.', p: 48 },
+            { t: 'mientras lee tus prompts.', p: 24 },
+            { t: 'en cada respuesta.', p: 14 },
+            { t: 'y pide más VRAM.', p: 9 },
+            { t: 'sin que nadie lo note.', p: 5 }
+          ]
+        }
+      }
+    },
+    {
+      label: 'Cotidiano',
+      inicio: 'Ayer me dejé el móvil en',
+      steps: {
+        root: [
+          { t: 'casa', p: 44 },
+          { t: 'clase', p: 26 },
+          { t: 'el autobús', p: 17 },
+          { t: 'el vestuario', p: 8 },
+          { t: 'el congelador', p: 5 }
+        ],
+        s1: {
+          'casa': [
+            { t: 'encima de la mesa', p: 48 },
+            { t: 'cargando toda la', p: 26 },
+            { t: 'antes de salir', p: 15 },
+            { t: 'escondido bajo', p: 7 },
+            { t: 'programando solo', p: 4 }
+          ],
+          'clase': [
+            { t: 'debajo del pupitre', p: 50 },
+            { t: 'al terminar el', p: 26 },
+            { t: 'en el bolsillo', p: 13 },
+            { t: 'grabando un vídeo', p: 7 },
+            { t: 'haciendo un examen', p: 4 }
+          ],
+          'el autobús': [
+            { t: 'en el asiento', p: 48 },
+            { t: 'cuando bajé con', p: 26 },
+            { t: 'y tuve que', p: 14 },
+            { t: 'rumbo a la', p: 7 },
+            { t: 'sin batería ni', p: 5 }
+          ],
+          'el vestuario': [
+            { t: 'dentro de la', p: 48 },
+            { t: 'después de entrenar', p: 26 },
+            { t: 'junto a las', p: 14 },
+            { t: 'y lo encontró', p: 7 },
+            { t: 'nadando con', p: 5 }
+          ],
+          'el congelador': [
+            { t: 'junto a los guisantes', p: 46 },
+            { t: 'para bajar su', p: 24 },
+            { t: 'y ahora tiene', p: 16 },
+            { t: 'buscando un cargador', p: 9 },
+            { t: 'a menos 18 grados', p: 5 }
+          ]
+        },
+        s2: {
+          'encima de la mesa': [
+            { t: 'del salón.', p: 50 },
+            { t: 'con la pantalla rota.', p: 22 },
+            { t: 'y no vi tu mensaje.', p: 16 },
+            { t: 'todo el día.', p: 8 },
+            { t: 'de la cocina lunar.', p: 4 }
+          ],
+          'cargando toda la': [
+            { t: 'mañana al 100 %.', p: 54 },
+            { t: 'noche entera.', p: 24 },
+            { t: 'tarde sin querer.', p: 13 },
+            { t: 'semana pasada.', p: 5 },
+            { t: 'batería de un camión.', p: 4 }
+          ],
+          'junto a los guisantes': [
+            { t: 'muy bien refrigerado.', p: 52 },
+            { t: 'con pantalla helada.', p: 22 },
+            { t: 'sin nada de lag.', p: 14 },
+            { t: 'haciendo overclock.', p: 8 },
+            { t: 'pidiendo una manta.', p: 4 }
+          ],
+          default: [
+            { t: 'y nadie lo ha visto.', p: 42 },
+            { t: 'sin modo avión.', p: 24 },
+            { t: 'por pura distracción.', p: 18 },
+            { t: 'antes de irme.', p: 10 },
+            { t: 'y volvió andando.', p: 6 }
+          ]
+        }
+      }
+    }
+  ];
+
+  // Clean minor typo in Geografía default option
+  tokScenarios[1].steps.s2.default[1].t = 'sonando muy convincente).';
+
+  const tokState = {
+    promptIdx: 0,
+    temp: 0.7,
+    chosen: [],
+    lastPickedIdx: null,
+    timer: null
+  };
+
+  const tokSentenceEl = document.getElementById('tok-sentence');
+  const tokBarsEl = document.getElementById('tok-bars');
+  const tokTempEl = document.getElementById('tok-temp');
+  const tokTempValEl = document.getElementById('tok-temp-val');
+  const tokTempDescEl = document.getElementById('tok-temp-desc');
+  const tokStepLabelEl = document.getElementById('tok-step-label');
+  const tokCtxHintEl = document.getElementById('tok-context-hint');
+  const tokStepBtn = document.getElementById('tok-step');
+  const tokAutoBtn = document.getElementById('tok-auto');
+  const tokResetBtn = document.getElementById('tok-reset');
+
+  function tokScaleProbs(options, temp) {
+    const probs = options.map(o => o.p);
+    if (temp <= 0.01) {
+      const max = Math.max(...probs);
+      let assigned = false;
+      return probs.map(p => {
+        if (!assigned && p === max) { assigned = true; return 100; }
+        return 0;
+      });
+    }
+    const exp = 1 / temp;
+    const adj = probs.map(p => Math.pow(Math.max(p, 0.01), exp));
+    const sum = adj.reduce((a, b) => a + b, 0) || 1;
+    return adj.map(v => (v / sum) * 100);
+  }
+
+  function tokSampleIndex(scaled) {
+    let r = Math.random() * 100;
+    for (let i = 0; i < scaled.length; i++) {
+      r -= scaled[i];
+      if (r <= 0) return i;
+    }
+    return scaled.length - 1;
+  }
+
+  function tokCurrentOptions() {
+    const sc = tokScenarios[tokState.promptIdx];
+    const step = tokState.chosen.length;
+    if (step === 0) return sc.steps.root;
+    if (step === 1) return sc.steps.s1[tokState.chosen[0]] || sc.steps.root;
+    if (step === 2) return sc.steps.s2[tokState.chosen[1]] || sc.steps.s2.default;
+    // Completed: keep step 2 options visible with picked highlight
+    return sc.steps.s2[tokState.chosen[1]] || sc.steps.s2.default;
+  }
+
+  function tokTempDesc(t) {
+    if (t <= 0.01) return 'Determinista: elige SIEMPRE el token más probable (ideal para código o datos).';
+    if (t <= 0.5)  return 'Baja: prioriza la opción segura con alguna pequeña variación.';
+    if (t <= 1.0)  return 'Equilibrada: mezcla coherencia con variedad real.';
+    return 'Alta: aplana probabilidades → más creatividad… y más alucinaciones.';
+  }
+
+  function tokStopAuto() {
+    if (tokState.timer) { clearInterval(tokState.timer); tokState.timer = null; }
+  }
+
+  function renderTok() {
+    if (!tokSentenceEl) return;
+    const sc = tokScenarios[tokState.promptIdx];
+    const step = tokState.chosen.length;
+    const finished = step >= 3;
+
+    // Sentence display
+    tokSentenceEl.innerHTML = '';
+    tokSentenceEl.appendChild(document.createTextNode(sc.inicio));
+    tokState.chosen.forEach((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'tok-gen' + (i === tokState.chosen.length - 1 ? ' tok-new' : '');
+      span.textContent = word;
+      tokSentenceEl.appendChild(span);
+    });
+    if (!finished) {
+      const cur = document.createElement('span');
+      cur.className = 'tok-cursor';
+      tokSentenceEl.appendChild(cur);
+    }
+
+    // Temperature display
+    tokTempValEl.textContent = tokState.temp.toFixed(1).replace('.', ',');
+    tokTempDescEl.textContent = tokTempDesc(tokState.temp);
+
+    // Step hint
+    if (finished) {
+      tokStepLabelEl.textContent = 'Frase completada · Pulsa «Reiniciar» o prueba otra temperatura';
+      tokCtxHintEl.textContent = '3 / 3';
+    } else {
+      tokStepLabelEl.textContent = 'Paso ' + (step + 1) + ' / 3 · Haz clic en una barra para forzar ese token';
+      tokCtxHintEl.textContent = step > 0 ? 'condicionado a «' + tokState.chosen[step - 1] + '»' : '';
+    }
+
+    // Probability bars
+    const opts = tokCurrentOptions();
+    const scaled = tokScaleProbs(opts, tokState.temp);
+    tokBarsEl.innerHTML = '';
+    opts.forEach((opt, i) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      const isPicked = finished && tokState.lastPickedIdx === i;
+      row.className = 'tok-row' + (isPicked ? ' picked' : '');
+      row.innerHTML =
+        '<span class="tok-word">' + opt.t + '</span>' +
+        '<span class="tok-track"><span class="tok-fill" style="width:' + scaled[i].toFixed(1) + '%"></span></span>' +
+        '<span class="tok-pct">' + Math.round(scaled[i]) + ' %</span>';
+      row.addEventListener('click', () => {
+        row.blur();
+        if (finished) return;
+        tokStopAuto();
+        tokPick(i);
+      });
+      tokBarsEl.appendChild(row);
+    });
+
+    tokStepBtn.disabled = finished;
+    tokAutoBtn.textContent = finished ? '⚡ Generar otra' : '⚡ Completar frase';
+  }
+
+  function tokPick(idxChosen) {
+    const opts = tokCurrentOptions();
+    const choice = opts[idxChosen];
+    if (!choice) return;
+    tokState.chosen.push(choice.t);
+    tokState.lastPickedIdx = idxChosen;
+    renderTok();
+  }
+
+  function tokStepOnce() {
+    if (tokState.chosen.length >= 3) { tokStopAuto(); return; }
+    const opts = tokCurrentOptions();
+    const scaled = tokScaleProbs(opts, tokState.temp);
+    const picked = tokSampleIndex(scaled);
+    tokPick(picked);
+  }
+
+  if (tokSentenceEl) {
+    document.querySelectorAll('#tok-prompts .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tokStopAuto();
+        document.querySelectorAll('#tok-prompts .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tokState.promptIdx = parseInt(btn.dataset.prompt, 10);
+        tokState.chosen = [];
+        tokState.lastPickedIdx = null;
+        btn.blur();
+        renderTok();
+      });
+    });
+
+    tokTempEl.addEventListener('input', (e) => {
+      tokState.temp = parseInt(e.target.value, 10) / 100;
+      renderTok();
+    });
+
+    tokStepBtn.addEventListener('click', () => {
+      tokStepBtn.blur();
+      tokStopAuto();
+      tokStepOnce();
+    });
+
+    tokAutoBtn.addEventListener('click', () => {
+      tokAutoBtn.blur();
+      tokStopAuto();
+      if (tokState.chosen.length >= 3) {
+        tokState.chosen = [];
+        tokState.lastPickedIdx = null;
+        renderTok();
+      }
+      tokStepOnce();
+      tokState.timer = setInterval(() => {
+        if (tokState.chosen.length >= 3) { tokStopAuto(); return; }
+        tokStepOnce();
+      }, 420);
+    });
+
+    tokResetBtn.addEventListener('click', () => {
+      tokResetBtn.blur();
+      tokStopAuto();
+      tokState.chosen = [];
+      tokState.lastPickedIdx = null;
+      renderTok();
+    });
+
+    renderTok();
+  }
+
+  // Interactive VRAM Estimator (Slide 11)
   const quantFactors = {
     Q4_K_M: 0.60,
     Q5_K_M: 0.72,
@@ -1971,8 +2920,11 @@
   };
   const kvTable = {
     8:  { '8K': 0.6, '32K': 2.0, '128K': 6.0 },
+    12: { '8K': 0.7, '32K': 2.2, '128K': 7.0 },
     14: { '8K': 0.8, '32K': 2.5, '128K': 8.0 },
+    24: { '8K': 1.1, '32K': 3.6, '128K': 11.0 },
     27: { '8K': 1.2, '32K': 4.0, '128K': 12.0 },
+    30: { '8K': 1.3, '32K': 4.2, '128K': 13.0 },
     32: { '8K': 1.4, '32K': 4.5, '128K': 14.0 },
     70: { '8K': 2.2, '32K': 7.5, '128K': 22.0 }
   };
@@ -2037,7 +2989,7 @@
 
   updateVram();
 
-  // Bidirectional highlight for annotated model card (Slide 11)
+  // Bidirectional highlight for annotated model card (Slide 15)
   const partItems = [...document.querySelectorAll('[data-part]')];
   let lockedPart = null;
   function setHighlight(part) {

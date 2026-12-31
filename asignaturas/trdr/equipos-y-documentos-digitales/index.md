@@ -11,6 +11,8 @@ description: Equipos informáticos, sostenibilidad y creación de documentos
 
 ### 📖 Apuntes y Ruta de Aprendizaje
 
+- [📊 Presentación visual del tema: Equipos informáticos, conectividad y sostenibilidad](../../../presentaciones/equipos-y-sostenibilidad/)
+
 1. [Introducción: Hardware, clasificación de periféricos y tu nube OneDrive](./introduccion)
 2. [El interior del PC: Componentes y Placa Base](./componentes_y_placa_base)
 3. [Puertos, periféricos y conexión a Internet](./puertos_perifericos_y_redes)

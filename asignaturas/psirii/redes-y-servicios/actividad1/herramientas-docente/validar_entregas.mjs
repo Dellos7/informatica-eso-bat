@@ -215,10 +215,10 @@ function classifyJsons(parsedJsons) {
 // Evaluación detallada de cada equipo
 // ---------------------------------------------------------------------------
 const SLOT_META = {
-  a1: { label: 'Servidor A1', expectedFile: 'servidor-a1-ia-ofimatica.json', minRange: 1800, maxRange: 2900 },
-  a2: { label: 'Servidor A2', expectedFile: 'servidor-a2-ia-tecnica.json', minRange: 3200, maxRange: 6500 },
-  b:  { label: 'Perfil B',    expectedFile: 'perfil-b-ofimatica.json',       minRange: 650,  maxRange: 1185 },
-  c:  { label: 'Perfil C',    expectedFile: 'perfil-c-tecnico.json',         minRange: 900,  maxRange: 1850 }
+  a1: { label: 'Servidor A1', expectedFile: 'servidor-a1-ia-ofimatica.json', maxPrice: 2600, maxHwPrice: 2600 },
+  a2: { label: 'Servidor A2', expectedFile: 'servidor-a2-ia-tecnica.json', maxPrice: 5500, maxHwPrice: 5500 },
+  b:  { label: 'Perfil B',    expectedFile: 'perfil-b-ofimatica.json',       maxPrice: 1100, maxHwPrice: 950 },
+  c:  { label: 'Perfil C',    expectedFile: 'perfil-c-tecnico.json',         maxPrice: 1750, maxHwPrice: 1500 }
 };
 
 function evaluateSlot(slot, entry) {
@@ -318,7 +318,13 @@ function evaluateSlot(slot, entry) {
     if (!monitor || monitor.specs.inches < 24) infoNotes.push(`Monitor de ${monitor?.specs?.inches || 0}" en Perfil C (revisar ergonomía para programar).`);
   }
 
-  if (price > meta.maxRange) infoNotes.push(`Precio (${price} €) por encima del rango orientativo (${meta.minRange}–${meta.maxRange} €).`);
+  const hwPrice = price - (os?.price || 0);
+  if (slot === 'a1' || slot === 'a2') {
+    if (price > meta.maxPrice) reqFails.push(`Supera el presupuesto máximo de ${meta.maxPrice} € (actual: ${price} €)`);
+  } else {
+    if (hwPrice > meta.maxHwPrice) reqFails.push(`Hardware + monitor (${hwPrice} €) supera el máximo de ${meta.maxHwPrice} €`);
+    else if (price > meta.maxPrice) reqFails.push(`Precio total con licencia (${price} €) supera el máximo de ${meta.maxPrice} €`);
+  }
   if (base !== meta.expectedFile) infoNotes.push(`Archivo renombrado como «${base}» (esperado: ${meta.expectedFile}).`);
 
   return {

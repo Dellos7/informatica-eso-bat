@@ -61,13 +61,13 @@ Incluye una entrega completa válida y contrastada con el motor oficial del simu
 - **`perfil-c-tecnico.json`** (1.204 € · `i5-14400` con iGPU, 32 GB DDR4 DC, 1 TB NVMe, LAN 2,5 Gbps, monitor 27" QHD DP, `Ubuntu 26.04 LTS`).
 - **`informe_hardware_ia.md`** y **`informe_hardware_ia.odt`** (listo para abrir en LibreOffice Writer, insertar capturas y exportar a PDF).
 
-## 6. Rangos orientativos de presupuesto (`diciembre de 2026`)
+## 6. Presupuestos máximos obligatorios (`diciembre de 2026`)
 
-| Equipo | Rango orientativo (con monitor y SO) |
+| Equipo | Presupuesto máximo (con monitor y SO) |
 | :--- | :--- |
-| **Servidor A1** | ≈ 1.800 – 2.900 € |
-| **Servidor A2** | ≈ 3.200 – 6.500 € *(superior si se elige RTX 5090 32 GB)* |
-| **Perfil B (×4)** | ≈ 650 – 950 € *(+100–235 € con Windows 11)* |
-| **Perfil C (×2)** | ≈ 900 – 1.600 € *(superior con DDR5 / monitor 27" / Windows 11)* |
+| **Servidor A1** | **≤ 2.600 €** *(Linux 0 €)* |
+| **Servidor A2** | **≤ 5.500 €** *(Linux 0 € · descarta GPUs de 32 GB de 10.000 € y RTX 4090 de 3.990 €)* |
+| **Perfil B (×4)** | **≤ 950 €** hardware + monitor *(≤ 1.100 € con licencia Windows)* |
+| **Perfil C (×2)** | **≤ 1.500 €** hardware + monitor *(≤ 1.750 € con licencia Windows)* |
 
-Los rangos son informativos (el validador los muestra como nota `ℹ️`, sin penalizar automáticamente).
+El script `validar_entregas.mjs` comprueba automáticamente estos topes y los marca como fallo si se superan.

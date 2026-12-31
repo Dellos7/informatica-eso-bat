@@ -39,6 +39,8 @@ El despliegue reproduce exactamente la arquitectura en **dos contenedores** expl
        image: ollama/ollama:latest
        container_name: ollama
        restart: unless-stopped
+       environment:
+         - OLLAMA_CONTEXT_LENGTH=8192
        volumes:
          - ollama:/root/.ollama
        networks:
@@ -54,6 +56,10 @@ El despliegue reproduce exactamente la arquitectura en **dos contenedores** expl
          - "127.0.0.1:3000:8080"
        environment:
          - OLLAMA_BASE_URL=http://ollama:11434
+         - ENABLE_PERSISTENT_CONFIG=false
+         - 'DEFAULT_MODEL_PARAMS={"function_calling":"legacy"}'
+         - RAG_FULL_CONTEXT=true
+         - ENABLE_RETRIEVAL_QUERY_GENERATION=false
        volumes:
          - open-webui:/app/backend/data
        networks:
@@ -67,7 +73,10 @@ El despliegue reproduce exactamente la arquitectura en **dos contenedores** expl
      red_ia:
    ```
 
-> **Seguridad del despliegue:** el motor **`ollama` no publica ningún puerto (`ports`)**: solo es accesible para `open-webui` mediante `http://ollama:11434` dentro de `red_ia`. Además, `open-webui` escucha únicamente en `127.0.0.1:3000`.
+> **Seguridad del despliegue y ajustes clave:** el motor **`ollama` no publica ningún puerto (`ports`)**: solo es accesible para `open-webui` mediante `http://ollama:11434` dentro de `red_ia`, y `open-webui` escucha únicamente en `127.0.0.1:3000`. Además, las variables de entorno incluidas evitan el truncado y la lentitud al adjuntar archivos en CPU:
+> - `OLLAMA_CONTEXT_LENGTH=8192`: evita que Ollama recorte prompts largos en modo solo CPU (por defecto usa `4096`).
+> - `DEFAULT_MODEL_PARAMS={"function_calling":"legacy"}`, `RAG_FULL_CONTEXT=true` y `ENABLE_RETRIEVAL_QUERY_GENERATION=false`: inyectan el contenido completo de archivos cortos adjuntos (CSV, TXT, PDF) sin enviar ~10.000 tokens de herramientas integradas en cada mensaje ni hacer llamadas extra al modelo en CPU.
+> - `ENABLE_PERSISTENT_CONFIG=false`: asegura que cualquier ajuste en `compose.yaml` se aplique al reiniciar los contenedores sin tener que borrar el volumen de datos.
 {: .alert-info}
 
 <details>
@@ -115,7 +124,7 @@ El despliegue reproduce exactamente la arquitectura en **dos contenedores** expl
 
 *(Puedes descargar cualquiera de ellos sustituyendo el tag en el comando `ollama pull`, por ejemplo `docker compose exec ollama ollama pull qwen3:1.7b`.)*
 
-> **Soporte de `tools` y velocidad en CPU:** los modelos anteriores incluyen la etiqueta **`tools`** en Ollama, necesaria para adjuntar archivos (CSV, PDF, TXT) sin que Open WebUI devuelva `does not support tools` (como ocurre por defecto con `gemma3`). Además, `qwen3:4b` trae activado el modo razonamiento (*thinking*): si quieres respuestas más rápidas en tareas sencillas, añade `/no_think` al final del prompt o desactívalo en los ajustes de Open WebUI.
+> **Soporte de `tools` y velocidad en CPU:** gracias a `function_calling: "legacy"` y `RAG_FULL_CONTEXT=true` en `compose.yaml`, al adjuntar archivos cortos (CSV, PDF, TXT) Open WebUI inyecta su contenido directamente en el contexto sin volcar sus herramientas integradas nativas. Así se evita tanto el truncado en CPU como el error `does not support tools` (por ejemplo, en `gemma3`). Aun así, los modelos recomendados (`qwen3:4b`, `qwen3:1.7b`, `llama3.2:3b`) incluyen soporte nativo de `tools` por si más adelante quieres probar agentes/MCP (Nivel 3). Además, `qwen3:4b` trae activado el modo razonamiento (*thinking*): si quieres respuestas más rápidas en tareas sencillas, añade `/no_think` al final del prompt o desactívalo en los ajustes de Open WebUI.
 {: .alert-info}
 
 ---
