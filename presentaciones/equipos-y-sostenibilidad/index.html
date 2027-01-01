@@ -161,6 +161,14 @@
     min-height: 0;
     align-items: stretch;
   }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
   .stack {
     display: flex;
     flex-direction: column;
@@ -279,6 +287,51 @@
     color: var(--accent);
     font-weight: 700;
   }
+  .card a {
+    color: var(--accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .card a:hover {
+    text-decoration: underline;
+  }
+  .card-img {
+    width: 100%;
+    height: 108px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 3px;
+  }
+  .net-img {
+    width: 100%;
+    height: 126px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .card-foot-pill {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .card.compact-card {
+    padding: 11px 15px;
+    gap: 5px;
+  }
+  .card.compact-card h3 {
+    font-size: 1.02rem;
+  }
+  .card.compact-card p {
+    font-size: 0.86rem;
+    line-height: 1.34;
+  }
+  .card.compact-card ul {
+    gap: 4px;
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
   .card-sub {
     font-size: 0.82rem;
     font-weight: 700;
@@ -350,74 +403,6 @@
     font-weight: 800;
     font-size: 0.78rem;
     letter-spacing: 0.03em;
-  }
-
-  /* Interactive profile selector widget */
-  .advisor-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .adv-btn {
-    flex: 1;
-    min-width: 120px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    background: #f8fafc;
-    color: var(--ink);
-    font-size: 0.89rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
-  }
-  .adv-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .adv-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-  .adv-panel {
-    background: #f8fafc;
-    border: 1.5px solid var(--accent);
-    border-radius: 14px;
-    padding: 15px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .adv-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .adv-metric {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 12px;
-  }
-  .adv-metric .lbl {
-    font-size: 0.76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 3px;
-  }
-  .adv-metric .val {
-    font-size: 0.96rem;
-    font-weight: 800;
-    color: var(--accent-dark);
-  }
-  .adv-why {
-    font-size: 0.9rem;
-    line-height: 1.4;
-    color: #1e293b;
   }
 
   /* Annotated photo with interactive pins (NO object-fit: cover!) */
@@ -611,7 +596,7 @@
   @media (max-width: 900px) {
     .deck { padding: 10px; }
     .slide { padding: 20px 22px; overflow-y: auto; }
-    .grid-2, .grid-3, .adv-row { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     .kbd-hint { display: none; }
   }
 
@@ -643,15 +628,15 @@
     <span class="kicker">Fundamentos digitales · Hardware y sostenibilidad</span>
     <h1>Equipos informáticos, conectividad y sostenibilidad digital</h1>
     <p class="subtitle">
-      Cómo funciona un ordenador por dentro y por fuera, qué dispositivo y conexión elegir,
-      cómo cuidar la salud y el planeta, y cómo crear documentos respetando la autoría.
+      Cómo funciona un ordenador por dentro y por fuera, cómo nos conectamos a Internet,
+      cómo cuidar la salud y el planeta, y cómo usar recursos digitales respetando la autoría.
     </p>
     <div class="cover-tags">
       <span>🖥️ Hardware y software</span>
       <span>🧩 Placa base y piezas</span>
       <span>🔌 Puertos y redes</span>
       <span>♻️ Sostenibilidad y salud</span>
-      <span>©️ Creative Commons y nube</span>
+      <span>©️ Licencias Creative Commons</span>
     </div>
   </section>
 
@@ -736,9 +721,10 @@
     </div>
     <div class="slide-body-col">
       <div class="grid-3">
-        <div class="card">
+        <div class="card compact-card">
           <h3>📥 Entrada (E)</h3>
           <span class="card-sub">Exterior ➔ Ordenador</span>
+          <img class="card-img" src="./img/perifericos-entrada.jpg" alt="Periféricos de entrada: teclado, ratón, micrófono, webcam y tableta gráfica">
           <p>Solo introducen datos, órdenes, sonido o imagen hacia el PC.</p>
           <ul>
             <li><strong>Teclado</strong> y <strong>ratón / touchpad</strong></li>
@@ -748,9 +734,10 @@
             <li><strong>Tableta gráfica</strong> sin pantalla</li>
           </ul>
         </div>
-        <div class="card">
+        <div class="card compact-card">
           <h3>📤 Salida (S)</h3>
           <span class="card-sub">Ordenador ➔ Exterior</span>
+          <img class="card-img" src="./img/perifericos-salida.jpg" alt="Periféricos de salida: monitor, altavoces, auriculares sin micrófono y proyector">
           <p>Solo muestran o sacan información procesada hacia el usuario.</p>
           <ul>
             <li><strong>Monitor normal</strong> (no táctil)</li>
@@ -760,9 +747,10 @@
             <li><strong>Impresora básica</strong> (solo imprime)</li>
           </ul>
         </div>
-        <div class="card featured">
+        <div class="card compact-card">
           <h3>🔄 Mixtos (E/S)</h3>
           <span class="card-sub">Exterior ⇄ Ordenador</span>
+          <img class="card-img" src="./img/perifericos-mixtos.jpg" alt="Periféricos mixtos: pantalla táctil, auriculares con micrófono, impresora multifunción y pendrive USB">
           <p>Envían y reciben información al mismo tiempo.</p>
           <ul>
             <li><strong>Pantalla táctil</strong> (móvil, tablet, pizarra)</li>
@@ -1020,52 +1008,64 @@
     <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Puertos y conectores</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 10: ASESOR DE EQUIPO Y CONEXIÓN (INTERACTIVO) -->
-  <section class="slide" data-title="9. Elegir equipo y conexión a Internet">
+  <!-- ========================================================= SLIDE 10: TECNOLOGÍAS DE CONEXIÓN A INTERNET -->
+  <section class="slide" data-title="9. Tecnologías de conexión a Internet">
     <div class="slide-head">
-      <h2>9. Elegir equipo y conexión a Internet</h2>
-      <span class="tag">Interactivo</span>
+      <h2>9. Tecnologías de conexión a Internet</h2>
+      <span class="tag">Conectividad</span>
     </div>
-    <div class="grid-2">
-      <div class="stack">
-        <p style="font-size:0.9rem;color:var(--muted);font-weight:600;">Pulsa un perfil para ver la recomendación equilibrada:</p>
-        <div class="advisor-tabs" role="tablist" aria-label="Perfiles de usuario">
-          <button type="button" class="adv-btn active" data-profile="fijo">🖥️ Estudio fijo</button>
-          <button type="button" class="adv-btn" data-profile="estudiante">💻 Estudiante</button>
-          <button type="button" class="adv-btn" data-profile="ruta">🚐 Trabajo en ruta</button>
+    <div class="slide-body-col" style="gap:12px;">
+      <div class="grid-4">
+        <div class="card compact-card">
+          <h3>🔌 Fibra + Ethernet</h3>
+          <span class="card-sub">Por cable físico</span>
+          <img class="net-img" src="./img/conexion-ethernet.jpg" alt="Cable de red Ethernet conectado entre un router y un ordenador">
+          <p>Internet llega por cable hasta el router y de ahí directo al equipo.</p>
+          <ul>
+            <li>Velocidad máxima y sin cortes.</li>
+            <li>Ideal para PCs fijos y aulas.</li>
+          </ul>
+          <span class="pill accent card-foot-pill">Máxima estabilidad</span>
         </div>
-        <div class="adv-panel" id="adv-panel" aria-live="polite">
-          <div class="adv-row">
-            <div class="adv-metric">
-              <div class="lbl">Equipo ideal</div>
-              <div class="val" id="adv-device">PC de sobremesa (Torre + Monitor)</div>
-            </div>
-            <div class="adv-metric">
-              <div class="lbl">Conexión recomendada</div>
-              <div class="val" id="adv-conn">Fibra óptica + Ethernet (RJ-45)</div>
-            </div>
-          </div>
-          <p class="adv-why" id="adv-why">
-            Máxima potencia por euro, pantalla ergonómica y muy fácil de reparar o ampliar (RAM/SSD).
-            El cable Ethernet aporta velocidad constante, mínima latencia y cero cortes.
-          </p>
+        <div class="card compact-card">
+          <h3>📶 Wi-Fi</h3>
+          <span class="card-sub">Sin cables · Interior</span>
+          <img class="net-img" src="./img/conexion-wifi.jpg" alt="Router Wi-Fi en una habitación con portátil y tablet sin cables">
+          <p>El router reparte la señal de Internet por el aire dentro del edificio.</p>
+          <ul>
+            <li>Comodidad para moverte por casa.</li>
+            <li>Para portátiles, tablets y móviles.</li>
+          </ul>
+          <span class="pill accent card-foot-pill">Movilidad interior</span>
         </div>
-        <div class="pill-row" style="margin-top:4px;">
-          <span class="pill accent"><strong>Fibra + Ethernet:</strong> fijo y estable</span>
-          <span class="pill accent"><strong>Wi-Fi 6/7:</strong> movilidad interior</span>
-          <span class="pill accent"><strong>4G / 5G:</strong> movilidad exterior</span>
-          <span class="pill warn"><strong>Bluetooth (PAN):</strong> ≠ Internet</span>
+        <div class="card compact-card">
+          <h3>📡 Datos 4G / 5G</h3>
+          <span class="card-sub">Sin cables · Exterior</span>
+          <img class="net-img" src="./img/conexion-5g.jpg" alt="Teléfono móvil en la calle conectado a una antena de telefonía móvil">
+          <p>Llega desde antenas de telefonía mediante tarjeta SIM o eSIM.</p>
+          <ul>
+            <li>Funciona en la calle y de viaje.</li>
+            <li>No depende de ningún router.</li>
+          </ul>
+          <span class="pill accent card-foot-pill">Internet en cualquier lugar</span>
+        </div>
+        <div class="card compact-card">
+          <h3>🔵 Bluetooth</h3>
+          <span class="card-sub">Corto alcance (&lt; 10 m)</span>
+          <img class="net-img" src="./img/conexion-bluetooth.jpg" alt="Móvil y portátil junto a auriculares, ratón y altavoz inalámbricos">
+          <p>Enlace directo entre dos aparatos cercanos sin pasar por Internet.</p>
+          <ul>
+            <li>Conecta cascos, ratón o altavoz.</li>
+            <li><strong>No</strong> da acceso a Internet.</li>
+          </ul>
+          <span class="pill warn card-foot-pill">Solo periféricos · ≠ Internet</span>
         </div>
       </div>
-      <div class="media-box">
-        <img src="./img/redes-conexion.jpg" style="max-height:295px;" alt="Ilustración de PC con cable Ethernet, portátil por Wi-Fi y móvil por antena 5G">
-        <span class="caption">Tres formas de acceder a Internet: cable Ethernet, red inalámbrica Wi-Fi y datos móviles 5G.</span>
-        <div class="callout warn" style="margin-top:4px;">
-          <strong>¡Ojo con Bluetooth!</strong> Solo enlaza periféricos cercanos (menos de 10 m) como auriculares, ratón o altavoz. <strong>No proporciona acceso a Internet.</strong>
-        </div>
+      <div class="callout" style="margin-top:0; padding:9px 14px; font-size:0.88rem;">
+        <strong>Resumen rápido:</strong> equipo fijo → <strong>cable Ethernet</strong> · en interior sin cables → <strong>Wi-Fi</strong> · fuera de casa → <strong>4G / 5G</strong> · periféricos cercanos → <strong>Bluetooth</strong> (no da Internet).
       </div>
     </div>
-    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Dispositivos y redes</span></div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Tecnologías de conexión</span></div>
   </section>
 
   <!-- ========================================================= SLIDE 11: OBSOLESCENCIA Y E-WASTE -->
@@ -1163,11 +1163,11 @@
     <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Salud y sostenibilidad</span></div>
   </section>
 
-  <!-- ========================================================= SLIDE 13: CREATIVE COMMONS Y NUBE -->
-  <section class="slide" data-title="12. Licencias Creative Commons y nube colaborativa">
+  <!-- ========================================================= SLIDE 13: CREATIVE COMMONS Y RECURSOS LIBRES -->
+  <section class="slide" data-title="12. Licencias Creative Commons y recursos libres">
     <div class="slide-head">
-      <h2>12. Licencias Creative Commons y nube colaborativa</h2>
-      <span class="tag">Autoría y equipo</span>
+      <h2>12. Licencias Creative Commons y recursos libres</h2>
+      <span class="tag">Autoría y licencias</span>
     </div>
     <div class="grid-2">
       <div class="stack">
@@ -1207,26 +1207,32 @@
             </tr>
           </tbody>
         </table>
-        <div class="pill-row" style="margin-top:2px;">
-          <span class="pill accent">Wikimedia Commons</span>
-          <span class="pill accent">Openverse</span>
-          <span class="pill accent">Pixabay</span>
+        <div class="callout ok" style="margin-top:0;">
+          <strong>Ejemplo de cita:</strong> <em>«Foto: "Placa base" de Ana Gómez (Wikimedia Commons), licencia <code>CC BY-SA 4.0</code>».</em>
         </div>
       </div>
       <div class="stack">
-        <div class="media-box" style="height:auto;">
-          <img src="./img/colaboracion-nube.jpg" style="max-height:215px;" alt="Tres personas colaborando en tiempo real sobre un mismo documento en la nube">
-          <span class="caption">Coedición simultánea en la nube: un único archivo vivo, sin versiones duplicadas.</span>
+        <div class="card compact-card">
+          <h3>🧩 Ejemplos habituales</h3>
+          <ul>
+            <li><span class="cc-badge">CC BY</span> Puedes usar y editar la imagen, incluso en proyectos comerciales, citando al autor.</li>
+            <li><span class="cc-badge">CC BY-NC-SA</span> Uso escolar o personal (sin lucro); si la modificas, compártela con la misma licencia.</li>
+            <li><span class="cc-badge">CC BY-ND</span> Puedes incluirla citando al autor, pero sin recortarla ni alterarla.</li>
+          </ul>
         </div>
-        <ul class="points compact">
-          <li><strong>Un solo archivo compartido:</strong> adiós a <code>trabajo_final_v2_def.docx</code>.</li>
-          <li><strong>Permisos de edición:</strong> todos escriben en directo con cursores identificados.</li>
-          <li><strong>Comentarios de revisión:</strong> mejoras y sugerencias sin borrar el texto ajeno.</li>
-          <li><strong>Historial de versiones:</strong> registro automático de qué aporta cada persona.</li>
-        </ul>
+        <div class="card compact-card">
+          <h3>🌐 Webs para descargar imágenes libres</h3>
+          <ul>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> — Fotos de alta calidad, gratuitas y sin registro.</li>
+            <li><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> — Fotografías y vídeos libres para trabajos y presentaciones.</li>
+            <li><a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> — Fotos, ilustraciones, iconos y vectores gratuitos.</li>
+            <li><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> — Millones de imágenes educativas con licencia CC explícita.</li>
+            <li><a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a> — Buscador de imágenes y audios filtrable por tipo de licencia CC.</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Autoría y colaboración</span></div>
+    <div class="slide-foot"><span>Equipos informáticos y sostenibilidad</span><span>Licencias Creative Commons</span></div>
   </section>
 
   <!-- ========================================================= SLIDE 14: RESUMEN -->
@@ -1240,9 +1246,9 @@
         <ul class="points">
           <li><strong>Hardware + Software:</strong> 4 bloques (Entrada, Procesamiento, Almacenamiento y Salida) y periféricos E, S o Mixtos (E/S).</li>
           <li><strong>RAM vs SSD:</strong> la RAM es la mesa temporal (volátil); el SSD NVMe guarda los archivos de forma permanente y ultrarrápida.</li>
-          <li><strong>Puertos y red:</strong> USB-C, HDMI, DisplayPort y RJ-45 lideran; elige equipo y acceso (Ethernet, Wi-Fi o 5G) según el uso.</li>
+          <li><strong>Puertos y conectividad:</strong> USB-C, HDMI, DisplayPort y RJ-45 lideran en cable; usa <strong>Ethernet</strong> (fijo), <strong>Wi-Fi</strong> (interior) o <strong>4G / 5G</strong> (exterior).</li>
           <li><strong>Sostenibilidad y salud:</strong> repara y amplía antes de tirar, recicla en Punto Limpio y aplica la regla visual <strong>20-20-20</strong>.</li>
-          <li><strong>Autoría y equipo:</strong> usa imágenes libres citando su licencia <strong>Creative Commons</strong> y coedita con comentarios en la nube.</li>
+          <li><strong>Autoría y recursos libres:</strong> descarga fotos en webs como <strong>Unsplash, Pexels, Pixabay, Wikimedia Commons u Openverse</strong> y cita siempre su licencia <strong>Creative Commons</strong>.</li>
         </ul>
       </div>
       <div class="card featured" style="justify-content:center;gap:14px;">
@@ -1368,40 +1374,6 @@
     el.addEventListener('click', () => {
       lockedPart = lockedPart === el.dataset.part ? null : el.dataset.part;
       setHighlight(lockedPart);
-    });
-  });
-
-  // Interactive profile & connectivity advisor (Slide 10)
-  const profiles = {
-    fijo: {
-      device: 'PC de sobremesa (Torre + Monitor)',
-      conn: 'Fibra óptica + Ethernet (RJ-45)',
-      why: 'Máxima potencia por euro, pantalla ergonómica y muy fácil de reparar o ampliar (RAM/SSD). El cable Ethernet aporta velocidad constante, mínima latencia y cero cortes.'
-    },
-    estudiante: {
-      device: 'Ordenador portátil (Laptop)',
-      conn: 'Wi-Fi 6 / Wi-Fi 7 protegida',
-      why: 'Equilibrio entre teclado físico, pantalla y batería (6–12 h) en unos 1,5 kg. Permite redactar trabajos en casa, biblioteca o aula sin depender de cables de red.'
-    },
-    ruta: {
-      device: 'Smartphone o tablet resistente',
-      conn: 'Datos móviles 4G / 5G (SIM/eSIM)',
-      why: 'Ultraligero, encendido instantáneo, GPS y cámara siempre disponibles en exteriores, lejos de cualquier router. Para mapas y mensajes en movimiento no hace falta un portátil.'
-    }
-  };
-  const advBtns = [...document.querySelectorAll('.adv-btn')];
-  const advDevice = document.getElementById('adv-device');
-  const advConn = document.getElementById('adv-conn');
-  const advWhy = document.getElementById('adv-why');
-  advBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const data = profiles[btn.dataset.profile];
-      if (!data) return;
-      advBtns.forEach(b => b.classList.toggle('active', b === btn));
-      advDevice.textContent = data.device;
-      advConn.textContent = data.conn;
-      advWhy.textContent = data.why;
-      btn.blur();
     });
   });
 
