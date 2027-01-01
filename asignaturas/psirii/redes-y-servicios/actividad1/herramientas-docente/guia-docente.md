@@ -39,8 +39,8 @@ node actualizar-motor.mjs
 | **C1 · Modelos de IA local y cálculo de VRAM** | 2 pts | Pre-evaluación orientativa leyendo el `.odt` (revisión manual) |
 | **C2 · Servidores A1 y A2 (Docker + IA)** | 3 pts | **Automática** en imprescindibles (0 errores/avisos, `¡Arranca!`, RAID 1, GPU ≥ 12/24 GB VRAM, vídeo por GPU, RAM doble canal, NVMe, fuente certificada, Linux, `checks`, `Mis decisiones`) + notas `ℹ️` para criterio docente (RAM < 32/64 GB, CPU < 6/8 núcleos, NVMe < 1/2 TB, fuente no Gold o LAN < 2,5 Gbps en A2) |
 | **C3 · Puestos B y C y presupuestos** | 2 pts | **Automática** en imprescindibles (B sin GPU dedicada con iGPU, RAM doble canal ≥ 16 GB, SSD/NVMe, fuente certificada, SO, `checks`, `Mis decisiones`) + notas `ℹ️` (tamaño NVMe/monitor, núcleos CPU en C) y contraste de `Opción 1`/`Opción 2` |
-| **C4 · Consumo eléctrico, licencias y sostenibilidad** | 2 pts | Pre-evaluación orientativa leyendo el `.odt` (revisión manual) |
-| **C5 · Informe técnico (.odt y .pdf) y visión de conjunto** | 1 pt | Pre-evaluación orientativa (presencia de los 6 archivos, historial y conceptos clave) |
+| **C4 · Licencias de SO, eficiencia energética y sostenibilidad** | 1,5 pts | Pre-evaluación orientativa leyendo el `.odt` (revisión manual) |
+| **C5 · Contraste con mercado real, informe técnico (.odt y .pdf) y visión de conjunto** | 1,5 pts | Pre-evaluación orientativa (presencia de los 6 archivos, historial, conceptos clave y Apartado 6 de contraste en tienda real con captura del carrito/configurador) |
 | **C6 · Entrega en plazo** | 0 / -2 pts | Ajuste manual en el CSV si hay retraso |
 
 ## 4. Detección de copias entre alumnos

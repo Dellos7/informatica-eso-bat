@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Actividad 1. Diseño hardware de la oficina y servidores de IA local en simulador 3D
-description: Selección de modelos abiertos de IA local, diseño en simulador 3D de dos alternativas de servidor (Docker + IA) y puestos de trabajo con sistema operativo y prueba de encendido, licencias, presupuestos, consumo eléctrico anual e informe técnico (.odt y .pdf) en LibreOffice Writer.
+description: Selección de modelos abiertos de IA local, diseño en simulador 3D de dos alternativas de servidor (Docker + IA) y puestos de trabajo con sistema operativo y prueba de encendido, licencias, presupuestos, contraste con mercado real, sostenibilidad e informe técnico (.odt y .pdf) en LibreOffice Writer.
 ---
 
 # Actividad 1. Diseño hardware de la oficina y servidores de IA local en simulador 3D
@@ -222,7 +222,7 @@ Una pequeña empresa abre una oficina con **6 puestos de trabajo** (**4 de admin
 <li>Elegir <strong>2 modelos abiertos de IA local</strong> a partir de un catálogo guiado y calcular su <strong>VRAM</strong> con el estimador de la presentación.</li>
 <li>Diseñar en el Simulador 3D <strong>2 servidores locales (A1 y A2)</strong> con Docker, RAID 1 e IA, y <strong>2 perfiles de puestos (B y C)</strong> con su sistema operativo.</li>
 <li>Justificar compatibilidad, conectividad de vídeo/red, <strong>licencias de SO</strong> (Linux vs. Windows <em>Retail</em>/<em>OEM</em>) y presupuestos totales.</li>
-<li>Estimar el <strong>consumo eléctrico anual</strong>, proponer medidas de eficiencia/<strong>RAEE</strong> y entregar un informe en <code>.odt</code> y <code>.pdf</code>.</li>
+<li>Contrastar en tienda real el servidor recomendado, proponer medidas de eficiencia y sostenibilidad (<strong>RAEE</strong>) y entregar un informe en <code>.odt</code> y <code>.pdf</code>.</li>
 </ol>
 
 <h5>📋 Qué equipo debes diseñar (requisitos y presupuestos máximos)</h5>
@@ -497,18 +497,19 @@ Una pequeña empresa abre una oficina con **6 puestos de trabajo** (**4 de admin
 <li><strong>Modelos elegidos y VRAM (Fase 1):</strong> tus 2 fichas técnicas completas, alternativa descartada razonada y capturas del Estimador de VRAM / Ollama <em>Tags</em>.</li>
 <li><strong>Documentación de los 4 equipos (Fases 2 y 3):</strong> para A1, A2, B y C, incluye su <strong>tabla del <code>.odt</code></strong> (con monitor y SO; <code>≈</code> si es estimado) y las <strong>3 capturas</strong> (3D/despiezada, comprobación <code>0 errores / 0 avisos</code> + RAID 1 en servidores, y <code>¡Arranca!</code>).</li>
 <li><strong>Comparativa A1 vs. A2 y presupuestos totales:</strong> rellena la tabla comparativa, añade tu <strong>recomendación razonada</strong> y calcula la <strong>Opción 1</strong> (<code>1×A1 + 4×B + 2×C</code>) y la <strong>Opción 2</strong> (<code>1×A2 + 4×B + 2×C</code>).</li>
-<li><strong>Análisis global de ingeniería:</strong>
+<li><strong>Análisis global de ingeniería y sostenibilidad:</strong>
   <ul>
     <li><em>Vídeo y red:</em> origen de vídeo, cable digital sin adaptadores y Ethernet por equipo.</li>
     <li><em>Sistema operativo y licencias (×6 puestos):</em> coste y condiciones entre <strong>Linux (0 €)</strong>, <strong>Windows 11 <em>OEM</em></strong> (ligado a placa) y <strong>Windows 11 <em>Retail</em></strong> (transferible) (ver <a href="../../../../presentaciones/hardware/" target="_blank" rel="noopener">Presentación de hardware</a>).</li>
     <li><em>IA centralizada, Docker y escalado:</em> ahorro frente a 6 GPUs y servidores físicos separados, y cuándo elegir A1, A2 o <strong>multi-GPU / memoria unificada</strong>.</li>
+    <li><em>Eficiencia, ampliabilidad y RAEE:</em> 3 medidas prácticas aplicadas a tus equipos — <strong>eficiencia</strong> (80 Plus, descarga automática <code>keep_alive</code> en Ollama y suspensión/apagado en puestos, no en el servidor 24/7), <strong>ampliabilidad</strong> (ranuras DIMM, M.2, PCIe, bahías y margen de fuente/caja libres) y <strong>reutilización/RAEE</strong> (periféricos funcionales y punto limpio <strong>RAEE</strong> tras <strong>borrado seguro</strong> de discos).</li>
   </ul>
 </li>
-<li><strong>Consumo eléctrico anual (<code>0,18 €/kWh</code>) y sostenibilidad:</strong> calcula con <strong>potencia media realista</strong> (ver <a href="../../../../presentaciones/hardware/" target="_blank" rel="noopener">Presentación de hardware</a>) usando 2 tramos en servidores 24/7 (<code>2.000 h</code> inferencia activa ~150–250 W en A1 / ~250–400 W en A2 + <code>6.760 h</code> reposo Docker ~55–90 W) y <code>2.000 h/año</code> en puestos (torre + monitor del simulador). Añade <strong>3 medidas prácticas</strong> aplicadas a tus equipos:
+<li><strong>Contraste con mercado real (servidor recomendado: A1 o A2):</strong> replica <strong>únicamente el servidor que recomiendas a la empresa</strong> en el <strong>Configurador de PC de PcComponentes</strong> o en una cesta equivalente de <strong>Coolmod</strong>, <strong>LDLC</strong>, <strong>Neobyte</strong> o <strong>PCPartPicker España</strong> <em>(se permiten varias tiendas por posibles bloqueos o falta de stock)</em>. Incluye:
   <ul>
-    <li><strong>Eficiencia:</strong> certificación 80 Plus, descarga automática en Ollama (<code>keep_alive</code>) y suspensión/apagado en puestos (no en el servidor 24/7).</li>
-    <li><strong>Ampliabilidad:</strong> ranuras DIMM, M.2, PCIe, bahías y margen de fuente/caja libres en tus montajes.</li>
-    <li><strong>Reutilización y RAEE:</strong> aprovechamiento de periféricos funcionales y entrega en punto limpio <strong>RAEE</strong> tras el <strong>borrado seguro</strong> de discos.</li>
+    <li><strong>Tabla de contraste (fecha de consulta y precios con IVA):</strong> componente, modelo del simulador, modelo real, tienda con enlace, desviación total (<code>±€</code> y <code>±%</code>) y si respeta el tope (<code>2.600 €</code> en A1 / <code>5.500 €</code> en A2).</li>
+    <li><strong>Captura de pantalla:</strong> imagen del configurador o carrito completo con la fecha y el total con IVA visibles.</li>
+    <li><strong>Breve reflexión (4–5 líneas):</strong> piezas descatalogadas o sin stock, compatibilidad real verificada en cada sustituto (<em>socket</em>, tipo de RAM, longitud de GPU en mm, potencia/conectores de fuente) y diferencia real frente al simulador.</li>
   </ul>
 </li>
 </ol>
@@ -523,22 +524,21 @@ Una pequeña empresa abre una oficina con **6 puestos de trabajo** (**4 de admin
 <tr><td><strong>CPU y disipador</strong></td><td></td><td></td></tr>
 <tr><td><strong>RAM / NVMe + RAID 1</strong></td><td></td><td></td></tr>
 <tr><td><strong>Red Ethernet</strong></td><td></td><td></td></tr>
-<tr><td><strong>Pico / Energía anual</strong></td><td></td><td></td></tr>
+<tr><td><strong>Consumo pico (simulador)</strong></td><td></td><td></td></tr>
 <tr><td><strong>Precio total</strong></td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
 <div class="act-table-scroll">
 <table style="font-size:0.82rem;margin-top:0.3rem;">
-<thead><tr><th>Equipo / Tramo</th><th>W med.</th><th>h/año</th><th>kWh</th><th>€</th></tr></thead>
+<thead><tr><th>Componente</th><th>Simulador</th><th>Real (IVA)</th><th>Enlace / Sustituto</th></tr></thead>
 <tbody>
-<tr><td>A1 · Activa / Reposo</td><td></td><td>2.000 / 6.760</td><td></td><td></td></tr>
-<tr><td><strong>Subtotal A1</strong></td><td>—</td><td><strong>8.760</strong></td><td></td><td></td></tr>
-<tr><td>A2 · Activa / Reposo</td><td></td><td>2.000 / 6.760</td><td></td><td></td></tr>
-<tr><td><strong>Subtotal A2</strong></td><td>—</td><td><strong>8.760</strong></td><td></td><td></td></tr>
-<tr><td>4×B (torre + mon.)</td><td></td><td>2.000×4</td><td></td><td></td></tr>
-<tr><td>2×C (torre + mon.)</td><td></td><td>2.000×2</td><td></td><td></td></tr>
-<tr><td><strong>TOTAL Opción 1 / 2</strong></td><td>—</td><td>—</td><td></td><td></td></tr>
+<tr><td><strong>GPU</strong></td><td></td><td></td><td></td></tr>
+<tr><td><strong>CPU + Placa</strong></td><td></td><td></td><td></td></tr>
+<tr><td><strong>RAM + NVMe + RAID 1</strong></td><td></td><td></td><td></td></tr>
+<tr><td><strong>PSU + Caja + Disipador</strong></td><td></td><td></td><td></td></tr>
+<tr><td><strong>Monitor</strong></td><td></td><td></td><td></td></tr>
+<tr><td><strong>TOTAL / Desviación</strong></td><td><strong>X €</strong></td><td><strong>Y €</strong></td><td><strong>±Z € (±%)</strong></td></tr>
 </tbody>
 </table>
 </div>
@@ -645,8 +645,8 @@ Sube a la tarea de **Aules** estos **6 archivos obligatorios** (sueltos o compri
 | **Selección de modelos de IA local y cálculo de VRAM** (máx. 2 puntos) | **0 puntos:** No justifica la IA local aplicada ni selecciona modelos adecuados o falta el cálculo de VRAM. | **0,5 puntos:** Justificación superficial o selección sin detallar parámetros, cuantización o contexto, o con errores graves de VRAM. | **1 punto:** Justificación correcta y dos modelos adecuados, aunque con carencias en fuentes, licencias, descarte o *KV Cache*. | **2 puntos:** Justificación aplicada clara de la IA local, fichas completas verificadas en Ollama (Tags) y el Estimador de VRAM con captura, cálculo de VRAM preciso (pesos + *KV Cache* + margen), modelos viables dentro del presupuesto máximo de cada servidor y alternativa descartada razonada. |
 | **Diseño de los dos servidores de IA local y Docker (A1 y A2)** (máx. 3 puntos) | **0 puntos:** No entrega ambos JSON o presentan incompatibilidades graves, no arrancan o tienen VRAM insuficiente. | **1 punto:** Solo diseña un servidor o mantiene desequilibrios importantes (sin RAID 1, poca RAM, fuente sin certificar, sin Linux o GPU mal dimensionada). | **2 puntos:** Ambos servidores son compatibles, arrancan y alojan los modelos elegidos, aunque con avisos, superan el presupuesto máximo o tienen margen de mejora en refrigeración, ampliabilidad, eficiencia económica o comparativa A1 vs. A2. | **3 puntos:** Servidores A1 y A2 bien diferenciados, ajustados al presupuesto máximo (A1 ≤ 2.600 €, A2 ≤ 5.500 €), 0 errores y 0 avisos en los JSON, aviso de RAID 1, Linux arrancando en `Encender`, VRAM/RAM/red/80 Plus adecuados, «Mis decisiones» completo y comparativa A1 vs. A2 razonada. |
 | **Diseño de los puestos de trabajo (Perfiles B y C) y presupuestos totales** (máx. 2 puntos) | **0 puntos:** No diseña ambos perfiles, no entrega los JSON o presentan incompatibilidades graves. | **0,5 puntos:** Solo diseña un perfil o no diferencia ofimática de técnico, omite el SO o faltan los presupuestos totales. | **1 punto:** Ambos perfiles compatibles, con SO y presupuestos calculados, aunque con algún ajuste mejorable en equilibrio, monitor, presupuesto máximo o tablas de piezas. | **2 puntos:** Perfiles B y C bien diferenciados, ajustados al presupuesto máximo, 0 errores y 0 avisos en los JSON, arrancando con su SO, ofimática bien dimensionada sin sobrecostes innecesarios, «Mis decisiones» completo, tablas de los 4 equipos y presupuestos exactos de Opción 1 y Opción 2. |
-| **Consumo eléctrico anual, licencias de SO y sostenibilidad** (máx. 2 puntos) | **0 puntos:** No realiza el cálculo eléctrico ni analiza licencias ni propone medidas de eficiencia y sostenibilidad. | **0,5 puntos:** Omite el análisis de licencias, comete errores matemáticos graves en el consumo (p. ej. usa W máximos de la fuente) o propone medidas genéricas. | **1 punto:** Cálculos eléctricos correctos (kWh y €), aunque algún apartado de licencias ×6 puestos o de las 3 medidas prácticas (eficiencia, ampliabilidad, RAEE) es superficial. | **2 puntos:** Cálculos exactos en dos tramos horarios en servidores y 2.000 h/año en puestos con monitor, análisis preciso de licencias (Linux vs. Windows OEM/Retail ×6) y 3 medidas concretas aplicadas a sus diseños (`keep_alive`, ampliabilidad y borrado seguro/RAEE). |
-| **Informe técnico (.odt y .pdf), evidencias y visión de conjunto** (máx. 1 punto) | **0 puntos:** Faltan el `.odt` y el `.pdf` o la mayoría de capturas y apartados esenciales. | **0,25 puntos:** Entrega incompleta (falta `.odt` o `.pdf`, faltan capturas de varios equipos o no incluye historial de comprobaciones). | **0,5 puntos:** Entrega `.odt` y `.pdf` con capturas, aunque falta detalle en conectividad, IA centralizada, Docker o alternativas multi-GPU/memoria unificada. | **1 punto:** Entrega completa y bien maquetada (`informe_hardware_ia.odt` y `.pdf` desde el simulador + 4 JSON con historial), capturas claras de los 4 equipos y análisis sólido de conectividad, IA centralizada, Docker y escalado multi-GPU/memoria unificada. |
+| **Licencias de SO, eficiencia energética y sostenibilidad** (máx. 1,5 puntos) | **0 puntos:** No analiza las licencias de SO ni propone medidas de eficiencia, ampliabilidad o sostenibilidad. | **0,5 puntos:** Omite el análisis de licencias (×6 puestos) o propone medidas genéricas sin aplicarlas a sus diseños. | **1 punto:** Analiza correctamente las licencias (`Linux` vs. `Windows OEM/Retail`) y propone medidas, aunque algún punto (`keep_alive`, ampliabilidad o borrado seguro/RAEE) queda superficial. | **1,5 puntos:** Análisis preciso de licencias (`Linux` vs. `Windows OEM/Retail` ×6 puestos) y 3 medidas concretas aplicadas a sus propios diseños (eficiencia con 80 Plus/`keep_alive`/suspensión, ampliabilidad real de placa/caja/fuente y reutilización/borrado seguro/RAEE). |
+| **Contraste con mercado real, informe técnico (.odt y .pdf) y visión de conjunto** (máx. 1,5 puntos) | **0 puntos:** Faltan el `.odt` y el `.pdf`, no realiza el contraste con mercado real o faltan la mayoría de capturas y apartados esenciales. | **0,5 puntos:** Entrega incompleta (falta `.odt` o `.pdf` o capturas de varios equipos) o contraste de mercado muy incompleto (sin enlaces, sin captura del carrito/configurador o sin comprobar compatibilidad de sustitutos). | **1 punto:** Entrega `.odt` y `.pdf` con capturas y contraste de mercado real del servidor recomendado, aunque falta algún enlace/captura/análisis de desviación o detalle en conectividad, IA centralizada, Docker o multi-GPU/memoria unificada. | **1,5 puntos:** Entrega completa y bien maquetada (`informe_hardware_ia.odt` y `.pdf` desde el simulador + 4 JSON con historial), capturas claras de los 4 equipos, contraste completo en tienda real del servidor recomendado (Apartado 6: tabla con IVA y fecha, enlaces, captura del carrito/configurador, desviación y sustitución compatible de descatalogados) y análisis sólido de conectividad, IA centralizada, Docker y escalado multi-GPU/memoria unificada. |
 | **Entrega en plazo** (máx. 0 puntos) | **-2 puntos:** No entrega la actividad o realiza una entrega vacía o con retraso grave injustificado. | **-1,5 puntos:** Entrega con retraso importante. | **-1 punto:** Entrega con un pequeño retraso. | **0 puntos:** Entrega dentro del plazo establecido. |
 
 > ⚠️ **Nota sobre la entrega en plazo:** La entrega dentro del plazo establecido no resta puntuación (0 pts). Las entregas con retraso supondrán una penalización de hasta 2 puntos sobre la calificación de la actividad.

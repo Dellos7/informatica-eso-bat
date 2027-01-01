@@ -508,25 +508,26 @@ for (const sd of studentDirs) {
   else if (ev.b.found && ev.c.found && sB >= 0.5 && sC >= 0.5) c3 = 1;
   else if (sB > 0 || sC > 0) c3 = 0.5;
 
-  // C4* (máx. 2): Consumo eléctrico anual, licencias de SO y sostenibilidad (orientativo, REVISIÓN MANUAL)
-  const hasEnergy = /(kwh|0 18|0,18|8760|8 760|6760|6 760)/.test(odtNorm);
+  // C4* (máx. 1,5): Licencias de SO, eficiencia energética y sostenibilidad (orientativo, REVISIÓN MANUAL)
   const hasLic = /(oem|retail|licencia)/.test(odtNorm) && /linux/.test(odtNorm);
-  const hasSust = /(keep alive|keepalive|ampliab|raee|borrado seguro|punto limpio)/.test(odtNorm);
+  const hasEff = /(keep alive|keepalive|80 plus|suspensi|apagado)/.test(odtNorm);
+  const hasSust = /(ampliab|raee|borrado seguro|punto limpio)/.test(odtNorm);
   let c4 = 0;
-  if (hasEnergy && hasLic && hasSust) c4 = 2;
-  else if ((hasEnergy && hasLic) || (hasEnergy && hasSust)) c4 = 1;
-  else if (hasEnergy || hasLic || hasSust) c4 = 0.5;
+  if (hasLic && hasEff && hasSust) c4 = 1.5;
+  else if ((hasLic && hasEff) || (hasLic && hasSust) || (hasEff && hasSust)) c4 = 1;
+  else if (hasLic || hasEff || hasSust) c4 = 0.5;
 
-  // C5* (máx. 1): Informe técnico (.odt y .pdf), evidencias y visión de conjunto (orientativo, REVISIÓN MANUAL)
+  // C5* (máx. 1,5): Contraste con mercado real, informe técnico (.odt y .pdf) y visión de conjunto (orientativo, REVISIÓN MANUAL)
   const hasOdt = files.odts.length > 0;
   const hasPdf = files.pdfs.length > 0;
   const allFound = ev.a1.found && ev.a2.found && ev.b.found && ev.c.found;
   const allChecks = allFound && ev.a1.checksCount > 0 && ev.a2.checksCount > 0 && ev.b.checksCount > 0 && ev.c.checksCount > 0;
   const hasVision = /(docker|open webui|openwebui|multi gpu|multigpu|memoria unificada)/.test(odtNorm);
+  const hasMarket = /(pccomponentes|coolmod|ldlc|neobyte|pcpartpicker|tienda real|mercado real|descatalogad|desviacion)/.test(odtNorm);
   let c5 = 0;
-  if (hasOdt && hasPdf && allChecks && hasVision && odtWords >= 250) c5 = 1;
-  else if (hasOdt && hasPdf && allFound) c5 = 0.5;
-  else if (hasOdt || hasPdf || allFound) c5 = 0.25;
+  if (hasOdt && hasPdf && allChecks && hasVision && hasMarket && odtWords >= 250) c5 = 1.5;
+  else if (hasOdt && hasPdf && allFound && (hasVision || hasMarket)) c5 = 1;
+  else if (hasOdt || hasPdf || allFound) c5 = 0.5;
 
   const partialTotal = Math.round((c1 + c2 + c3 + c4 + c5) * 100) / 100;
   const alerts = [...parseErrors, ...slotAlerts];
@@ -545,7 +546,8 @@ for (const sd of studentDirs) {
   if (!hasPdf) missingDoc.push('informe_hardware_ia.pdf');
   if (missingDoc.length) fb.push(`Documentación pendiente: ${missingDoc.join(', ')}.`);
   if (!hasVram || !hasQuant || !hasAlt) fb.push('Revisa en el informe la documentación completa de modelos IA (VRAM/KV Cache, cuantización GGUF y alternativa descartada).');
-  if (!hasEnergy || !hasLic || !hasSust) fb.push('Revisa en el informe el cálculo eléctrico (kWh a 0,18 €/kWh), la comparativa de licencias OEM/Retail/Linux y las 3 medidas (keep_alive, ampliabilidad, borrado seguro/RAEE).');
+  if (!hasLic || !hasEff || !hasSust) fb.push('Revisa en el informe la comparativa de licencias OEM/Retail/Linux (×6 puestos) y las 3 medidas aplicadas a tus equipos (eficiencia 80 Plus/keep_alive/suspensión, ampliabilidad y borrado seguro/RAEE).');
+  if (!hasMarket) fb.push('Revisa en el informe el apartado 6 de contraste con mercado real del servidor recomendado (tabla con precios con IVA y fecha, enlaces, captura del carrito/configurador y sustitutos compatibles).');
 
   reports.push({
     alumno: sd.name,
@@ -636,9 +638,9 @@ const md = [
   `- **Entregas analizadas:** ${reports.length}`,
   `- **Fecha:** ${new Date().toISOString().slice(0, 10)}`,
   '',
-  '> **Nota:** **C2 (Servidores A1 y A2, /3)** y **C3 (Puestos B y C, /2)** se evalúan automáticamente con el motor oficial de `pcbuildsimulator3d`. **C1* (IA/VRAM, /2)**, **C4* (Energía/licencias/RAEE, /2)** y **C5* (Informe y visión global, /1)** son pre-evaluaciones orientativas a partir del `.odt` para revisión manual. **C6 (Entrega en plazo, 0/-2)** se ajusta en el CSV si procede.',
+  '> **Nota:** **C2 (Servidores A1 y A2, /3)** y **C3 (Puestos B y C, /2)** se evalúan automáticamente con el motor oficial de `pcbuildsimulator3d`. **C1* (IA/VRAM, /2)**, **C4* (Licencias/sost., /1,5)** y **C5* (Mercado real e informe, /1,5)** son pre-evaluaciones orientativas a partir del `.odt` para revisión manual. **C6 (Entrega en plazo, 0/-2)** se ajusta en el CSV si procede.',
   '',
-  '| Alumno | C1* (/2) | C2 (/3) | C3 (/2) | C4* (/2) | C5* (/1) | Total (/10) | Opción 1 (A1) | Opción 2 (A2) | Estado |',
+  '| Alumno | C1* (/2) | C2 (/3) | C3 (/2) | C4* (/1,5) | C5* (/1,5) | Total (/10) | Opción 1 (A1) | Opción 2 (A2) | Estado |',
   '| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |',
   ...reports.map(r => `| ${r.alumno} | ${fmtNum(r.c1)} | ${fmtNum(r.c2)} | ${fmtNum(r.c3)} | ${fmtNum(r.c4)} | ${fmtNum(r.c5)} | **${fmtNum(r.partialTotal)}** | ${r.op1} € | ${r.op2} € | ${r.needsReview ? 'REVISIÓN MANUAL' : 'OK'} |`),
   ''
@@ -678,7 +680,7 @@ for (const r of reports) {
   md.push('', '**Retroalimentación para Aules:**', '', `> ${r.feedback}`, '');
 }
 
-const csvHeader = 'alumno;c1_ia_vram_orient_2;c2_servidores_3;c3_puestos_2;c4_energia_lic_sost_orient_2;c5_informe_orient_1;c6_plazo_0;nota_orientativa_10;opcion1_eur;opcion2_eur;a1_eur;a2_eur;b_eur;c_eur;revision_manual;alertas;retroalimentacion_aules';
+const csvHeader = 'alumno;c1_ia_vram_orient_2;c2_servidores_3;c3_puestos_2;c4_licencias_sost_orient_1_5;c5_mercado_informe_orient_1_5;c6_plazo_0;nota_orientativa_10;opcion1_eur;opcion2_eur;a1_eur;a2_eur;b_eur;c_eur;revision_manual;alertas;retroalimentacion_aules';
 const csvRows = reports.map(r => [
   csvEsc(r.alumno),
   fmtNum(r.c1),
